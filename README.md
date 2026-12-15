@@ -44,7 +44,7 @@ npm install
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173`。Vite 会将 `/api` 请求代理到 `http://localhost:5080`。首次启动 API 时，EF Core 会在 SQL Server 中创建数据库和演示表。
+浏览器打开 `http://localhost:5173`。Vite 会将 `/api` 请求代理到 `http://localhost:5081`。首次启动 API 时，EF Core 会在 SQL Server 中创建数据库和演示表。
 
 ## API 示例
 
@@ -74,6 +74,12 @@ Windows 上需安装 Node.js 20.19+/22.12+、.NET 10 SDK 和 OpenSSH Client，�
 
 ```powershell
 .\deploy\deploy.ps1
+```
+
+如果 PowerShell 执行策略阻止脚本，可仅对这次运行使用进程级策略，不会更改系统设置：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\deploy.ps1
 ```
 
 脚本会构建 React、发布 Linux x64 自包含 API、通过 SCP 上传，并在腾讯云主机配置 `qdcdata` systemd 服务和持久化 SQLite 数据库。SSH 密码由 OpenSSH 交互询问，不保存在脚本中；推荐配置 SSH 公钥登录。

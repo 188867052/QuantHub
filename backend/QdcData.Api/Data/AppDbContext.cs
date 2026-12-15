@@ -3,7 +3,7 @@ using QdcData.Api.Models;
 
 namespace QdcData.Api.Data;
 
-public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions options) : DbContext(options)
 {
     public DbSet<SiteUser> Users => Set<SiteUser>();
     public DbSet<DataSet> DataSets => Set<DataSet>();
