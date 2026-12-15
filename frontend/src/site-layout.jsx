@@ -11,10 +11,10 @@ function Header() {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { accountEmail, isAuthenticated } = useContext(AuthContext);
   const nav = [
+    ["/pricing", "购买"],
     ["/catalog", "数据目录"],
     ["/docs", "API 文档"],
-    ["/learn", "研究指南"],
-    ["/pricing", "方案"]
+    ["/learn", "研究指南"]
   ];
   return (
     <header className="site-header">

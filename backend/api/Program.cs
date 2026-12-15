@@ -22,7 +22,7 @@ public partial class Program
         if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
             throw new InvalidOperationException("Jwt:Key must be at least 32 bytes.");
 
-        var databaseProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
+        var databaseProvider = builder.Configuration["Database:Provider"] ?? "Sqlite";
         builder.Services.AddDbContext<AppDbContext>(options =>
         {
             switch (databaseProvider.ToLowerInvariant())
@@ -81,7 +81,10 @@ public partial class Program
         await using (var scope = app.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await db.Database.EnsureCreatedAsync();
+            await DatabaseScriptRunner.ApplyAsync(
+                db,
+                databaseProvider,
+                Path.Combine(AppContext.BaseDirectory, "database", "migrations"));
         }
 
         app.Run();

@@ -20,15 +20,45 @@ export function LearnPage() {
 }
 
 const plans = [
-  { label: "探索", price: "免费", description: "先了解数据结构与接入方式。", items: ["浏览数据目录", "演示样本 API", "基础字段字典"], action: "免费开始" },
-  { label: "研究者", price: "联系咨询", description: "适合个人研究与团队工作流。", items: ["完整数据访问", "历史数据更新", "标准 API 支持"], featured: true, action: "申请访问" },
-  { label: "团队", price: "定制", description: "为更复杂的数据需求与部署方式设计。", items: ["团队协作支持", "定制交付方案", "优先技术支持"], action: "联系团队" }
+  {
+    id: "core",
+    label: "量化核心包",
+    price: "239",
+    originalPrice: "299",
+    description: "面向 A 股量化研究的基础年度方案。",
+    history: "15 年历史数据（方案展示）",
+    items: ["股票日 / 周 / 月与分钟行情", "ETF、可转债及常用研究数据", "CSV / JSON 接口样例"],
+    featured: false
+  },
+  {
+    id: "pro",
+    label: "量化进阶包",
+    price: "399",
+    originalPrice: "559",
+    description: "在核心研究基础上，扩展到更多市场。",
+    history: "20 年历史数据（方案展示）",
+    items: ["包含量化核心包展示内容", "港股、美股及期货期权数据", "机构持仓与新闻事件数据"],
+    featured: true
+  }
 ];
 
 export function PricingPage() {
+  const [selectedPlan, setSelectedPlan] = useState("");
+
   return <Layout><main className="page-shell">
-    <div className="page-intro centered-intro"><SectionLabel>清晰的访问方案</SectionLabel><h1>先验证，再扩展。</h1><p>从公开样本开始，按你的研究需求选择访问方式。</p></div>
-    <div className="pricing-grid">{plans.map((plan) => <article className={plan.featured ? "plan-card featured" : "plan-card"} key={plan.label}>{plan.featured && <div className="plan-ribbon">适合持续研究</div>}<span className="plan-label">{plan.label}</span><h2>{plan.price}</h2><p>{plan.description}</p><ul>{plan.items.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul><Link className={plan.featured ? "button button-lime" : "button button-outline"} to="/account">{plan.action} <span>↗</span></Link></article>)}</div>
-    <p className="pricing-note">套餐页面为项目演示，不包含在线支付。请联系管理员配置真实访问权限与商业条款。</p>
+    <div className="page-intro centered-intro"><SectionLabel>产品与价格</SectionLabel><h1>选择适合你的研究方案。</h1><p>按数据覆盖范围选择年度套餐，之后可随需求升级。</p></div>
+    <div className="pricing-grid">{plans.map((plan) => <article className={plan.featured ? "plan-card featured" : "plan-card"} key={plan.id}>
+      {plan.featured && <div className="plan-ribbon">推荐方案</div>}
+      <span className="plan-label">{plan.label}</span>
+      <p className="plan-description">{plan.description}</p>
+      <div className="plan-price"><strong>¥{plan.price}</strong><span>/ 年</span><del>¥{plan.originalPrice}</del></div>
+      <div className="plan-history">{plan.history}</div>
+      <ul>{plan.items.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul>
+      <button className={plan.featured ? "button button-lime" : "button button-outline"} type="button" onClick={() => setSelectedPlan(plan.id)}>选择此方案 <span>↗</span></button>
+    </article>)}</div>
+    <div className="pricing-notice" role="status" aria-live="polite">
+      {selectedPlan ? `已选择${plans.find((plan) => plan.id === selectedPlan).label}。当前为演示版本，暂未开放下单或支付。` : "展示价格与套餐内容仅供页面演示；当前服务只提供少量模拟数据，不会产生订单或扣款。"}
+    </div>
+    <section className="pricing-sample"><div><SectionLabel>先从样本开始</SectionLabel><h2>先看看数据，再决定研究方案。</h2><p>浏览现有演示数据集、字段字典与 CSV 样本。</p></div><Link className="button button-lime" to="/catalog">浏览数据目录 <span>↗</span></Link></section>
   </main></Layout>;
 }

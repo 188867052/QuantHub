@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $frontendDir = Join-Path $repoRoot "frontend"
-$apiProject = Join-Path $repoRoot "backend\QdcData.Api\QdcData.Api.csproj"
+$apiProject = Join-Path $repoRoot "backend\api\api.csproj"
 $publishDir = Join-Path $repoRoot "artifacts\linux-x64"
 $releaseId = [DateTime]::UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'")
 $archive = Join-Path $env:TEMP "qdcdata-$releaseId.tar.gz"
@@ -54,7 +54,7 @@ try {
         "--self-contained", "true", "-o", $publishDir
     )
 
-    if (-not (Test-Path (Join-Path $publishDir "QdcData.Api")) -or
+    if (-not (Test-Path (Join-Path $publishDir "quant")) -or
         -not (Test-Path (Join-Path $publishDir "wwwroot\index.html"))) {
         throw "Publish output does not contain the Linux executable and frontend."
     }

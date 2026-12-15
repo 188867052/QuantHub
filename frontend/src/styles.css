@@ -228,17 +228,28 @@ h1, h2, h3, p { margin-top: 0; }
 .centered-intro { text-align: center; margin: 24px 0 46px; }
 .centered-intro .section-label { justify-content: center; }
 .centered-intro h1 { margin-top: 18px; }
-.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; max-width: 1000px; margin: auto; align-items: stretch; }
+.pricing-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; max-width: 850px; margin: auto; align-items: stretch; }
 .plan-card { position: relative; padding: 27px; border: 1px solid #2c342c; border-radius: 7px; background: #171c18; }
 .plan-card.featured { border-color: #7b9b5b; background: radial-gradient(ellipse at 20% 0%,rgba(182,243,107,.12),transparent 45%),#191f19; }
 .plan-ribbon { position: absolute; top: -10px; right: 17px; padding: 5px 8px; border-radius: 3px; color: #172012; background: var(--lime); font: 8px "DM Mono", monospace; }
 .plan-label { color: #9ba496; font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .7px; }
 .plan-card h2 { margin: 19px 0 8px; color: #eff2ec; font: 600 23px Manrope, sans-serif; }
 .plan-card p { min-height: 36px; color: #8f988c; font-size: 10px; line-height: 1.8; }
-.plan-card ul { list-style: none; min-height: 108px; margin: 21px 0; padding: 16px 0; border-top: 1px solid #2b322a; border-bottom: 1px solid #2b322a; }
+.plan-card .plan-description { min-height: 0; margin: 12px 0 15px; }
+.plan-price { display: flex; align-items: baseline; gap: 7px; color: #9ba496; }
+.plan-price strong { color: var(--white); font: 700 38px/1 Manrope, "Microsoft YaHei", sans-serif; letter-spacing: -1.5px; }
+.plan-price > span { font-size: 11px; }
+.plan-price del { margin-left: auto; color: #778071; font-size: 11px; }
+.plan-history { margin-top: 12px; color: var(--lime); font-size: 10px; }
+.plan-card ul { list-style: none; min-height: 136px; margin: 21px 0; padding: 16px 0; border-top: 1px solid #2b322a; border-bottom: 1px solid #2b322a; }
 .plan-card li { display: flex; gap: 9px; margin: 10px 0; color: #aab2a6; font-size: 10px; }
 .plan-card li span { color: var(--lime); }
 .plan-card .button { width: 100%; font-size: 10px; }
+.pricing-notice { max-width: 850px; min-height: 42px; margin: 18px auto 0; padding: 12px 15px; border: 1px solid #394038; border-radius: 6px; color: #a7aea5; text-align: center; font-size: 10px; line-height: 1.7; }
+.pricing-sample { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 850px; margin: 58px auto 0; padding: 26px; border: 1px solid #2a312a; border-radius: 8px; background: #171c18; }
+.pricing-sample h2 { margin: 12px 0 7px; color: var(--white); font: 600 18px Manrope, "Microsoft YaHei", sans-serif; }
+.pricing-sample p { margin: 0; color: #8f988c; font-size: 10px; }
+.pricing-sample .button { flex: 0 0 auto; }
 .button-outline { border-color: #465043; color: #dbe1d7; background: transparent; }
 .button-outline:hover { border-color: var(--lime); color: var(--lime); }
 .pricing-note { margin: 23px 0 0; color: #768071; text-align: center; font-size: 9px; }
@@ -275,6 +286,7 @@ h1, h2, h3, p { margin-top: 0; }
   .docs-layout { grid-template-columns: 165px minmax(0,1fr); gap: 35px; }
   .pricing-grid { grid-template-columns: 1fr; max-width: 550px; }
   .plan-card ul { min-height: auto; }
+  .pricing-sample { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 620px) {
   body { min-width: 340px; }
@@ -445,8 +457,15 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .guide-orbit::before, :root[data-theme="light"] .guide-orbit::after { border-color: rgba(71,108,43,.28); }
 :root[data-theme="light"] .guide-body p { color: #5d6957; }
 :root[data-theme="light"] .guide-body > div { border-color: #e0e6dc; }
-:root[data-theme="light"] .plan-card.featured { border-color: #9ab883; background: radial-gradient(ellipse at 20% 0%,rgba(182,243,107,.2),transparent 45%),#fff; }
+:root[data-theme="light"] .plan-card.featured { border-color: #9ab883; background: #fff; }
 :root[data-theme="light"] .plan-label, :root[data-theme="light"] .plan-card p, :root[data-theme="light"] .plan-card li { color: #5e6a57; }
+:root[data-theme="light"] .plan-price strong { color: #293426; }
+:root[data-theme="light"] .plan-price del { color: #798372; }
+:root[data-theme="light"] .plan-history { color: #426b22; }
+:root[data-theme="light"] .pricing-notice { border-color: var(--border); color: #5e6a57; }
+:root[data-theme="light"] .pricing-sample { border-color: var(--border); background: #fff; }
+:root[data-theme="light"] .pricing-sample h2 { color: #293426; }
+:root[data-theme="light"] .pricing-sample p { color: #5e6a57; }
 :root[data-theme="light"] .plan-card ul { border-color: #e0e6dc; }
 :root[data-theme="light"] .button-outline { border-color: #cbd7c4; color: #3e4c37; }
 :root[data-theme="light"] .button-outline:hover { border-color: #789a53; color: #426b22; }
