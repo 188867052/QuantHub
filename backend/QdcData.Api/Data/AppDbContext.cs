@@ -27,7 +27,6 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Market).HasMaxLength(40).IsRequired();
             entity.Property(x => x.Frequency).HasMaxLength(40).IsRequired();
             entity.Property(x => x.Description).HasMaxLength(500).IsRequired();
-            entity.Property(x => x.FieldsJson).HasColumnType("nvarchar(max)");
         });
 
         modelBuilder.Entity<MarketRecord>(entity =>

@@ -1,0 +1,24 @@
+[Unit]
+Description=QuantFold Data Platform
+After=network.target
+
+[Service]
+Type=simple
+User=qdcdata
+Group=qdcdata
+WorkingDirectory=/opt/qdcdata/current
+EnvironmentFile=/etc/qdcdata/qdcdata.env
+Environment=ASPNETCORE_URLS=http://0.0.0.0:8080
+ExecStart=/opt/qdcdata/current/QdcData.Api
+Restart=on-failure
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/qdcdata
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+archive="${1:?deployment archive required}"
+release_id="${2:?release id required}"
+http_port="${3:?HTTP port required}"
+
+if [[ "$(id -u)" -ne 0 ]]; then
+    echo "Run this installer as root." >&2
+    exit 1
+fi
+
+if [[ ! "$release_id" =~ ^[0-9]{8}T[0-9]{6}Z$ ]]; then
+    echo "Invalid release id." >&2
+    exit 1
+fi
+
+if [[ ! "$http_port" =~ ^[0-9]{1,5}$ ]] || (( http_port < 1 || http_port > 65535 )); then
+    echo "Invalid HTTP port." >&2
+    exit 1
+fi
+
+if [[ "$(uname -m)" != "x86_64" ]]; then
+    echo "This bundle requires an x86_64 Linux host." >&2
+    exit 1
+fi
+
+for command_name in tar systemctl curl; do
+    if ! command -v "$command_name" >/dev/null 2>&1; then
+        echo "Required command is missing: $command_name" >&2
+        exit 1
+    fi
+done
+
+if ! id qdcdata >/dev/null 2>&1; then
+    useradd --system --home-dir /var/lib/qdcdata --shell /sbin/nologin qdcdata
+fi
+
+install -d -m 0755 /opt/qdcdata/releases /etc/qdcdata
+install -d -o qdcdata -g qdcdata -m 0750 /var/lib/qdcdata
+
+release_dir="/opt/qdcdata/releases/$release_id"
+staging_dir="/opt/qdcdata/releases/.${release_id}.staging"
+rm -rf -- "$staging_dir"
+install -d -m 0755 "$staging_dir"
+tar -xzf "$archive" -C "$staging_dir"
+
+if [[ ! -f "$staging_dir/QdcData.Api" || ! -f "$staging_dir/wwwroot/index.html" ]]; then
+    echo "The uploaded bundle is missing the API executable or frontend files." >&2
+    rm -rf -- "$staging_dir"
+    exit 1
+fi
+
+find "$staging_dir" -type d -exec chmod 0755 {} +
+find "$staging_dir" -type f -exec chmod 0644 {} +
+chmod 0755 "$staging_dir/QdcData.Api"
+chown -R root:root "$staging_dir"
+rm -rf -- "$release_dir"
+mv -- "$staging_dir" "$release_dir"
+
+if [[ ! -f /etc/qdcdata/qdcdata.env ]]; then
+    if ! command -v openssl >/dev/null 2>&1; then
+        echo "openssl is required to generate the initial JWT signing key." >&2
+        exit 1
+    fi
+
+    jwt_key="$(openssl rand -hex 48)"
+    umask 077
+    cat > /etc/qdcdata/qdcdata.env <<EOF
+ASPNETCORE_ENVIRONMENT=Production
+Database__Provider=Sqlite
+ConnectionStrings__Default=Data Source=/var/lib/qdcdata/qdcdata.db
+Jwt__Key=$jwt_key
+EOF
+    chmod 0600 /etc/qdcdata/qdcdata.env
+fi
+
+install -m 0644 /tmp/qdcdata.service /etc/systemd/system/qdcdata.service
+install -d -m 0755 /etc/systemd/system/qdcdata.service.d
+cat > /etc/systemd/system/qdcdata.service.d/listen.conf <<EOF
+[Service]
+Environment=ASPNETCORE_URLS=http://0.0.0.0:$http_port
+EOF
+
+ln -sfn "$release_dir" /opt/qdcdata/current.next
+mv -Tf /opt/qdcdata/current.next /opt/qdcdata/current
+
+if systemctl is-active --quiet firewalld; then
+    firewall-cmd --permanent "--add-port=${http_port}/tcp"
+    firewall-cmd --reload
+fi
+
+systemctl daemon-reload
+systemctl enable qdcdata.service
+systemctl restart qdcdata.service
+
+ready=0
+for _ in $(seq 1 30); do
+    if curl --fail --silent "http://127.0.0.1:${http_port}/api/health" >/dev/null; then
+        ready=1
+        break
+    fi
+    sleep 1
+done
+
+if [[ "$ready" -ne 1 ]]; then
+    systemctl --no-pager --full status qdcdata.service || true
+    journalctl -u qdcdata.service -n 60 --no-pager || true
+    exit 1
+fi
+
+echo "Deployment ready: http://$(hostname -I | awk '{print $1}'):${http_port}"
+echo "API health: http://127.0.0.1:${http_port}/api/health"
+echo "SQLite data: /var/lib/qdcdata/qdcdata.db"

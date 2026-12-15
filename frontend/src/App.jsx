@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Route, Routes, useParams, useSearchParams } from "react-router-dom";
 import { apiRequest, apiUrl } from "./api.js";
 
+const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
 const markets = ["全部市场", "A 股", "指数"];
 const formatNumber = (value) => new Intl.NumberFormat("zh-CN").format(value ?? 0);
 const fieldTypes = {
@@ -22,6 +23,7 @@ function Brand() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useContext(ThemeContext);
   const nav = [
     ["/catalog", "数据目录"],
     ["/docs", "API 文档"],
@@ -35,6 +37,10 @@ function Header() {
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="切换导航">☰</button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"}>
           {nav.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
+          <button className="theme-toggle" onClick={toggleTheme} aria-label={`切换到${theme === "dark" ? "白天" : "黑夜"}模式`} title={`切换到${theme === "dark" ? "白天" : "黑夜"}模式`}>
+            <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+            <span>{theme === "dark" ? "白天" : "黑夜"}</span>
+          </button>
           <Link className="nav-login" to="/account">登录 <span aria-hidden="true">↗</span></Link>
         </nav>
       </div>
@@ -323,14 +329,29 @@ function NotFoundPage() {
 }
 
 export default function App() {
-  return <Routes>
-    <Route path="/" element={<HomePage />} />
-    <Route path="/catalog" element={<CatalogPage />} />
-    <Route path="/catalog/:slug" element={<DatasetPage />} />
-    <Route path="/docs" element={<DocsPage />} />
-    <Route path="/learn" element={<LearnPage />} />
-    <Route path="/pricing" element={<PricingPage />} />
-    <Route path="/account" element={<AccountPage />} />
-    <Route path="*" element={<NotFoundPage />} />
-  </Routes>;
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#111512" : "#f5f7f2");
+    try {
+      localStorage.setItem("qf-theme", theme);
+    } catch {
+      // The selected theme remains active for this page even if storage is unavailable.
+    }
+  }, [theme]);
+
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/catalog" element={<CatalogPage />} />
+      <Route path="/catalog/:slug" element={<DatasetPage />} />
+      <Route path="/docs" element={<DocsPage />} />
+      <Route path="/learn" element={<LearnPage />} />
+      <Route path="/pricing" element={<PricingPage />} />
+      <Route path="/account" element={<AccountPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  </ThemeContext.Provider>;
 }
