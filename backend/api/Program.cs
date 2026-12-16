@@ -1,8 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using QdcData.Api.Data;
 using QdcData.Api.Models;
+using QdcData.Api.Security;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -40,7 +44,10 @@ public partial class Program
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
         builder.Services.AddControllers().AddJsonOptions(options =>
-            options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+            .ConfigureApiBehaviorOptions(options =>
+                options.InvalidModelStateResponseFactory = _ =>
+                    new BadRequestObjectResult(new { message = "请求参数有误，请检查后重试。" }));
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
         builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
@@ -61,8 +68,34 @@ public partial class Program
                     ValidateLifetime = true,
                     ClockSkew = TimeSpan.FromSeconds(30)
                 };
+                options.Events = new JwtBearerEvents
+                {
+                    // A password change alters the hash, so tokens issued with the old stamp stop working immediately.
+                    OnTokenValidated = async context =>
+                    {
+                        var principal = context.Principal;
+                        var idValue = principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+                        var stamp = principal?.FindFirstValue(TokenService.PasswordStampClaim);
+                        if (!int.TryParse(idValue, out var userId) || string.IsNullOrEmpty(stamp))
+                        {
+                            context.Fail("Invalid token.");
+                            return;
+                        }
+
+                        var db = context.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+                        var currentHash = await db.Users.AsNoTracking()
+                            .Where(user => user.Id == userId)
+                            .Select(user => user.PasswordHash)
+                            .SingleOrDefaultAsync();
+                        if (currentHash is null
+                            || !string.Equals(TokenService.PasswordStamp(currentHash), stamp, StringComparison.Ordinal))
+                            context.Fail("Password has changed; please sign in again.");
+                    }
+                };
             });
         builder.Services.AddAuthorization();
+        builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+        builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
         var app = builder.Build();
 
@@ -85,6 +118,7 @@ public partial class Program
                 db.Database.GetDbConnection(),
                 databaseProvider,
                 Path.Combine(AppContext.BaseDirectory, "Migrations"));
+            await AdminBootstrapper.ProvisionAsync(db, builder.Configuration["Bootstrap:AdminEmail"]);
         }
 
         app.Run();

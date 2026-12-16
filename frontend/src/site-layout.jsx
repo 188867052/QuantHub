@@ -1,17 +1,34 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { AuthContext, ThemeContext } from "./app-context.jsx";
+import { AuthContext, ThemeContext, useAuth } from "./app-context.jsx";
+import { openPasswordDialog } from "./components/password-dialog.jsx";
 import NotificationBell from "./notification-bell.jsx";
 
 function Brand() {
   return <Link className="brand" to="/" aria-label="QuantFold 首页"><span className="brand-mark">q</span><span>quant<span className="brand-accent">fold</span></span></Link>;
 }
 
+function AccountMenu({ onClose }) {
+  const { accountEmail, signOut } = useAuth();
+  return <div className="account-menu" role="menu" aria-label="账户菜单">
+    <div className="account-menu-head"><span>当前账户</span><strong>{accountEmail}</strong></div>
+    <Link to="/account" onClick={onClose} role="menuitem">账户中心 <span aria-hidden="true">↗</span></Link>
+    <Link to="/orders" onClick={onClose} role="menuitem">我的订单 <span aria-hidden="true">↗</span></Link>
+    <button type="button" role="menuitem" onClick={() => { onClose(); openPasswordDialog(); }}>修改密码 <span aria-hidden="true">↗</span></button>
+    <button type="button" role="menuitem" className="account-menu-signout" onClick={() => { onClose(); signOut(); }}>退出登录</button>
+  </div>;
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef(null);
   const { theme, toggleTheme } = useContext(ThemeContext);
-  const { accountEmail, isAuthenticated } = useContext(AuthContext);
+  const { accountEmail, isAuthenticated, hasPermission } = useContext(AuthContext);
   const nav = [
+    ...(isAuthenticated && (hasPermission("roles.manage") || hasPermission("users.manage") || hasPermission("tickets.manage"))
+      ? [["/admin", "管理后台"]]
+      : []),
     ["/pricing", "购买"],
     ["/custom-data", "定制数据"],
     ["/catalog", "数据目录"],
@@ -19,6 +36,21 @@ function Header() {
     ["/learn", "研究指南"],
     ["/support", "联系客服"]
   ];
+
+  useEffect(() => {
+    if (!accountOpen) return undefined;
+    const onDown = (event) => {
+      if (accountRef.current && !accountRef.current.contains(event.target)) setAccountOpen(false);
+    };
+    const onKey = (event) => { if (event.key === "Escape") setAccountOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [accountOpen]);
+
   return (
     <header className="site-header">
       <div className="nav-wrap">
@@ -31,9 +63,14 @@ function Header() {
             <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
             <span>{theme === "dark" ? "白天" : "黑夜"}</span>
           </button>
-          <Link className="nav-login" to="/account" title={isAuthenticated ? accountEmail : undefined} aria-label={isAuthenticated ? `账户 ${accountEmail}` : "登录"}>
-            {isAuthenticated ? accountEmail : "登录"} <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="account-menu-wrap" ref={accountRef}>
+            {isAuthenticated
+              ? <button className="nav-login account-menu-trigger" onClick={() => setAccountOpen((value) => !value)} aria-expanded={accountOpen} title={accountEmail} aria-label={`账户 ${accountEmail}`}>
+                  {accountEmail} <span aria-hidden="true">{accountOpen ? "▲" : "▼"}</span>
+                </button>
+              : <Link className="nav-login" to="/account" aria-label="登录">登录 <span aria-hidden="true">↗</span></Link>}
+            {isAuthenticated && accountOpen && <AccountMenu onClose={() => setAccountOpen(false)} />}
+          </div>
         </nav>
       </div>
     </header>

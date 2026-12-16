@@ -3,13 +3,17 @@ import { Link, Route, Routes } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context.jsx";
 import AccountPage from "./pages/AccountPage.jsx";
 import { CatalogPage, DatasetPage } from "./pages/CatalogPages.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
 import DocsPage from "./pages/DocsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { LearnPage } from "./pages/InfoPages.jsx";
 import CheckoutPage from "./pages/CheckoutPage.jsx";
+import OrdersPage from "./pages/OrdersPage.jsx";
 import PricingPage from "./pages/PricingPage.jsx";
 import SupportPage from "./pages/SupportPage.jsx";
 import { Layout, SectionLabel } from "./site-layout.jsx";
+import { apiRequest } from "./api.js";
+import PasswordDialog from "./components/password-dialog.jsx";
 
 function getEmailFromToken(token) {
   if (!token) return "";
@@ -32,7 +36,9 @@ export default function App() {
     const token = localStorage.getItem("qf_token");
     return {
       isAuthenticated: Boolean(token),
-      accountEmail: localStorage.getItem("qf_email") || getEmailFromToken(token)
+      accountEmail: localStorage.getItem("qf_email") || getEmailFromToken(token),
+      roles: [],
+      permissions: []
     };
   });
   const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
@@ -40,13 +46,40 @@ export default function App() {
   const signIn = (token, email) => {
     localStorage.setItem("qf_token", token);
     localStorage.setItem("qf_email", email);
-    setAuth({ isAuthenticated: true, accountEmail: email });
+    setAuth({ isAuthenticated: true, accountEmail: email, roles: [], permissions: [] });
   };
   const signOut = () => {
     localStorage.removeItem("qf_token");
     localStorage.removeItem("qf_email");
-    setAuth({ isAuthenticated: false, accountEmail: "" });
+    setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [] });
   };
+
+  useEffect(() => {
+    const handleUnauthorized = () => signOut();
+    window.addEventListener("qf:unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("qf:unauthorized", handleUnauthorized);
+  }, []);
+
+  useEffect(() => {
+    if (!auth.isAuthenticated) return undefined;
+    let active = true;
+    apiRequest("/auth/me").then((profile) => {
+      if (active) {
+        setAuth((current) => ({
+          ...current,
+          accountEmail: profile.email,
+          roles: profile.roles,
+          permissions: profile.permissions
+        }));
+      }
+    }).catch((error) => {
+      if (!active || error.status !== 401) return;
+      localStorage.removeItem("qf_token");
+      localStorage.removeItem("qf_email");
+      setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [] });
+    });
+    return () => { active = false; };
+  }, [auth.isAuthenticated]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -58,7 +91,12 @@ export default function App() {
     }
   }, [theme]);
 
-  const authValue = useMemo(() => ({ ...auth, signIn, signOut }), [auth]);
+  const authValue = useMemo(() => ({
+    ...auth,
+    signIn,
+    signOut,
+    hasPermission: (permission) => auth.permissions.includes(permission)
+  }), [auth]);
   const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme]);
 
   return <AuthContext.Provider value={authValue}>
@@ -71,11 +109,14 @@ export default function App() {
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
         <Route path="/support" element={<SupportPage type="Support" />} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <PasswordDialog />
     </ThemeContext.Provider>
   </AuthContext.Provider>;
 }

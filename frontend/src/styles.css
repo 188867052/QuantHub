@@ -379,7 +379,25 @@ h1, h2, h3, p { margin-top: 0; }
 .checkout-success p { color: var(--muted); font: 11px "DM Mono", monospace; }
 .checkout-actions { display: flex; gap: 10px; margin-top: 20px; }
 .checkout-actions .button { flex: 1 1 0; font-size: 12px; }
+.account-menu-wrap { position: relative; }
+.account-menu-trigger { display: inline-flex; align-items: center; background: transparent; cursor: pointer; font: inherit; }
+.account-menu-trigger[aria-expanded="true"] { border-color: var(--lime); }
+.account-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; width: 230px; padding: 8px; border: 1px solid #394038; border-radius: 9px; background: #171c18; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+.account-menu-head { display: grid; gap: 5px; margin-bottom: 6px; padding: 9px 11px 12px; border-bottom: 1px solid #2b322a; color: #8f988c; font-size: 10px; }
+.account-menu-head strong { overflow: hidden; color: var(--lime); font: 10px "DM Mono", monospace; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu a, .account-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 11px; border: 0; border-radius: 5px; background: transparent; color: #dbe1d7; font-size: 11px; text-align: left; cursor: pointer; }
+.account-menu a:hover, .account-menu button:hover { color: var(--lime); background: rgba(182,243,107,.1); }
+.account-menu a span, .account-menu button span { color: var(--lime); }
+.account-menu-signout { margin-top: 5px; border-top: 1px solid #2b322a !important; border-radius: 0 0 5px 5px !important; }
+.password-dialog { position: relative; width: min(400px,100%); padding: 30px; border: 1px solid #394038; border-radius: 10px; background: #171c18; box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+.password-dialog .modal-close { position: absolute; top: 10px; right: 14px; font-size: 20px; }
+.password-dialog-head h2 { margin: 8px 0 6px; color: var(--white); font: 600 22px Manrope, "Microsoft YaHei", sans-serif; }
+.password-dialog-head p { margin: 0; color: #8f988c; font-size: 10px; line-height: 1.6; }
+.password-dialog .account-form { gap: 13px; margin-top: 22px; }
+.password-dialog .button { padding: 11px 15px; font-size: 11px; }
 .order-history { max-width: 720px; margin: 32px auto 0; }
+.orders-page h1 { margin: 12px 0 8px; color: var(--white); font: 600 30px Manrope, "Microsoft YaHei", sans-serif; }
+.orders-lead { margin: 0; color: var(--muted); font-size: 12px; }
 .order-history-head { margin-bottom: 18px; }
 .order-history-head h2 { margin: 10px 0 4px; color: var(--text); font: 700 22px Manrope, "Microsoft YaHei", sans-serif; }
 .order-history-head p { color: var(--muted); font-size: 11px; }
@@ -438,6 +456,50 @@ h1, h2, h3, p { margin-top: 0; }
 .support-login { display: grid; justify-items: start; gap: 10px; padding: 14px 0; }
 .support-login p, .contact-card p { color: var(--muted); font-size: 11px; line-height: 1.8; }
 .contact-card p { margin: 14px 0; }
+.admin-shell { max-width: 1120px; }
+.admin-heading { margin-bottom: 30px; }
+.admin-heading h1 { margin: 13px 0 7px; color: var(--white); font: 700 34px Manrope, "Microsoft YaHei", sans-serif; letter-spacing: -1px; }
+.admin-heading p, .admin-empty, .admin-loading { color: var(--muted); font-size: 12px; line-height: 1.8; }
+.admin-message { padding: 18px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); background: var(--panel); font-size: 12px; }
+.admin-message a { margin-left: 5px; color: var(--lime); }
+.admin-feedback { margin: 14px 0; }
+.admin-panel { margin: 18px 0; padding: 24px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel); }
+.admin-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 21px; }
+.admin-panel-heading h2 { margin: 9px 0 0; color: var(--text); font: 700 21px Manrope, "Microsoft YaHei", sans-serif; }
+.admin-count { color: var(--muted); font-size: 10px; }
+.admin-role-layout { display: grid; grid-template-columns: minmax(160px,.55fr) minmax(0,1.45fr); gap: 20px; }
+.admin-role-list { display: grid; align-content: start; gap: 7px; }
+.admin-role-choice { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: transparent; text-align: left; cursor: pointer; }
+.admin-role-choice.is-active { border-color: #708c51; background: rgba(182,243,107,.06); }
+.admin-role-choice strong { font-size: 12px; }
+.admin-role-choice small, .admin-role-editor > p { color: var(--muted); font-size: 10px; }
+.admin-role-editor h3, .admin-create-role h3 { margin: 0 0 6px; color: var(--text); font-size: 15px; }
+.admin-role-editor > p { margin: 0 0 16px; }
+.admin-check-list { display: grid; gap: 7px; margin-bottom: 18px; }
+.admin-check { display: flex; align-items: flex-start; gap: 9px; color: var(--text); cursor: pointer; }
+.admin-check input { flex: 0 0 auto; margin: 2px 0 0; accent-color: #a7d86d; }
+.admin-check span { display: grid; gap: 3px; }
+.admin-check strong { font-size: 11px; }
+.admin-check small { color: var(--muted); font-size: 9px; line-height: 1.6; }
+.admin-create-role { margin-top: 24px; padding-top: 21px; border-top: 1px solid var(--border); }
+.admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.admin-form-grid label, .admin-status { display: grid; gap: 6px; color: var(--muted); font-size: 10px; }
+.admin-form-grid input, .admin-status select { width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 5px; outline: none; color: var(--text); background: var(--bg); font-size: 11px; }
+.admin-form-grid input:focus, .admin-status select:focus { border-color: #789a53; }
+.admin-description-field { grid-column: 1 / -1; }
+.admin-user-list, .admin-ticket-list { display: grid; gap: 10px; }
+.admin-user-card, .admin-ticket-card { padding: 15px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
+.admin-user-head { display: flex; justify-content: space-between; gap: 12px; color: var(--text); font-size: 11px; }
+.admin-user-head span, .admin-ticket-top time { color: var(--muted); font-size: 9px; }
+.admin-role-chips { display: flex; flex-wrap: wrap; gap: 15px; margin: 13px 0; }
+.admin-role-check { align-items: center; font-size: 10px; }
+.admin-ticket-top { display: flex; justify-content: space-between; gap: 14px; }
+.admin-ticket-top h3 { margin: 5px 0 0; color: var(--text); font-size: 13px; }
+.admin-ticket-type { color: var(--lime); font-size: 9px; }
+.admin-ticket-owner { margin: 10px 0 0; color: var(--muted); font-size: 10px; }
+.admin-ticket-message { margin: 8px 0; color: var(--text); font-size: 11px; line-height: 1.8; white-space: pre-wrap; }
+.admin-ticket-meta { display: flex; flex-wrap: wrap; gap: 7px 14px; margin: 10px 0; color: var(--muted); font-size: 9px; }
+.admin-status { max-width: 220px; margin-top: 12px; }
 .ticket-list-heading { margin-bottom: 15px; }
 .ticket-list-heading h2 { font-size: 18px; }
 .ticket-list-heading > span { display: grid; min-width: 27px; height: 27px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--lime); font: 10px "DM Mono", monospace; }
@@ -526,9 +588,17 @@ h1, h2, h3, p { margin-top: 0; }
   .centered-intro { text-align: left; }
   .centered-intro .section-label { justify-content: start; }
   .account-card { padding: 27px 22px; }
+  .account-menu { position: static; width: 100%; margin-top: 8px; box-shadow: none; }
+  .account-menu-wrap { width: 100%; }
+  .account-menu-trigger { width: 100%; justify-content: center; }
   .support-card { padding: 19px; }
   .support-aside { grid-template-columns: 1fr; }
   .support-form-row { grid-template-columns: 1fr; }
+  .admin-panel { padding: 18px; }
+  .admin-role-layout, .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-description-field { grid-column: auto; }
+  .admin-ticket-top { flex-direction: column; gap: 6px; }
+  .admin-ticket-top time { order: -1; }
 }
 
 :root[data-theme="light"] {
@@ -665,6 +735,13 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .pricing-note { color: #687362; }
 :root[data-theme="light"] .account-shell { background: #fff; }
 :root[data-theme="light"] .account-card { border-color: var(--border); background: #fff; box-shadow: 0 22px 70px rgba(42,59,34,.1); }
+:root[data-theme="light"] .account-menu { border-color: #d5dfcf; background: #fff; box-shadow: 0 24px 70px rgba(42,59,34,.18); }
+:root[data-theme="light"] .account-menu-head, :root[data-theme="light"] .account-menu-signout { border-color: #e2e8de; }
+:root[data-theme="light"] .account-menu a, :root[data-theme="light"] .account-menu button { color: #3d4a38; }
+:root[data-theme="light"] .password-dialog { border-color: var(--border); background: #fff; box-shadow: 0 30px 90px rgba(42,59,34,.2); }
+:root[data-theme="light"] .password-dialog-head h2 { color: #293426; }
+:root[data-theme="light"] .orders-page h1 { color: #293426; }
+:root[data-theme="light"] .password-dialog-head p, :root[data-theme="light"] .popover-label { color: #65715e; }
 :root[data-theme="light"] .account-card > p, :root[data-theme="light"] .account-form label, :root[data-theme="light"] .account-switch { color: #5c6856; }
 :root[data-theme="light"] .account-form input { border-color: #d6dfd1; color: #293426; background: #f8faf6; }
 :root[data-theme="light"] .account-form input:focus { border-color: #789a53; }
@@ -679,6 +756,15 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .ticket-item p, :root[data-theme="light"] .ticket-item time, :root[data-theme="light"] .support-form-note, :root[data-theme="light"] .ticket-empty, :root[data-theme="light"] .contact-card p { color: #5c6856; }
 :root[data-theme="light"] .support-tab { border-color: var(--border); color: #5c6856; }
 :root[data-theme="light"] .support-tab.active { border-color: #92ae78; color: #426b22; background: #eff5e9; }
+:root[data-theme="light"] .admin-heading h1, :root[data-theme="light"] .admin-panel-heading h2,
+:root[data-theme="light"] .admin-role-choice, :root[data-theme="light"] .admin-role-editor h3,
+:root[data-theme="light"] .admin-create-role h3, :root[data-theme="light"] .admin-user-head,
+:root[data-theme="light"] .admin-ticket-top h3, :root[data-theme="light"] .admin-ticket-message,
+:root[data-theme="light"] .admin-check { color: #293426; }
+:root[data-theme="light"] .admin-message, :root[data-theme="light"] .admin-panel { border-color: var(--border); background: #fff; }
+:root[data-theme="light"] .admin-role-choice, :root[data-theme="light"] .admin-user-card, :root[data-theme="light"] .admin-ticket-card { border-color: var(--border); background: #fff; }
+:root[data-theme="light"] .admin-role-choice.is-active { border-color: #92ae78; background: #f3f7ef; }
+:root[data-theme="light"] .admin-form-grid input, :root[data-theme="light"] .admin-status select { border-color: #d6dfd1; color: #293426; background: #f8faf6; }
 
 /* ---------- Pricing responsive / light overrides ---------- */
 @media (max-width: 900px) {

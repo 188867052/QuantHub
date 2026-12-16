@@ -3,3 +3,5 @@ MarketRecords_demo_data.sql
 AccessControl_seed.sql
 RolePermissions_seed.sql
 DemoAccount_seed.sql
+DemoAccountRole_seed.sql
+UserRoles_seed.sql

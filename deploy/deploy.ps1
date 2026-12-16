@@ -51,7 +51,8 @@ try {
     Write-Host "Publishing self-contained Linux x64 API..."
     Invoke-CheckedCommand "dotnet" @(
         "publish", $apiProject, "-c", "Release", "-r", "linux-x64",
-        "--self-contained", "true", "-o", $publishDir
+        "--self-contained", "true", "-o", $publishDir,
+        "-p:CompressionEnabled=false"
     )
 
     if (-not (Test-Path (Join-Path $publishDir "quant")) -or

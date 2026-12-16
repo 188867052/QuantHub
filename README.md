@@ -19,6 +19,8 @@ frontend/               React、Vite、响应式网站
 - 购买页：量化数据 / API 双 Tab 方案卡、80 项单项数据目录（搜索、分类筛选、明细弹窗）、购物车实时核价、结算页与演示订单
 - 账户页订单记录；已购商品拦截、套餐升级时自动抵扣已购单项金额
 - 邮箱注册和登录，PBKDF2 密码哈希，JWT 访问令牌
+- 顶栏账户下拉菜单（账户中心 / 我的订单 / 修改密码 / 退出登录）、独立的「我的订单」页面与修改密码弹窗
+- 管理员可创建角色、配置权限，并为用户分配角色；客服权限可用于处理客户工单
 - 每次启动执行幂等表定义脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
 
@@ -35,8 +37,11 @@ Set-Location D:\repos\quant
 第一个终端启动 API：
 
 ```powershell
+$env:Bootstrap__AdminEmail = "admin@example.com"
 dotnet run --project .\backend\api\api.csproj
 ```
+
+将 `Bootstrap__AdminEmail` 设置为需要授予管理员的账户邮箱。该邮箱注册后会自动获得管理员角色；若账户已存在，API 下次启动时会完成授予。初始化只执行一次，之后可在网站管理后台调整用户角色，不会在每次启动时重新覆盖。
 
 第二个终端启动 React 开发服务器：
 
@@ -76,7 +81,11 @@ GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-1
 GET /api/datasets/cn-daily/records?format=csv&limit=100
 ```
 
-认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。
+认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users` 和 `/api/admin/tickets`；授权由 API 根据数据库内角色权限实时检查。
+
+点击顶栏用户名会展开账户下拉菜单，从中可进入账户中心、我的订单页面（`GET /orders` 路由）、打开修改密码弹窗或退出登录；账户页的「修改密码」按钮可直接打开同一个弹窗。
+
+修改密码端点：`PUT /api/auth/password`（需 Bearer Token），请求体为 `{"currentPassword":"...","newPassword":"...","confirmPassword":"..."}`。新密码至少 10 个字符且不能与当前密码相同。成功后返回新的访问令牌：JWT 内含密码哈希指纹，旧令牌会立即失效，其他设备需重新登录。
 
 购买相关端点（均为演示数据，不接入支付）：
 
@@ -123,6 +132,7 @@ Swagger UI 地址为 `http://122.51.32.81:8080/swagger`，OpenAPI JSON 地址为
 
 - 生产环境通过 systemd 设置 `Database__Provider=Sqlite`，数据库文件存放在 `/var/lib/qdcdata/qdcdata.db`；本地开发同样使用 SQLite。切勿将演示 SQLite 方案视作高并发生产数据库。
 - `appsettings.Development.json` 中的 JWT key 仅供本地开发使用；生产环境通过环境变量或密钥管理系统设置至少 32 字节的 `Jwt__Key`。
-- 登录令牌目前保存在浏览器 `localStorage`；上线前应评估改用安全的 HttpOnly Cookie、限流、邮箱验证、密码重置和账户审计。
+- 首次管理员通过环境变量 `Bootstrap__AdminEmail` 配置；在服务器环境文件中设置该邮箱后重启 API。完成一次初始化后，可在管理后台分配其余账户和权限。
+- 登录令牌目前保存在浏览器 `localStorage`；已支持登录后自助修改密码，上线前仍应评估改用安全的 HttpOnly Cookie、限流、邮箱验证、密码找回和账户审计。
 - 样本记录为静态模拟数据。接入市场数据前，确认授权、数据口径、复权策略和更新 SLA。
 - 购买页与结算页的价格、套餐权益、订单均仅用于演示：不接入支付、不发货、不分配后台权限，也不会产生扣款。商品目录由 `backend/api/Models/OfferCatalog.cs` 定义，是服务端核价的唯一价格来源。

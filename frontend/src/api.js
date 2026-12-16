@@ -13,7 +13,13 @@ export async function apiRequest(path, options = {}) {
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const error = new Error(body?.message ?? `请求失败 (${response.status})`);
+    if (response.status === 401 && localStorage.getItem("qf_token")) {
+      localStorage.removeItem("qf_token");
+      localStorage.removeItem("qf_email");
+      window.dispatchEvent(new Event("qf:unauthorized"));
+    }
+    const error = new Error(body?.message ??
+      (response.status === 401 ? "登录状态已失效，请重新登录。" : `请求失败 (${response.status})`));
     error.status = response.status;
     throw error;
   }

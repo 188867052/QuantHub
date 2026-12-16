@@ -1,0 +1,82 @@
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QdcData.Api.Data;
+using QdcData.Api.Security;
+
+namespace QdcData.Api.Controllers;
+
+[ApiController]
+[Route("api/admin/tickets")]
+public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
+{
+    [HttpGet]
+    [RequirePermission("tickets.manage")]
+    public async Task<ActionResult<IReadOnlyList<ManagedTicketResponse>>> GetAll(
+        CancellationToken cancellationToken)
+    {
+        var tickets = await (
+            from ticket in db.SupportTickets.AsNoTracking()
+            join user in db.Users.AsNoTracking() on ticket.UserId equals user.Id
+            orderby ticket.Id descending
+            select new ManagedTicketResponse(
+                ticket.Id,
+                ticket.UserId,
+                user.Email,
+                ticket.Type,
+                ticket.Subject,
+                ticket.Message,
+                ticket.Market,
+                ticket.Symbols,
+                ticket.Frequency,
+                ticket.DateFrom,
+                ticket.DateTo,
+                ticket.RequestedFields,
+                ticket.Status,
+                ticket.CreatedAtUtc))
+            .Take(250)
+            .ToListAsync(cancellationToken);
+        return Ok(tickets);
+    }
+
+    [HttpPatch("{id:int}/status")]
+    [RequirePermission("tickets.manage")]
+    public async Task<IActionResult> UpdateStatus(
+        int id,
+        UpdateTicketStatusRequest request,
+        CancellationToken cancellationToken)
+    {
+        var status = request.Status.Trim();
+        if (status is not ("Submitted" or "InProgress" or "Resolved" or "Closed"))
+            return BadRequest(new { message = "工单状态无效。" });
+
+        var updated = await db.SupportTickets
+            .Where(ticket => ticket.Id == id)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(ticket => ticket.Status, status), cancellationToken);
+        return updated == 0 ? NotFound() : NoContent();
+    }
+}
+
+/// <summary>Support ticket shown to an authorized support agent.</summary>
+public sealed record ManagedTicketResponse(
+    int Id,
+    int UserId,
+    string UserEmail,
+    string Type,
+    string Subject,
+    string Message,
+    string? Market,
+    string? Symbols,
+    string? Frequency,
+    DateOnly? DateFrom,
+    DateOnly? DateTo,
+    string? RequestedFields,
+    string Status,
+    DateTimeOffset CreatedAtUtc);
+
+/// <summary>Payload for updating a support ticket status.</summary>
+public sealed record UpdateTicketStatusRequest
+{
+    [Required, MaxLength(24)]
+    public required string Status { get; init; }
+}

@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:5081
+@token = replace-with-admin-access-token
+
+### Register the configured initial administrator email
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "replace-with-a-strong-password"
+}
+
+### Read the current user's roles and effective permissions
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### List available permissions
+GET {{baseUrl}}/api/admin/permissions
+Authorization: Bearer {{token}}
+
+### List roles and their permissions
+GET {{baseUrl}}/api/admin/roles
+Authorization: Bearer {{token}}
+
+### Create a role
+POST {{baseUrl}}/api/admin/roles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "roleKey": "analyst",
+  "displayName": "研究员",
+  "description": "可按需配置数据访问能力。"
+}
+
+### Replace permissions assigned to a role
+PUT {{baseUrl}}/api/admin/roles/analyst/permissions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "permissionKeys": ["tickets.create", "tickets.read.mine"]
+}
+
+### List users and assigned roles
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{token}}
+
+### Replace roles assigned to a user
+PUT {{baseUrl}}/api/admin/users/1/roles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "roleKeys": ["analyst"]
+}
+
+### List customer tickets
+GET {{baseUrl}}/api/admin/tickets
+Authorization: Bearer {{token}}
+
+### Update a ticket status
+PATCH {{baseUrl}}/api/admin/tickets/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "InProgress"
+}

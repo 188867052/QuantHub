@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QdcData.Api.Data;
 using QdcData.Api.Models;
+using QdcData.Api.Security;
 
 namespace QdcData.Api.Controllers;
 
@@ -14,6 +15,7 @@ namespace QdcData.Api.Controllers;
 public sealed class SupportTicketsController(AppDbContext db) : ControllerBase
 {
     [HttpPost]
+    [RequirePermission("tickets.create")]
     [ProducesResponseType<SupportTicketResponse>(StatusCodes.Status201Created)]
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -66,6 +68,7 @@ public sealed class SupportTicketsController(AppDbContext db) : ControllerBase
     }
 
     [HttpGet("mine")]
+    [RequirePermission("tickets.read.mine")]
     [ProducesResponseType<IReadOnlyList<SupportTicketResponse>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<IReadOnlyList<SupportTicketResponse>>> GetMine(CancellationToken cancellationToken)
@@ -94,6 +97,7 @@ public sealed class SupportTicketsController(AppDbContext db) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [RequirePermission("tickets.read.mine")]
     [ProducesResponseType<SupportTicketResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

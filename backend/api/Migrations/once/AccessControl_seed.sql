@@ -29,3 +29,10 @@ WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'tickets.c
 INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT 'tickets.read.mine', '查看本人工单', '查看本人提交的工单。'
 WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'tickets.read.mine');
+
+INSERT INTO [UserRoles] ([UserId], [RoleKey])
+SELECT [Users].[Id], 'user' FROM [Users]
+WHERE NOT EXISTS (
+    SELECT 1 FROM [UserRoles]
+    WHERE [UserRoles].[UserId] = [Users].[Id] AND [UserRoles].[RoleKey] = 'user'
+);

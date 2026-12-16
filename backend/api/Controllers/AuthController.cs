@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +14,8 @@ namespace QdcData.Api.Controllers;
 public sealed class AuthController(
     AppDbContext db,
     IPasswordHasher<SiteUser> passwordHasher,
-    TokenService tokens) : ControllerBase
+    TokenService tokens,
+    IConfiguration configuration) : ControllerBase
 {
     [HttpPost("register")]
     public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
@@ -33,6 +36,10 @@ public sealed class AuthController(
             return Conflict(new { message = "该邮箱已注册。" });
         }
 
+        db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "user" });
+        await db.SaveChangesAsync(cancellationToken);
+        await AdminBootstrapper.ProvisionAsync(db, configuration["Bootstrap:AdminEmail"], cancellationToken);
+
         return Ok(new AuthResponse(tokens.Create(user), user.Email));
     }
 
@@ -46,6 +53,59 @@ public sealed class AuthController(
 
         return Ok(new AuthResponse(tokens.Create(user), user.Email));
     }
+
+    [Authorize]
+    [HttpPut("password")]
+    public async Task<ActionResult<AuthResponse>> ChangePassword(
+        ChangePasswordRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return Unauthorized();
+
+        var user = await db.Users.SingleOrDefaultAsync(account => account.Id == userId, cancellationToken);
+        if (user is null)
+            return Unauthorized();
+
+        if (!passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.CurrentPassword))
+            return BadRequest(new { message = "当前密码不正确。" });
+        if (!string.Equals(request.NewPassword, request.ConfirmPassword, StringComparison.Ordinal))
+            return BadRequest(new { message = "两次输入的新密码不一致。" });
+        if (passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.NewPassword))
+            return BadRequest(new { message = "新密码不能与当前密码相同。" });
+
+        user.PasswordHash = passwordHasher.HashPassword(user, request.NewPassword);
+        await db.SaveChangesAsync(cancellationToken);
+
+        // Issue a fresh token: the password stamp changes, so every previously issued token becomes invalid.
+        return Ok(new AuthResponse(tokens.Create(user), user.Email));
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<ActionResult<CurrentUserResponse>> GetCurrentUser(CancellationToken cancellationToken)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return Unauthorized();
+
+        var user = await db.Users.AsNoTracking()
+            .SingleOrDefaultAsync(account => account.Id == userId, cancellationToken);
+        if (user is null)
+            return Unauthorized();
+
+        var roles = await db.UserRoles.AsNoTracking()
+            .Where(item => item.UserId == userId)
+            .Select(item => item.RoleKey)
+            .OrderBy(key => key)
+            .ToListAsync(cancellationToken);
+        var permissions = await (
+            from userRole in db.UserRoles.AsNoTracking()
+            join rolePermission in db.RolePermissions.AsNoTracking()
+                on userRole.RoleKey equals rolePermission.RoleKey
+            where userRole.UserId == userId
+            select rolePermission.PermissionKey).Distinct().OrderBy(key => key).ToListAsync(cancellationToken);
+        return Ok(new CurrentUserResponse(user.Email, roles, permissions));
+    }
 }
 
 public sealed record RegisterRequest(
@@ -56,4 +116,15 @@ public sealed record LoginRequest(
     [Required, EmailAddress, MaxLength(320)] string Email,
     [Required, MinLength(1), MaxLength(128)] string Password);
 
+public sealed record ChangePasswordRequest(
+    [Required, MinLength(1), MaxLength(128)] string CurrentPassword,
+    [Required, MinLength(10), MaxLength(128)] string NewPassword,
+    [Required, MinLength(10), MaxLength(128)] string ConfirmPassword);
+
 public sealed record AuthResponse(string AccessToken, string Email);
+
+/// <summary>Current account roles and effective permissions.</summary>
+public sealed record CurrentUserResponse(
+    string Email,
+    IReadOnlyList<string> Roles,
+    IReadOnlyList<string> Permissions);
