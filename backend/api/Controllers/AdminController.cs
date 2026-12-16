@@ -109,21 +109,44 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
 
     [HttpGet("users")]
     [RequirePermission("users.manage")]
-    public async Task<ActionResult<IReadOnlyList<UserAccessResponse>>> GetUsers(CancellationToken cancellationToken)
+    public async Task<ActionResult<PagedResponse<UserAccessResponse>>> GetUsers(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
-        var users = await db.Users.AsNoTracking()
+        page = page < 1 ? 1 : page;
+        pageSize = pageSize < 1 ? 20 : Math.Min(pageSize, 100);
+        var searchFilter = (search ?? string.Empty).Trim();
+
+        var query = db.Users.AsNoTracking();
+        if (searchFilter.Length > 0)
+            query = query.Where(user => user.Email.Contains(searchFilter));
+
+        var total = await query.CountAsync(cancellationToken);
+        var users = await query
             .OrderBy(user => user.Email)
             .Select(user => new { user.Id, user.Email })
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
-        var assignments = await db.UserRoles.AsNoTracking().ToListAsync(cancellationToken);
-        var responses = users.Select(user => new UserAccessResponse(
+
+        var userIds = users.Select(user => user.Id).ToArray();
+        var assignments = userIds.Length == 0
+            ? new List<UserRole>()
+            : await db.UserRoles.AsNoTracking()
+                .Where(assignment => userIds.Contains(assignment.UserId))
+                .ToListAsync(cancellationToken);
+
+        var items = users.Select(user => new UserAccessResponse(
             user.Id,
             user.Email,
             assignments.Where(assignment => assignment.UserId == user.Id)
                 .Select(assignment => assignment.RoleKey)
                 .OrderBy(roleKey => roleKey)
                 .ToArray())).ToArray();
-        return Ok(responses);
+
+        return Ok(new PagedResponse<UserAccessResponse>(items, total, page, pageSize));
     }
 
     [HttpPut("users/{userId:int}/roles")]
@@ -229,6 +252,9 @@ public sealed record SetRolePermissionsRequest
 
 /// <summary>User account with its assigned roles.</summary>
 public sealed record UserAccessResponse(int Id, string Email, IReadOnlyList<string> RoleKeys);
+
+/// <summary>Paginated list result with total count and current page metadata.</summary>
+public sealed record PagedResponse<T>(IReadOnlyList<T> Items, int Total, int Page, int PageSize);
 
 /// <summary>Payload for replacing a user's role assignments.</summary>
 public sealed record SetUserRolesRequest

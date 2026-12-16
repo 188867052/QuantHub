@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS [ApiLogs] (
+    [Id] INTEGER NOT NULL CONSTRAINT [PK_ApiLogs] PRIMARY KEY AUTOINCREMENT,
+    [RequestedAtUtc] TEXT NOT NULL,
+    [Method] TEXT NOT NULL,
+    [Path] TEXT NOT NULL,
+    [QueryString] TEXT NULL,
+    [RouteTemplate] TEXT NULL,
+    [StatusCode] INTEGER NOT NULL,
+    [DurationMs] INTEGER NOT NULL DEFAULT 0,
+    [Succeeded] INTEGER NOT NULL DEFAULT 1,
+    [UserId] INTEGER NULL,
+    [UserEmail] TEXT NULL,
+    [ClientIp] TEXT NULL,
+    [UserAgent] TEXT NULL,
+    [RequestBody] TEXT NULL,
+    [ErrorMessage] TEXT NULL
+);
+
+CREATE INDEX IF NOT EXISTS [IX_ApiLogs_StatusCode] ON [ApiLogs] ([StatusCode]);
+CREATE INDEX IF NOT EXISTS [IX_ApiLogs_Path] ON [ApiLogs] ([Path]);
+CREATE INDEX IF NOT EXISTS [IX_ApiLogs_UserEmail] ON [ApiLogs] ([UserEmail]);

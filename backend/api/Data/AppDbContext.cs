@@ -17,6 +17,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
+    public DbSet<ApiLog> ApiLogs => Set<ApiLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -139,6 +140,23 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.SettingKey).HasMaxLength(100);
             entity.Property(x => x.SettingValue).HasMaxLength(500).IsRequired();
             entity.Property(x => x.ModifiedAtUtc).IsRequired();
+        });
+
+        modelBuilder.Entity<ApiLog>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Method).HasMaxLength(12).IsRequired();
+            entity.Property(x => x.Path).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.QueryString).HasMaxLength(1000);
+            entity.Property(x => x.RouteTemplate).HasMaxLength(500);
+            entity.Property(x => x.UserEmail).HasMaxLength(320);
+            entity.Property(x => x.ClientIp).HasMaxLength(64);
+            entity.Property(x => x.UserAgent).HasMaxLength(500);
+            entity.Property(x => x.RequestBody).HasMaxLength(4000);
+            entity.Property(x => x.ErrorMessage).HasMaxLength(2000);
+            entity.HasIndex(x => x.RequestedAtUnixMs);
+            entity.HasIndex(x => x.StatusCode);
+            entity.HasIndex(x => x.Path);
         });
     }
 }

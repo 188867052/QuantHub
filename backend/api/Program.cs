@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using QdcData.Api.Data;
+using QdcData.Api.Middleware;
 using QdcData.Api.Models;
 using QdcData.Api.Security;
 using System.Security.Claims;
@@ -107,6 +108,7 @@ public partial class Program
         app.UseStaticFiles();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.UseApiLogging();
         app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
         app.MapControllers();
         app.MapFallbackToFile("index.html");

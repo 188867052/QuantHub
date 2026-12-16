@@ -6,9 +6,11 @@ Users.sql
 MarketRecords.sql
 SupportTickets.sql
 Orders.sql
+OrderItems.sql
 Roles.sql
 Permissions.sql
 RolePermissions.sql
 UserRoles.sql
 SystemSettings.sql
 Notifications.sql
+ApiLogs.sql

@@ -1,3 +1,9 @@
+-- 每次启动执行：清理后重插 RBAC 引用数据（角色 / 权限 / 角色-权限映射）。
+-- 注意：不 DELETE Roles / Permissions，因为 UserRoles 对 Roles 是 ON DELETE CASCADE，
+-- 删角色会级联清掉所有用户授权（含管理员）。这里只清理映射表 RolePermissions，
+-- 角色与权限用 upsert 对齐。
+DELETE FROM [RolePermissions];
+
 INSERT INTO [Roles] ([RoleKey], [DisplayName], [Description])
 SELECT 'admin', '管理员', '可管理用户、角色、权限和工单。'
 WHERE NOT EXISTS (SELECT 1 FROM [Roles] WHERE [RoleKey] = 'admin');
@@ -30,9 +36,29 @@ INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT 'tickets.read.mine', '查看本人工单', '查看本人提交的工单。'
 WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'tickets.read.mine');
 
-INSERT INTO [UserRoles] ([UserId], [RoleKey])
-SELECT [Users].[Id], 'user' FROM [Users]
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'orders.manage', '订单管理', '查看所有客户订单。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'orders.manage');
+
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'logs.manage', 'API 日志管理', '查看、检索与清理 API 调用日志。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'logs.manage');
+
+-- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage）
+INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
+SELECT 'admin', [PermissionKey] FROM [Permissions]
 WHERE NOT EXISTS (
-    SELECT 1 FROM [UserRoles]
-    WHERE [UserRoles].[UserId] = [Users].[Id] AND [UserRoles].[RoleKey] = 'user'
+    SELECT 1 FROM [RolePermissions] WHERE [RoleKey] = 'admin' AND [PermissionKey] = [Permissions].[PermissionKey]
 );
+
+INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
+SELECT 'support', 'tickets.manage'
+WHERE NOT EXISTS (SELECT 1 FROM [RolePermissions] WHERE [RoleKey] = 'support' AND [PermissionKey] = 'tickets.manage');
+
+INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
+SELECT 'user', 'tickets.create'
+WHERE NOT EXISTS (SELECT 1 FROM [RolePermissions] WHERE [RoleKey] = 'user' AND [PermissionKey] = 'tickets.create');
+
+INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
+SELECT 'user', 'tickets.read.mine'
+WHERE NOT EXISTS (SELECT 1 FROM [RolePermissions] WHERE [RoleKey] = 'user' AND [PermissionKey] = 'tickets.read.mine');

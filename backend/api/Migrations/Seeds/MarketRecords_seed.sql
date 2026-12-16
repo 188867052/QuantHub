@@ -1,4 +1,7 @@
-INSERT OR IGNORE INTO [MarketRecords] (
+-- 演示行情数据：先清理再重插。无其它表引用 MarketRecords，可安全清空。
+DELETE FROM [MarketRecords];
+
+INSERT INTO [MarketRecords] (
     [Id], [DataSetSlug], [Symbol], [TradeDate], [Open], [High], [Low], [Close], [Volume], [Amount]
 ) VALUES
     (1, 'cn-daily', '600519.SH', '2025-12-08', '1410.00', '1438.60', '1404.20', '1426.50', 2281400, '3259200000.00'),

@@ -21,7 +21,8 @@ frontend/               React、Vite、响应式网站
 - 邮箱注册和登录，PBKDF2 密码哈希，JWT 访问令牌
 - 顶栏账户下拉菜单（账户中心 / 我的订单 / 修改密码 / 退出登录）、独立的「我的订单」页面与修改密码弹窗
 - 管理员可创建角色、配置权限，并为用户分配角色；客服权限可用于处理客户工单
-- 每次启动执行幂等表定义脚本，并通过一次性脚本日志管理迁移和演示数据
+- 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、分页、详情与清理（需 `logs.manage` 权限）
+- 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
 
 ## 本地运行
@@ -55,8 +56,9 @@ npm run dev
 
 ## 数据库脚本
 
-- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` 同时创建订单主表与明细表。
-- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `Order.txt`；不要修改已经执行过的脚本。
+- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表。
+- `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
+- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）。
 - `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
 - 默认 SQLite 使用上述目录；可选 SQL Server 使用 `backend/api/Migrations/sqlserver/Tables/` 和 `backend/api/Migrations/sqlserver/once/`，采用相同的目录和清单结构。
 - 旧版 `QdcDataScriptLog` 中的执行记录会导入新日志表，旧表保留。脚本失败会记录失败状态并使 API 启动失败。
@@ -81,7 +83,17 @@ GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-1
 GET /api/datasets/cn-daily/records?format=csv&limit=100
 ```
 
-认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users` 和 `/api/admin/tickets`；授权由 API 根据数据库内角色权限实时检查。
+认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders` 和 `/api/admin/logs`；授权由 API 根据数据库内角色权限实时检查。
+
+API 日志管理端点（需 Bearer Token 与 `logs.manage` 权限）：
+
+```http
+GET    /api/admin/logs?page=1&pageSize=20&method=GET&result=failed&search=/api/offers&from=2026-12-01&to=2026-12-16
+GET    /api/admin/logs/{id}                        # 单条日志详情
+DELETE /api/admin/logs/clear?olderThanDays=30      # 清理 N 天前日志，0 表示全部
+```
+
+每次 `/api` 请求都会由中间件记录方法、路径、路由模板、状态码、耗时、用户、IP、User-Agent 与请求体（密码、令牌等敏感字段自动替换为 `***`），写入 `ApiLogs` 表。列表响应附带调用总数、失败数、平均耗时、今日调用与热门接口统计。
 
 点击顶栏用户名会展开账户下拉菜单，从中可进入账户中心、我的订单页面（`GET /orders` 路由）、打开修改密码弹窗或退出登录；账户页的「修改密码」按钮可直接打开同一个弹窗。
 

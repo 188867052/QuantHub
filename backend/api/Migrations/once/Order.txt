@@ -1,8 +1,8 @@
 # 一次性 SQL 脚本按此顺序执行；执行成功后通过 __MigrationLogs 跳过。
 # 已执行脚本的内容不可修改；需要调整数据或结构时新增脚本。
-MarketRecords_demo_data.sql
-AccessControl_seed.sql
-RolePermissions_seed.sql
-DemoAccount_seed.sql
-UserRoles_seed.sql
-DemoAccountRole_seed.sql
+#
+# 原数据种子（AccessControl / RolePermissions / UserRoles / DemoAccount /
+# DemoAccountRole / OrdersManagePermission / MarketRecords_demo_data）已合并迁移到
+# 上级 Seeds/ 目录，改为每次启动“先清理再插入”重复执行；对应 once 文件已删除
+# （均已执行过，删除不会触发校验和校验）。
+ApiLogs_add_requested_at_unix_ms.sql

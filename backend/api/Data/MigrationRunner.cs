@@ -46,6 +46,20 @@ public static class MigrationRunner
                 await ExecuteAsync(connection, "Init", name, file, batchId, cancellationToken);
             }
 
+            // Seeds run on every boot (like Tables) with no checksum lock, so each script
+            // must be idempotent — typically "DELETE the rows it owns, then INSERT".
+            var seedsDirectory = Path.Combine(providerRoot, "Seeds");
+            var appliedSeeds = 0;
+            if (Directory.Exists(seedsDirectory))
+            {
+                foreach (var file in OrderedSql(seedsDirectory))
+                {
+                    var name = "Seeds/" + Path.GetFileName(file);
+                    await ExecuteAsync(connection, "Seed", name, file, batchId, cancellationToken);
+                    appliedSeeds++;
+                }
+            }
+
             var appliedOnce = await LoadAppliedOnceAsync(connection, cancellationToken);
             var newlyApplied = 0;
             foreach (var file in OrderedSql(onceDirectory))
@@ -66,7 +80,7 @@ public static class MigrationRunner
             }
 
             Console.WriteLine(
-                $"[migrate] Applied {tableFiles.Count} table scripts; {newlyApplied} new once scripts; batch {batchId}.");
+                $"[migrate] Applied {tableFiles.Count} table scripts; {appliedSeeds} seed scripts; {newlyApplied} new once scripts; batch {batchId}.");
         }
         finally
         {

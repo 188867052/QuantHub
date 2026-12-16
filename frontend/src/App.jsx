@@ -3,7 +3,13 @@ import { Link, Route, Routes } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context.jsx";
 import AccountPage from "./pages/AccountPage.jsx";
 import { CatalogPage, DatasetPage } from "./pages/CatalogPages.jsx";
-import AdminPage from "./pages/AdminPage.jsx";
+import AdminLayout from "./admin-layout.jsx";
+import AdminOverviewPage from "./pages/AdminOverviewPage.jsx";
+import AdminRolesPage from "./pages/AdminRolesPage.jsx";
+import AdminUsersPage from "./pages/AdminUsersPage.jsx";
+import AdminTicketsPage from "./pages/AdminTicketsPage.jsx";
+import AdminOrdersPage from "./pages/AdminOrdersPage.jsx";
+import AdminLogsPage from "./pages/AdminLogsPage.jsx";
 import DocsPage from "./pages/DocsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { LearnPage } from "./pages/InfoPages.jsx";
@@ -110,7 +116,14 @@ export default function App() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminOverviewPage />} />
+          <Route path="roles" element={<AdminRolesPage />} />
+          <Route path="users" element={<AdminUsersPage />} />
+          <Route path="tickets" element={<AdminTicketsPage />} />
+          <Route path="orders" element={<AdminOrdersPage />} />
+          <Route path="logs" element={<AdminLogsPage />} />
+        </Route>
         <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
         <Route path="/support" element={<SupportPage type="Support" />} />
         <Route path="/account" element={<AccountPage />} />

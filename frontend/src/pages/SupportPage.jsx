@@ -20,6 +20,13 @@ const ticketTypeLabels = {
   Support: "客服咨询"
 };
 
+const ticketStatusLabels = {
+  Submitted: "待处理",
+  InProgress: "处理中",
+  Resolved: "已解决",
+  Closed: "已关闭"
+};
+
 export default function SupportPage({ type }) {
   const { accountEmail, isAuthenticated, signOut } = useAuth();
   const [form, setForm] = useState(emptyForm);
@@ -160,7 +167,7 @@ export default function SupportPage({ type }) {
               loadError ? <div className="inline-error" role="alert">{loadError}</div> :
                 tickets.length === 0 ? <p className="ticket-empty">还没有工单，提交需求后会显示在这里。</p> :
                   <div className="ticket-list">{tickets.map((ticket) => <article className="ticket-item" key={ticket.id}>
-                    <div className="ticket-item-top"><span className="market-chip">{ticketTypeLabels[ticket.type] ?? ticket.type}</span><span className="ticket-status">{ticket.status === "Submitted" ? "待处理" : ticket.status}</span></div>
+                    <div className="ticket-item-top"><span className="market-chip">{ticketTypeLabels[ticket.type] ?? ticket.type}</span><span className="ticket-status">{ticketStatusLabels[ticket.status] ?? ticket.status}</span></div>
                     <h3>#{ticket.id} · {ticket.subject}</h3>
                     <p>{ticket.message}</p>
                     <time dateTime={ticket.createdAtUtc}>{new Date(ticket.createdAtUtc).toLocaleString("zh-CN")}</time>

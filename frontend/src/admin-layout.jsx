@@ -1,0 +1,55 @@
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { useAuth } from "./app-context.jsx";
+import { Layout } from "./site-layout.jsx";
+
+function AdminSidebar() {
+  const { hasPermission } = useAuth();
+  const canManageRoles = hasPermission("roles.manage");
+  const canManageUsers = hasPermission("users.manage");
+  const canManageTickets = hasPermission("tickets.manage");
+  const canManageOrders = hasPermission("orders.manage");
+  const canManageLogs = hasPermission("logs.manage");
+  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs;
+  if (!canOpenAdmin) return null;
+
+  const items = [
+    ["/admin", "概览"],
+    ...(canManageRoles ? [["/admin/roles", "角色与权限"]] : []),
+    ...(canManageUsers ? [["/admin/users", "用户角色"]] : []),
+    ...(canManageTickets ? [["/admin/tickets", "客户工单"]] : []),
+    ...(canManageOrders ? [["/admin/orders", "订单管理"]] : []),
+    ...(canManageLogs ? [["/admin/logs", "API 日志"]] : [])
+  ];
+
+  return (
+    <aside className="admin-sidebar">
+      <span className="sidebar-title">管理后台</span>
+      <nav>
+        {items.map(([to, label]) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/admin"}
+            className={({ isActive }) => (isActive ? "sidebar-link active" : "sidebar-link")}
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <Link className="sidebar-link admin-sidebar-home" to="/">返回首页 ↗</Link>
+    </aside>
+  );
+}
+
+export default function AdminLayout() {
+  return (
+    <Layout>
+      <div className="admin-layout">
+        <AdminSidebar />
+        <main className="page-shell admin-content">
+          <Outlet />
+        </main>
+      </div>
+    </Layout>
+  );
+}

@@ -1,3 +1,9 @@
+-- 每次启动执行：清理后重插 RBAC 引用数据（角色 / 权限 / 角色-权限映射）。
+-- 注意：不 DELETE Roles / Permissions，因为 UserRoles 对 Roles 是 ON DELETE CASCADE，
+-- 删角色会级联清掉所有用户授权（含管理员）。这里只清理映射表 RolePermissions，
+-- 角色与权限用 upsert 对齐。
+DELETE FROM [dbo].[RolePermissions];
+
 INSERT INTO [dbo].[Roles] ([RoleKey], [DisplayName], [Description])
 SELECT N'admin', N'管理员', N'可管理用户、角色、权限和工单。'
 WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Roles] WHERE [RoleKey] = N'admin');
@@ -29,3 +35,31 @@ WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'ti
 INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT N'tickets.read.mine', N'查看本人工单', N'查看本人提交的工单。'
 WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'tickets.read.mine');
+
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'orders.manage', N'订单管理', N'查看所有客户订单。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'orders.manage');
+
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'logs.manage', N'API 日志管理', N'查看、检索与清理 API 调用日志。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'logs.manage');
+
+-- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage）
+INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
+SELECT N'admin', [PermissionKey] FROM [dbo].[Permissions]
+WHERE NOT EXISTS (
+    SELECT 1 FROM [dbo].[RolePermissions]
+    WHERE [RoleKey] = N'admin' AND [PermissionKey] = [dbo].[Permissions].[PermissionKey]
+);
+
+INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
+SELECT N'support', N'tickets.manage'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[RolePermissions] WHERE [RoleKey] = N'support' AND [PermissionKey] = N'tickets.manage');
+
+INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
+SELECT N'user', N'tickets.create'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[RolePermissions] WHERE [RoleKey] = N'user' AND [PermissionKey] = N'tickets.create');
+
+INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
+SELECT N'user', N'tickets.read.mine'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[RolePermissions] WHERE [RoleKey] = N'user' AND [PermissionKey] = N'tickets.read.mine');

@@ -9,11 +9,14 @@ function Brand() {
 }
 
 function AccountMenu({ onClose }) {
-  const { accountEmail, signOut } = useAuth();
+  const { accountEmail, signOut, hasPermission } = useAuth();
+  const canOpenAdmin = hasPermission("roles.manage") || hasPermission("users.manage") || hasPermission("tickets.manage");
   return <div className="account-menu" role="menu" aria-label="账户菜单">
     <div className="account-menu-head"><span>当前账户</span><strong>{accountEmail}</strong></div>
     <Link to="/account" onClick={onClose} role="menuitem">账户中心 <span aria-hidden="true">↗</span></Link>
     <Link to="/orders" onClick={onClose} role="menuitem">我的订单 <span aria-hidden="true">↗</span></Link>
+    {canOpenAdmin && <Link to="/admin" onClick={onClose} role="menuitem">管理后台 <span aria-hidden="true">↗</span></Link>}
+    {hasPermission("orders.manage") && <Link to="/admin/orders" onClick={onClose} role="menuitem">订单管理 <span aria-hidden="true">↗</span></Link>}
     <button type="button" role="menuitem" onClick={() => { onClose(); openPasswordDialog(); }}>修改密码 <span aria-hidden="true">↗</span></button>
     <button type="button" role="menuitem" className="account-menu-signout" onClick={() => { onClose(); signOut(); }}>退出登录</button>
   </div>;
@@ -24,11 +27,8 @@ function Header() {
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef(null);
   const { theme, toggleTheme } = useContext(ThemeContext);
-  const { accountEmail, isAuthenticated, hasPermission } = useContext(AuthContext);
+  const { accountEmail, isAuthenticated } = useContext(AuthContext);
   const nav = [
-    ...(isAuthenticated && (hasPermission("roles.manage") || hasPermission("users.manage") || hasPermission("tickets.manage"))
-      ? [["/admin", "管理后台"]]
-      : []),
     ["/pricing", "购买"],
     ["/custom-data", "定制数据"],
     ["/catalog", "数据目录"],
