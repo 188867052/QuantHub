@@ -39,34 +39,35 @@ public sealed class TushareClient
     };
 
     private readonly HttpClient _http;
-    private readonly TushareOptions _opts;
     private readonly ILogger<TushareClient> _logger;
 
-    public TushareClient(HttpClient http, IOptions<TushareOptions> opts, ILogger<TushareClient> logger)
+    public TushareClient(HttpClient http, ILogger<TushareClient> logger)
     {
         _http = http;
-        _opts = opts.Value;
         _logger = logger;
-        _http.Timeout = TimeSpan.FromSeconds(Math.Max(1, _opts.TimeoutSeconds));
-        if (!string.IsNullOrWhiteSpace(_opts.BaseUrl))
-            _http.BaseAddress = new Uri(_opts.BaseUrl.TrimEnd('/') + "/");
     }
 
     /// <summary>Fetch every page for an API and return the combined rows.</summary>
     public async Task<TushareResult> QueryAllAsync(
         string apiName,
         IDictionary<string, object?>? extraParams,
+        TushareConnection connection,
         CancellationToken ct = default)
     {
-        if (string.IsNullOrWhiteSpace(_opts.Token))
-            throw new InvalidOperationException("Tushare token 未配置。请在服务器环境变量 Tushare__Token（/etc/qdcdata/qdcdata.env）中设置后重试。");
+        if (string.IsNullOrWhiteSpace(connection.Token))
+            throw new InvalidOperationException("Tushare token 未配置。请在管理后台「系统变量」页面设置 Tushare.Token（或配置服务器环境变量 Tushare__Token）后重试。");
+        if (string.IsNullOrWhiteSpace(connection.BaseUrl))
+            throw new InvalidOperationException("Tushare 接口地址未配置。请在管理后台「系统变量」页面设置 Tushare.BaseUrl 后重试。");
+
+        var endpoint = connection.BaseUrl.TrimEnd('/') + "/";
+        var timeoutSeconds = connection.TimeoutSeconds > 0 ? connection.TimeoutSeconds : 60;
 
         var @params = new Dictionary<string, object?>(StringComparer.Ordinal);
         if (extraParams != null)
             foreach (var kv in extraParams)
                 if (!string.IsNullOrEmpty(Convert.ToString(kv.Value)))
                     @params[kv.Key] = kv.Value;
-        @params["limit"] = _opts.PageLimit;
+        @params["limit"] = connection.PageLimit;
         @params["offset"] = 0;
 
         var allItems = new List<object?[]>();
@@ -77,11 +78,25 @@ public sealed class TushareClient
         while (true)
         {
             page++;
-            var body = new { api_name = apiName, token = _opts.Token, @params };
-            using var resp = await _http.PostAsJsonAsync(string.Empty, body, JsonOpts, ct);
-            resp.EnsureSuccessStatusCode();
-            var parsed = await resp.Content.ReadFromJsonAsync<TushareResponse>(JsonOpts, ct)
-                ?? throw new InvalidOperationException("Tushare 返回为空。");
+            var body = new { api_name = apiName, token = connection.Token, @params };
+            TushareResponse parsed;
+            try
+            {
+                using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
+                using var resp = await _http.PostAsJsonAsync(endpoint, body, JsonOpts, timeoutCts.Token);
+                resp.EnsureSuccessStatusCode();
+                parsed = await resp.Content.ReadFromJsonAsync<TushareResponse>(JsonOpts, timeoutCts.Token)
+                    ?? throw new InvalidOperationException("Tushare 返回为空。");
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                throw new InvalidOperationException($"Tushare 请求超时（{timeoutSeconds}s），接口地址：{endpoint}");
+            }
+            catch (HttpRequestException ex)
+            {
+                throw new InvalidOperationException($"无法连接 Tushare 接口 {endpoint}：{ex.Message}");
+            }
 
             if (parsed.Code != 0)
             {

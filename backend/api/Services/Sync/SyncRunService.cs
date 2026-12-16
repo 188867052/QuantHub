@@ -16,12 +16,14 @@ public sealed class SyncRunService
 
     private readonly AppDbContext _db;
     private readonly SyncJobRegistry _registry;
+    private readonly SystemVariableService _variables;
     private readonly ILogger<SyncRunService> _logger;
 
-    public SyncRunService(AppDbContext db, SyncJobRegistry registry, ILogger<SyncRunService> logger)
+    public SyncRunService(AppDbContext db, SyncJobRegistry registry, SystemVariableService variables, ILogger<SyncRunService> logger)
     {
         _db = db;
         _registry = registry;
+        _variables = variables;
         _logger = logger;
     }
 
@@ -67,6 +69,7 @@ public sealed class SyncRunService
         var ctx = new SyncRunContext
         {
             Db = _db,
+            Variables = _variables,
             RunId = runId,
             WriteLogAsync = async (level, message) => await LogAsync(runId, level, message)
         };

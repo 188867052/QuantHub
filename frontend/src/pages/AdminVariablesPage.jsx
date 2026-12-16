@@ -1,0 +1,223 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { apiRequest } from "../api.js";
+import { useAuth } from "../app-context.jsx";
+import { SectionLabel } from "../site-layout.jsx";
+
+// 后端时间字段为 UTC 但未带时区标记，按 UTC 解析后再转本地时区显示。
+const formatTime = (value) => {
+  if (!value) return "—";
+  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
+};
+const EMPTY_FORM = { variableName: "", variableValue: "", valueType: "string", description: "", isSecret: false };
+
+export default function AdminVariablesPage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canManage = isAuthenticated && hasPermission("system.variables.manage");
+
+  const [items, setItems] = useState([]);
+  const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [tushare, setTushare] = useState(null);
+  const [form, setForm] = useState(null);
+  const [editingName, setEditingName] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    setBusy(true);
+    const params = new URLSearchParams();
+    if (appliedSearch) params.set("search", appliedSearch);
+    apiRequest(`/admin/system-variables?${params.toString()}`)
+      .then((data) => { if (active) { setItems(data ?? []); setError(""); } })
+      .catch((e) => { if (active) setError(e.message); })
+      .finally(() => { if (active) setBusy(false); });
+    return () => { active = false; };
+  }, [canManage, appliedSearch, reloadTick]);
+
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    apiRequest("/admin/system-variables/tushare")
+      .then((data) => { if (active) setTushare(data); })
+      .catch(() => { /* 状态卡片失败不影响主流程 */ });
+    return () => { active = false; };
+  }, [canManage, reloadTick]);
+
+  const flash = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
+
+  const openCreate = (preset) => {
+    setEditingName(null);
+    setForm({ ...EMPTY_FORM, ...preset });
+  };
+
+  const openEdit = (item) => {
+    setEditingName(item.variableName);
+    setForm({
+      variableName: item.variableName,
+      variableValue: item.isSecret ? "" : item.variableValue,
+      valueType: item.valueType ?? "string",
+      description: item.description ?? "",
+      isSecret: item.isSecret
+    });
+  };
+
+  const submitForm = async (event) => {
+    event.preventDefault();
+    setError("");
+    try {
+      await apiRequest("/admin/system-variables", {
+        method: "POST",
+        body: JSON.stringify({
+          variableName: form.variableName.trim(),
+          variableValue: form.variableValue,
+          valueType: form.valueType,
+          description: form.description,
+          isSecret: form.isSecret
+        })
+      });
+      flash(editingName ? "变量已更新。" : "变量已保存。");
+      setForm(null);
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+  };
+
+  const removeItem = async (item) => {
+    if (!window.confirm(`确定删除变量「${item.variableName}」吗？`)) return;
+    setError("");
+    try {
+      await apiRequest(`/admin/system-variables?name=${encodeURIComponent(item.variableName)}`, { method: "DELETE" });
+      flash("变量已删除。");
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+  };
+
+  return <div className="admin-shell sync-admin-shell">
+    <div className="admin-heading">
+      <SectionLabel>QUANTFOLD ADMIN · SYSTEM VARIABLES</SectionLabel>
+      <h1>系统变量</h1>
+      <p>集中维护运行时配置（接口地址、访问凭据、超时与分页参数等）。修改后立即生效，无需重启服务。</p>
+      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
+    </div>
+
+    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问系统变量。</div>}
+    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有系统变量管理权限。如需开通，请联系管理员。</div>}
+
+    {canManage && <>
+      {error && <div className="inline-error admin-feedback">{error}</div>}
+      {notice && <div className="success-message admin-feedback">{notice}</div>}
+
+      {tushare && <div className="admin-panel">
+        <div className="admin-panel-head"><h2>Tushare 接口配置状态</h2></div>
+        <div className="variable-status-grid">
+          <div className="variable-status-item">
+            <span>接口地址</span>
+            <code>{tushare.baseUrl || "—"}</code>
+          </div>
+          <div className="variable-status-item">
+            <span>访问 Token</span>
+            {tushare.tokenConfigured
+              ? <code>{tushare.maskedToken}</code>
+              : <strong className="variable-status-warn">未配置</strong>}
+          </div>
+          <div className="variable-status-item"><span>请求超时</span><code>{tushare.timeoutSeconds}s</code></div>
+          <div className="variable-status-item"><span>单页条数</span><code>{tushare.pageLimit}</code></div>
+        </div>
+        {!tushare.tokenConfigured && <div className="variable-hint">
+          尚未配置 <code>Tushare.Token</code>，同步任务会失败。
+          <button type="button" className="detail-link" onClick={() => openCreate({ variableName: "Tushare.Token", isSecret: true, description: "Tushare 接口访问 token" })}>立即配置</button>
+        </div>}
+      </div>}
+
+      <div className="admin-panel">
+        <div className="admin-panel-head">
+          <h2>变量列表</h2>
+          <div className="variable-toolbar">
+            <form className="orders-admin-search" onSubmit={(e) => { e.preventDefault(); setAppliedSearch(search.trim()); }}>
+              <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索变量名或说明…" />
+              <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
+            </form>
+            <button type="button" className="button button-outline" onClick={() => setReloadTick((t) => t + 1)}>刷新</button>
+            <button type="button" className="button button-lime" onClick={() => openCreate()}>新增变量</button>
+          </div>
+        </div>
+
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr><th>变量名</th><th>值</th><th>类型</th><th>说明</th><th>更新时间</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              {busy && items.length === 0 && <tr><td colSpan={6} className="empty-state">正在加载…</td></tr>}
+              {!busy && items.length === 0 && <tr><td colSpan={6} className="empty-state">暂无系统变量。</td></tr>}
+              {items.map((item) => <tr key={item.variableName}>
+                <td><code>{item.variableName}</code></td>
+                <td className="variable-value-cell">
+                  {item.isSecret
+                    ? <span className="variable-secret">{item.isConfigured ? item.variableValue : "未配置"}</span>
+                    : <span title={item.variableValue}>{item.variableValue || "—"}</span>}
+                </td>
+                <td>{item.valueType ?? "string"}</td>
+                <td className="variable-desc-cell" title={item.description ?? ""}>{item.description || "—"}</td>
+                <td className="order-time-cell">{formatTime(item.updatedAtUtc)}</td>
+                <td>
+                  <button type="button" className="detail-link" onClick={() => openEdit(item)}>编辑</button>
+                  <button type="button" className="detail-link" onClick={() => removeItem(item)}>删除</button>
+                </td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>}
+
+    {form && <div className="modal-backdrop" onClick={() => setForm(null)}>
+      <div className="offer-modal variable-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="offer-modal-head">
+          <strong>{editingName ? `编辑变量 · ${editingName}` : "新增变量"}</strong>
+          <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
+        </div>
+        <div className="offer-modal-body">
+          <form className="variable-form" onSubmit={submitForm}>
+            <label>变量名
+              <input value={form.variableName} readOnly={Boolean(editingName)} required maxLength={120}
+                placeholder="例如 Tushare.Token"
+                onChange={(e) => setForm({ ...form, variableName: e.target.value })} />
+            </label>
+            <label>值
+              <input value={form.variableValue}
+                type={form.isSecret ? "password" : "text"}
+                placeholder={editingName && form.isSecret ? "留空表示不修改" : "变量值"}
+                onChange={(e) => setForm({ ...form, variableValue: e.target.value })} />
+            </label>
+            <label>类型
+              <select value={form.valueType} onChange={(e) => setForm({ ...form, valueType: e.target.value })}>
+                <option value="string">string</option>
+                <option value="int">int</option>
+                <option value="bool">bool</option>
+              </select>
+            </label>
+            <label>说明
+              <input value={form.description} maxLength={300} placeholder="用途说明（可选）"
+                onChange={(e) => setForm({ ...form, description: e.target.value })} />
+            </label>
+            <label className="variable-check">
+              <input type="checkbox" checked={form.isSecret} onChange={(e) => setForm({ ...form, isSecret: e.target.checked })} />
+              敏感变量（列表与接口返回时脱敏，编辑留空则保留原值）
+            </label>
+            <div className="variable-form-actions">
+              <button type="button" className="button button-outline" onClick={() => setForm(null)}>取消</button>
+              <button type="submit" className="button button-lime">保存</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>}
+  </div>;
+}

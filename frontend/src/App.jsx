@@ -13,6 +13,8 @@ import AdminLogsPage from "./pages/AdminLogsPage.jsx";
 import AdminLoginRecordsPage from "./pages/AdminLoginRecordsPage.jsx";
 import AdminSystemPage from "./pages/AdminSystemPage.jsx";
 import AdminSyncPage from "./pages/AdminSyncPage.jsx";
+import AdminVariablesPage from "./pages/AdminVariablesPage.jsx";
+import AdminReleasesPage from "./pages/AdminReleasesPage.jsx";
 import DocsPage from "./pages/DocsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { LearnPage } from "./pages/InfoPages.jsx";
@@ -129,6 +131,8 @@ export default function App() {
           <Route path="logins" element={<AdminLoginRecordsPage />} />
           <Route path="system" element={<AdminSystemPage />} />
           <Route path="sync" element={<AdminSyncPage />} />
+          <Route path="variables" element={<AdminVariablesPage />} />
+          <Route path="releases" element={<AdminReleasesPage />} />
         </Route>
         <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
         <Route path="/support" element={<SupportPage type="Support" />} />

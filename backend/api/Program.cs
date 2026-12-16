@@ -108,6 +108,7 @@ public partial class Program
         builder.Services.AddHttpClient<TushareClient>();
         builder.Services.AddSingleton<ISyncJob, StockBasicSyncJob>();
         builder.Services.AddSingleton<SyncJobRegistry>();
+        builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddScoped<SyncRunService>();
         builder.Services.AddHostedService<SyncSchedulerHostedService>();
 

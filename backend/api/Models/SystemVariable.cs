@@ -1,0 +1,24 @@
+namespace QdcData.Api.Models;
+
+/// <summary>
+/// 系统变量：可在管理后台维护的运行时配置项（键值 + 类型 + 说明）。
+/// 敏感项（如接口 token）标记 <see cref="IsSecret"/>，接口返回时脱敏。
+/// </summary>
+public sealed class SystemVariable
+{
+    public required string VariableName { get; set; }
+    public required string VariableValue { get; set; }
+    public string? ValueType { get; set; }
+    public string? Description { get; set; }
+    public bool IsSecret { get; set; }
+    public DateTime UpdatedAtUtc { get; set; }
+}
+
+/// <summary>系统变量键名常量，避免散落的魔法字符串。</summary>
+public static class SystemVariableKeys
+{
+    public const string TushareBaseUrl = "Tushare.BaseUrl";
+    public const string TushareToken = "Tushare.Token";
+    public const string TushareTimeoutSeconds = "Tushare.TimeoutSeconds";
+    public const string TusharePageLimit = "Tushare.PageLimit";
+}

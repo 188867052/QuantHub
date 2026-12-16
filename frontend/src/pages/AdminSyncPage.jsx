@@ -6,11 +6,65 @@ import { SectionLabel } from "../site-layout.jsx";
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
-const formatTime = (value) => value ? new Date(value).toLocaleString("zh-CN", { hour12: false }) : "—";
+// 后端时间字段为 UTC 但未带时区标记，直接 new Date() 会被当成本地时间；
+// 缺少 Z / 偏移量时按 UTC 解析，再交给浏览器转成用户时区。
+const formatTime = (value) => {
+  if (!value) return "—";
+  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
+};
 const formatDuration = (ms) => {
   const v = Number(ms ?? 0);
   if (v < 1000) return `${v} ms`;
   return `${(v / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 2 })} s`;
+};
+
+async function copyText(text) {
+  const value = text ?? "";
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    try {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+}
+
+const buildRunErrorText = (run, logList = []) => {
+  const lines = [];
+  if (run) {
+    lines.push(`任务：${run.jobDisplayName ?? run.jobKey ?? "-"}（${run.jobKey ?? "-"}）`);
+    lines.push(`运行 ID：#${run.id}`);
+    lines.push(`触发方式：${run.triggeredBy === "Manual" ? "手动" : "定时"}`);
+    lines.push(`状态：${statusLabel(run.status)}`);
+    lines.push(`开始时间：${formatTime(run.startedAtUtc)}`);
+    lines.push(`结束时间：${formatTime(run.finishedAtUtc)}`);
+    lines.push(`尝试次数：${run.attempt}`);
+    lines.push(`耗时：${formatDuration(run.durationMs)}`);
+    lines.push(`影响行数：${run.rowsAffected}`);
+    lines.push("");
+    lines.push("错误信息：");
+    lines.push(run.errorMessage || "（无）");
+  } else {
+    lines.push("（未找到运行记录）");
+  }
+  lines.push("");
+  lines.push(`---- 日志（共 ${logList.length} 条）----`);
+  logList.forEach((log) => lines.push(`[${formatTime(log.createdAtUtc)}] ${log.level} ${log.message}`));
+  return lines.join("\n");
 };
 
 const STATUS_BADGE = {
@@ -47,6 +101,7 @@ export default function AdminSyncPage() {
   const [notice, setNotice] = useState("");
   const [reloadTick, setReloadTick] = useState(0);
   const [acting, setActing] = useState("");
+  const [copiedKey, setCopiedKey] = useState("");
 
   const logEndRef = useRef(null);
 
@@ -122,7 +177,15 @@ export default function AdminSyncPage() {
   const anyRunning = jobs.some((j) => j.isRunning) || runs.items.some((r) => r.status === "Running");
   const runsTotalPages = Math.max(1, Math.ceil(runs.total / runsPageSize));
   const dataTotalPages = Math.max(1, Math.ceil(stockData.total / dataPageSize));
+  const currentRun = selectedRunId ? runs.items.find((r) => r.id === selectedRunId) ?? null : null;
   const flashNotice = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
+
+  const copyWithFeedback = async (text, key) => {
+    const ok = await copyText(text);
+    if (!ok) { setError("复制失败，请手动选中日志内容复制。"); return; }
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(""), 2000);
+  };
 
   const runNow = async (jobKey, displayName) => {
     setActing(jobKey); setError("");
@@ -236,7 +299,10 @@ export default function AdminSyncPage() {
                   {job.apiName === "stock_basic" && (
                     <button type="button" className="detail-link" onClick={() => { setDataJob(job.jobKey); setDataPage(1); setDataAppliedSearch(""); setDataSearch(""); }}>查看数据</button>
                   )}
-                  {job.lastErrorMessage && <div className="sync-last-error" title={job.lastErrorMessage}>上次错误：{job.lastErrorMessage.slice(0, 60)}{job.lastErrorMessage.length > 60 ? "…" : ""}</div>}
+                  {job.lastErrorMessage && <div className="sync-last-error" title={job.lastErrorMessage}>
+                    <span>上次错误：{job.lastErrorMessage.slice(0, 60)}{job.lastErrorMessage.length > 60 ? "…" : ""}</span>
+                    <button type="button" className="detail-link" onClick={() => copyWithFeedback(job.lastErrorMessage, `job-${job.jobKey}`)}>{copiedKey === `job-${job.jobKey}` ? "已复制" : "复制"}</button>
+                  </div>}
                 </td>
               </tr>)}
             </tbody>
@@ -275,6 +341,9 @@ export default function AdminSyncPage() {
                 <td className="sync-error-cell" title={run.errorMessage ?? ""}>{run.errorMessage ? run.errorMessage.slice(0, 50) + (run.errorMessage.length > 50 ? "…" : "") : "—"}</td>
                 <td>
                   <button type="button" className="detail-link" onClick={() => setSelectedRunId(run.id)}>日志</button>
+                  {run.errorMessage && (
+                    <button type="button" className="detail-link" onClick={() => copyWithFeedback(buildRunErrorText(run), `run-${run.id}`)}>{copiedKey === `run-${run.id}` ? "已复制" : "复制错误"}</button>
+                  )}
                   {run.status === "Failed" && (
                     <button type="button" className="detail-link" disabled={acting === `retry-${run.id}`} onClick={() => retryRun(run.id)}>重试</button>
                   )}
@@ -303,7 +372,13 @@ export default function AdminSyncPage() {
       <div className="offer-modal sync-log-modal" onClick={(e) => e.stopPropagation()}>
         <div className="offer-modal-head">
           <strong>运行日志 #{selectedRunId} {logLoading && <span className="sync-log-loading">刷新中…</span>}</strong>
-          <button type="button" className="modal-close" onClick={() => setSelectedRunId(null)} aria-label="关闭">×</button>
+          <div className="sync-log-head-actions">
+            <button type="button" className="button button-outline"
+              onClick={() => copyWithFeedback(buildRunErrorText(currentRun, logs), "logs")}>
+              {copiedKey === "logs" ? "已复制" : currentRun?.status === "Failed" ? "复制错误日志" : "复制全部日志"}
+            </button>
+            <button type="button" className="modal-close" onClick={() => setSelectedRunId(null)} aria-label="关闭">×</button>
+          </div>
         </div>
         <div className="offer-modal-body">
           <div className="sync-log-list" ref={logEndRef}>

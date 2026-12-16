@@ -260,7 +260,7 @@ public static class MigrationRunner
         }
         var ordered = new List<string>();
         var listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var orderFile = Path.Combine(directory, "Order.txt");
+        var orderFile = Path.Combine(directory, "_Order.txt");
 
         if (File.Exists(orderFile))
         {
@@ -272,17 +272,17 @@ public static class MigrationRunner
                 if (files.TryGetValue(fileName, out var path) && listed.Add(fileName))
                     ordered.Add(path);
                 else if (!files.ContainsKey(fileName))
-                    Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/Order.txt references missing file '{fileName}'.");
+                    Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/_Order.txt references missing file '{fileName}'.");
             }
         }
         else
         {
-            Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/Order.txt missing; using file name order.");
+            Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/_Order.txt missing; using file name order.");
         }
 
         foreach (var fileName in files.Keys.Where(name => !listed.Contains(name)).OrderBy(name => name, StringComparer.Ordinal))
         {
-            Console.Error.WriteLine($"[migrate] {fileName} is not listed in {Path.GetFileName(directory)}/Order.txt; appending it.");
+            Console.Error.WriteLine($"[migrate] {fileName} is not listed in {Path.GetFileName(directory)}/_Order.txt; appending it.");
             ordered.Add(files[fileName]);
         }
 

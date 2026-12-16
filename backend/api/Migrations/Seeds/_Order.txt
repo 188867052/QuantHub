@@ -5,3 +5,4 @@ Rbac_seed.sql
 DemoAccount_seed.sql
 UserRoles_seed.sql
 MarketRecords_seed.sql
+SystemVariables_seed.sql

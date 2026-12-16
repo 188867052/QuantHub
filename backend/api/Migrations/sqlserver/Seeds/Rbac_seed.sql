@@ -52,6 +52,14 @@ INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT N'sync.manage', N'数据同步管理', N'查看接口同步状态、运行日志，手动触发与重试同步任务。'
 WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'sync.manage');
 
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'system.variables.manage', N'系统变量管理', N'维护系统变量（接口地址、凭据等运行时配置）。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'system.variables.manage');
+
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'releases.view', N'Release 执行记录', N'查看每次 release 执行的 SQL 脚本记录与批次结果。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'releases.view');
+
 -- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
 SELECT N'admin', [PermissionKey] FROM [dbo].[Permissions]

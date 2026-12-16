@@ -10,7 +10,8 @@ export default function AdminOverviewPage() {
   const canManageOrders = isAuthenticated && hasPermission("orders.manage");
   const canManageLogs = isAuthenticated && hasPermission("logs.manage");
   const canMonitorSystem = isAuthenticated && hasPermission("system.monitor");
-  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem;
+  const canViewReleases = isAuthenticated && hasPermission("releases.view");
+  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem || canViewReleases;
 
   const cards = [
     canManageRoles && ["/admin/roles", "角色与权限", "管理角色及其权限分配。"],
@@ -19,7 +20,8 @@ export default function AdminOverviewPage() {
     canManageOrders && ["/admin/orders", "订单管理", "查看全部客户订单。"],
     canManageLogs && ["/admin/logs", "API 日志", "查看、检索与清理 API 调用日志。"],
     canManageLogs && ["/admin/logins", "用户登录记录", "检索成功与失败的用户登录尝试。"],
-    canMonitorSystem && ["/admin/system", "系统监控", "查看 CPU、内存、网络占用与 SQLite 文件大小。"]
+    canMonitorSystem && ["/admin/system", "系统监控", "查看 CPU、内存、网络占用与 SQLite 文件大小。"],
+    canViewReleases && ["/admin/releases", "Release 执行记录", "按批次查看每次发布执行的 SQL 脚本、耗时与结果。"]
   ].filter(Boolean);
 
   return (

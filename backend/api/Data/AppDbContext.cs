@@ -17,6 +17,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
+    public DbSet<SystemVariable> SystemVariables => Set<SystemVariable>();
     public DbSet<ApiLog> ApiLogs => Set<ApiLog>();
     public DbSet<SyncJob> SyncJobs => Set<SyncJob>();
     public DbSet<SyncRun> SyncRuns => Set<SyncRun>();
@@ -144,6 +145,16 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.SettingKey).HasMaxLength(100);
             entity.Property(x => x.SettingValue).HasMaxLength(500).IsRequired();
             entity.Property(x => x.ModifiedAtUtc).IsRequired();
+        });
+
+        modelBuilder.Entity<SystemVariable>(entity =>
+        {
+            entity.HasKey(x => x.VariableName);
+            entity.Property(x => x.VariableName).HasMaxLength(120);
+            entity.Property(x => x.VariableValue).HasMaxLength(1000).IsRequired();
+            entity.Property(x => x.ValueType).HasMaxLength(20);
+            entity.Property(x => x.Description).HasMaxLength(300);
+            entity.Property(x => x.UpdatedAtUtc).IsRequired();
         });
 
         modelBuilder.Entity<ApiLog>(entity =>

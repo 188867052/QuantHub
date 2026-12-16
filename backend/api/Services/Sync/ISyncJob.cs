@@ -23,6 +23,7 @@ public interface ISyncJob
 public sealed class SyncRunContext
 {
     public required AppDbContext Db { get; init; }
+    public required SystemVariableService Variables { get; init; }
     public long RunId { get; init; }
     public required Func<string, string, Task> WriteLogAsync { get; init; }
 

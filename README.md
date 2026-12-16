@@ -24,6 +24,7 @@ frontend/               React、Vite、响应式网站
 - 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、排序、分页、详情与清理（需 `logs.manage` 权限）
 - 管理后台「用户登录记录」页检索成功/失败的登录尝试，支持按邮箱、IP、客户端和日期搜索（需 `logs.manage` 权限）
 - 管理后台「系统监控」页（需 `system.monitor` 权限）：每 2 秒采样 CPU、内存、网络吞吐，展示趋势图、网卡累计流量、SQLite 主文件/WAL/SHM 大小与磁盘容量
+- 管理后台「Release 执行记录」页（需 `releases.view` 权限）：按批次查看每次发布/启动执行的 SQL 脚本、状态、耗时与校验和
 - 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
 
@@ -54,13 +55,15 @@ npm install
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173`。Vite 会将 `/api` 请求代理到 `http://localhost:5081`。API 启动时会按 `backend/api/Migrations/Tables/Order.txt` 执行表定义脚本，并按 `backend/api/Migrations/once/Order.txt` 执行尚未应用的一次性脚本。
+浏览器打开 `http://localhost:5173`。Vite 会将 `/api` 请求代理到 `http://localhost:5081`。API 启动时会按 `backend/api/Migrations/Tables/_Order.txt` 执行表定义脚本，并按 `backend/api/Migrations/once/_Order.txt` 执行尚未应用的一次性脚本。
 
 ## 数据库脚本
 
-- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表。
-- `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
-- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）。
+每个脚本目录下用 `_Order.txt` 列出执行顺序（下划线前缀使其在按文件名排序时固定在端点，便于查找）；每行一个脚本名，`#` 开头为注释，未列出的 `*.sql` 会按文件名顺序追加并给出警告。
+
+- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表。
+- `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `_Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
+- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）。
 - `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
 - 默认 SQLite 使用上述目录；可选 SQL Server 使用 `backend/api/Migrations/sqlserver/Tables/` 和 `backend/api/Migrations/sqlserver/once/`，采用相同的目录和清单结构。
 - 旧版 `QdcDataScriptLog` 中的执行记录会导入新日志表，旧表保留。脚本失败会记录失败状态并使 API 启动失败。
@@ -85,7 +88,7 @@ GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-1
 GET /api/datasets/cn-daily/records?format=csv&limit=100
 ```
 
-认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs`、`/api/admin/login-records` 和 `/api/admin/system`；授权由 API 根据数据库内角色权限实时检查。
+认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs`、`/api/admin/login-records`、`/api/admin/system` 和 `/api/admin/releases`；授权由 API 根据数据库内角色权限实时检查。
 
 API 日志管理端点（需 Bearer Token 与 `logs.manage` 权限）：
 
@@ -107,6 +110,15 @@ GET    /api/admin/system
 ```
 
 `SystemMetricsService` 作为后台服务每 2 秒采样一次并保留最近 60 个点：Linux 读取 `/proc/stat`、`/proc/meminfo`、`/proc/net/dev`，Windows 使用 `GetSystemTimes`、`GlobalMemoryStatusEx` 与网卡统计。响应含 CPU（整机与进程）、内存、网络实时速率与累计流量、各网卡明细、SQLite 主文件/WAL/SHM 大小、磁盘容量与历史采样点；数据库文件路径由连接串解析，容器虚拟网卡已排除以避免重复计数。
+
+Release 执行记录端点（需 Bearer Token 与 `releases.view` 权限）：
+
+```http
+GET    /api/admin/releases?page=1&pageSize=20&batchId=&scriptType=Init&status=Applied&search=&sortBy=time&sortDir=desc
+GET    /api/admin/releases/{id}          # 单条执行记录详情
+```
+
+数据来自 `MigrationRunner` 维护的 `__MigrationLogs` 表（只读）。列表返回分页明细、按 8 项统计的总览、以及最近 60 个 release 批次的汇总（脚本数、成功/失败数、总耗时、涉及类型）；支持按批次、脚本类型、状态、关键字筛选，以及时间/耗时/状态/脚本名/类型/批次排序。管理后台 `/admin/releases` 可点击批次卡片筛选，并查看校验和与错误信息。
 
 点击顶栏用户名会展开账户下拉菜单，从中可进入账户中心、我的订单页面（`GET /orders` 路由）、打开修改密码弹窗或退出登录；账户页的「修改密码」按钮可直接打开同一个弹窗。
 

@@ -14,3 +14,8 @@ public sealed class TushareOptions
     public int TimeoutSeconds { get; set; } = 60;
     public int PageLimit { get; set; } = 5000;
 }
+
+/// <summary>
+/// 生效的 Tushare 连接参数（由系统变量表解析得出，appsettings 仅作回退）。
+/// </summary>
+public sealed record TushareConnection(string BaseUrl, string Token, int TimeoutSeconds, int PageLimit);

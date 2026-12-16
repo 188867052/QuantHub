@@ -1,5 +1,4 @@
-# 每次 release 执行的表结构及幂等基础数据脚本；每张表一个 SQL 文件。
-# __MigrationLogs 必须放在第一位，以便记录后续脚本执行情况。
+# SQL Server 版本的表定义脚本执行顺序。
 __MigrationLogs.sql
 DataSets.sql
 Users.sql
@@ -18,3 +17,4 @@ StockBasics.sql
 SyncJobs.sql
 SyncRuns.sql
 SyncRunLogs.sql
+SystemVariables.sql

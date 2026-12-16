@@ -11,7 +11,9 @@ function AdminSidebar() {
   const canManageLogs = hasPermission("logs.manage");
   const canMonitorSystem = hasPermission("system.monitor");
   const canManageSync = hasPermission("sync.manage");
-  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem || canManageSync;
+  const canManageVariables = hasPermission("system.variables.manage");
+  const canViewReleases = hasPermission("releases.view");
+  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem || canManageSync || canManageVariables || canViewReleases;
   if (!canOpenAdmin) return null;
 
   const items = [
@@ -23,7 +25,9 @@ function AdminSidebar() {
     ...(canManageLogs ? [["/admin/logs", "API 日志"]] : []),
     ...(canManageLogs ? [["/admin/logins", "用户登录记录"]] : []),
     ...(canManageSync ? [["/admin/sync", "数据同步"]] : []),
-    ...(canMonitorSystem ? [["/admin/system", "系统监控"]] : [])
+    ...(canManageVariables ? [["/admin/variables", "系统变量"]] : []),
+    ...(canMonitorSystem ? [["/admin/system", "系统监控"]] : []),
+    ...(canViewReleases ? [["/admin/releases", "Release 记录"]] : [])
   ];
 
   return (

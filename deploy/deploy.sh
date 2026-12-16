@@ -42,6 +42,9 @@ echo "==> Build frontend"
 echo "==> Publish self-contained linux-x64 API"
 dotnet publish "$ROOT/backend/api/api.csproj" -c Release -r linux-x64 --self-contained true -o "$PUBLISH_DIR"
 
+# Old Order.txt files left in the publish directory are no longer used (_Order.txt is).
+find "$PUBLISH_DIR/Migrations" -type f -name 'Order.txt' -delete 2>/dev/null || true
+
 if [ ! -f "$PUBLISH_DIR/quant" ] || [ ! -f "$PUBLISH_DIR/wwwroot/index.html" ]; then
   echo "Publish output is missing the API executable or frontend files." >&2
   exit 1

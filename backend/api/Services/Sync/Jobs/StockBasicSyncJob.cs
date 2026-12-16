@@ -21,7 +21,10 @@ public sealed class StockBasicSyncJob : ISyncJob
     {
         await ctx.InfoAsync("开始调用 Tushare stock_basic 接口...");
 
-        var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>(), ct);
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        await ctx.InfoAsync($"接口地址：{connection.BaseUrl}，单页上限：{connection.PageLimit}，超时：{connection.TimeoutSeconds}s。");
+
+        var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>(), connection, ct);
         await ctx.InfoAsync($"拉取完成：共 {result.Items.Count} 行，{result.Fields.Length} 个字段（接口上报 total={result.TotalCount}）。");
 
         if (result.Items.Count == 0)
