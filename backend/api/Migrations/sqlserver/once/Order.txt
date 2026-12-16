@@ -1,0 +1,5 @@
+# SQL Server 一次性脚本执行顺序。
+MarketRecords_demo_data.sql
+AccessControl_seed.sql
+RolePermissions_seed.sql
+DemoAccount_seed.sql

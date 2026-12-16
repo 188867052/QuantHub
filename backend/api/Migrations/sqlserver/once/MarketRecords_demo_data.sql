@@ -9,7 +9,8 @@ FROM (VALUES
     (N'cn-index', N'000300.SH', CONVERT(date, '2025-12-12'), CONVERT(decimal(18,4), 4622.50), CONVERT(decimal(18,4), 4655.21), CONVERT(decimal(18,4), 4608.80), CONVERT(decimal(18,4), 4642.10), CONVERT(bigint, 183470000), CONVERT(decimal(20,2), 395230000000))
 ) AS source ([DataSetSlug], [Symbol], [TradeDate], [Open], [High], [Low], [Close], [Volume], [Amount])
 WHERE NOT EXISTS (
-    SELECT 1 FROM [dbo].[MarketRecords] target
+    SELECT 1
+    FROM [dbo].[MarketRecords] target
     WHERE target.[DataSetSlug] = source.[DataSetSlug]
       AND target.[Symbol] = source.[Symbol]
       AND target.[TradeDate] = source.[TradeDate]

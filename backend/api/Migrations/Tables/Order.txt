@@ -1,0 +1,14 @@
+# 每次 release 执行的表结构及幂等基础数据脚本；每张表一个 SQL 文件。
+# __MigrationLogs 必须放在第一位，以便记录后续脚本执行情况。
+__MigrationLogs.sql
+DataSets.sql
+Users.sql
+MarketRecords.sql
+SupportTickets.sql
+Orders.sql
+Roles.sql
+Permissions.sql
+RolePermissions.sql
+UserRoles.sql
+SystemSettings.sql
+Notifications.sql

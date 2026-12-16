@@ -1,0 +1,13 @@
+# SQL Server 版本的表定义脚本执行顺序。
+__MigrationLogs.sql
+DataSets.sql
+Users.sql
+MarketRecords.sql
+SupportTickets.sql
+Orders.sql
+Roles.sql
+Permissions.sql
+RolePermissions.sql
+UserRoles.sql
+SystemSettings.sql
+Notifications.sql

@@ -1,0 +1,288 @@
+using System.Data.Common;
+using System.Diagnostics;
+using System.Globalization;
+using System.Security.Cryptography;
+
+namespace QdcData.Api.Data;
+
+public static class MigrationRunner
+{
+    private const string LogTable = "__MigrationLogs";
+    private const string LegacyLogTable = "QdcDataScriptLog";
+
+    public static async Task ApplyAsync(
+        DbConnection connection,
+        string provider,
+        string migrationsRoot,
+        CancellationToken cancellationToken = default)
+    {
+        var providerRoot = provider.ToLowerInvariant() switch
+        {
+            "sqlite" => migrationsRoot,
+            "sqlserver" => Path.Combine(migrationsRoot, "sqlserver"),
+            _ => throw new InvalidOperationException($"Unsupported database script provider '{provider}'.")
+        };
+        var tablesDirectory = Path.Combine(providerRoot, "Tables");
+        var onceDirectory = Path.Combine(providerRoot, "once");
+        var logScript = Path.Combine(tablesDirectory, $"{LogTable}.sql");
+
+        if (!Directory.Exists(tablesDirectory) || !Directory.Exists(onceDirectory) || !File.Exists(logScript))
+            throw new DirectoryNotFoundException($"Database migrations are missing from '{providerRoot}'.");
+
+        var closeConnection = connection.State != System.Data.ConnectionState.Open;
+        if (closeConnection)
+            await connection.OpenAsync(cancellationToken);
+
+        try
+        {
+            var batchId = Guid.NewGuid().ToString("N")[..12];
+            await EnsureLogTableAsync(connection, logScript, cancellationToken);
+            await ImportLegacyLogAsync(connection, batchId, cancellationToken);
+
+            var tableFiles = OrderedSql(tablesDirectory);
+            foreach (var file in tableFiles)
+            {
+                var name = "Tables/" + Path.GetFileName(file);
+                await ExecuteAsync(connection, "Init", name, file, batchId, cancellationToken);
+            }
+
+            var appliedOnce = await LoadAppliedOnceAsync(connection, cancellationToken);
+            var newlyApplied = 0;
+            foreach (var file in OrderedSql(onceDirectory))
+            {
+                var name = "once/" + Path.GetFileName(file);
+                var checksum = Checksum(file);
+                if (appliedOnce.TryGetValue(name, out var previousChecksum))
+                {
+                    if (!string.Equals(previousChecksum, checksum, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException(
+                            $"One-time script '{name}' has changed after execution. Add a new script instead of editing it.");
+                    continue;
+                }
+
+                await ExecuteAsync(connection, "Once", name, file, batchId, cancellationToken);
+                appliedOnce[name] = checksum;
+                newlyApplied++;
+            }
+
+            Console.WriteLine(
+                $"[migrate] Applied {tableFiles.Count} table scripts; {newlyApplied} new once scripts; batch {batchId}.");
+        }
+        finally
+        {
+            if (closeConnection)
+                await connection.CloseAsync();
+        }
+    }
+
+    private static async Task EnsureLogTableAsync(
+        DbConnection connection,
+        string logScript,
+        CancellationToken cancellationToken)
+    {
+        if (await TableExistsAsync(connection, LogTable, cancellationToken))
+            return;
+
+        await using var command = connection.CreateCommand();
+        command.CommandText = await File.ReadAllTextAsync(logScript, cancellationToken);
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task ImportLegacyLogAsync(
+        DbConnection connection,
+        string batchId,
+        CancellationToken cancellationToken)
+    {
+        if (!await TableExistsAsync(connection, LegacyLogTable, cancellationToken))
+            return;
+
+        var legacyNames = new List<string>();
+        await using (var select = connection.CreateCommand())
+        {
+            select.CommandText = $"SELECT [ScriptName] FROM [{LegacyLogTable}];";
+            await using var reader = await select.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                legacyNames.Add(reader.GetString(0));
+        }
+
+        foreach (var legacyName in legacyNames)
+        {
+            await using var exists = connection.CreateCommand();
+            exists.CommandText = $"SELECT COUNT(*) FROM [{LogTable}] WHERE [ScriptType] = 'Legacy' AND [Name] = @Name;";
+            AddParameter(exists, "@Name", $"{LegacyLogTable}/{legacyName}");
+            if (Convert.ToInt64(await exists.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0)
+                continue;
+
+            await InsertLogAsync(
+                connection,
+                batchId,
+                "Legacy",
+                $"{LegacyLogTable}/{legacyName}",
+                string.Empty,
+                "Legacy",
+                0,
+                "Imported from the previous script log.",
+                null,
+                cancellationToken);
+        }
+    }
+
+    private static async Task ExecuteAsync(
+        DbConnection connection,
+        string scriptType,
+        string name,
+        string path,
+        string batchId,
+        CancellationToken cancellationToken)
+    {
+        var checksum = Checksum(path);
+        var sql = await File.ReadAllTextAsync(path, cancellationToken);
+        var stopwatch = Stopwatch.StartNew();
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            await using (var command = connection.CreateCommand())
+            {
+                command.Transaction = transaction;
+                command.CommandText = sql;
+                await command.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            stopwatch.Stop();
+            await InsertLogAsync(
+                connection, batchId, scriptType, name, checksum, "Applied",
+                stopwatch.ElapsedMilliseconds, string.Empty, transaction, cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+            Console.WriteLine($"[migrate] {scriptType} {name} applied ({stopwatch.ElapsedMilliseconds} ms).");
+        }
+        catch (Exception exception)
+        {
+            stopwatch.Stop();
+            await transaction.RollbackAsync(cancellationToken);
+            await InsertLogAsync(
+                connection, batchId, scriptType, name, checksum, "Failed",
+                stopwatch.ElapsedMilliseconds, exception.Message, null, cancellationToken);
+            Console.Error.WriteLine($"[migrate] {scriptType} {name} failed: {exception.Message}");
+            throw;
+        }
+    }
+
+    private static async Task InsertLogAsync(
+        DbConnection connection,
+        string batchId,
+        string scriptType,
+        string name,
+        string checksum,
+        string status,
+        long durationMs,
+        string message,
+        DbTransaction? transaction,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $"""
+            INSERT INTO [{LogTable}]
+                ([BatchId], [ScriptType], [Name], [Checksum], [Status], [DurationMs], [Message], [AppliedAt])
+            VALUES
+                (@BatchId, @ScriptType, @Name, @Checksum, @Status, @DurationMs, @Message, @AppliedAt);
+            """;
+        AddParameter(command, "@BatchId", batchId);
+        AddParameter(command, "@ScriptType", scriptType);
+        AddParameter(command, "@Name", name);
+        AddParameter(command, "@Checksum", checksum);
+        AddParameter(command, "@Status", status);
+        AddParameter(command, "@DurationMs", durationMs);
+        AddParameter(command, "@Message", message);
+        AddParameter(command, "@AppliedAt", DateTime.UtcNow);
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task<Dictionary<string, string>> LoadAppliedOnceAsync(
+        DbConnection connection,
+        CancellationToken cancellationToken)
+    {
+        var applied = new Dictionary<string, string>(StringComparer.Ordinal);
+        await using var command = connection.CreateCommand();
+        command.CommandText = $"""
+            SELECT [Name], [Checksum]
+            FROM [{LogTable}]
+            WHERE [ScriptType] = 'Once' AND [Status] = 'Applied';
+            """;
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+            applied[reader.GetString(0)] = reader.GetString(1);
+        return applied;
+    }
+
+    private static async Task<bool> TableExistsAsync(
+        DbConnection connection,
+        string tableName,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        if (connection.GetType().Name.Contains("Sqlite", StringComparison.OrdinalIgnoreCase))
+        {
+            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @Name;";
+            AddParameter(command, "@Name", tableName);
+        }
+        else
+        {
+            command.CommandText = "SELECT CASE WHEN OBJECT_ID(@Name, N'U') IS NULL THEN 0 ELSE 1 END;";
+            AddParameter(command, "@Name", $"[dbo].[{tableName}]");
+        }
+
+        return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
+    }
+
+    private static List<string> OrderedSql(string directory)
+    {
+        var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in Directory.GetFiles(directory, "*.sql"))
+        {
+            var fileName = Path.GetFileName(path)
+                ?? throw new InvalidOperationException($"Could not determine SQL file name for '{path}'.");
+            files.Add(fileName, path);
+        }
+        var ordered = new List<string>();
+        var listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var orderFile = Path.Combine(directory, "Order.txt");
+
+        if (File.Exists(orderFile))
+        {
+            foreach (var rawLine in File.ReadAllLines(orderFile))
+            {
+                var fileName = rawLine.Trim();
+                if (fileName.Length == 0 || fileName.StartsWith('#'))
+                    continue;
+                if (files.TryGetValue(fileName, out var path) && listed.Add(fileName))
+                    ordered.Add(path);
+                else if (!files.ContainsKey(fileName))
+                    Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/Order.txt references missing file '{fileName}'.");
+            }
+        }
+        else
+        {
+            Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/Order.txt missing; using file name order.");
+        }
+
+        foreach (var fileName in files.Keys.Where(name => !listed.Contains(name)).OrderBy(name => name, StringComparer.Ordinal))
+        {
+            Console.Error.WriteLine($"[migrate] {fileName} is not listed in {Path.GetFileName(directory)}/Order.txt; appending it.");
+            ordered.Add(files[fileName]);
+        }
+
+        return ordered;
+    }
+
+    private static string Checksum(string path)
+        => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+
+    private static void AddParameter(DbCommand command, string name, object value)
+    {
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = name;
+        parameter.Value = value;
+        command.Parameters.Add(parameter);
+    }
+}

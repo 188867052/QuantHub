@@ -81,10 +81,10 @@ public partial class Program
         await using (var scope = app.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await DatabaseScriptRunner.ApplyAsync(
-                db,
+            await MigrationRunner.ApplyAsync(
+                db.Database.GetDbConnection(),
                 databaseProvider,
-                Path.Combine(AppContext.BaseDirectory, "database", "migrations"));
+                Path.Combine(AppContext.BaseDirectory, "Migrations"));
         }
 
         app.Run();

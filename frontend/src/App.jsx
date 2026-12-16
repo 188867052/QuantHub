@@ -5,7 +5,10 @@ import AccountPage from "./pages/AccountPage.jsx";
 import { CatalogPage, DatasetPage } from "./pages/CatalogPages.jsx";
 import DocsPage from "./pages/DocsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import { LearnPage, PricingPage } from "./pages/InfoPages.jsx";
+import { LearnPage } from "./pages/InfoPages.jsx";
+import CheckoutPage from "./pages/CheckoutPage.jsx";
+import PricingPage from "./pages/PricingPage.jsx";
+import SupportPage from "./pages/SupportPage.jsx";
 import { Layout, SectionLabel } from "./site-layout.jsx";
 
 function getEmailFromToken(token) {
@@ -67,6 +70,9 @@ export default function App() {
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
+        <Route path="/support" element={<SupportPage type="Support" />} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

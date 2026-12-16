@@ -13,8 +13,7 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\..\database\migrations\**\*.sql">
-      <Link>database\migrations\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    <Content Include="Migrations\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>

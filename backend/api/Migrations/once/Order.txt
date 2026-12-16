@@ -1,0 +1,6 @@
+# 一次性 SQL 脚本按此顺序执行；执行成功后通过 __MigrationLogs 跳过。
+# 已执行脚本的内容不可修改；需要调整数据或结构时新增脚本。
+MarketRecords_demo_data.sql
+AccessControl_seed.sql
+RolePermissions_seed.sql
+DemoAccount_seed.sql

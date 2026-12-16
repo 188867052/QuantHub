@@ -13,7 +13,9 @@ export async function apiRequest(path, options = {}) {
 
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(body?.message ?? `请求失败 (${response.status})`);
+    const error = new Error(body?.message ?? `请求失败 (${response.status})`);
+    error.status = response.status;
+    throw error;
   }
 
   return response.status === 204 ? null : response.json();

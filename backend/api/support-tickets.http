@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5081
+@token = replace-with-a-login-access-token
+
+### Submit a custom-data request
+POST {{baseUrl}}/api/support-tickets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "CustomData",
+  "subject": "港股分钟行情定制",
+  "message": "希望用于分钟级策略研究，请告知覆盖范围和交付周期。",
+  "market": "港股",
+  "symbols": "0700.HK, 9988.HK",
+  "frequency": "分钟",
+  "dateFrom": "2022-01-01",
+  "dateTo": "2025-12-31",
+  "requestedFields": "开高低收、成交量、成交额"
+}
+
+### Contact customer support
+POST {{baseUrl}}/api/support-tickets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "Support",
+  "subject": "数据接口咨询",
+  "message": "我需要了解 API 的数据更新频率。"
+}
+
+### List my tickets
+GET {{baseUrl}}/api/support-tickets/mine
+Authorization: Bearer {{token}}
+
+### Get one of my tickets
+GET {{baseUrl}}/api/support-tickets/1
+Authorization: Bearer {{token}}
+
+### Unauthenticated request should return 401
+GET {{baseUrl}}/api/support-tickets/mine
