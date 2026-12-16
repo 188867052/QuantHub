@@ -22,11 +22,15 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
         [FromQuery] string? search = null,
         [FromQuery] string? from = null,
         [FromQuery] string? to = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDir = null,
         CancellationToken cancellationToken = default)
     {
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 100);
         var query = BuildQuery(method, result, search, from, to);
+        var (sortField, descending) = NormalizeSort(sortBy, sortDir);
+        var ordered = ApplyOrder(query, sortField, descending);
 
         var total = await query.LongCountAsync(cancellationToken);
         var failedCalls = await query.LongCountAsync(x => !x.Succeeded, cancellationToken);
@@ -49,8 +53,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
             .Take(5)
             .ToArray();
 
-        var items = await query
-            .OrderByDescending(x => x.Id)
+        var items = await ordered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(x => new ApiLogResponse(
@@ -76,7 +79,9 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
             total,
             page,
             pageSize,
-            new ApiLogStatsResponse(total, failedCalls, Math.Round(averageDuration, 1), callsToday, topEndpoints)));
+            new ApiLogStatsResponse(total, failedCalls, Math.Round(averageDuration, 1), callsToday, topEndpoints),
+            sortField,
+            descending ? "desc" : "asc"));
     }
 
     [HttpGet("{id:long}")]
@@ -125,6 +130,49 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
 
         var deleted = await query.ExecuteDeleteAsync(cancellationToken);
         return Ok(new ClearLogsResponse(deleted, olderThanDays));
+    }
+
+    /// <summary>Whitelists the sort field and direction; unknown values fall back to newest first.</summary>
+    private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
+    {
+        var field = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "duration" => "duration",
+            "status" => "status",
+            "method" => "method",
+            "path" => "path",
+            "user" => "user",
+            "ip" => "ip",
+            "id" or "time" or "" => "time",
+            _ => "time"
+        };
+        var descending = (sortDir ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "asc" => false,
+            "desc" => true,
+            // Numeric columns read best newest/heaviest first; text columns A→Z.
+            _ => field is "time" or "duration" or "status"
+        };
+        return (field, descending);
+    }
+
+    private static IOrderedQueryable<ApiLog> ApplyOrder(IQueryable<ApiLog> query, string field, bool descending)
+    {
+        IOrderedQueryable<ApiLog> ordered = field switch
+        {
+            "duration" => descending ? query.OrderByDescending(x => x.DurationMs) : query.OrderBy(x => x.DurationMs),
+            "status" => descending ? query.OrderByDescending(x => x.StatusCode) : query.OrderBy(x => x.StatusCode),
+            "method" => descending ? query.OrderByDescending(x => x.Method) : query.OrderBy(x => x.Method),
+            "path" => descending ? query.OrderByDescending(x => x.Path) : query.OrderBy(x => x.Path),
+            "user" => descending ? query.OrderByDescending(x => x.UserEmail) : query.OrderBy(x => x.UserEmail),
+            "ip" => descending ? query.OrderByDescending(x => x.ClientIp) : query.OrderBy(x => x.ClientIp),
+            _ => descending ? query.OrderByDescending(x => x.RequestedAtUnixMs) : query.OrderBy(x => x.RequestedAtUnixMs)
+        };
+
+        // Id is a stable tie-breaker so paging never repeats or skips rows with equal keys.
+        return descending
+            ? ordered.ThenByDescending(x => x.Id)
+            : ordered.ThenBy(x => x.Id);
     }
 
     private IQueryable<ApiLog> BuildQuery(
@@ -214,7 +262,9 @@ public sealed record ApiLogPageResponse(
     long Total,
     int Page,
     int PageSize,
-    ApiLogStatsResponse Stats);
+    ApiLogStatsResponse Stats,
+    string SortBy,
+    string SortDir);
 
 /// <summary>Result of a log cleanup.</summary>
 public sealed record ClearLogsResponse(int Deleted, int OlderThanDays);

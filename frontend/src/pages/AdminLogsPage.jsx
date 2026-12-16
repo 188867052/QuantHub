@@ -8,6 +8,10 @@ const PAGE_SIZE_OPTIONS = [10, 20, 50];
 const METHOD_OPTIONS = [["", "全部方法"], ["GET", "GET"], ["POST", "POST"], ["PUT", "PUT"], ["DELETE", "DELETE"], ["PATCH", "PATCH"]];
 const RESULT_OPTIONS = [["", "全部结果"], ["success", "成功"], ["failed", "失败"]];
 const CLEAR_OPTIONS = [[30, "清理 30 天前"], [7, "清理 7 天前"], [90, "清理 90 天前"], [0, "清空全部"]];
+const SORT_FIELDS = [["time", "请求时间"], ["duration", "耗时"], ["status", "状态码"], ["method", "方法"], ["path", "路径"], ["user", "用户"], ["ip", "来源 IP"]];
+const SORT_DIRECTIONS = [["desc", "降序 ↓"], ["asc", "升序 ↑"]];
+const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "desc", method: "asc", path: "asc", user: "asc", ip: "asc" };
+const SORT_COLUMNS = [["time", "时间"], ["method", "方法"], ["path", "路径"], ["status", "状态"], ["duration", "耗时"], ["user", "用户"], ["ip", "来源 IP"]];
 
 const formatTime = (value) => new Date(value).toLocaleString("zh-CN", { hour12: false });
 const formatDuration = (value) => `${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 1 })} ms`;
@@ -27,6 +31,8 @@ export default function AdminLogsPage() {
   const [appliedSearch, setAppliedSearch] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [sortBy, setSortBy] = useState("time");
+  const [sortDir, setSortDir] = useState("desc");
   const [clearDays, setClearDays] = useState(30);
   const [detail, setDetail] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -46,6 +52,8 @@ export default function AdminLogsPage() {
     if (appliedSearch) params.set("search", appliedSearch);
     if (from) params.set("from", from);
     if (to) params.set("to", to);
+    params.set("sortBy", sortBy);
+    params.set("sortDir", sortDir);
     setBusy(true);
     apiRequest(`/admin/logs?${params.toString()}`)
       .then((response) => { if (active) { setData(response); setError(""); } })
@@ -56,7 +64,7 @@ export default function AdminLogsPage() {
       })
       .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
-  }, [canManage, page, pageSize, method, result, appliedSearch, from, to, reloadKey, signOut]);
+  }, [canManage, page, pageSize, method, result, appliedSearch, from, to, sortBy, sortDir, reloadKey, signOut]);
 
   useEffect(() => {
     if (!detail) return undefined;
@@ -69,6 +77,7 @@ export default function AdminLogsPage() {
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const sortLabel = `${SORT_FIELDS.find(([value]) => value === sortBy)?.[1] ?? "请求时间"}${sortDir === "asc" ? "升序" : "降序"}`;
 
   const submitSearch = (event) => {
     event.preventDefault();
@@ -79,6 +88,26 @@ export default function AdminLogsPage() {
   const resetFilters = () => {
     setMethod(""); setResult(""); setSearch(""); setAppliedSearch(""); setFrom(""); setTo("");
     setPage(1);
+  };
+
+  const changeSort = (field) => {
+    if (field === sortBy) setSortDir((direction) => direction === "asc" ? "desc" : "asc");
+    else { setSortBy(field); setSortDir(DEFAULT_SORT_DIR[field] ?? "asc"); }
+    setPage(1);
+  };
+
+  const sortHeader = (field, label) => {
+    const active = sortBy === field;
+    return <th key={field} className="log-sort-head" aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+      <button
+        type="button"
+        className={`log-sort${active ? " log-sort-active" : ""}`}
+        onClick={() => changeSort(field)}
+        title={`按${label}排序`}
+      >
+        {label}<span className="log-sort-arrow" aria-hidden="true">{active ? (sortDir === "asc" ? "↑" : "↓") : "↕"}</span>
+      </button>
+    </th>;
   };
 
   const openDetail = async (id) => {
@@ -165,6 +194,26 @@ export default function AdminLogsPage() {
           <label className="logs-filter">截止
             <input type="date" value={to} onChange={(event) => { setTo(event.target.value); setPage(1); }} />
           </label>
+          <label className="logs-filter">排序
+            <select
+              className="logs-sort-field"
+              value={sortBy}
+              onChange={(event) => { setSortBy(event.target.value); setSortDir(DEFAULT_SORT_DIR[event.target.value] ?? "asc"); setPage(1); }}
+              aria-label="排序字段"
+            >
+              {SORT_FIELDS.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+            </select>
+          </label>
+          <label className="logs-filter">顺序
+            <select
+              className="logs-sort-dir"
+              value={sortDir}
+              onChange={(event) => { setSortDir(event.target.value); setPage(1); }}
+              aria-label="排序方向"
+            >
+              {SORT_DIRECTIONS.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+            </select>
+          </label>
           <button type="button" className="button button-outline" onClick={resetFilters}>重置</button>
           <button type="button" className="button button-outline" disabled={busy} onClick={() => setReloadKey((key) => key + 1)}>刷新</button>
         </div>
@@ -192,7 +241,8 @@ export default function AdminLogsPage() {
           <table className="data-table">
             <thead>
               <tr>
-                <th>时间</th><th>方法</th><th>路径</th><th>状态</th><th>耗时</th><th>用户</th><th>来源 IP</th><th>操作</th>
+                {SORT_COLUMNS.map(([field, label]) => sortHeader(field, label))}
+                <th>操作</th>
               </tr>
             </thead>
             <tbody>
@@ -227,7 +277,7 @@ export default function AdminLogsPage() {
         </div>
 
         <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条日志</span>
+          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条日志 · 按{sortLabel}</span>
           <div className="admin-pagination-controls">
             <button type="button" className="button button-outline" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1 || busy}>上一页</button>
             <button type="button" className="button button-outline" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages || busy}>下一页</button>

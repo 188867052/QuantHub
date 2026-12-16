@@ -21,7 +21,8 @@ frontend/               React、Vite、响应式网站
 - 邮箱注册和登录，PBKDF2 密码哈希，JWT 访问令牌
 - 顶栏账户下拉菜单（账户中心 / 我的订单 / 修改密码 / 退出登录）、独立的「我的订单」页面与修改密码弹窗
 - 管理员可创建角色、配置权限，并为用户分配角色；客服权限可用于处理客户工单
-- 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、分页、详情与清理（需 `logs.manage` 权限）
+- 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、排序、分页、详情与清理（需 `logs.manage` 权限）
+- 管理后台「用户登录记录」页检索成功/失败的登录尝试，支持按邮箱、IP、客户端和日期搜索（需 `logs.manage` 权限）
 - 管理后台「系统监控」页（需 `system.monitor` 权限）：每 2 秒采样 CPU、内存、网络吞吐，展示趋势图、网卡累计流量、SQLite 主文件/WAL/SHM 大小与磁盘容量
 - 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
@@ -84,17 +85,20 @@ GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-1
 GET /api/datasets/cn-daily/records?format=csv&limit=100
 ```
 
-认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs` 和 `/api/admin/system`；授权由 API 根据数据库内角色权限实时检查。
+认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs`、`/api/admin/login-records` 和 `/api/admin/system`；授权由 API 根据数据库内角色权限实时检查。
 
 API 日志管理端点（需 Bearer Token 与 `logs.manage` 权限）：
 
 ```http
-GET    /api/admin/logs?page=1&pageSize=20&method=GET&result=failed&search=/api/offers&from=2026-12-01&to=2026-12-16
+GET    /api/admin/logs?page=1&pageSize=20&method=GET&result=failed&search=/api/offers&from=2026-12-01&to=2026-12-16&sortBy=duration&sortDir=desc
 GET    /api/admin/logs/{id}                        # 单条日志详情
 DELETE /api/admin/logs/clear?olderThanDays=30      # 清理 N 天前日志，0 表示全部
+GET    /api/admin/login-records?search=example.com&page=1&pageSize=20&result=failed
 ```
 
 每次 `/api` 请求都会由中间件记录方法、路径、路由模板、状态码、耗时、用户、IP、User-Agent 与请求体（密码、令牌等敏感字段自动替换为 `***`），写入 `ApiLogs` 表。列表响应附带调用总数、失败数、平均耗时、今日调用与热门接口统计。
+
+列表支持 `sortBy`（`time`、`duration`、`status`、`method`、`path`、`user`、`ip`）与 `sortDir`（`asc` / `desc`）；默认按请求时间降序，未知值回退默认。所有排序都以日志 Id 作为稳定次级键，保证翻页不重复、不漏行。管理后台可点击表头切换排序，也可用「排序 / 顺序」下拉选择（移动端同样可用）。
 
 系统监控端点（需 Bearer Token 与 `system.monitor` 权限）：
 

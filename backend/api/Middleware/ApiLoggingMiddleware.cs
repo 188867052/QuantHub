@@ -66,6 +66,9 @@ public sealed class ApiLoggingMiddleware(
     {
         var request = context.Request;
         var user = context.User;
+        // Align the display timestamp with the indexed millisecond column so that
+        // "sort by time" is exact even for calls landing in the same millisecond.
+        var requestedAtMs = startedAt.ToUnixTimeMilliseconds();
         var userIdValue = user.FindFirstValue(ClaimTypes.NameIdentifier);
         var descriptor = context.GetEndpoint()?.Metadata.GetMetadata<ControllerActionDescriptor>();
         var forwarded = request.Headers["X-Forwarded-For"].ToString();
@@ -74,8 +77,8 @@ public sealed class ApiLoggingMiddleware(
 
         return new ApiLog
         {
-            RequestedAtUtc = startedAt,
-            RequestedAtUnixMs = startedAt.ToUnixTimeMilliseconds(),
+            RequestedAtUtc = DateTimeOffset.FromUnixTimeMilliseconds(requestedAtMs),
+            RequestedAtUnixMs = requestedAtMs,
             Method = Truncate(request.Method, 12) ?? string.Empty,
             Path = Truncate(request.Path.Value, 500) ?? string.Empty,
             QueryString = Truncate(request.QueryString.Value, 1000),

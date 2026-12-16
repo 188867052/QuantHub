@@ -10,7 +10,8 @@ function AdminSidebar() {
   const canManageOrders = hasPermission("orders.manage");
   const canManageLogs = hasPermission("logs.manage");
   const canMonitorSystem = hasPermission("system.monitor");
-  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem;
+  const canManageSync = hasPermission("sync.manage");
+  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem || canManageSync;
   if (!canOpenAdmin) return null;
 
   const items = [
@@ -20,7 +21,8 @@ function AdminSidebar() {
     ...(canManageTickets ? [["/admin/tickets", "客户工单"]] : []),
     ...(canManageOrders ? [["/admin/orders", "订单管理"]] : []),
     ...(canManageLogs ? [["/admin/logs", "API 日志"]] : []),
-    , ...(canManageLogs ? [["/admin/logins", "用户登录记录"]] : []),
+    ...(canManageLogs ? [["/admin/logins", "用户登录记录"]] : []),
+    ...(canManageSync ? [["/admin/sync", "数据同步"]] : []),
     ...(canMonitorSystem ? [["/admin/system", "系统监控"]] : [])
   ];
 

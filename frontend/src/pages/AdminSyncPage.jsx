@@ -1,0 +1,372 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { apiRequest } from "../api.js";
+import { useAuth } from "../app-context.jsx";
+import { SectionLabel } from "../site-layout.jsx";
+
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
+
+const formatTime = (value) => value ? new Date(value).toLocaleString("zh-CN", { hour12: false }) : "—";
+const formatDuration = (ms) => {
+  const v = Number(ms ?? 0);
+  if (v < 1000) return `${v} ms`;
+  return `${(v / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 2 })} s`;
+};
+
+const STATUS_BADGE = {
+  Running: "sync-badge sync-badge-running",
+  Success: "sync-badge sync-badge-success",
+  Failed: "sync-badge sync-badge-failed"
+};
+const statusLabel = (s) => s === "Running" ? "运行中" : s === "Success" ? "成功" : s === "Failed" ? "失败" : s;
+
+export default function AdminSyncPage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canManage = isAuthenticated && hasPermission("sync.manage");
+
+  const [jobs, setJobs] = useState([]);
+  const [runs, setRuns] = useState({ items: [], total: 0 });
+  const [runJobFilter, setRunJobFilter] = useState("");
+  const [runsPage, setRunsPage] = useState(1);
+  const [runsPageSize, setRunsPageSize] = useState(20);
+
+  const [selectedRunId, setSelectedRunId] = useState(null);
+  const [logs, setLogs] = useState([]);
+  const [logLoading, setLogLoading] = useState(false);
+
+  const [dataJob, setDataJob] = useState(null);
+  const [dataSearch, setDataSearch] = useState("");
+  const [dataAppliedSearch, setDataAppliedSearch] = useState("");
+  const [dataPage, setDataPage] = useState(1);
+  const [dataPageSize, setDataPageSize] = useState(20);
+  const [stockData, setStockData] = useState({ items: [], total: 0 });
+
+  const [editingSchedule, setEditingSchedule] = useState(null);
+  const [scheduleDraft, setScheduleDraft] = useState("");
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
+  const [acting, setActing] = useState("");
+
+  const logEndRef = useRef(null);
+
+  // load jobs
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    apiRequest("/admin/sync/jobs")
+      .then((data) => { if (active) { setJobs(data ?? []); setError(""); } })
+      .catch((e) => { if (active) setError(e.message); });
+    return () => { active = false; };
+  }, [canManage, reloadTick]);
+
+  // load runs
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    const params = new URLSearchParams();
+    params.set("page", String(runsPage));
+    params.set("pageSize", String(runsPageSize));
+    if (runJobFilter) params.set("jobKey", runJobFilter);
+    apiRequest(`/admin/sync/runs?${params.toString()}`)
+      .then((data) => { if (active) setRuns({ items: data?.items ?? [], total: data?.total ?? 0 }); })
+      .catch((e) => { if (active) setError(e.message); });
+    return () => { active = false; };
+  }, [canManage, runJobFilter, runsPage, runsPageSize, reloadTick]);
+
+  // auto refresh every 12s while on page
+  useEffect(() => {
+    if (!canManage) return undefined;
+    const id = setInterval(() => setReloadTick((t) => t + 1), 12000);
+    return () => clearInterval(id);
+  }, [canManage]);
+
+  // log modal: load + refresh while running
+  useEffect(() => {
+    if (!selectedRunId) { setLogs([]); return undefined; }
+    let active = true;
+    let timer = null;
+    const load = () => {
+      setLogLoading(true);
+      apiRequest(`/admin/sync/runs/${selectedRunId}/logs`)
+        .then((data) => { if (active) { setLogs(data ?? []); setError(""); } })
+        .catch((e) => { if (active) setError(e.message); })
+        .finally(() => { if (active) setLogLoading(false); });
+    };
+    load();
+    const run = runs.items.find((r) => r.id === selectedRunId);
+    if (run?.status === "Running") {
+      timer = setInterval(() => { load(); setReloadTick((t) => t + 1); }, 3000);
+    }
+    return () => { active = false; if (timer) clearInterval(timer); };
+  }, [selectedRunId, runs.items]);
+
+  useEffect(() => {
+    if (logEndRef.current) logEndRef.current.scrollTop = logEndRef.current.scrollHeight;
+  }, [logs]);
+
+  // data modal
+  useEffect(() => {
+    if (!dataJob) { setStockData({ items: [], total: 0 }); return undefined; }
+    let active = true;
+    const params = new URLSearchParams();
+    params.set("page", String(dataPage));
+    params.set("pageSize", String(dataPageSize));
+    if (dataAppliedSearch) params.set("search", dataAppliedSearch);
+    apiRequest(`/admin/sync/stock-basic?${params.toString()}`)
+      .then((data) => { if (active) setStockData({ items: data?.items ?? [], total: data?.total ?? 0 }); })
+      .catch((e) => { if (active) setError(e.message); });
+    return () => { active = false; };
+  }, [dataJob, dataAppliedSearch, dataPage, dataPageSize]);
+
+  const anyRunning = jobs.some((j) => j.isRunning) || runs.items.some((r) => r.status === "Running");
+  const runsTotalPages = Math.max(1, Math.ceil(runs.total / runsPageSize));
+  const dataTotalPages = Math.max(1, Math.ceil(stockData.total / dataPageSize));
+  const flashNotice = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
+
+  const runNow = async (jobKey, displayName) => {
+    setActing(jobKey); setError("");
+    try {
+      await apiRequest(`/admin/sync/jobs/${encodeURIComponent(jobKey)}/run`, { method: "POST" });
+      flashNotice(`已触发「${displayName}」同步，后台运行中…`);
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+    finally { setActing(""); }
+  };
+
+  const retryRun = async (runId) => {
+    setActing(`retry-${runId}`); setError("");
+    try {
+      await apiRequest(`/admin/sync/runs/${runId}/retry`, { method: "POST" });
+      flashNotice("已发起重试，后台运行中…");
+      setSelectedRunId(null);
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+    finally { setActing(""); }
+  };
+
+  const toggleJob = async (job) => {
+    setActing(`toggle-${job.jobKey}`);
+    try {
+      await apiRequest(`/admin/sync/jobs/${encodeURIComponent(job.jobKey)}/toggle`, { method: "POST" });
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+    finally { setActing(""); }
+  };
+
+  const saveSchedule = async (jobKey) => {
+    try {
+      await apiRequest(`/admin/sync/jobs/${encodeURIComponent(jobKey)}/schedule`, {
+        method: "POST",
+        body: JSON.stringify({ dailyRunAt: scheduleDraft.trim() })
+      });
+      setEditingSchedule(null);
+      flashNotice("调度时间已更新。");
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+  };
+
+  const startEditSchedule = (job) => { setScheduleDraft(job.dailyRunAt); setEditingSchedule(job.jobKey); };
+
+  return <div className="admin-shell sync-admin-shell">
+    <div className="admin-heading">
+      <SectionLabel>QUANTFOLD ADMIN · DATA SYNC</SectionLabel>
+      <h1>数据同步管理</h1>
+      <p>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、失败重试、启停与调整调度时间。</p>
+      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
+    </div>
+
+    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问数据同步。</div>}
+    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有数据同步管理权限。如需开通，请联系管理员。</div>}
+
+    {canManage && <>
+      {error && <div className="inline-error admin-feedback">{error}</div>}
+      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      {anyRunning && <div className="sync-running-banner">有同步任务正在运行，页面每 12 秒自动刷新。<button type="button" className="detail-link" onClick={() => setReloadTick((t) => t + 1)}>立即刷新</button></div>}
+
+      {/* ---- Jobs ---- */}
+      <div className="admin-panel">
+        <div className="admin-panel-head">
+          <h2>同步任务</h2>
+          <button type="button" className="button button-outline" onClick={() => setReloadTick((t) => t + 1)}>刷新</button>
+        </div>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>任务</th><th>接口</th><th>调度</th><th>下次运行</th><th>上次运行</th><th>状态</th><th>行数</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {jobs.length === 0 && <tr><td colSpan={8} className="empty-state">暂无同步任务。</td></tr>}
+              {jobs.map((job) => <tr key={job.jobKey}>
+                <td>
+                  <div className="sync-job-name">{job.displayName}</div>
+                  <code className="sync-job-key">{job.jobKey}</code>
+                </td>
+                <td><code>{job.apiName}</code></td>
+                <td>
+                  {editingSchedule === job.jobKey ? (
+                    <span className="sync-schedule-edit">
+                      <input type="time" value={scheduleDraft} onChange={(e) => setScheduleDraft(e.target.value)} />
+                      <button type="button" className="button button-outline" onClick={() => saveSchedule(job.jobKey)}>保存</button>
+                      <button type="button" className="detail-link" onClick={() => setEditingSchedule(null)}>取消</button>
+                    </span>
+                  ) : (
+                    <button type="button" className="detail-link" onClick={() => startEditSchedule(job)} title="点击修改调度时间（UTC）">
+                      每天 {job.dailyRunAt} UTC
+                    </button>
+                  )}
+                </td>
+                <td className="order-time-cell">{formatTime(job.nextRunAtUtc)}</td>
+                <td className="order-time-cell">{formatTime(job.lastStartedAtUtc)}</td>
+                <td>
+                  {job.isRunning
+                    ? <span className="sync-badge sync-badge-running">运行中</span>
+                    : job.lastStatus
+                      ? <span className={STATUS_BADGE[job.lastStatus] ?? "sync-badge"}>{statusLabel(job.lastStatus)}</span>
+                      : <span className="sync-badge">从未</span>}
+                </td>
+                <td>{job.lastRowsAffected ?? "—"}</td>
+                <td className="sync-actions-cell">
+                  <button type="button" className="button button-outline" disabled={acting === job.jobKey || job.isRunning}
+                    onClick={() => runNow(job.jobKey, job.displayName)}>立即同步</button>
+                  <button type="button" className="button button-outline" disabled={acting === `toggle-${job.jobKey}`}
+                    onClick={() => toggleJob(job)}>{job.isEnabled ? "停用" : "启用"}</button>
+                  {job.apiName === "stock_basic" && (
+                    <button type="button" className="detail-link" onClick={() => { setDataJob(job.jobKey); setDataPage(1); setDataAppliedSearch(""); setDataSearch(""); }}>查看数据</button>
+                  )}
+                  {job.lastErrorMessage && <div className="sync-last-error" title={job.lastErrorMessage}>上次错误：{job.lastErrorMessage.slice(0, 60)}{job.lastErrorMessage.length > 60 ? "…" : ""}</div>}
+                </td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* ---- Runs ---- */}
+      <div className="admin-panel">
+        <div className="admin-panel-head">
+          <h2>运行历史</h2>
+          <label className="admin-page-size">任务
+            <select value={runJobFilter} onChange={(e) => { setRunJobFilter(e.target.value); setRunsPage(1); }}>
+              <option value="">全部任务</option>
+              {jobs.map((j) => <option value={j.jobKey} key={j.jobKey}>{j.displayName}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>开始时间</th><th>任务</th><th>触发</th><th>状态</th><th>尝试</th><th>耗时</th><th>行数</th><th>错误</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {runs.items.length === 0 && <tr><td colSpan={9} className="empty-state">暂无运行记录。</td></tr>}
+              {runs.items.map((run) => <tr key={run.id}>
+                <td className="order-time-cell">{formatTime(run.startedAtUtc)}</td>
+                <td>{run.jobDisplayName ?? run.jobKey ?? "—"}</td>
+                <td>{run.triggeredBy === "Manual" ? "手动" : "定时"}</td>
+                <td><span className={STATUS_BADGE[run.status] ?? "sync-badge"}>{statusLabel(run.status)}</span></td>
+                <td>{run.attempt}</td>
+                <td className="order-time-cell">{formatDuration(run.durationMs)}</td>
+                <td>{run.rowsAffected}</td>
+                <td className="sync-error-cell" title={run.errorMessage ?? ""}>{run.errorMessage ? run.errorMessage.slice(0, 50) + (run.errorMessage.length > 50 ? "…" : "") : "—"}</td>
+                <td>
+                  <button type="button" className="detail-link" onClick={() => setSelectedRunId(run.id)}>日志</button>
+                  {run.status === "Failed" && (
+                    <button type="button" className="detail-link" disabled={acting === `retry-${run.id}`} onClick={() => retryRun(run.id)}>重试</button>
+                  )}
+                </td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+        <div className="admin-pagination">
+          <span className="admin-pagination-info">第 {runsPage} / {runsTotalPages} 页 · 共 {runs.total} 条记录</span>
+          <div className="admin-pagination-controls">
+            <label className="admin-page-size">每页
+              <select value={runsPageSize} onChange={(e) => { setRunsPageSize(Number(e.target.value)); setRunsPage(1); }}>
+                {PAGE_SIZE_OPTIONS.map((s) => <option value={s} key={s}>{s}</option>)}
+              </select>
+            </label>
+            <button type="button" className="button button-outline" onClick={() => setRunsPage((p) => Math.max(1, p - 1))} disabled={runsPage <= 1}>上一页</button>
+            <button type="button" className="button button-outline" onClick={() => setRunsPage((p) => Math.min(runsTotalPages, p + 1))} disabled={runsPage >= runsTotalPages}>下一页</button>
+          </div>
+        </div>
+      </div>
+    </>}
+
+    {/* ---- Logs modal ---- */}
+    {selectedRunId && <div className="modal-backdrop" onClick={() => setSelectedRunId(null)}>
+      <div className="offer-modal sync-log-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="offer-modal-head">
+          <strong>运行日志 #{selectedRunId} {logLoading && <span className="sync-log-loading">刷新中…</span>}</strong>
+          <button type="button" className="modal-close" onClick={() => setSelectedRunId(null)} aria-label="关闭">×</button>
+        </div>
+        <div className="offer-modal-body">
+          <div className="sync-log-list" ref={logEndRef}>
+            {logs.length === 0 && !logLoading && <div className="empty-state">暂无日志。</div>}
+            {logs.map((log) => (
+              <div className={`sync-log-line sync-log-${log.level.toLowerCase()}`} key={log.id}>
+                <span className="sync-log-time">{formatTime(log.createdAtUtc)}</span>
+                <span className="sync-log-level">{log.level}</span>
+                <span className="sync-log-msg">{log.message}</span>
+              </div>
+            ))}
+          </div>
+          {(() => {
+            const run = runs.items.find((r) => r.id === selectedRunId);
+            return run?.status === "Failed"
+              ? <div className="sync-log-actions"><button type="button" className="button button-outline" disabled={acting === `retry-${selectedRunId}`} onClick={() => retryRun(selectedRunId)}>重试本次</button></div>
+              : null;
+          })()}
+        </div>
+      </div>
+    </div>}
+
+    {/* ---- Data preview modal ---- */}
+    {dataJob && <div className="modal-backdrop" onClick={() => setDataJob(null)}>
+      <div className="offer-modal sync-data-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="offer-modal-head">
+          <strong>已同步数据 · {dataJob}</strong>
+          <button type="button" className="modal-close" onClick={() => setDataJob(null)} aria-label="关闭">×</button>
+        </div>
+        <div className="offer-modal-body">
+          <form className="orders-admin-search" onSubmit={(e) => { e.preventDefault(); setDataAppliedSearch(dataSearch.trim()); setDataPage(1); }}>
+            <input type="search" value={dataSearch} onChange={(e) => setDataSearch(e.target.value)} placeholder="搜索代码 / 名称 / 拼音…" />
+            <button type="submit" className="button button-outline">搜索</button>
+          </form>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr><th>代码</th><th>名称</th><th>市场</th><th>交易所</th><th>状态</th><th>上市日期</th><th>行业</th><th>同步时间</th></tr>
+              </thead>
+              <tbody>
+                {stockData.items.length === 0 && <tr><td colSpan={8} className="empty-state">暂无数据。</td></tr>}
+                {stockData.items.map((s) => <tr key={s.tsCode}>
+                  <td><code>{s.tsCode}</code></td>
+                  <td>{s.name ?? "—"}</td>
+                  <td>{s.market ?? "—"}</td>
+                  <td>{s.exchange ?? "—"}</td>
+                  <td>{s.listStatus ?? "—"}</td>
+                  <td className="order-time-cell">{s.listDate ?? "—"}</td>
+                  <td>{s.industry ?? "—"}</td>
+                  <td className="order-time-cell">{formatTime(s.syncedAtUtc)}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+          <div className="admin-pagination">
+            <span className="admin-pagination-info">第 {dataPage} / {dataTotalPages} 页 · 共 {stockData.total} 行</span>
+            <div className="admin-pagination-controls">
+              <button type="button" className="button button-outline" onClick={() => setDataPage((p) => Math.max(1, p - 1))} disabled={dataPage <= 1}>上一页</button>
+              <button type="button" className="button button-outline" onClick={() => setDataPage((p) => Math.min(dataTotalPages, p + 1))} disabled={dataPage >= dataTotalPages}>下一页</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>}
+  </div>;
+}
