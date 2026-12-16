@@ -18,6 +18,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
     public DbSet<ApiLog> ApiLogs => Set<ApiLog>();
+    public DbSet<SyncJob> SyncJobs => Set<SyncJob>();
+    public DbSet<SyncRun> SyncRuns => Set<SyncRun>();
+    public DbSet<SyncRunLog> SyncRunLogs => Set<SyncRunLog>();
+    public DbSet<StockBasic> StockBasics => Set<StockBasic>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -157,6 +161,59 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.HasIndex(x => x.RequestedAtUnixMs);
             entity.HasIndex(x => x.StatusCode);
             entity.HasIndex(x => x.Path);
+        });
+
+        modelBuilder.Entity<StockBasic>(entity =>
+        {
+            entity.HasKey(x => x.TsCode);
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.Symbol).HasMaxLength(32);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.Area).HasMaxLength(64);
+            entity.Property(x => x.Industry).HasMaxLength(64);
+            entity.Property(x => x.Fullname).HasMaxLength(128);
+            entity.Property(x => x.Enname).HasMaxLength(128);
+            entity.Property(x => x.Cnspell).HasMaxLength(64);
+            entity.Property(x => x.Market).HasMaxLength(16);
+            entity.Property(x => x.Exchange).HasMaxLength(16);
+            entity.Property(x => x.CurrType).HasMaxLength(8);
+            entity.Property(x => x.ListStatus).HasMaxLength(4);
+            entity.Property(x => x.ListDate).HasMaxLength(8);
+            entity.Property(x => x.DelistDate).HasMaxLength(8);
+            entity.Property(x => x.IsHs).HasMaxLength(4);
+            entity.Property(x => x.ActName).HasMaxLength(128);
+            entity.Property(x => x.ActEntType).HasMaxLength(64);
+            entity.HasIndex(x => x.Name);
+            entity.HasIndex(x => x.ListStatus);
+        });
+
+        modelBuilder.Entity<SyncJob>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.JobKey).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.DisplayName).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.ApiName).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.DailyRunAt).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.LastStatus).HasMaxLength(16);
+            entity.Property(x => x.LastErrorMessage).HasMaxLength(2000);
+            entity.HasIndex(x => x.JobKey).IsUnique();
+            entity.HasMany(x => x.Runs).WithOne(x => x.Job!).HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<SyncRun>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ErrorMessage).HasMaxLength(2000);
+            entity.HasIndex(x => new { x.JobId, x.Id });
+            entity.HasIndex(x => x.StartedAtUtc);
+        });
+
+        modelBuilder.Entity<SyncRunLog>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Level).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.Message).HasMaxLength(4000).IsRequired();
+            entity.HasIndex(x => new { x.RunId, x.Id });
         });
     }
 }

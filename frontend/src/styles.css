@@ -536,6 +536,9 @@ h1, h2, h3, p { margin-top: 0; }
 .ticket-item time { display: block; margin-top: 9px; color: var(--muted); font: 9px "DM Mono", monospace; }
 
 @media (max-width: 900px) {
+  .nav-wrap { padding: 0 18px; }
+  .main-nav { gap: 16px; font-size: 12px; }
+  .nav-login { max-width: 160px; padding: 9px 11px; }
   .hero { padding: 68px 28px 27px; }
   .hero-grid { grid-template-columns: 1fr; gap: 26px; }
   .hero-copy { max-width: 640px; }
@@ -952,3 +955,74 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .log-method-put, :root[data-theme="light"] .log-method-patch,
 :root[data-theme="light"] .log-status-warn { color: #8a6d1f; border-color: #e3d5a8; background: #f8f1dd; }
 :root[data-theme="light"] .log-method-delete, :root[data-theme="light"] .log-status-error { color: #923e2f; border-color: #e8c5bb; background: #fbeae5; }
+
+/* ===== System monitor ===== */
+.system-tone-lime { --tone: #b6f36b; }
+.system-tone-blue { --tone: #8fbde8; }
+.system-tone-purple { --tone: #c4a7e8; }
+.system-tone-amber { --tone: #e8d29a; }
+.system-toolbar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 18px 0 16px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.system-toolbar-meta { display: flex; flex-wrap: wrap; gap: 7px 18px; color: var(--muted); font: 10px "DM Mono", monospace; }
+.system-live { color: var(--lime); }
+.system-live.is-paused { color: #e8d29a; }
+.system-refresh { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
+.system-refresh select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 5px; outline: none; color: var(--text); background: var(--bg); font-size: 11px; }
+.system-refresh select:focus { border-color: #789a53; }
+.system-toolbar .button { padding: 8px 14px; font-size: 11px; }
+.system-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.system-metric-card { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--border); border-top: 2px solid var(--tone); border-radius: 9px; background: var(--panel); }
+.system-metric-label { color: var(--muted); font-size: 10px; }
+.system-metric-value { color: var(--text); font: 700 25px Manrope, "Microsoft YaHei", sans-serif; letter-spacing: -.6px; overflow-wrap: anywhere; }
+.system-metric-sub { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; overflow-wrap: anywhere; }
+.system-progress { height: 5px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.07); }
+.system-progress span { display: block; height: 100%; border-radius: 999px; background: var(--tone); }
+.system-chart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.system-chart-card { padding: 16px 18px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel); }
+.system-chart-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.system-chart-title { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; }
+.system-chart-head strong { color: var(--text); font: 700 17px Manrope, "Microsoft YaHei", sans-serif; }
+.system-chart-peak { color: var(--muted); font: 9px "DM Mono", monospace; white-space: nowrap; }
+.system-sparkline { display: block; width: 100%; height: 62px; margin: 12px 0 6px; color: var(--tone); }
+.system-spark-line { fill: none; stroke: var(--tone); stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.system-spark-area { fill: var(--tone); opacity: .12; }
+.system-spark-secondary { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; opacity: .75; }
+.system-chart-foot { display: flex; justify-content: space-between; color: var(--muted); font: 9px "DM Mono", monospace; }
+.system-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.system-detail-panel { margin: 0; }
+.system-detail-panel .admin-panel-heading { margin-bottom: 12px; }
+.system-detail-panel .admin-empty { font-size: 11px; }
+.system-detail-list { list-style: none; margin: 0; padding: 0; }
+.system-detail-list li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 11px; }
+.system-detail-list li:last-child { border-bottom: 0; }
+.system-detail-list span { color: var(--muted); font-size: 10px; }
+.system-detail-list em { overflow-wrap: anywhere; color: var(--text); font: 10.5px/1.7 "DM Mono", monospace; font-style: normal; }
+.system-interface-table { max-height: 240px; overflow: auto; }
+.system-interface-table code { font: 10px "DM Mono", monospace; }
+.system-runtime-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; }
+.system-runtime-bar b { color: var(--text); font-weight: 600; }
+.system-runtime-note { margin: 9px 0 0; color: var(--muted); font: 9px/1.6 "DM Mono", monospace; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .system-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .system-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .system-detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .system-metric-grid, .system-chart-grid { grid-template-columns: 1fr; }
+  .system-toolbar { align-items: stretch; flex-direction: column; }
+  .system-detail-list li { grid-template-columns: 80px minmax(0, 1fr); gap: 8px; }
+}
+
+:root[data-theme="light"] .system-toolbar, :root[data-theme="light"] .system-metric-card,
+:root[data-theme="light"] .system-chart-card, :root[data-theme="light"] .system-detail-panel { border-color: var(--border); background: #fff; }
+:root[data-theme="light"] .system-metric-value, :root[data-theme="light"] .system-chart-head strong,
+:root[data-theme="light"] .system-detail-list em, :root[data-theme="light"] .system-runtime-bar b { color: #293426; }
+:root[data-theme="light"] .system-refresh select { border-color: #d5dfcf; color: #293426; background: #f8faf6; }
+:root[data-theme="light"] .system-progress { background: #e8ede4; }
+:root[data-theme="light"] .system-tone-lime { --tone: #5d8a32; }
+:root[data-theme="light"] .system-tone-blue { --tone: #2f6f96; }
+:root[data-theme="light"] .system-tone-purple { --tone: #7a51a8; }
+:root[data-theme="light"] .system-tone-amber { --tone: #9a7824; }
+:root[data-theme="light"] .system-live { color: #426b22; }

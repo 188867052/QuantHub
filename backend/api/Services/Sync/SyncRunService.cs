@@ -1,0 +1,165 @@
+using Microsoft.EntityFrameworkCore;
+using QdcData.Api.Data;
+using QdcData.Api.Models;
+
+namespace QdcData.Api.Services.Sync;
+
+/// <summary>
+/// Orchestrates a single sync run: creates the run row, enforces a concurrency guard,
+/// retries on failure with backoff, persists structured logs, and updates the job's
+/// last-run summary plus next scheduled time.
+/// </summary>
+public sealed class SyncRunService
+{
+    private const int MaxAttempts = 3;
+    private static readonly int[] BackoffSeconds = { 5, 15, 30 };
+
+    private readonly AppDbContext _db;
+    private readonly SyncJobRegistry _registry;
+    private readonly ILogger<SyncRunService> _logger;
+
+    public SyncRunService(AppDbContext db, SyncJobRegistry registry, ILogger<SyncRunService> logger)
+    {
+        _db = db;
+        _registry = registry;
+        _logger = logger;
+    }
+
+    /// <summary>Insert a Running run row (concurrency-guarded) and return its id.</summary>
+    public async Task<long> StartRunAsync(string jobKey, SyncTriggerKind triggeredBy, CancellationToken ct = default)
+    {
+        var job = await _db.SyncJobs.FirstOrDefaultAsync(j => j.JobKey == jobKey, ct)
+            ?? throw new InvalidOperationException($"未找到同步任务：{jobKey}");
+
+        var running = await _db.SyncRuns.AnyAsync(
+            r => r.JobId == job.Id && r.Status == SyncRunStatus.Running, ct);
+        if (running)
+            throw new InvalidOperationException($"任务 [{job.DisplayName}] 已有一次运行正在执行，请等待完成后重试。");
+
+        var now = DateTime.UtcNow;
+        var run = new SyncRun
+        {
+            JobId = job.Id,
+            StartedAtUtc = now,
+            Status = SyncRunStatus.Running,
+            TriggeredBy = triggeredBy
+        };
+        _db.SyncRuns.Add(run);
+        job.LastStartedAtUtc = now;
+        job.UpdatedAtUtc = now;
+        await _db.SaveChangesAsync(ct);
+        return run.Id;
+    }
+
+    /// <summary>Execute an already-started run to completion (with retries).</summary>
+    public async Task ExecuteRunAsync(long runId, CancellationToken ct = default)
+    {
+        var run = await _db.SyncRuns.Include(r => r.Job).FirstOrDefaultAsync(r => r.Id == runId, ct);
+        if (run == null)
+        {
+            _logger.LogWarning("ExecuteRunAsync: run {RunId} not found", runId);
+            return;
+        }
+        var job = run.Job!;
+        var impl = _registry.Get(job.JobKey);
+        var started = run.StartedAtUtc;
+
+        var ctx = new SyncRunContext
+        {
+            Db = _db,
+            RunId = runId,
+            WriteLogAsync = async (level, message) => await LogAsync(runId, level, message)
+        };
+
+        if (impl == null)
+        {
+            await ctx.ErrorAsync($"未注册的同步任务实现：{job.JobKey}");
+            await FinalizeAsync(run, job, started, success: false, rows: 0, error: $"未注册的同步任务实现：{job.JobKey}");
+            return;
+        }
+
+        for (var attempt = 1; attempt <= MaxAttempts; attempt++)
+        {
+            ct.ThrowIfCancellationRequested();
+            run.Attempt = attempt;
+            run.Status = SyncRunStatus.Running;
+            await _db.SaveChangesAsync(ct);
+            await ctx.InfoAsync($"第 {attempt}/{MaxAttempts} 次尝试开始。");
+
+            try
+            {
+                var rows = await impl.ExecuteAsync(ctx, ct);
+                await ctx.InfoAsync($"第 {attempt} 次尝试成功，写入 {rows} 行。");
+                await FinalizeAsync(run, job, started, success: true, rows: rows, error: null);
+                return;
+            }
+            catch (OperationCanceledException)
+            {
+                await ctx.WarnAsync("任务被取消。");
+                await FinalizeAsync(run, job, started, success: false, rows: run.RowsAffected, error: "任务被取消");
+                throw;
+            }
+            catch (Exception ex)
+            {
+                await ctx.ErrorAsync($"第 {attempt} 次尝试失败：{ex.Message}");
+                _logger.LogError(ex, "Sync run {RunId} attempt {Attempt} failed", runId, attempt);
+                run.ErrorMessage = Truncate(ex.ToString(), 2000);
+                await _db.SaveChangesAsync(ct);
+
+                if (attempt < MaxAttempts)
+                {
+                    var delay = BackoffSeconds[attempt - 1];
+                    await ctx.InfoAsync($"等待 {delay}s 后重试...");
+                    try
+                    {
+                        await Task.Delay(TimeSpan.FromSeconds(delay), ct);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        await FinalizeAsync(run, job, started, success: false, rows: run.RowsAffected, error: "任务在重试等待期间被取消");
+                        throw;
+                    }
+                }
+                else
+                {
+                    await ctx.ErrorAsync($"已达最大重试次数（{MaxAttempts}），任务标记为失败。");
+                    await FinalizeAsync(run, job, started, success: false, rows: run.RowsAffected, error: run.ErrorMessage);
+                }
+            }
+        }
+    }
+
+    private async Task FinalizeAsync(SyncRun run, SyncJob job, DateTime started, bool success, int rows, string? error)
+    {
+        var now = DateTime.UtcNow;
+        run.FinishedAtUtc = now;
+        run.Status = success ? SyncRunStatus.Success : SyncRunStatus.Failed;
+        if (success) run.RowsAffected = rows;
+        run.DurationMs = (long)Math.Max(0, (now - started).TotalMilliseconds);
+        if (!success && error != null) run.ErrorMessage = Truncate(error, 2000);
+
+        job.LastStatus = run.Status.ToString();
+        job.LastFinishedAtUtc = now;
+        if (success) job.LastRowsAffected = run.RowsAffected;
+        job.LastErrorMessage = success ? null : run.ErrorMessage;
+        job.NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(job.DailyRunAt, now);
+        job.UpdatedAtUtc = now;
+
+        await _db.SaveChangesAsync();
+    }
+
+    private async Task LogAsync(long runId, string level, string message)
+    {
+        _db.SyncRunLogs.Add(new SyncRunLog
+        {
+            RunId = runId,
+            Level = level,
+            Message = Truncate(message, 4000),
+            CreatedAtUtc = DateTime.UtcNow
+        });
+        await _db.SaveChangesAsync();
+    }
+
+    private static string Truncate(string? s, int max)
+        => string.IsNullOrEmpty(s) ? string.Empty : (s.Length <= max ? s : s[..max]);
+}

@@ -1,0 +1,60 @@
+namespace QdcData.Api.Models;
+
+/// <summary>One sampling point used by the admin dashboard sparklines.</summary>
+public sealed record MetricSample(
+    DateTimeOffset AtUtc,
+    double CpuPercent,
+    double MemoryPercent,
+    double ReceiveBytesPerSecond,
+    double SendBytesPerSecond);
+
+/// <summary>Host CPU usage and the API process share.</summary>
+public sealed record CpuMetrics(
+    double UsagePercent,
+    double ProcessUsagePercent,
+    int ProcessorCount,
+    string Source);
+
+/// <summary>Host physical memory and the API process working set.</summary>
+public sealed record MemoryMetrics(
+    long TotalBytes,
+    long UsedBytes,
+    long AvailableBytes,
+    double UsagePercent,
+    long ProcessWorkingSetBytes);
+
+/// <summary>Aggregate network throughput since boot plus current per-second rates.</summary>
+public sealed record NetworkMetrics(
+    double ReceiveBytesPerSecond,
+    double SendBytesPerSecond,
+    long TotalReceivedBytes,
+    long TotalSentBytes,
+    IReadOnlyList<NetworkInterfaceStat> Interfaces);
+
+/// <summary>Cumulative counters for one non-loopback network interface.</summary>
+public sealed record NetworkInterfaceStat(string Name, long ReceivedBytes, long SentBytes);
+
+/// <summary>SQLite database file sizes and disk capacity of the volume holding it.</summary>
+public sealed record DatabaseMetrics(
+    string Provider,
+    string Path,
+    long FileSizeBytes,
+    long WalSizeBytes,
+    long ShmSizeBytes,
+    long TotalSizeBytes,
+    DateTimeOffset? LastModifiedUtc,
+    long DiskTotalBytes,
+    long DiskFreeBytes);
+
+/// <summary>Full system status returned to the admin monitoring page.</summary>
+public sealed record SystemStatusResponse(
+    DateTimeOffset CollectedAtUtc,
+    string Platform,
+    string OsDescription,
+    double UptimeSeconds,
+    int SampleIntervalSeconds,
+    CpuMetrics Cpu,
+    MemoryMetrics Memory,
+    NetworkMetrics Network,
+    DatabaseMetrics Database,
+    IReadOnlyList<MetricSample> History);

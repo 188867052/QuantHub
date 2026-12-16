@@ -10,6 +10,8 @@ import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import AdminTicketsPage from "./pages/AdminTicketsPage.jsx";
 import AdminOrdersPage from "./pages/AdminOrdersPage.jsx";
 import AdminLogsPage from "./pages/AdminLogsPage.jsx";
+import AdminLoginRecordsPage from "./pages/AdminLoginRecordsPage.jsx";
+import AdminSystemPage from "./pages/AdminSystemPage.jsx";
 import DocsPage from "./pages/DocsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { LearnPage } from "./pages/InfoPages.jsx";
@@ -123,6 +125,8 @@ export default function App() {
           <Route path="tickets" element={<AdminTicketsPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="logs" element={<AdminLogsPage />} />
+          <Route path="logins" element={<AdminLoginRecordsPage />} />
+          <Route path="system" element={<AdminSystemPage />} />
         </Route>
         <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
         <Route path="/support" element={<SupportPage type="Support" />} />

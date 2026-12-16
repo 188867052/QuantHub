@@ -6,10 +6,13 @@ using Microsoft.IdentityModel.Tokens;
 using QdcData.Api.Data;
 using QdcData.Api.Middleware;
 using QdcData.Api.Models;
+using QdcData.Api.Monitoring;
 using QdcData.Api.Security;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
+using QdcData.Api.Services.Sync;
+using QdcData.Api.Services.Sync.Jobs;
 
 public partial class Program
 {
@@ -95,8 +98,18 @@ public partial class Program
                 };
             });
         builder.Services.AddAuthorization();
+        builder.Services.AddSingleton<SystemMetricsService>();
+        builder.Services.AddHostedService(provider => provider.GetRequiredService<SystemMetricsService>());
         builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
         builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+
+        // Tushare data sync
+        builder.Services.Configure<TushareOptions>(builder.Configuration.GetSection(TushareOptions.SectionName));
+        builder.Services.AddHttpClient<TushareClient>();
+        builder.Services.AddSingleton<ISyncJob, StockBasicSyncJob>();
+        builder.Services.AddSingleton<SyncJobRegistry>();
+        builder.Services.AddScoped<SyncRunService>();
+        builder.Services.AddHostedService<SyncSchedulerHostedService>();
 
         var app = builder.Build();
 
@@ -121,6 +134,9 @@ public partial class Program
                 databaseProvider,
                 Path.Combine(AppContext.BaseDirectory, "Migrations"));
             await AdminBootstrapper.ProvisionAsync(db, builder.Configuration["Bootstrap:AdminEmail"]);
+
+            var syncRegistry = scope.ServiceProvider.GetRequiredService<SyncJobRegistry>();
+            await SyncJobSeeder.SeedAsync(db, syncRegistry);
         }
 
         app.Run();

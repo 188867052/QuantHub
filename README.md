@@ -22,6 +22,7 @@ frontend/               React、Vite、响应式网站
 - 顶栏账户下拉菜单（账户中心 / 我的订单 / 修改密码 / 退出登录）、独立的「我的订单」页面与修改密码弹窗
 - 管理员可创建角色、配置权限，并为用户分配角色；客服权限可用于处理客户工单
 - 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、分页、详情与清理（需 `logs.manage` 权限）
+- 管理后台「系统监控」页（需 `system.monitor` 权限）：每 2 秒采样 CPU、内存、网络吞吐，展示趋势图、网卡累计流量、SQLite 主文件/WAL/SHM 大小与磁盘容量
 - 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
 
@@ -83,7 +84,7 @@ GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-1
 GET /api/datasets/cn-daily/records?format=csv&limit=100
 ```
 
-认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders` 和 `/api/admin/logs`；授权由 API 根据数据库内角色权限实时检查。
+认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs` 和 `/api/admin/system`；授权由 API 根据数据库内角色权限实时检查。
 
 API 日志管理端点（需 Bearer Token 与 `logs.manage` 权限）：
 
@@ -94,6 +95,14 @@ DELETE /api/admin/logs/clear?olderThanDays=30      # 清理 N 天前日志，0 �
 ```
 
 每次 `/api` 请求都会由中间件记录方法、路径、路由模板、状态码、耗时、用户、IP、User-Agent 与请求体（密码、令牌等敏感字段自动替换为 `***`），写入 `ApiLogs` 表。列表响应附带调用总数、失败数、平均耗时、今日调用与热门接口统计。
+
+系统监控端点（需 Bearer Token 与 `system.monitor` 权限）：
+
+```http
+GET    /api/admin/system
+```
+
+`SystemMetricsService` 作为后台服务每 2 秒采样一次并保留最近 60 个点：Linux 读取 `/proc/stat`、`/proc/meminfo`、`/proc/net/dev`，Windows 使用 `GetSystemTimes`、`GlobalMemoryStatusEx` 与网卡统计。响应含 CPU（整机与进程）、内存、网络实时速率与累计流量、各网卡明细、SQLite 主文件/WAL/SHM 大小、磁盘容量与历史采样点；数据库文件路径由连接串解析，容器虚拟网卡已排除以避免重复计数。
 
 点击顶栏用户名会展开账户下拉菜单，从中可进入账户中心、我的订单页面（`GET /orders` 路由）、打开修改密码弹窗或退出登录；账户页的「修改密码」按钮可直接打开同一个弹窗。
 

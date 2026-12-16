@@ -1,0 +1,238 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QdcData.Api.Data;
+using QdcData.Api.Models;
+using QdcData.Api.Security;
+using QdcData.Api.Services.Sync;
+
+namespace QdcData.Api.Controllers;
+
+[ApiController]
+[Route("api/admin/sync")]
+[RequirePermission("sync.manage")]
+public sealed class AdminSyncController : ControllerBase
+{
+    private readonly AppDbContext _db;
+    private readonly SyncRunService _sync;
+    private readonly IServiceScopeFactory _scopeFactory;
+    private readonly ILogger<AdminSyncController> _logger;
+
+    public AdminSyncController(AppDbContext db, SyncRunService sync, IServiceScopeFactory scopeFactory, ILogger<AdminSyncController> logger)
+    {
+        _db = db;
+        _sync = sync;
+        _scopeFactory = scopeFactory;
+        _logger = logger;
+    }
+
+    // ---------- Jobs ----------
+
+    [HttpGet("jobs")]
+    public async Task<ActionResult<IReadOnlyList<SyncJobDto>>> GetJobs(CancellationToken ct)
+    {
+        var jobs = await _db.SyncJobs.AsNoTracking().OrderBy(j => j.JobKey).ToListAsync(ct);
+        if (jobs.Count == 0) return Ok(Array.Empty<SyncJobDto>());
+
+        var jobIds = jobs.Select(j => j.Id).ToArray();
+        var runningIds = await _db.SyncRuns.AsNoTracking()
+            .Where(r => jobIds.Contains(r.JobId) && r.Status == SyncRunStatus.Running)
+            .Select(r => r.JobId)
+            .Distinct()
+            .ToListAsync(ct);
+
+        var dtos = jobs.Select(j => new SyncJobDto(
+            j.Id, j.JobKey, j.DisplayName, j.ApiName, j.IsEnabled, j.DailyRunAt,
+            j.NextRunAtUtc, j.LastStatus, j.LastStartedAtUtc, j.LastFinishedAtUtc,
+            j.LastRowsAffected, j.LastErrorMessage, runningIds.Contains(j.Id))).ToList();
+
+        return Ok(dtos);
+    }
+
+    [HttpPost("jobs/{jobKey}/run")]
+    public async Task<IActionResult> RunNow(string jobKey, CancellationToken ct)
+    {
+        long runId;
+        try
+        {
+            runId = await _sync.StartRunAsync(jobKey, SyncTriggerKind.Manual, ct);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new { message = ex.Message });
+        }
+
+        RunInBackground(runId);
+        return Ok(new { runId });
+    }
+
+    [HttpPost("jobs/{jobKey}/toggle")]
+    public async Task<IActionResult> ToggleJob(string jobKey, CancellationToken ct)
+    {
+        var job = await _db.SyncJobs.FirstOrDefaultAsync(j => j.JobKey == jobKey, ct);
+        if (job == null) return NotFound(new { message = "任务不存在。" });
+
+        job.IsEnabled = !job.IsEnabled;
+        job.UpdatedAtUtc = DateTime.UtcNow;
+        if (job.IsEnabled && job.NextRunAtUtc == null)
+            job.NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(job.DailyRunAt, DateTime.UtcNow);
+        await _db.SaveChangesAsync(ct);
+        return Ok(new { jobKey, isEnabled = job.IsEnabled });
+    }
+
+    [HttpPost("jobs/{jobKey}/schedule")]
+    public async Task<IActionResult> SetSchedule(string jobKey, [FromBody] SetScheduleRequest req, CancellationToken ct)
+    {
+        var job = await _db.SyncJobs.FirstOrDefaultAsync(j => j.JobKey == jobKey, ct);
+        if (job == null) return NotFound(new { message = "任务不存在。" });
+
+        if (string.IsNullOrWhiteSpace(req.DailyRunAt)
+            || !TimeSpan.TryParse(req.DailyRunAt, out var ts)
+            || ts < TimeSpan.Zero || ts >= TimeSpan.FromDays(1))
+            return BadRequest(new { message = "时间格式应为 HH:mm（24 小时制，UTC）。" });
+
+        job.DailyRunAt = req.DailyRunAt;
+        job.NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(job.DailyRunAt, DateTime.UtcNow);
+        job.UpdatedAtUtc = DateTime.UtcNow;
+        await _db.SaveChangesAsync(ct);
+        return Ok(new { jobKey, dailyRunAt = job.DailyRunAt, nextRunAtUtc = job.NextRunAtUtc });
+    }
+
+    // ---------- Runs ----------
+
+    [HttpGet("runs")]
+    public async Task<ActionResult<PagedResponse<SyncRunDto>>> GetRuns(
+        [FromQuery] string? jobKey = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        page = page < 1 ? 1 : page;
+        pageSize = pageSize < 1 ? 20 : Math.Min(pageSize, 100);
+
+        var query = _db.SyncRuns.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(jobKey))
+        {
+            var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == jobKey, ct);
+            if (job == null) return Ok(new PagedResponse<SyncRunDto>(Array.Empty<SyncRunDto>(), 0, page, pageSize));
+            query = query.Where(r => r.JobId == job.Id);
+        }
+
+        var total = await query.CountAsync(ct);
+        var runs = await query
+            .OrderByDescending(r => r.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Include(r => r.Job)
+            .ToListAsync(ct);
+
+        var items = runs.Select(r => new SyncRunDto(
+            r.Id, r.Job?.JobKey, r.Job?.DisplayName, r.StartedAtUtc, r.FinishedAtUtc,
+            r.Status.ToString(), r.TriggeredBy.ToString(), r.RowsAffected, r.Attempt,
+            r.DurationMs, r.ErrorMessage)).ToList();
+
+        return Ok(new PagedResponse<SyncRunDto>(items, total, page, pageSize));
+    }
+
+    [HttpGet("runs/{runId:long}/logs")]
+    public async Task<ActionResult<IReadOnlyList<SyncRunLogDto>>> GetRunLogs(long runId, CancellationToken ct)
+    {
+        var run = await _db.SyncRuns.AsNoTracking().FirstOrDefaultAsync(r => r.Id == runId, ct);
+        if (run == null) return NotFound(new { message = "运行记录不存在。" });
+
+        var logs = await _db.SyncRunLogs.AsNoTracking()
+            .Where(l => l.RunId == runId)
+            .OrderBy(l => l.Id)
+            .Select(l => new SyncRunLogDto(l.Id, l.Level, l.Message, l.CreatedAtUtc))
+            .ToListAsync(ct);
+
+        return Ok(logs);
+    }
+
+    [HttpPost("runs/{runId:long}/retry")]
+    public async Task<IActionResult> RetryRun(long runId, CancellationToken ct)
+    {
+        var run = await _db.SyncRuns.Include(r => r.Job).FirstOrDefaultAsync(r => r.Id == runId, ct);
+        if (run == null || run.Job == null) return NotFound(new { message = "运行记录不存在。" });
+
+        long newRunId;
+        try
+        {
+            newRunId = await _sync.StartRunAsync(run.Job.JobKey, SyncTriggerKind.Manual, ct);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new { message = ex.Message });
+        }
+
+        RunInBackground(newRunId);
+        return Ok(new { runId = newRunId, retriedFrom = runId });
+    }
+
+    // ---------- Data preview ----------
+
+    [HttpGet("stock-basic")]
+    public async Task<ActionResult<PagedResponse<StockBasicDto>>> GetStockBasic(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        page = page < 1 ? 1 : page;
+        pageSize = pageSize < 1 ? 20 : Math.Min(pageSize, 200);
+        var filter = (search ?? string.Empty).Trim();
+
+        var query = _db.StockBasics.AsNoTracking().AsQueryable();
+        if (filter.Length > 0)
+            query = query.Where(s => s.TsCode.Contains(filter) || (s.Name != null && s.Name.Contains(filter))
+                || (s.Symbol != null && s.Symbol.Contains(filter)) || (s.Cnspell != null && s.Cnspell.Contains(filter)));
+
+        var total = await query.CountAsync(ct);
+        var rows = await query.OrderBy(s => s.TsCode)
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(s => new StockBasicDto(
+                s.TsCode, s.Symbol, s.Name, s.Area, s.Industry, s.Market, s.Exchange,
+                s.ListStatus, s.ListDate, s.DelistDate, s.IsHs, s.SyncedAtUtc))
+            .ToListAsync(ct);
+
+        return Ok(new PagedResponse<StockBasicDto>(rows, total, page, pageSize));
+    }
+
+    // ---------- helpers ----------
+
+    private void RunInBackground(long runId)
+    {
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                using var scope = _scopeFactory.CreateScope();
+                var svc = scope.ServiceProvider.GetRequiredService<SyncRunService>();
+                await svc.ExecuteRunAsync(runId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "后台同步运行 {RunId} 异常结束。", runId);
+            }
+        });
+    }
+}
+
+public sealed record SyncJobDto(
+    int Id, string JobKey, string DisplayName, string ApiName, bool IsEnabled,
+    string DailyRunAt, DateTime? NextRunAtUtc, string? LastStatus,
+    DateTime? LastStartedAtUtc, DateTime? LastFinishedAtUtc, int? LastRowsAffected,
+    string? LastErrorMessage, bool IsRunning);
+
+public sealed record SyncRunDto(
+    long Id, string? JobKey, string? JobDisplayName, DateTime StartedAtUtc,
+    DateTime? FinishedAtUtc, string Status, string TriggeredBy, int RowsAffected,
+    int Attempt, long DurationMs, string? ErrorMessage);
+
+public sealed record SyncRunLogDto(long Id, string Level, string Message, DateTime CreatedAtUtc);
+
+public sealed record SetScheduleRequest(string DailyRunAt);
+
+public sealed record StockBasicDto(
+    string TsCode, string? Symbol, string? Name, string? Area, string? Industry,
+    string? Market, string? Exchange, string? ListStatus, string? ListDate,
+    string? DelistDate, string? IsHs, DateTime SyncedAtUtc);

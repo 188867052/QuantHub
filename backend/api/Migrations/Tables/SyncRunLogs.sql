@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS [SyncRunLogs] (
+    [Id] INTEGER NOT NULL CONSTRAINT [PK_SyncRunLogs] PRIMARY KEY AUTOINCREMENT,
+    [RunId] INTEGER NOT NULL,
+    [Level] TEXT NOT NULL,
+    [Message] TEXT NOT NULL,
+    [CreatedAtUtc] TEXT NOT NULL,
+    CONSTRAINT [FK_SyncRunLogs_SyncRuns_RunId] FOREIGN KEY ([RunId]) REFERENCES [SyncRuns] ([Id]) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS [IX_SyncRunLogs_RunId_Id] ON [SyncRunLogs] ([RunId], [Id]);

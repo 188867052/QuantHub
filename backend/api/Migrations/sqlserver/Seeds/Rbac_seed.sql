@@ -44,7 +44,15 @@ INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT N'logs.manage', N'API 日志管理', N'查看、检索与清理 API 调用日志。'
 WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'logs.manage');
 
--- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage）
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'system.monitor', N'系统监控', N'查看服务器 CPU、内存、网络与数据库文件占用。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'system.monitor');
+
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'sync.manage', N'数据同步管理', N'查看接口同步状态、运行日志，手动触发与重试同步任务。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'sync.manage');
+
+-- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
 SELECT N'admin', [PermissionKey] FROM [dbo].[Permissions]
 WHERE NOT EXISTS (

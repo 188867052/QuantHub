@@ -14,3 +14,7 @@ UserRoles.sql
 SystemSettings.sql
 Notifications.sql
 ApiLogs.sql
+StockBasics.sql
+SyncJobs.sql
+SyncRuns.sql
+SyncRunLogs.sql
