@@ -382,13 +382,19 @@ h1, h2, h3, p { margin-top: 0; }
 .checkout-actions .button { flex: 1 1 0; font-size: 12px; }
 .account-menu-wrap { position: relative; }
 .account-menu-trigger { display: inline-flex; align-items: center; background: transparent; cursor: pointer; font: inherit; }
+.account-menu-trigger > svg { width: 14px; height: 14px; margin-right: 7px; color: var(--lime); flex: 0 0 auto; }
 .account-menu-trigger[aria-expanded="true"] { border-color: var(--lime); }
 .account-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; width: 230px; padding: 8px; border: 1px solid #394038; border-radius: 9px; background: #171c18; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
 .account-menu-head { display: grid; gap: 5px; margin-bottom: 6px; padding: 9px 11px 12px; border-bottom: 1px solid #2b322a; color: #8f988c; font-size: 10px; }
+.account-menu-head-title { display: inline-flex; align-items: center; gap: 6px; }
+.account-menu-head-title svg { width: 13px; height: 13px; }
 .account-menu-head strong { overflow: hidden; color: var(--lime); font: 10px "DM Mono", monospace; text-overflow: ellipsis; white-space: nowrap; }
 .account-menu a, .account-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 11px; border: 0; border-radius: 5px; background: transparent; color: #dbe1d7; font-size: 11px; text-align: left; cursor: pointer; }
 .account-menu a:hover, .account-menu button:hover { color: var(--lime); background: rgba(182,243,107,.1); }
-.account-menu a span, .account-menu button span { color: var(--lime); }
+.account-menu-item-label { display: inline-flex; align-items: center; gap: 10px; }
+.account-menu-item-label svg { width: 15px; height: 15px; color: #98a393; flex: 0 0 auto; transition: color .18s ease; }
+.account-menu a:hover .account-menu-item-label svg, .account-menu button:hover .account-menu-item-label svg { color: var(--lime); }
+.account-menu-arrow { color: var(--lime); }
 .account-menu-signout { margin-top: 5px; border-top: 1px solid #2b322a !important; border-radius: 0 0 5px 5px !important; }
 .password-dialog { position: relative; width: min(400px,100%); padding: 30px; border: 1px solid #394038; border-radius: 10px; background: #171c18; box-shadow: 0 30px 90px rgba(0,0,0,.5); }
 .password-dialog .modal-close { position: absolute; top: 10px; right: 14px; font-size: 20px; }

@@ -8,17 +8,46 @@ function Brand() {
   return <Link className="brand" to="/" aria-label="QuantFold 首页"><span className="brand-mark">q</span><span>quant<span className="brand-accent">fold</span></span></Link>;
 }
 
+const ACCOUNT_MENU_ICONS = {
+  user: <><circle cx="12" cy="8" r="3.5" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></>,
+  orders: <><path d="M6 3h9l4 4v14H5V3h1Z" /><path d="M14 3v5h5M8 12h8M8 16h8" /></>,
+  admin: <><rect x="3.5" y="3.5" width="7" height="7" rx="1" /><rect x="13.5" y="3.5" width="7" height="7" rx="1" /><rect x="3.5" y="13.5" width="7" height="7" rx="1" /><rect x="13.5" y="13.5" width="7" height="7" rx="1" /></>,
+  password: <><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></>,
+  signout: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M12 4h7v16h-7" /></>
+};
+
+function AccountMenuIcon({ name }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {ACCOUNT_MENU_ICONS[name]}
+  </svg>;
+}
+
 function AccountMenu({ onClose }) {
   const { accountEmail, signOut, hasPermission } = useAuth();
   const canOpenAdmin = hasPermission("roles.manage") || hasPermission("users.manage") || hasPermission("tickets.manage");
   return <div className="account-menu" role="menu" aria-label="账户菜单">
-    <div className="account-menu-head"><span>当前账户</span><strong>{accountEmail}</strong></div>
-    <Link to="/account" onClick={onClose} role="menuitem">账户中心 <span aria-hidden="true">↗</span></Link>
-    <Link to="/orders" onClick={onClose} role="menuitem">我的订单 <span aria-hidden="true">↗</span></Link>
-    {canOpenAdmin && <Link to="/admin" onClick={onClose} role="menuitem">管理后台 <span aria-hidden="true">↗</span></Link>}
-    {hasPermission("orders.manage") && <Link to="/admin/orders" onClick={onClose} role="menuitem">订单管理 <span aria-hidden="true">↗</span></Link>}
-    <button type="button" role="menuitem" onClick={() => { onClose(); openPasswordDialog(); }}>修改密码 <span aria-hidden="true">↗</span></button>
-    <button type="button" role="menuitem" className="account-menu-signout" onClick={() => { onClose(); signOut(); }}>退出登录</button>
+    <div className="account-menu-head">
+      <span className="account-menu-head-title"><AccountMenuIcon name="user" />当前账户</span>
+      <strong>{accountEmail}</strong>
+    </div>
+    <Link to="/account" onClick={onClose} role="menuitem">
+      <span className="account-menu-item-label"><AccountMenuIcon name="user" />账户中心</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
+    </Link>
+    <Link to="/orders" onClick={onClose} role="menuitem">
+      <span className="account-menu-item-label"><AccountMenuIcon name="orders" />我的订单</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
+    </Link>
+    {canOpenAdmin && <Link to="/admin" onClick={onClose} role="menuitem">
+      <span className="account-menu-item-label"><AccountMenuIcon name="admin" />管理后台</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
+    </Link>}
+    {hasPermission("orders.manage") && <Link to="/admin/orders" onClick={onClose} role="menuitem">
+      <span className="account-menu-item-label"><AccountMenuIcon name="orders" />订单管理</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
+    </Link>}
+    <button type="button" role="menuitem" onClick={() => { onClose(); openPasswordDialog(); }}>
+      <span className="account-menu-item-label"><AccountMenuIcon name="password" />修改密码</span>
+    </button>
+    <button type="button" role="menuitem" className="account-menu-signout" onClick={() => { onClose(); signOut(); }}>
+      <span className="account-menu-item-label"><AccountMenuIcon name="signout" />退出登录</span>
+    </button>
   </div>;
 }
 
@@ -67,7 +96,7 @@ function Header() {
           <div className="account-menu-wrap" ref={accountRef}>
             {isAuthenticated
               ? <button className="nav-login account-menu-trigger" onClick={() => setAccountOpen((value) => !value)} aria-expanded={accountOpen} title={accountEmail} aria-label={`账户 ${accountEmail}`}>
-                  {accountEmail} <span aria-hidden="true">{accountOpen ? "▲" : "▼"}</span>
+                  <AccountMenuIcon name="user" />{accountEmail} <span aria-hidden="true">{accountOpen ? "▲" : "▼"}</span>
                 </button>
               : <Link className="nav-login" to="/account" aria-label="登录">登录 <span aria-hidden="true">↗</span></Link>}
             {isAuthenticated && accountOpen && <AccountMenu onClose={() => setAccountOpen(false)} />}
