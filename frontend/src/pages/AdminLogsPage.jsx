@@ -34,6 +34,8 @@ export default function AdminLogsPage() {
   const [sortBy, setSortBy] = useState("time");
   const [sortDir, setSortDir] = useState("desc");
   const [clearDays, setClearDays] = useState(30);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [clearError, setClearError] = useState("");
   const [detail, setDetail] = useState(null);
   const [busy, setBusy] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -67,11 +69,15 @@ export default function AdminLogsPage() {
   }, [canManage, page, pageSize, method, result, appliedSearch, from, to, sortBy, sortDir, reloadKey, signOut]);
 
   useEffect(() => {
-    if (!detail) return undefined;
-    const onKeyDown = (event) => { if (event.key === "Escape") setDetail(null); };
+    if (!detail && !clearConfirmOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      if (clearConfirmOpen) setClearConfirmOpen(false);
+      else setDetail(null);
+    };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [detail]);
+  }, [detail, clearConfirmOpen]);
 
   const stats = data?.stats ?? { totalCalls: 0, failedCalls: 0, averageDurationMs: 0, callsToday: 0, topEndpoints: [] };
   const items = data?.items ?? [];
@@ -120,18 +126,18 @@ export default function AdminLogsPage() {
   };
 
   const clearLogs = async () => {
-    const label = clearDays === 0 ? "清空全部 API 日志" : `清理 ${clearDays} 天前的 API 日志`;
-    if (!window.confirm(`确定要${label}吗？此操作不可恢复。`)) return;
     setClearing(true);
     setNotice("");
+    setClearError("");
     try {
       const response = await apiRequest(`/admin/logs/clear?olderThanDays=${clearDays}`, { method: "DELETE" });
       setNotice(`已清理 ${response.deleted} 条日志。`);
+      setClearConfirmOpen(false);
       setDetail(null);
       setPage(1);
       setReloadKey((key) => key + 1);
     } catch (requestError) {
-      setError(requestError.message);
+      setClearError(requestError.message);
     } finally {
       setClearing(false);
     }
@@ -229,7 +235,8 @@ export default function AdminLogsPage() {
           <select value={clearDays} onChange={(event) => setClearDays(Number(event.target.value))} aria-label="清理范围">
             {CLEAR_OPTIONS.map(([days, label]) => <option value={days} key={days}>{label}</option>)}
           </select>
-          <button type="button" className="button button-outline" disabled={clearing} onClick={clearLogs}>执行清理</button>
+          <button type="button" className="button button-outline" disabled={clearing}
+            onClick={() => { setDetail(null); setClearError(""); setClearConfirmOpen(true); }}>执行清理</button>
         </div>
       </div>
 
@@ -285,6 +292,31 @@ export default function AdminLogsPage() {
         </div>
       </>}
     </>}
+
+    {clearConfirmOpen && <div className="modal-backdrop log-clear-backdrop" onClick={() => { if (!clearing) setClearConfirmOpen(false); }}>
+      <section className="offer-modal log-clear-modal" role="dialog" aria-modal="true" aria-labelledby="log-clear-title"
+        onClick={(event) => event.stopPropagation()}>
+        <div className="log-clear-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+          </svg>
+        </div>
+        <h2 id="log-clear-title">确认清理 API 日志？</h2>
+        <p className="log-clear-description">清理后将无法恢复，请确认本次操作范围。</p>
+        <div className="log-clear-summary">
+          <span>清理范围</span>
+          <strong>{clearDays === 0 ? "全部 API 日志" : `${clearDays} 天前的 API 日志`}</strong>
+        </div>
+        <p className="log-clear-warning">此操作不可撤销。</p>
+        {clearError && <div className="inline-error log-clear-error">{clearError}</div>}
+        <div className="log-clear-actions">
+          <button type="button" className="button button-outline" onClick={() => setClearConfirmOpen(false)} disabled={clearing}>取消</button>
+          <button type="button" className="button log-clear-confirm" onClick={clearLogs} disabled={clearing}>
+            {clearing ? "清理中…" : "确认清理"}
+          </button>
+        </div>
+      </section>
+    </div>}
 
     {detail && <div className="modal-backdrop" onClick={() => setDetail(null)}>
       <div className="offer-modal log-detail-modal" onClick={(event) => event.stopPropagation()}>
