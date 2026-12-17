@@ -72,13 +72,15 @@ const STATUS_BADGE = {
   Success: "sync-badge sync-badge-success",
   Failed: "sync-badge sync-badge-failed"
 };
-const statusLabel = (s) => s === "Running" ? "运行中" : s === "Success" ? "成功" : s === "Failed" ? "失败" : s;
+const statusLabel = (s) => s === "Running" ? "运行中" : s === "Success" ? "成功" : s === "Failed" ? "失败" : s ?? "—";
+const num = (value) => Number(value ?? 0).toLocaleString("zh-CN");
 
 export default function AdminSyncPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("sync.manage");
 
   const [jobs, setJobs] = useState([]);
+  const [stats, setStats] = useState(null);
   const [runs, setRuns] = useState({ items: [], total: 0 });
   const [runJobFilter, setRunJobFilter] = useState("");
   const [runsPage, setRunsPage] = useState(1);
@@ -111,6 +113,16 @@ export default function AdminSyncPage() {
     let active = true;
     apiRequest("/admin/sync/jobs")
       .then((data) => { if (active) { setJobs(data ?? []); setError(""); } })
+      .catch((e) => { if (active) setError(e.message); });
+    return () => { active = false; };
+  }, [canManage, reloadTick]);
+
+  // load aggregate statistics (jobs + runs + dataset row counts)
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    apiRequest("/admin/sync/stats")
+      .then((data) => { if (active) { setStats(data); setError(""); } })
       .catch((e) => { if (active) setError(e.message); });
     return () => { active = false; };
   }, [canManage, reloadTick]);
@@ -246,6 +258,48 @@ export default function AdminSyncPage() {
       {error && <div className="inline-error admin-feedback">{error}</div>}
       {notice && <div className="success-message admin-feedback">{notice}</div>}
       {anyRunning && <div className="sync-running-banner">有同步任务正在运行，页面每 12 秒自动刷新。<button type="button" className="detail-link" onClick={() => setReloadTick((t) => t + 1)}>立即刷新</button></div>}
+
+      {/* ---- Data statistics (above the tables) ---- */}
+      <section className="sync-stats-section">
+        <div className="admin-panel-head sync-stats-head">
+          <h2>数据统计</h2>
+          <span className="sync-stats-hint">
+            {stats?.datasetCount ?? 0} 个数据集 · 最近运行 {formatTime(stats?.lastRunAtUtc)}
+            {stats?.lastRunJob ? `（${stats.lastRunJob} · ${statusLabel(stats.lastRunStatus)}）` : ""}
+          </span>
+        </div>
+        <div className="orders-admin-stats sync-stats-cards">
+          <div className="stat-card">
+            <span>同步任务（启用 / 总数）</span>
+            <strong>{stats?.jobEnabled ?? 0} / {stats?.jobTotal ?? 0}</strong>
+            <small>停用 {stats?.jobDisabled ?? 0} 个</small>
+          </div>
+          <div className="stat-card">
+            <span>运行中 / 运行记录</span>
+            <strong>{stats?.jobRunning ?? 0} / {num(stats?.runTotal)}</strong>
+            <small>手动 {num(stats?.manualRuns)} · 定时 {num(stats?.scheduledRuns)}</small>
+          </div>
+          <div className="stat-card">
+            <span>运行成功 / 失败</span>
+            <strong>{num(stats?.runSuccess)} / {num(stats?.runFailed)}</strong>
+            <small>运行中 {num(stats?.runRunning)} · 累计影响 {num(stats?.totalRowsAffected)} 行</small>
+          </div>
+          <div className="stat-card">
+            <span>累计数据行数</span>
+            <strong>{num(stats?.datasetTotalRows)}</strong>
+            <small>各数据集已同步行数总和</small>
+          </div>
+        </div>
+        <div className="sync-dataset-grid">
+          {(stats?.datasets ?? []).map((d) => <div className="sync-dataset-chip" key={d.key}
+            title={`${d.displayName} · ${d.tableName} · ${num(d.rows)} 行`}>
+            <span className="sync-dataset-name">{d.displayName}</span>
+            <strong>{num(d.rows)}</strong>
+            <small>{d.tableName} · {d.lastStatus ? statusLabel(d.lastStatus) : "未运行"}{!d.isEnabled ? " · 停用" : ""}
+              {d.lastRowsAffected != null ? ` · 上次 ${num(d.lastRowsAffected)} 行` : ""}</small>
+          </div>)}
+        </div>
+      </section>
 
       {/* ---- Jobs ---- */}
       <div className="admin-panel">

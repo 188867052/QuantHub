@@ -107,6 +107,16 @@ POST   /api/admin/netdisk-links/{id}/check                          # 手动检�
 
 `visitLimit` 为访问人数上限（0 表示不限制），`expireAtUtc` 为过期时间（留空永久有效）。`/copy` 只返回 `shareLink` 与 `text`（链接 + 提取码，不含标题、不计数）；`/visit` 才计入访问人数，链接停用、已失效、已过期或达到上限时返回 400，成功后返回可打开的 `shareLink`。`/check` 由服务端真实请求百度网盘分享页：404 或命中「页面不存在 / 分享已取消 / 链接已失效」等文案标记为 `invalid`（`isInvalid=true`），跳转到 `/share/init`「请输入提取码」页标记为 `valid`，反爬验证页、5xx、超时等记为 `unknown`，结果写入 `IsInvalid` / `CheckStatus` / `CheckMessage` / `CheckHttpStatus` / `LastCheckedAtUtc` 并展示在列表；修改分享链接或提取码会清空旧检测结果，需重新检测。检测不计入访问人数。列表响应包含 `items`、`total`、`sortBy`、`sortDir`、`stats`（总数/启用/停用/过期/累计访问人数/已达上限数/已失效数/分类数）与 `categories`（分类及数量）；`status=full` 筛选已达上限、`status=invalid` 筛选已失效，`sortBy=visits` 按访问人数排序、`sortBy=check` 按最后检测时间排序。权限由 `Seeds/Rbac_seed.sql` 维护，admin 角色自动获得全部权限。
 
+### 数据同步统计（需 `sync.manage` 权限）
+
+管理后台 `/admin/sync` 的表格上方有「数据统计」区，数据来自：
+
+```http
+GET /api/admin/sync/stats
+```
+
+端点聚合返回任务总数/启用/停用/运行中、运行记录总数与成功/失败/运行中/手动/定时次数、累计影响行数、最近运行时间与任务、13 个基础数据集各自的行数（含表名、最近运行状态、上次影响行数）与累计数据行数。页面以 4 张统计卡 + 数据集条数明细展示，随页面 12 秒自动刷新一起更新。
+
 ### 基础数据 API（可在 `/docs` 在线调用）
 
 `GET /api/docs/apis` 返回 13 个基础数据接口的文档（输入参数、输出字段、落表、Tushare 官方文档链接），来源为 `TushareDatasetCatalog`，与管理后台「数据监控」详情页完全一致。每个数据集对应一个公开只读查询端点：

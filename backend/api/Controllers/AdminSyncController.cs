@@ -197,6 +197,62 @@ public sealed class AdminSyncController : ControllerBase
         return Ok(new PagedResponse<StockBasicDto>(rows, total, page, pageSize));
     }
 
+    // ---------- Statistics (shown above the jobs table) ----------
+
+    /// <summary>Aggregated counts for the admin sync page: jobs, runs and synced dataset rows.</summary>
+    [HttpGet("stats")]
+    public async Task<ActionResult<SyncStatsDto>> GetStats(CancellationToken ct = default)
+    {
+        var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
+        var jobEnabled = jobs.Values.Count(j => j.IsEnabled);
+        var runningJobIds = await _db.SyncRuns.AsNoTracking()
+            .Where(r => r.Status == SyncRunStatus.Running)
+            .Select(r => r.JobId).Distinct().ToListAsync(ct);
+        var runningJobs = jobs.Values.Count(j => runningJobIds.Contains(j.Id));
+
+        var runs = _db.SyncRuns.AsNoTracking();
+        var runTotal = await runs.CountAsync(ct);
+        var runSuccess = await runs.CountAsync(r => r.Status == SyncRunStatus.Success, ct);
+        var runFailed = await runs.CountAsync(r => r.Status == SyncRunStatus.Failed, ct);
+        var runRunning = await runs.CountAsync(r => r.Status == SyncRunStatus.Running, ct);
+        var manualRuns = await runs.CountAsync(r => r.TriggeredBy == SyncTriggerKind.Manual, ct);
+        var totalRowsAffected = await runs.Select(r => (long?)r.RowsAffected).SumAsync(ct) ?? 0L;
+        var lastRun = await runs.Include(r => r.Job).OrderByDescending(r => r.Id).FirstOrDefaultAsync(ct);
+
+        var datasets = new List<SyncDatasetCountDto>
+        {
+            Describe("stock_basic", "股票列表", "StockBasics", "tushare.stock_basic", await _db.StockBasics.CountAsync(ct), jobs),
+            Describe("stk_premarket", "每日股本·盘前", "StockPremarkets", "tushare.stk_premarket", await _db.StockPremarkets.CountAsync(ct), jobs),
+            Describe("trade_cal", "交易日历", "TradeCals", "tushare.trade_cal", await _db.TradeCals.CountAsync(ct), jobs),
+            Describe("stock_st", "ST 股票列表", "StockSts", "tushare.stock_st", await _db.StockSts.CountAsync(ct), jobs),
+            Describe("st", "ST 风险警示板股票", "StRiskStocks", "tushare.st", await _db.StRiskStocks.CountAsync(ct), jobs),
+            Describe("stock_hsgt", "沪深港通股票列表", "HsgtStocks", "tushare.stock_hsgt", await _db.HsgtStocks.CountAsync(ct), jobs),
+            Describe("namechange", "股票曾用名", "NameChanges", "tushare.namechange", await _db.NameChanges.CountAsync(ct), jobs),
+            Describe("stock_company", "上市公司基本信息", "StockCompanies", "tushare.stock_company", await _db.StockCompanies.CountAsync(ct), jobs),
+            Describe("stk_managers", "上市公司管理层", "StockManagers", "tushare.stk_managers", await _db.StockManagers.CountAsync(ct), jobs),
+            Describe("stk_rewards", "管理层薪酬和持股", "StockRewards", "tushare.stk_rewards", await _db.StockRewards.CountAsync(ct), jobs),
+            Describe("bse_mapping", "北交所新旧代码对照", "BseMappings", "tushare.bse_mapping", await _db.BseMappings.CountAsync(ct), jobs),
+            Describe("new_share", "IPO 新股上市", "NewShares", "tushare.new_share", await _db.NewShares.CountAsync(ct), jobs),
+            Describe("bak_basic", "股票历史列表", "BakBasics", "tushare.bak_basic", await _db.BakBasics.CountAsync(ct), jobs)
+        };
+
+        return Ok(new SyncStatsDto(
+            jobs.Count, jobEnabled, jobs.Count - jobEnabled, runningJobs,
+            runTotal, runSuccess, runFailed, runRunning, manualRuns, runTotal - manualRuns,
+            totalRowsAffected,
+            lastRun?.StartedAtUtc, lastRun?.Job?.DisplayName ?? lastRun?.Job?.JobKey, lastRun?.Status.ToString(),
+            datasets.Count, datasets.Sum(d => d.Rows), datasets));
+    }
+
+    private static SyncDatasetCountDto Describe(
+        string key, string displayName, string tableName, string jobKey, int rows,
+        IReadOnlyDictionary<string, SyncJob> jobs)
+    {
+        jobs.TryGetValue(jobKey, out var job);
+        return new SyncDatasetCountDto(key, displayName, tableName, jobKey, rows,
+            job?.LastStatus, job?.IsEnabled ?? false, job?.LastRowsAffected);
+    }
+
     // ---------- helpers ----------
 
     private void RunInBackground(long runId)
@@ -231,6 +287,18 @@ public sealed record SyncRunDto(
 public sealed record SyncRunLogDto(long Id, string Level, string Message, DateTime CreatedAtUtc);
 
 public sealed record SetScheduleRequest(string DailyRunAt);
+
+public sealed record SyncDatasetCountDto(
+    string Key, string DisplayName, string TableName, string JobKey, long Rows,
+    string? LastStatus, bool IsEnabled, int? LastRowsAffected);
+
+public sealed record SyncStatsDto(
+    int JobTotal, int JobEnabled, int JobDisabled, int JobRunning,
+    long RunTotal, long RunSuccess, long RunFailed, long RunRunning,
+    long ManualRuns, long ScheduledRuns, long TotalRowsAffected,
+    DateTime? LastRunAtUtc, string? LastRunJob, string? LastRunStatus,
+    int DatasetCount, long DatasetTotalRows,
+    IReadOnlyList<SyncDatasetCountDto> Datasets);
 
 public sealed record StockBasicDto(
     string TsCode, string? Symbol, string? Name, string? Area, string? Industry,

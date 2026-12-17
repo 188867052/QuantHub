@@ -1317,3 +1317,23 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .netdisk-badge-valid { color: #426b22; border-color: #c9ddb9; background: #eef6e4; }
 :root[data-theme="light"] .netdisk-badge-unknown { color: #806c25; border-color: #e2d7ae; background: #fbf6e6; }
 :root[data-theme="light"] .netdisk-badge-unchecked { color: #6d766a; border-color: #d6dfd1; background: transparent; }
+
+/* ---------- Data sync statistics (above the jobs table) ---------- */
+.sync-stats-section { margin: 18px 0 22px; }
+.sync-stats-head { margin-bottom: 10px; }
+.sync-stats-hint { color: var(--muted); font-size: 10px; }
+.sync-stats-cards { margin: 0 0 12px; }
+.sync-stats-cards .stat-card small { color: var(--muted); font-size: 9.5px; line-height: 1.4; }
+.sync-dataset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
+.sync-dataset-chip { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.sync-dataset-name { color: var(--muted); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sync-dataset-chip strong { color: var(--text); font: 700 16px "DM Mono", monospace; }
+.sync-dataset-chip small { color: var(--muted); font: 9px "DM Mono", monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .sync-dataset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sync-stats-hint { flex-basis: 100%; }
+}
+
+:root[data-theme="light"] .sync-dataset-chip { background: #fff; border-color: #d6dfd1; }
+:root[data-theme="light"] .sync-dataset-chip strong { color: #293426; }
