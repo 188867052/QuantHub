@@ -201,7 +201,7 @@ h1, h2, h3, p { margin-top: 0; }
 .symbol-cell { color: #d6e8c9 !important; }
 .price-up { color: var(--lime) !important; }
 .empty-sample { padding: 28px !important; color: #788273 !important; text-align: center; font-family: "DM Sans", sans-serif !important; }
-.docs-layout { display: grid; grid-template-columns: 205px minmax(0, 740px); justify-content: space-between; gap: 70px; }
+.docs-layout { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 70px; }
 .docs-sidebar { position: sticky; top: 105px; height: max-content; padding-top: 62px; }
 .sidebar-title { display: block; margin-bottom: 15px; color: #6f796c; font: 9px "DM Mono", monospace; text-transform: uppercase; letter-spacing: 1px; }
 .sidebar-link { display: block; padding: 10px 12px; border-left: 1px solid #323a31; color: #899285; font-size: 11px; }

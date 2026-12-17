@@ -29,6 +29,7 @@ function Header() {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { accountEmail, isAuthenticated } = useContext(AuthContext);
   const nav = [
+    ["/", "首页"],
     ["/pricing", "购买"],
     ["/custom-data", "定制数据"],
     ["/catalog", "数据目录"],
@@ -57,7 +58,7 @@ function Header() {
         <Brand />
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="切换导航">☰</button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"}>
-          {nav.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
+          {nav.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
           <NotificationBell />
           <button className="theme-toggle" onClick={toggleTheme} aria-label={`切换到${theme === "dark" ? "白天" : "黑夜"}模式`} title={`切换到${theme === "dark" ? "白天" : "黑夜"}模式`}>
             <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>

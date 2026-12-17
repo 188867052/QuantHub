@@ -3,11 +3,6 @@ import { Link } from "react-router-dom";
 import { apiRequest, apiUrl } from "../api.js";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 
-const code = `curl "https://你的域名/api/datasets/cn-daily/records?symbol=600519.SH&limit=8"
-
-# 不传日期时，默认返回库中最近一个已同步交易日的数据
-# A股日线行情对应 Tushare daily：https://tushare.pro/document/2?doc_id=27`;
-
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
   catch {
@@ -26,7 +21,6 @@ async function copyText(text) {
 }
 
 export default function DocsPage() {
-  const [copied, setCopied] = useState(false);
   const [copiedKey, setCopiedKey] = useState("");
 
   const [apis, setApis] = useState([]);
@@ -106,7 +100,6 @@ export default function DocsPage() {
     if (!ok) return;
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(""), 1800);
-    if (key === "quickstart") { setCopied(true); setTimeout(() => setCopied(false), 1600); }
   };
 
   const responseJson = call.body ? JSON.stringify(call.body, null, 2) : "";
@@ -115,19 +108,10 @@ export default function DocsPage() {
   const showTable = call.state === "done" && rows.length > 0;
 
   return <Layout><main className="page-shell docs-layout">
-    <aside className="docs-sidebar"><span className="sidebar-title">开发者文档</span><a className="sidebar-link active" href="#quickstart">快速开始</a><a className="sidebar-link" href="#auth">身份验证</a><a className="sidebar-link" href="#datasets">数据目录</a><a className="sidebar-link" href="#records">查询样本</a><a className="sidebar-link" href="#data-apis">基础数据 API</a><a className="sidebar-link" href="#console">在线调用测试</a><a className="sidebar-link" href="#errors">错误处理</a><div className="sidebar-help"><b>需要帮助？</b><span>查看研究指南，了解数据格式与工作流。</span><Link to="/learn">打开指南 ↗</Link></div></aside>
+    <aside className="docs-sidebar"><span className="sidebar-title">开发者文档</span><a className="sidebar-link active" href="#data-apis">基础数据 API</a><a className="sidebar-link" href="#console">在线调用测试</a></aside>
     <article className="docs-content">
       <div className="breadcrumbs"><Link to="/">首页</Link><span>/</span><span>API 文档</span></div>
-      <SectionLabel>API 参考 · v1</SectionLabel><h1>几分钟内接入数据。</h1><p className="docs-lead">QuantFold API 使用标准 HTTP 和 JSON。示例数据无需 API Key 即可查看；用户账户用于后续访问控制。</p>
-      <h2 id="quickstart">快速开始</h2><p>启动本地 API 后，你可以通过下面的请求读取可用数据集目录。</p>
-      <div className="code-block"><div className="code-toolbar"><span>Terminal</span><button onClick={() => copy(code, "quickstart")}>{copied ? "已复制 ✓" : "复制命令"}</button></div><pre><code>{code}</code></pre></div>
-      <h2 id="auth">身份验证</h2><p>注册或登录后，服务会返回短期访问令牌。受保护的资源通过 Authorization 请求头传递 Bearer Token。</p>
-      <div className="code-block"><div className="code-toolbar"><span>HTTP Header</span></div><pre><code>Authorization: Bearer &lt;access_token&gt;</code></pre></div>
-      <h2 id="datasets">数据目录</h2><p>列出数据集，可使用 <code>q</code> 关键字与 <code>market</code> 市场筛选。</p>
-      <div className="endpoint"><span className="method get">GET</span><code>/api/datasets?q=日线&amp;market=A%20股</code></div>
-      <h2 id="records">查询样本</h2><p>按数据集、证券代码和日期范围读取记录。A股日线行情（cn-daily）来自真实同步库，不传日期时默认返回库中最近一个已同步交易日的数据（自动跳过尚未同步的当天及非交易日）。格式支持 JSON 和 CSV，单次请求最多 5,000 条。</p>
-      <div className="endpoint"><span className="method get">GET</span><code>/api/datasets/{'{slug}'}/records</code></div>
-      <div className="parameter-table"><div><code>symbol</code><span>证券代码，例如 600519.SH</span></div><div><code>from / to</code><span>可选的起止日期，格式 yyyy-MM-dd</span></div><div><code>format</code><span>输出格式：json（默认）或 csv</span></div><div><code>limit</code><span>返回行数，范围 1–5000</span></div></div>
+      <SectionLabel>API 参考 · v1</SectionLabel><h1>基础数据 API。</h1><p className="docs-lead">参数与字段说明与 Tushare 官方文档保持一致，无需 API Key 即可在页面直接发起真实请求测试。</p>
 
       <h2 id="data-apis">基础数据 API</h2>
       <p>与「数据监控」一致的 {apis.length || 14} 个基础数据接口，均由 Tushare 基础数据同步入库后提供查询。点击左侧接口查看参数与字段说明，并在下方直接调用测试；字段定义与 Tushare 官方文档保持一致。</p>
@@ -237,9 +221,6 @@ export default function DocsPage() {
           </>}
         </div>
       </div>}
-
-      <h2 id="errors">错误处理</h2><p>错误响应包含可读的 <code>message</code> 字段。常见状态码：400 参数错误、401 身份验证失败、404 资源不存在。</p>
-      <div className="docs-callout"><span>i</span><p>基础数据 API 为只读查询，单次最多返回 200 行；全部字段与参数说明与「数据监控」页的 Tushare 接口文档保持一致。</p></div>
     </article>
   </main></Layout>;
 }
