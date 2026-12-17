@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS [BakBasics] (
+    [TradeDate] TEXT NOT NULL,
+    [TsCode] TEXT NOT NULL,
+    [Name] TEXT NULL,
+    [Industry] TEXT NULL,
+    [Area] TEXT NULL,
+    [Pe] REAL NULL,
+    [FloatShare] REAL NULL,
+    [TotalShare] REAL NULL,
+    [TotalAssets] REAL NULL,
+    [LiquidAssets] REAL NULL,
+    [FixedAssets] REAL NULL,
+    [Reserved] REAL NULL,
+    [ReservedPershare] REAL NULL,
+    [Eps] REAL NULL,
+    [Bvps] REAL NULL,
+    [Pb] REAL NULL,
+    [ListDate] TEXT NULL,
+    [Undp] REAL NULL,
+    [PerUndp] REAL NULL,
+    [RevYoy] REAL NULL,
+    [ProfitYoy] REAL NULL,
+    [Gpr] REAL NULL,
+    [Npr] REAL NULL,
+    [HolderNum] INTEGER NULL,
+    [SyncedAtUtc] TEXT NOT NULL,
+    CONSTRAINT [PK_BakBasics] PRIMARY KEY ([TradeDate], [TsCode])
+);
+
+CREATE INDEX IF NOT EXISTS [IX_BakBasics_TsCode] ON [BakBasics] ([TsCode]);

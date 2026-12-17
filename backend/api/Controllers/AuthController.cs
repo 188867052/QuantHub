@@ -6,6 +6,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using QdcData.Api.Data;
 using QdcData.Api.Models;
+using QdcData.Api.Services.Sync;
 
 namespace QdcData.Api.Controllers;
 
@@ -15,8 +16,11 @@ public sealed class AuthController(
     AppDbContext db,
     IPasswordHasher<SiteUser> passwordHasher,
     TokenService tokens,
-    IConfiguration configuration) : ControllerBase
+    IConfiguration configuration,
+    SystemVariableService variables) : ControllerBase
 {
+    private const string DemoAccountEmail = "demo@quantfold.dev";
+
     [HttpPost("register")]
     public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
     {
@@ -47,12 +51,22 @@ public sealed class AuthController(
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
+        if (string.Equals(email, DemoAccountEmail, StringComparison.OrdinalIgnoreCase)
+            && !await variables.IsDemoAccountOneClickLoginEnabledAsync(cancellationToken))
+            return StatusCode(StatusCodes.Status403Forbidden, new { message = "演示账户一键登录已关闭。" });
+
         var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email, cancellationToken);
         if (user is null || !passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password))
             return Unauthorized(new { message = "邮箱或密码不正确。" });
 
         return Ok(new AuthResponse(tokens.Create(user), user.Email));
     }
+
+    [HttpGet("demo-login-enabled")]
+    public async Task<ActionResult<DemoLoginAvailabilityResponse>> GetDemoLoginAvailability(
+        CancellationToken cancellationToken)
+        => Ok(new DemoLoginAvailabilityResponse(
+            await variables.IsDemoAccountOneClickLoginEnabledAsync(cancellationToken)));
 
     [Authorize]
     [HttpPut("password")]
@@ -122,6 +136,8 @@ public sealed record ChangePasswordRequest(
     [Required, MinLength(10), MaxLength(128)] string ConfirmPassword);
 
 public sealed record AuthResponse(string AccessToken, string Email);
+
+public sealed record DemoLoginAvailabilityResponse(bool Enabled);
 
 /// <summary>Current account roles and effective permissions.</summary>
 public sealed record CurrentUserResponse(

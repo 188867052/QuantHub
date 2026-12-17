@@ -21,4 +21,5 @@ public static class SystemVariableKeys
     public const string TushareToken = "Tushare.Token";
     public const string TushareTimeoutSeconds = "Tushare.TimeoutSeconds";
     public const string TusharePageLimit = "Tushare.PageLimit";
+    public const string DemoAccountOneClickLoginEnabled = "DemoAccount.OneClickLoginEnabled";
 }

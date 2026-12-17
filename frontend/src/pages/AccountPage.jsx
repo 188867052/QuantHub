@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
@@ -18,6 +18,21 @@ export default function AccountPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demoLoginEnabled, setDemoLoginEnabled] = useState(false);
+  const [demoLoginError, setDemoLoginError] = useState("");
+
+  useEffect(() => {
+    if (isAuthenticated) return undefined;
+    let active = true;
+    apiRequest("/auth/demo-login-enabled")
+      .then((result) => {
+        if (active) setDemoLoginEnabled(result.enabled);
+      })
+      .catch((err) => {
+        if (active) setDemoLoginError(err.message);
+      });
+    return () => { active = false; };
+  }, [isAuthenticated]);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -62,7 +77,8 @@ export default function AccountPage() {
       <><SectionLabel>QUANTFOLD ACCOUNT</SectionLabel><h1>{mode === "login" ? "继续你的研究。" : "创建研究账户。"}</h1><p>使用邮箱登录，管理你的数据访问。</p>
         <form className="account-form" onSubmit={submit}><label>邮箱地址<input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" /></label><label>密码<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "login" ? 1 : 10} maxLength="128" value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === "login" ? "输入密码" : "至少 10 个字符"} /></label>{error && <div className="inline-error">{error}</div>}{message && <div className="success-message">{message}</div>}<button className="button button-lime full-width" disabled={busy}>{busy ? "处理中…" : mode === "login" ? "登录账户" : "创建账户"} <span>↗</span></button></form>
         <div className="account-switch">{mode === "login" ? "还没有账户？" : "已经有账户？"}<button onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}>{mode === "login" ? "立即注册" : "返回登录"}</button></div>
-        {mode === "login" && <div className="account-demo">
+        {demoLoginError && <div className="inline-error">{demoLoginError}</div>}
+        {mode === "login" && demoLoginEnabled && <div className="account-demo">
           <div><SectionLabel>DEMO ACCOUNT</SectionLabel><p>{DEMO_ACCOUNT.email} · {DEMO_ACCOUNT.password}</p></div>
           <button type="button" className="button button-outline" onClick={signInDemo} disabled={busy}>一键登录演示账户 <span>↗</span></button>
         </div>}

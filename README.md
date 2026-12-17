@@ -25,6 +25,7 @@ frontend/               React、Vite、响应式网站
 - 管理后台「用户登录记录」页检索成功/失败的登录尝试，支持按邮箱、IP、客户端和日期搜索（需 `logs.manage` 权限）
 - 管理后台「系统监控」页（需 `system.monitor` 权限）：每 2 秒采样 CPU、内存、网络吞吐，展示趋势图、网卡累计流量、SQLite 主文件/WAL/SHM 大小与磁盘容量
 - 管理后台「Release 执行记录」页（需 `releases.view` 权限）：按批次查看每次发布/启动执行的 SQL 脚本、状态、耗时与校验和
+- 管理后台「百度网盘链接」页（需 `netdisk.manage` 权限）：维护分享链接与提取码、分类、文件大小、有效期、排序与启停状态，支持搜索筛选排序、一键复制（含提取码）与复制次数统计
 - 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
 
@@ -61,7 +62,7 @@ npm run dev
 
 每个脚本目录下用 `_Order.txt` 列出执行顺序（下划线前缀使其在按文件名排序时固定在端点，便于查找）；每行一个脚本名，`#` 开头为注释，未列出的 `*.sql` 会按文件名顺序追加并给出警告。
 
-- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表。
+- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表，`BaiduPanLinks.sql` 创建百度网盘分享链接表（含 SQLite 与 SQL Server 两版）。
 - `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `_Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
 - `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）。
 - `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
@@ -87,6 +88,33 @@ GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-1
 ```http
 GET /api/datasets/cn-daily/records?format=csv&limit=100
 ```
+
+### 百度网盘链接管理（需 `netdisk.manage` 权限）
+
+管理后台 `/admin/netdisk` 使用以下接口；分享链接只接受 `pan.baidu.com` / `yun.baidu.com` 的 `/s/`、`/share/` 或带 `surl` 参数的地址，链接中的 `pwd` 参数会自动解析为提取码，存储时规范化到 `ShareUrl`，响应中的 `shareLink` 会重新拼上 `pwd` 参数便于直接分享。
+
+```http
+GET    /api/admin/netdisk-links?page=1&pageSize=20&search=&category=&status=enabled&sortBy=time&sortDir=desc
+GET    /api/admin/netdisk-links/{id}
+POST   /api/admin/netdisk-links
+PUT    /api/admin/netdisk-links/{id}
+DELETE /api/admin/netdisk-links/{id}
+POST   /api/admin/netdisk-links/{id}/toggle   {"isEnabled": false}   # 省略 body 则切换当前状态
+POST   /api/admin/netdisk-links/{id}/copy                            # 复制次数 +1，返回带提取码的分享文本
+```
+
+列表响应包含 `items`、`total`、`sortBy`、`sortDir`、`stats`（总数/启用/停用/过期/累计复制次数/分类数）与 `categories`（分类及数量），便于页面直接渲染统计卡片和筛选器。权限由 `Seeds/Rbac_seed.sql` 维护，admin 角色自动获得全部权限。
+
+### 基础数据 API（可在 `/docs` 在线调用）
+
+`GET /api/docs/apis` 返回 13 个基础数据接口的文档（输入参数、输出字段、落表、Tushare 官方文档链接），来源为 `TushareDatasetCatalog`，与管理后台「数据监控」详情页完全一致。每个数据集对应一个公开只读查询端点：
+
+```http
+GET /api/data/stock_basic/records?ts_code=600519.SH&limit=20
+GET /api/data/trade_cal/records?exchange=SSE&start_date=20260101&end_date=20261231&limit=50
+```
+
+查询参数只接受该接口文档中声明的输入字段（白名单），`start_date` / `end_date` 作用于数据集的日期列，`limit` 范围 1–200（默认 20）。响应形如 `{ code, msg, data: { fields, items, count, total, hasMore } }`，并附带 `key`、`apiName`、`table`、`elapsedMs`。`/docs` 页提供接口目录与「在线调用测试」面板：选择接口、填写参数即可发起真实请求并查看状态码、耗时、数据表格与 JSON 响应，无需 API Key 或登录。
 
 认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs`、`/api/admin/login-records`、`/api/admin/system` 和 `/api/admin/releases`；授权由 API 根据数据库内角色权限实时检查。
 

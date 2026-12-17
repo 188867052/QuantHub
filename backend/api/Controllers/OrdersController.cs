@@ -80,29 +80,49 @@ public sealed class OrdersController(AppDbContext db) : ControllerBase
         return Ok(ToResponse(order));
     }
 
-    /// <summary>Orders placed by the signed-in account.</summary>
+    /// <summary>Orders placed by the signed-in account (paged).</summary>
     [HttpGet]
     [Authorize]
-    public async Task<ActionResult<IReadOnlyList<OrderResponse>>> GetMine(CancellationToken cancellationToken)
+    public async Task<ActionResult<OrderHistoryPage>> GetMine(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10,
+        CancellationToken cancellationToken = default)
     {
         if (!TryGetUserId(out var userId))
             return Unauthorized(new { message = "请先登录。" });
 
-        var orders = await db.Orders.AsNoTracking()
-            .Where(x => x.UserId == userId)
+        page = page < 1 ? 1 : page;
+        pageSize = pageSize < 1 ? 10 : Math.Min(pageSize, 100);
+
+        var baseQuery = db.Orders.AsNoTracking().Where(x => x.UserId == userId);
+        var total = await baseQuery.CountAsync(cancellationToken);
+
+        // SQLite 不支持对 decimal 做服务端 SUM，订单量小，取回内存求和即可。
+        var amounts = total == 0
+            ? new List<decimal>()
+            : await baseQuery.Select(x => x.TotalAmount).ToListAsync(cancellationToken);
+        var totalAmount = amounts.Sum();
+
+        var orders = await baseQuery
             .OrderByDescending(x => x.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
         var orderIds = orders.Select(x => x.Id).ToArray();
-        var items = await db.OrderItems.AsNoTracking()
-            .Where(x => orderIds.Contains(x.OrderId))
-            .ToListAsync(cancellationToken);
+        var items = orderIds.Length == 0
+            ? new List<OrderItem>()
+            : await db.OrderItems.AsNoTracking()
+                .Where(x => orderIds.Contains(x.OrderId))
+                .ToListAsync(cancellationToken);
         var grouped = items.GroupBy(x => x.OrderId)
             .ToDictionary(x => x.Key, x => x.ToArray());
 
-        return Ok(orders.Select(x => new OrderResponse(
+        var pageItems = orders.Select(x => new OrderResponse(
             x.Id, x.OrderNo, x.Status, x.ListAmount, x.CreditAmount, x.TotalAmount, x.CreatedAtUtc,
             (grouped.TryGetValue(x.Id, out var lines) ? lines : [])
-                .Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray())).ToArray());
+                .Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray())).ToArray();
+
+        return Ok(new OrderHistoryPage(pageItems, total, page, pageSize, totalAmount));
     }
 
     private async Task<QuoteResult> BuildQuoteAsync(IReadOnlyList<string> ids, CancellationToken cancellationToken)
@@ -230,3 +250,10 @@ public sealed record OrderResponse(
     decimal TotalAmount,
     DateTimeOffset CreatedAtUtc,
     IReadOnlyList<OrderLine> Items);
+
+public sealed record OrderHistoryPage(
+    IReadOnlyList<OrderResponse> Items,
+    int Total,
+    int Page,
+    int PageSize,
+    decimal TotalAmount);

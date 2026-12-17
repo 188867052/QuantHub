@@ -1,0 +1,22 @@
+namespace QdcData.Api.Models;
+
+/// <summary>A Baidu Netdisk share link managed from the admin console.</summary>
+public sealed class BaiduPanLink
+{
+    public int Id { get; set; }
+    public required string Title { get; set; }
+    public required string Category { get; set; }
+    public required string ShareUrl { get; set; }
+    public string? ExtractCode { get; set; }
+    public string? Description { get; set; }
+    public string? FileSize { get; set; }
+    public bool IsEnabled { get; set; }
+    public int SortOrder { get; set; }
+    public DateTimeOffset? ExpireAtUtc { get; set; }
+    public string? Remark { get; set; }
+    public int CopyCount { get; set; }
+    public DateTimeOffset? LastCopiedAtUtc { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+    public DateTimeOffset UpdatedAtUtc { get; set; }
+    public string? CreatedByEmail { get; set; }
+}

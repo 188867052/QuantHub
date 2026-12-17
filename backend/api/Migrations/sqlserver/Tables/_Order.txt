@@ -18,3 +18,16 @@ SyncJobs.sql
 SyncRuns.sql
 SyncRunLogs.sql
 SystemVariables.sql
+StockPremarkets.sql
+TradeCals.sql
+StockSts.sql
+StRiskStocks.sql
+HsgtStocks.sql
+NameChanges.sql
+StockCompanies.sql
+StockManagers.sql
+StockRewards.sql
+BseMappings.sql
+NewShares.sql
+BakBasics.sql
+BaiduPanLinks.sql

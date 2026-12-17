@@ -1,0 +1,321 @@
+using System.Diagnostics;
+using System.Globalization;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QdcData.Api.Data;
+using QdcData.Api.Services.Sync;
+
+namespace QdcData.Api.Controllers;
+
+/// <summary>
+/// Public, read-only data API for the "basic data" datasets shown in admin data-monitor.
+/// The endpoint list is generated from the same TushareDatasetCatalog used by the admin
+/// documentation, so /docs always lists exactly the APIs available for testing.
+/// </summary>
+[ApiController]
+[Route("api")]
+[AllowAnonymous]
+public sealed class DataApiController(AppDbContext db, IConfiguration configuration) : ControllerBase
+{
+    private const int MaxLimit = 200;
+
+    /// <summary>Chinese labels mirror the admin data-monitor page.</summary>
+    private static readonly Dictionary<string, string> Labels = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["stock_basic"] = "股票列表",
+        ["stk_premarket"] = "每日股本·盘前",
+        ["trade_cal"] = "交易日历",
+        ["stock_st"] = "ST 股票列表",
+        ["st"] = "ST 风险警示板股票",
+        ["stock_hsgt"] = "沪深港通股票列表",
+        ["namechange"] = "股票曾用名",
+        ["stock_company"] = "上市公司基本信息",
+        ["stk_managers"] = "上市公司管理层",
+        ["stk_rewards"] = "管理层薪酬和持股",
+        ["bse_mapping"] = "北交所新旧代码对照",
+        ["new_share"] = "IPO 新股上市",
+        ["bak_basic"] = "股票历史列表"
+    };
+
+    /// <summary>Date column used by start_date / end_date range filters (PascalCase table columns).</summary>
+    private static readonly Dictionary<string, string> DateColumns = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["stock_basic"] = "ListDate",
+        ["stk_premarket"] = "TradeDate",
+        ["trade_cal"] = "CalDate",
+        ["stock_st"] = "TradeDate",
+        ["st"] = "PubDate",
+        ["stock_hsgt"] = "TradeDate",
+        ["namechange"] = "StartDate",
+        ["stk_managers"] = "AnnDate",
+        ["stk_rewards"] = "EndDate",
+        ["bse_mapping"] = "ListDate",
+        ["new_share"] = "IpoDate",
+        ["bak_basic"] = "TradeDate"
+    };
+
+    /// <summary>Every dataset API, with its parameters and response fields.</summary>
+    [HttpGet("docs/apis")]
+    public ActionResult<IReadOnlyList<DataApiDocResponse>> GetApis()
+        => Ok(TushareDatasetCatalog.All
+            .OrderBy(d => d.DatasetKey, StringComparer.Ordinal)
+            .Select(ToDoc)
+            .ToArray());
+
+    /// <summary>
+    /// Try it out: read up to 200 rows from a whitelisted dataset table.
+    /// Only catalog-defined parameters are accepted; all values are bound as SQL parameters.
+    /// </summary>
+    [HttpGet("data/{key}/records")]
+    public async Task<ActionResult<DataApiResult>> GetRecords(
+        string key,
+        [FromQuery] string? limit = null,
+        CancellationToken cancellationToken = default)
+    {
+        var doc = TushareDatasetCatalog.Get(key);
+        if (doc is null)
+            return NotFound(new { message = $"未知的数据集：{key}" });
+
+        // Accept anything gracefully: invalid values fall back to the default instead of a 400.
+        var effectiveLimit = int.TryParse(limit, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed)
+            ? Math.Clamp(parsed, 1, MaxLimit)
+            : 20;
+        var isSqlServer = string.Equals(configuration["Database:Provider"], "sqlserver", StringComparison.OrdinalIgnoreCase);
+        var watch = Stopwatch.StartNew();
+
+        var connection = db.Database.GetDbConnection();
+        await connection.OpenAsync(cancellationToken);
+        try
+        {
+            var columns = await LoadColumnsAsync(connection, doc.Table, isSqlServer, cancellationToken);
+            if (columns.Count == 0)
+                return Ok(BuildResult(doc, effectiveLimit, [], [], 0, watch));
+
+            // Only columns that actually exist and are declared in the API doc are exposed.
+            var selected = new List<SelectedColumn>();
+            foreach (var field in doc.Outputs)
+            {
+                var column = MatchColumn(columns, field.Name);
+                if (column is not null && !selected.Any(s => string.Equals(s.Column, column, StringComparison.OrdinalIgnoreCase)))
+                    selected.Add(new SelectedColumn(column, field.Name));
+            }
+            if (selected.Count == 0)
+                return Ok(BuildResult(doc, effectiveLimit, [], [], 0, watch));
+
+            var parameters = new List<(string Name, object Value)>();
+            var conditions = new List<string>();
+
+            foreach (var input in doc.Inputs)
+            {
+                var raw = Request.Query[input.Name].ToString().Trim();
+                if (raw.Length == 0 || raw.Length > 200) continue;
+
+                var column = MatchColumn(columns, input.Name);
+                if (column is not null)
+                {
+                    var name = $"@p{parameters.Count}";
+                    conditions.Add($"{Quote(column)} = {name}");
+                    parameters.Add((name, NormalizeDateValue(raw)));
+                    continue;
+                }
+
+                // start_date / end_date are range filters over the dataset's date column.
+                if (input.Name is "start_date" or "end_date"
+                    && DateColumns.TryGetValue(doc.DatasetKey, out var dateColumn)
+                    && columns.Contains(dateColumn))
+                {
+                    var name = $"@p{parameters.Count}";
+                    conditions.Add($"{Quote(dateColumn)} {(input.Name == "start_date" ? ">=" : "<=")} {name}");
+                    parameters.Add((name, NormalizeDateValue(raw)));
+                }
+            }
+
+            var where = conditions.Count > 0 ? " WHERE " + string.Join(" AND ", conditions) : string.Empty;
+            var columnList = string.Join(", ", selected.Select(s => Quote(s.Column)));
+            var table = Quote(doc.Table);
+            var countSql = $"SELECT COUNT(*) FROM {table}{where}";
+
+            using var countCommand = connection.CreateCommand();
+            countCommand.CommandText = countSql;
+            BindParameters(countCommand, parameters);
+            var total = Convert.ToInt64(await countCommand.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture);
+
+            var limitName = "@p_limit";
+            var dataSql = isSqlServer
+                ? $"SELECT TOP ({limitName}) {columnList} FROM {table}{where} ORDER BY 1"
+                : $"SELECT {columnList} FROM {table}{where} ORDER BY 1 LIMIT {limitName}";
+
+            using var command = connection.CreateCommand();
+            command.CommandText = dataSql;
+            BindParameters(command, parameters);
+            var limitParameter = command.CreateParameter();
+            limitParameter.ParameterName = limitName;
+            limitParameter.Value = effectiveLimit;
+            command.Parameters.Add(limitParameter);
+
+            var items = new List<object?[]>();
+            using (var reader = await command.ExecuteReaderAsync(cancellationToken))
+            {
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    var row = new object?[selected.Count];
+                    for (var i = 0; i < selected.Count; i++)
+                        row[i] = ReadCell(reader, i);
+                    items.Add(row);
+                }
+            }
+
+            return Ok(BuildResult(doc, effectiveLimit, selected.Select(s => s.ApiName).ToArray(), items, total, watch));
+        }
+        finally
+        {
+            await connection.CloseAsync();
+        }
+    }
+
+    private static DataApiDocResponse ToDoc(TushareApiDoc doc) => new(
+        doc.DatasetKey,
+        Labels.TryGetValue(doc.DatasetKey, out var label) ? label : doc.DatasetKey,
+        doc.ApiName,
+        $"/api/data/{doc.DatasetKey}/records",
+        "GET",
+        doc.DocId,
+        doc.DocUrl,
+        doc.Description,
+        doc.Permission,
+        doc.Strategy,
+        doc.Table,
+        doc.PrimaryKey,
+        doc.Inputs.Select(f => new ApiFieldResponse(f.Name, f.Type, f.Required, f.Description)).ToArray(),
+        doc.Outputs.Select(f => new ApiFieldResponse(f.Name, f.Type, f.Required, f.Description)).ToArray());
+
+    private static DataApiResult BuildResult(
+        TushareApiDoc doc,
+        int limit,
+        string[] fields,
+        IReadOnlyList<object?[]> items,
+        long total,
+        Stopwatch watch)
+    {
+        watch.Stop();
+        return new DataApiResult(
+            0,
+            "",
+            new DataApiResultData(fields, items, items.Count, total, total > items.Count),
+            doc.DatasetKey,
+            doc.ApiName,
+            doc.Table,
+            limit,
+            Math.Round(watch.Elapsed.TotalMilliseconds, 1));
+    }
+
+    private static void BindParameters(System.Data.Common.DbCommand command, IReadOnlyList<(string Name, object Value)> parameters)
+    {
+        foreach (var (name, value) in parameters)
+        {
+            var p = command.CreateParameter();
+            p.ParameterName = name;
+            p.Value = value;
+            command.Parameters.Add(p);
+        }
+    }
+
+    private static async Task<HashSet<string>> LoadColumnsAsync(
+        System.Data.Common.DbConnection connection,
+        string table,
+        bool isSqlServer,
+        CancellationToken ct)
+    {
+        using var command = connection.CreateCommand();
+        if (isSqlServer)
+        {
+            command.CommandText = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = @t";
+            var p = command.CreateParameter();
+            p.ParameterName = "@t";
+            p.Value = table;
+            command.Parameters.Add(p);
+        }
+        else
+        {
+            command.CommandText = $"PRAGMA table_info({Quote(table)})";
+        }
+
+        var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // SQLite PRAGMA table_info: [0]=cid, [1]=name. SQL Server INFORMATION_SCHEMA: [0]=COLUMN_NAME.
+        var nameIndex = isSqlServer ? 0 : 1;
+        using var reader = await command.ExecuteReaderAsync(ct);
+        while (await reader.ReadAsync(ct))
+            result.Add(reader.GetString(nameIndex));
+        return result;
+    }
+
+    /// <summary>snake_case API field name -> actual PascalCase column name.</summary>
+    private static string? MatchColumn(HashSet<string> columns, string apiField)
+    {
+        var pascal = string.Concat(apiField.Split('_')
+            .Where(part => part.Length > 0)
+            .Select(part => char.ToUpperInvariant(part[0]) + part[1..]));
+        foreach (var column in columns)
+            if (string.Equals(column, pascal, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(column.Replace("_", string.Empty), apiField.Replace("_", string.Empty), StringComparison.OrdinalIgnoreCase))
+                return column;
+        return null;
+    }
+
+    /// <summary>Tushare dates are yyyyMMdd; table columns store the same compact form.</summary>
+    private static string NormalizeDateValue(string raw)
+        => raw.Length == 10 && raw[4] == '-' && raw[7] == '-' ? raw.Replace("-", string.Empty) : raw;
+
+    private static object? ReadCell(System.Data.Common.DbDataReader reader, int index)
+    {
+        if (reader.IsDBNull(index)) return null;
+        var value = reader.GetValue(index);
+        return value switch
+        {
+            DateTime dt => dt.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+            DateTimeOffset dto => dto.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+            byte[] bytes => Convert.ToHexString(bytes),
+            _ => Convert.ToString(value, CultureInfo.InvariantCulture)
+        };
+    }
+
+    private static string Quote(string identifier) => $"[{identifier.Replace("]", "]]", StringComparison.Ordinal)}]";
+
+    private sealed record SelectedColumn(string Column, string ApiName);
+}
+
+public sealed record DataApiDocResponse(
+    string Key,
+    string DisplayName,
+    string ApiName,
+    string Endpoint,
+    string Method,
+    int DocId,
+    string DocUrl,
+    string Description,
+    string Permission,
+    string Strategy,
+    string Table,
+    string PrimaryKey,
+    IReadOnlyList<ApiFieldResponse> Inputs,
+    IReadOnlyList<ApiFieldResponse> Outputs);
+
+public sealed record ApiFieldResponse(string Name, string Type, string Required, string Description);
+
+public sealed record DataApiResult(
+    int Code,
+    string Msg,
+    DataApiResultData Data,
+    string Key,
+    string ApiName,
+    string Table,
+    int Limit,
+    double ElapsedMs);
+
+public sealed record DataApiResultData(
+    string[] Fields,
+    IReadOnlyList<object?[]> Items,
+    int Count,
+    long Total,
+    bool HasMore);

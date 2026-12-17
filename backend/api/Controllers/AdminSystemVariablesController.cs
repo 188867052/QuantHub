@@ -46,6 +46,9 @@ public sealed class AdminSystemVariablesController : ControllerBase
             return BadRequest(new { message = "变量名不能为空。" });
         if (name.Length > 120)
             return BadRequest(new { message = "变量名最长 120 个字符。" });
+        if (name == SystemVariableKeys.DemoAccountOneClickLoginEnabled
+            && !bool.TryParse(request.VariableValue, out _))
+            return BadRequest(new { message = "演示账户一键登录开关的值必须为 true 或 false。" });
 
         var existing = await _variables.GetAsync(name, ct);
 
@@ -56,7 +59,10 @@ public sealed class AdminSystemVariablesController : ControllerBase
         if (existing == null && value == null)
             value = string.Empty;
 
-        var saved = await _variables.SetAsync(name, value, request.ValueType, request.Description, request.IsSecret, ct);
+        var valueType = name == SystemVariableKeys.DemoAccountOneClickLoginEnabled
+            ? "bool"
+            : request.ValueType;
+        var saved = await _variables.SetAsync(name, value, valueType, request.Description, request.IsSecret, ct);
         return Ok(ToDto(saved));
     }
 

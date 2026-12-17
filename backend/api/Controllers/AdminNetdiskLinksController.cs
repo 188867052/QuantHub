@@ -1,0 +1,465 @@
+using System.Globalization;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QdcData.Api.Data;
+using QdcData.Api.Models;
+using QdcData.Api.Security;
+
+namespace QdcData.Api.Controllers;
+
+/// <summary>
+/// Admin console CRUD for Baidu Netdisk share links. All filtering/sorting happens in
+/// memory (the collection is small), which keeps behaviour identical on SQLite and SQL Server
+/// and avoids SQLite's lack of DateTimeOffset comparison support.
+/// </summary>
+[ApiController]
+[Route("api/admin/netdisk-links")]
+[RequirePermission("netdisk.manage")]
+public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBase
+{
+    [HttpGet]
+    public async Task<ActionResult<NetdiskLinkPageResponse>> GetLinks(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        [FromQuery] string? search = null,
+        [FromQuery] string? category = null,
+        [FromQuery] string? status = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDir = null,
+        CancellationToken cancellationToken = default)
+    {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+        var (sortField, descending) = NormalizeSort(sortBy, sortDir);
+        var now = DateTimeOffset.UtcNow;
+        var all = await db.BaiduPanLinks.AsNoTracking().ToListAsync(cancellationToken);
+
+        var query = all.AsEnumerable();
+        var term = (search ?? string.Empty).Trim();
+        if (term.Length > 0)
+            query = query.Where(x =>
+                x.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                x.Category.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                x.ShareUrl.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                (x.Description ?? string.Empty).Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                (x.Remark ?? string.Empty).Contains(term, StringComparison.OrdinalIgnoreCase));
+
+        var categoryFilter = (category ?? string.Empty).Trim();
+        if (categoryFilter.Length > 0)
+            query = query.Where(x => string.Equals(x.Category, categoryFilter, StringComparison.OrdinalIgnoreCase));
+
+        switch ((status ?? string.Empty).Trim().ToLowerInvariant())
+        {
+            case "enabled":
+                query = query.Where(x => x.IsEnabled && !IsExpired(x, now));
+                break;
+            case "disabled":
+                query = query.Where(x => !x.IsEnabled);
+                break;
+            case "expired":
+                query = query.Where(x => IsExpired(x, now));
+                break;
+        }
+
+        var filtered = ApplyOrder(query.ToList(), sortField, descending);
+        var items = filtered
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(x => ToResponse(x, now))
+            .ToArray();
+
+        var categories = all.GroupBy(x => x.Category, StringComparer.OrdinalIgnoreCase)
+            .Select(group => new NetdiskCategoryStat(group.Key, group.Count()))
+            .OrderByDescending(x => x.Count)
+            .ThenBy(x => x.Category, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        var stats = new NetdiskStatsResponse(
+            all.Count,
+            all.Count(x => x.IsEnabled && !IsExpired(x, now)),
+            all.Count(x => !x.IsEnabled),
+            all.Count(x => IsExpired(x, now)),
+            all.Sum(x => x.CopyCount),
+            categories.Length);
+
+        return Ok(new NetdiskLinkPageResponse(
+            items, filtered.Count, page, pageSize, sortField, descending ? "desc" : "asc", stats, categories));
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<NetdiskLinkResponse>> GetLink(int id, CancellationToken cancellationToken)
+    {
+        var link = await db.BaiduPanLinks.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        return link is null ? NotFound(new { message = "链接不存在。" }) : Ok(ToResponse(link, DateTimeOffset.UtcNow));
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<NetdiskLinkResponse>> CreateLink(
+        [FromBody] SaveNetdiskLinkRequest? request,
+        CancellationToken cancellationToken = default)
+    {
+        if (!TryBuild(request, out var fields, out var error))
+            return BadRequest(new { message = error });
+
+        var now = DateTimeOffset.UtcNow;
+        var link = new BaiduPanLink
+        {
+            Title = fields.Title,
+            Category = fields.Category,
+            ShareUrl = fields.ShareUrl,
+            ExtractCode = fields.ExtractCode,
+            Description = fields.Description,
+            FileSize = fields.FileSize,
+            IsEnabled = fields.IsEnabled,
+            SortOrder = fields.SortOrder,
+            ExpireAtUtc = fields.ExpireAtUtc,
+            Remark = fields.Remark,
+            CopyCount = 0,
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now,
+            CreatedByEmail = User.FindFirstValue(ClaimTypes.Email)
+        };
+        db.BaiduPanLinks.Add(link);
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(ToResponse(link, now));
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<NetdiskLinkResponse>> UpdateLink(
+        int id,
+        [FromBody] SaveNetdiskLinkRequest? request,
+        CancellationToken cancellationToken = default)
+    {
+        if (!TryBuild(request, out var fields, out var error))
+            return BadRequest(new { message = error });
+
+        var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (link is null)
+            return NotFound(new { message = "链接不存在。" });
+
+        link.Title = fields.Title;
+        link.Category = fields.Category;
+        link.ShareUrl = fields.ShareUrl;
+        link.ExtractCode = fields.ExtractCode;
+        link.Description = fields.Description;
+        link.FileSize = fields.FileSize;
+        link.IsEnabled = fields.IsEnabled;
+        link.SortOrder = fields.SortOrder;
+        link.ExpireAtUtc = fields.ExpireAtUtc;
+        link.Remark = fields.Remark;
+        link.UpdatedAtUtc = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(ToResponse(link, DateTimeOffset.UtcNow));
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteLink(int id, CancellationToken cancellationToken = default)
+    {
+        var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (link is null)
+            return NotFound(new { message = "链接不存在。" });
+        db.BaiduPanLinks.Remove(link);
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>Switches a link on/off. When the body is omitted the current state is toggled.</summary>
+    [HttpPost("{id:int}/toggle")]
+    public async Task<ActionResult<NetdiskLinkResponse>> ToggleLink(
+        int id,
+        [FromBody] ToggleNetdiskLinkRequest? request = null,
+        CancellationToken cancellationToken = default)
+    {
+        var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (link is null)
+            return NotFound(new { message = "链接不存在。" });
+        link.IsEnabled = request?.IsEnabled ?? !link.IsEnabled;
+        link.UpdatedAtUtc = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(ToResponse(link, DateTimeOffset.UtcNow));
+    }
+
+    /// <summary>Records one "copy/open" action and returns the ready-to-share text.</summary>
+    [HttpPost("{id:int}/copy")]
+    public async Task<ActionResult<NetdiskCopyResponse>> CopyLink(int id, CancellationToken cancellationToken = default)
+    {
+        var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (link is null)
+            return NotFound(new { message = "链接不存在。" });
+        var now = DateTimeOffset.UtcNow;
+        link.CopyCount++;
+        link.LastCopiedAtUtc = now;
+        await db.SaveChangesAsync(cancellationToken);
+
+        var shareLink = BaiduPanLinkFormatter.BuildShareLink(link.ShareUrl, link.ExtractCode);
+        var text = string.IsNullOrWhiteSpace(link.ExtractCode)
+            ? $"{link.Title}\n{shareLink}"
+            : $"{link.Title}\n链接: {shareLink}\n提取码: {link.ExtractCode}";
+        return Ok(new NetdiskCopyResponse(link.Id, shareLink, link.ExtractCode, text, link.CopyCount));
+    }
+
+    private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
+    {
+        var field = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "title" => "title",
+            "category" => "category",
+            "status" => "status",
+            "order" => "order",
+            "copies" => "copies",
+            "expire" => "expire",
+            "created" => "created",
+            "time" or "" => "time",
+            _ => "time"
+        };
+        var descending = (sortDir ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "asc" => false,
+            "desc" => true,
+            _ => field is "time" or "created" or "copies" or "expire"
+        };
+        return (field, descending);
+    }
+
+    private static List<BaiduPanLink> ApplyOrder(List<BaiduPanLink> rows, string field, bool descending)
+    {
+        IOrderedEnumerable<BaiduPanLink> ordered = field switch
+        {
+            "title" => descending ? rows.OrderByDescending(x => x.Title, StringComparer.OrdinalIgnoreCase) : rows.OrderBy(x => x.Title, StringComparer.OrdinalIgnoreCase),
+            "category" => descending ? rows.OrderByDescending(x => x.Category, StringComparer.OrdinalIgnoreCase) : rows.OrderBy(x => x.Category, StringComparer.OrdinalIgnoreCase),
+            "status" => descending ? rows.OrderByDescending(x => x.IsEnabled) : rows.OrderBy(x => x.IsEnabled),
+            "order" => descending ? rows.OrderByDescending(x => x.SortOrder) : rows.OrderBy(x => x.SortOrder),
+            "copies" => descending ? rows.OrderByDescending(x => x.CopyCount) : rows.OrderBy(x => x.CopyCount),
+            "expire" => descending ? rows.OrderByDescending(x => x.ExpireAtUtc ?? DateTimeOffset.MaxValue) : rows.OrderBy(x => x.ExpireAtUtc ?? DateTimeOffset.MaxValue),
+            "created" => descending ? rows.OrderByDescending(x => x.CreatedAtUtc) : rows.OrderBy(x => x.CreatedAtUtc),
+            _ => descending ? rows.OrderByDescending(x => x.UpdatedAtUtc) : rows.OrderBy(x => x.UpdatedAtUtc)
+        };
+        return (descending ? ordered.ThenByDescending(x => x.Id) : ordered.ThenBy(x => x.Id)).ToList();
+    }
+
+    private static bool IsExpired(BaiduPanLink link, DateTimeOffset now)
+        => link.ExpireAtUtc.HasValue && link.ExpireAtUtc.Value <= now;
+
+    private static bool TryBuild(SaveNetdiskLinkRequest? request, out LinkFields fields, out string error)
+    {
+        fields = default;
+        error = string.Empty;
+        if (request is null)
+        {
+            error = "请求参数有误，请检查后重试。";
+            return false;
+        }
+
+        var title = (request.Title ?? string.Empty).Trim();
+        if (title.Length is < 1 or > 200)
+        {
+            error = "标题不能为空且最长 200 个字符。";
+            return false;
+        }
+
+        if (!BaiduPanLinkFormatter.TryNormalize(request.ShareUrl, out var url, out var embeddedCode, out error))
+            return false;
+
+        var code = (request.ExtractCode ?? string.Empty).Trim();
+        if (code.Length == 0) code = embeddedCode ?? string.Empty;
+        if (code.Length > 16 || (code.Length > 0 && !code.All(char.IsAsciiLetterOrDigit)))
+        {
+            error = "提取码只能是 16 位以内的字母或数字。";
+            return false;
+        }
+
+        var category = (request.Category ?? string.Empty).Trim();
+        if (category.Length == 0) category = "未分类";
+        if (category.Length > 64)
+        {
+            error = "分类最长 64 个字符。";
+            return false;
+        }
+
+        var description = TrimTo(request.Description, 1000, "描述", out error);
+        if (error.Length > 0) return false;
+        var remark = TrimTo(request.Remark, 1000, "备注", out error);
+        if (error.Length > 0) return false;
+        var fileSize = TrimTo(request.FileSize, 64, "文件大小", out error);
+        if (error.Length > 0) return false;
+
+        DateTimeOffset? expireAt = null;
+        var rawExpire = (request.ExpireAtUtc ?? string.Empty).Trim();
+        if (rawExpire.Length > 0)
+        {
+            if (!DateTimeOffset.TryParse(rawExpire, CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed))
+            {
+                error = "有效期格式不正确，请使用 ISO 日期时间。";
+                return false;
+            }
+            expireAt = parsed.ToUniversalTime();
+        }
+
+        fields = new LinkFields(
+            title, category, url, code.Length == 0 ? null : code.ToLowerInvariant(),
+            description, fileSize, request.IsEnabled, Math.Clamp(request.SortOrder, -100000, 100000),
+            expireAt, remark);
+        return true;
+    }
+
+    private static string? TrimTo(string? value, int max, string label, out string error)
+    {
+        error = string.Empty;
+        var text = (value ?? string.Empty).Trim();
+        if (text.Length > max)
+        {
+            error = $"{label}最长 {max} 个字符。";
+            return null;
+        }
+        return text.Length == 0 ? null : text;
+    }
+
+    private static NetdiskLinkResponse ToResponse(BaiduPanLink link, DateTimeOffset now) => new(
+        link.Id,
+        link.Title,
+        link.Category,
+        link.ShareUrl,
+        BaiduPanLinkFormatter.BuildShareLink(link.ShareUrl, link.ExtractCode),
+        link.ExtractCode,
+        link.Description,
+        link.FileSize,
+        link.IsEnabled,
+        IsExpired(link, now),
+        link.SortOrder,
+        FormatDate(link.ExpireAtUtc),
+        link.Remark,
+        link.CopyCount,
+        FormatDate(link.LastCopiedAtUtc),
+        FormatDate(link.CreatedAtUtc),
+        FormatDate(link.UpdatedAtUtc),
+        link.CreatedByEmail);
+
+    private static string? FormatDate(DateTimeOffset? value)
+        => value?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
+
+    private readonly record struct LinkFields(
+        string Title, string Category, string ShareUrl, string? ExtractCode,
+        string? Description, string? FileSize, bool IsEnabled, int SortOrder,
+        DateTimeOffset? ExpireAtUtc, string? Remark);
+}
+
+/// <summary>Parses and normalizes pan.baidu.com share links and appends the extraction code.</summary>
+internal static class BaiduPanLinkFormatter
+{
+    public static bool TryNormalize(string? raw, out string normalized, out string? embeddedCode, out string error)
+    {
+        normalized = string.Empty;
+        embeddedCode = null;
+        error = string.Empty;
+        var text = (raw ?? string.Empty).Trim();
+        if (text.Length == 0)
+        {
+            error = "分享链接不能为空。";
+            return false;
+        }
+        if (text.Length > 1000)
+        {
+            error = "分享链接最长 1000 个字符。";
+            return false;
+        }
+        if (!text.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+            && !text.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            text = "https://" + text;
+        if (!Uri.TryCreate(text, UriKind.Absolute, out var uri)
+            || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+        {
+            error = "分享链接格式不正确。";
+            return false;
+        }
+
+        var host = uri.Host.TrimEnd('.').ToLowerInvariant();
+        if (!AllowedHosts().Contains(host, StringComparer.OrdinalIgnoreCase))
+        {
+            error = "只支持 pan.baidu.com / yun.baidu.com 的分享链接。";
+            return false;
+        }
+        var path = uri.AbsolutePath;
+        var hasSurl = uri.Query.Contains("surl=", StringComparison.OrdinalIgnoreCase);
+        if (!path.Contains("/s/", StringComparison.OrdinalIgnoreCase)
+            && !path.Contains("/share/", StringComparison.OrdinalIgnoreCase)
+            && !hasSurl)
+        {
+            error = "链接格式不正确，应为 https://pan.baidu.com/s/xxxx 形式。";
+            return false;
+        }
+
+        var kept = new List<string>();
+        foreach (var part in uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var separator = part.IndexOf('=');
+            var key = (separator < 0 ? part : part[..separator]).ToLowerInvariant();
+            var value = separator < 0 ? string.Empty : part[(separator + 1)..];
+            if (key is "pwd" or "password" or "passcode")
+            {
+                var decoded = Uri.UnescapeDataString(value.Replace("+", " ")).Trim();
+                if (decoded.Length is > 0 and <= 16) embeddedCode = decoded;
+                continue;
+            }
+            kept.Add(part);
+        }
+
+        var canonical = uri.GetLeftPart(UriPartial.Path);
+        if (kept.Count > 0) canonical += "?" + string.Join("&", kept);
+        normalized = canonical;
+        if (embeddedCode is not null && !embeddedCode.All(char.IsAsciiLetterOrDigit))
+        {
+            error = "链接中的提取码只能包含字母或数字。";
+            return false;
+        }
+        return true;
+    }
+
+    public static string BuildShareLink(string shareUrl, string? extractCode)
+    {
+        if (string.IsNullOrWhiteSpace(extractCode)) return shareUrl;
+        var separator = shareUrl.Contains('?') ? "&" : "?";
+        return $"{shareUrl}{separator}pwd={Uri.EscapeDataString(extractCode)}";
+    }
+
+    private static IEnumerable<string> AllowedHosts() => ["pan.baidu.com", "yun.baidu.com"];
+}
+
+public sealed record SaveNetdiskLinkRequest(
+    string? Title,
+    string? Category,
+    string? ShareUrl,
+    string? ExtractCode,
+    string? Description,
+    string? FileSize,
+    bool IsEnabled,
+    int SortOrder,
+    string? ExpireAtUtc,
+    string? Remark);
+
+public sealed record ToggleNetdiskLinkRequest(bool? IsEnabled);
+
+public sealed record NetdiskLinkResponse(
+    int Id, string Title, string Category, string ShareUrl, string ShareLink,
+    string? ExtractCode, string? Description, string? FileSize, bool IsEnabled, bool IsExpired,
+    int SortOrder, string? ExpireAtUtc, string? Remark, int CopyCount,
+    string? LastCopiedAtUtc, string? CreatedAtUtc, string? UpdatedAtUtc, string? CreatedByEmail);
+
+public sealed record NetdiskCopyResponse(
+    int Id, string ShareLink, string? ExtractCode, string Text, int CopyCount);
+
+public sealed record NetdiskCategoryStat(string Category, int Count);
+
+public sealed record NetdiskStatsResponse(
+    int Total, int Enabled, int Disabled, int Expired, int TotalCopies, int CategoryCount);
+
+public sealed record NetdiskLinkPageResponse(
+    IReadOnlyList<NetdiskLinkResponse> Items,
+    int Total,
+    int Page,
+    int PageSize,
+    string SortBy,
+    string SortDir,
+    NetdiskStatsResponse Stats,
+    IReadOnlyList<NetdiskCategoryStat> Categories);

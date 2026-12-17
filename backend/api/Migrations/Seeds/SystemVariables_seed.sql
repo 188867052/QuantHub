@@ -30,7 +30,7 @@ SELECT 'Tushare.TimeoutSeconds', '60', 'int', 'Tushare 请求超时（秒）', 0
 WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'Tushare.TimeoutSeconds');
 
 UPDATE [SystemVariables]
-SET [VariableValue] = '5000',
+SET [VariableValue] = '6000',
     [ValueType] = 'int',
     [Description] = 'Tushare 单页拉取条数',
     [IsSecret] = 0,
@@ -38,5 +38,10 @@ SET [VariableValue] = '5000',
 WHERE [VariableName] = 'Tushare.PageLimit';
 
 INSERT INTO [SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
-SELECT 'Tushare.PageLimit', '5000', 'int', 'Tushare 单页拉取条数', 0, datetime('now')
+SELECT 'Tushare.PageLimit', '6000', 'int', 'Tushare 单页拉取条数', 0, datetime('now')
 WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'Tushare.PageLimit');
+
+-- 默认保留演示登录入口；仅首次创建，后台修改后重启不覆盖。
+INSERT INTO [SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
+SELECT 'DemoAccount.OneClickLoginEnabled', 'true', 'bool', '是否允许在登录页一键登录演示账户', 0, datetime('now')
+WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'DemoAccount.OneClickLoginEnabled');

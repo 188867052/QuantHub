@@ -107,6 +107,18 @@ public partial class Program
         builder.Services.Configure<TushareOptions>(builder.Configuration.GetSection(TushareOptions.SectionName));
         builder.Services.AddHttpClient<TushareClient>();
         builder.Services.AddSingleton<ISyncJob, StockBasicSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockPremarketSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, TradeCalSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockStSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StRiskStockSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, HsgtStockSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, NameChangeSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockCompanySyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockManagerSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockRewardSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, BseMappingSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, NewShareSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, BakBasicSyncJob>();
         builder.Services.AddSingleton<SyncJobRegistry>();
         builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddScoped<SyncRunService>();

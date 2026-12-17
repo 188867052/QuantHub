@@ -1,0 +1,115 @@
+using Microsoft.EntityFrameworkCore;
+using QdcData.Api.Models;
+
+namespace QdcData.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步 Tushare <c>stk_rewards</c>（doc_id=194，管理层薪酬和持股）。
+/// 接口按 ts_code 必填，故遍历本地股票基础信息、每批 100 个代码分批拉取，
+/// 每批按 (TsCode, EndDate, Name, Title) 幂等 upsert。
+/// </summary>
+public sealed class StockRewardSyncJob : ISyncJob
+{
+    private const int BatchSize = 100;
+
+    public string JobKey => "tushare.stk_rewards";
+    public string ApiName => "stk_rewards";
+    public string DisplayName => "管理层薪酬和持股（Tushare stk_rewards）";
+
+    private readonly TushareClient _client;
+    public StockRewardSyncJob(TushareClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync("开始调用 Tushare stk_rewards 接口（按股票代码分批）...");
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        await ctx.InfoAsync($"接口地址：{connection.BaseUrl}，单页上限：{connection.PageLimit}，超时：{connection.TimeoutSeconds}s。");
+
+        var codes = await ctx.Db.StockBasics.AsNoTracking().Select(x => x.TsCode).ToListAsync(ct);
+        if (codes.Count == 0)
+        {
+            await ctx.WarnAsync("本地股票基础信息为空，无法拉取薪酬持股数据。请先执行「股票基础信息」同步。");
+            return 0;
+        }
+
+        var batches = TushareSyncHelpers.CodeBatches(codes, BatchSize).ToList();
+        await ctx.InfoAsync($"共 {codes.Count} 个代码，{batches.Count} 批（每批最多 {BatchSize} 个）。");
+
+        var syncedAt = DateTime.UtcNow;
+        var inserted = 0;
+        var updated = 0;
+        var fetched = 0;
+        var failed = 0;
+
+        foreach (var batch in batches)
+        {
+            var codeList = batch.Split(',');
+            try
+            {
+                var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>
+                {
+                    ["ts_code"] = batch
+                }, connection, ct);
+
+                var idx = TushareClient.IndexFields(result.Fields);
+                var rows = new List<StockReward>(result.Items.Count);
+                foreach (var item in result.Items)
+                {
+                    var tsCode = TushareClient.GetCell(item, idx, "ts_code");
+                    if (string.IsNullOrWhiteSpace(tsCode)) continue;
+
+                    rows.Add(new StockReward
+                    {
+                        TsCode = tsCode,
+                        EndDate = TushareClient.GetCell(item, idx, "end_date") ?? string.Empty,
+                        Name = TushareClient.GetCell(item, idx, "name") ?? string.Empty,
+                        Title = TushareClient.GetCell(item, idx, "title") ?? string.Empty,
+                        AnnDate = TushareClient.GetCell(item, idx, "ann_date"),
+                        Reward = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "reward")),
+                        HoldVol = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "hold_vol")),
+                        SyncedAtUtc = syncedAt
+                    });
+                }
+
+                fetched += rows.Count;
+                if (rows.Count > 0)
+                {
+                    var stats = await TushareSyncHelpers.UpsertAsync(
+                        ctx.Db,
+                        ctx.Db.StockRewards.Where(x => codeList.Contains(x.TsCode)),
+                        rows,
+                        r => TushareSyncHelpers.Key(r.TsCode, r.EndDate, r.Name, r.Title),
+                        e => TushareSyncHelpers.Key(e.TsCode, e.EndDate, e.Name, e.Title),
+                        r => r,
+                        Apply,
+                        ct);
+                    inserted += stats.Inserted;
+                    updated += stats.Updated;
+                }
+            }
+            catch (Exception ex)
+            {
+                failed++;
+                await ctx.WarnAsync($"批次拉取失败（跳过）：{ex.Message}");
+            }
+
+            await Task.Delay(300, ct);
+        }
+
+        if (failed > 0)
+            await ctx.WarnAsync($"{failed}/{batches.Count} 个批次拉取失败，其余批次已写入。");
+        if (failed == batches.Count)
+            throw new InvalidOperationException("所有批次的 stk_rewards 接口调用均失败。");
+
+        await ctx.InfoAsync($"同步完成：拉取 {fetched} 行，新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(StockReward target, StockReward src)
+    {
+        target.AnnDate = src.AnnDate;
+        target.Reward = src.Reward;
+        target.HoldVol = src.HoldVol;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+}

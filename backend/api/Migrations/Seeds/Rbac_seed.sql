@@ -60,6 +60,10 @@ INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT 'releases.view', 'Release 执行记录', '查看每次 release 执行的 SQL 脚本记录与批次结果。'
 WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'releases.view');
 
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'netdisk.manage', '百度网盘链接管理', '维护百度网盘分享链接、提取码、分类、有效期与上下架状态。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'netdisk.manage');
+
 -- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
 SELECT 'admin', [PermissionKey] FROM [Permissions]

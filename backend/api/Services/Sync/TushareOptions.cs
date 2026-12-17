@@ -12,7 +12,7 @@ public sealed class TushareOptions
     public string BaseUrl { get; set; } = "http://api.tushare.pro";
     public string Token { get; set; } = string.Empty;
     public int TimeoutSeconds { get; set; } = 60;
-    public int PageLimit { get; set; } = 5000;
+    public int PageLimit { get; set; } = 6000;
 }
 
 /// <summary>

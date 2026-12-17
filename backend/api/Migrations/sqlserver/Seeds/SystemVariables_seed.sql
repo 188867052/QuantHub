@@ -30,7 +30,7 @@ IF NOT EXISTS (SELECT 1 FROM [dbo].[SystemVariables] WHERE [VariableName] = N'Tu
     VALUES (N'Tushare.TimeoutSeconds', N'60', N'int', N'Tushare 请求超时（秒）', 0, SYSUTCDATETIME());
 
 UPDATE [dbo].[SystemVariables]
-SET [VariableValue] = N'5000',
+SET [VariableValue] = N'6000',
     [ValueType] = N'int',
     [Description] = N'Tushare 单页拉取条数',
     [IsSecret] = 0,
@@ -39,4 +39,9 @@ WHERE [VariableName] = N'Tushare.PageLimit';
 
 IF NOT EXISTS (SELECT 1 FROM [dbo].[SystemVariables] WHERE [VariableName] = N'Tushare.PageLimit')
     INSERT INTO [dbo].[SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
-    VALUES (N'Tushare.PageLimit', N'5000', N'int', N'Tushare 单页拉取条数', 0, SYSUTCDATETIME());
+    VALUES (N'Tushare.PageLimit', N'6000', N'int', N'Tushare 单页拉取条数', 0, SYSUTCDATETIME());
+
+-- 默认保留演示登录入口；仅首次创建，后台修改后重启不覆盖。
+IF NOT EXISTS (SELECT 1 FROM [dbo].[SystemVariables] WHERE [VariableName] = N'DemoAccount.OneClickLoginEnabled')
+    INSERT INTO [dbo].[SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
+    VALUES (N'DemoAccount.OneClickLoginEnabled', N'true', N'bool', N'是否允许在登录页一键登录演示账户', 0, SYSUTCDATETIME());

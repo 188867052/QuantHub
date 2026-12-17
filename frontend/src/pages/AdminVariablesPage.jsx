@@ -12,6 +12,7 @@ const formatTime = (value) => {
   return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
 };
 const EMPTY_FORM = { variableName: "", variableValue: "", valueType: "string", description: "", isSecret: false };
+const DEMO_LOGIN_VARIABLE = "DemoAccount.OneClickLoginEnabled";
 
 export default function AdminVariablesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -24,6 +25,7 @@ export default function AdminVariablesPage() {
   const [form, setForm] = useState(null);
   const [editingName, setEditingName] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [savingDemoLogin, setSavingDemoLogin] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [reloadTick, setReloadTick] = useState(0);
@@ -51,6 +53,30 @@ export default function AdminVariablesPage() {
   }, [canManage, reloadTick]);
 
   const flash = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
+  const demoLoginVariable = items.find((item) => item.variableName === DEMO_LOGIN_VARIABLE);
+  const demoLoginEnabled = demoLoginVariable
+    ? demoLoginVariable.variableValue?.toLowerCase() === "true"
+    : true;
+
+  const saveDemoLoginEnabled = async (enabled) => {
+    setError("");
+    setSavingDemoLogin(true);
+    try {
+      await apiRequest("/admin/system-variables", {
+        method: "POST",
+        body: JSON.stringify({
+          variableName: DEMO_LOGIN_VARIABLE,
+          variableValue: String(enabled),
+          valueType: "bool",
+          description: "是否允许在登录页一键登录演示账户",
+          isSecret: false
+        })
+      });
+      flash(enabled ? "演示账户一键登录已启用。" : "演示账户一键登录已关闭。");
+      setReloadTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+    finally { setSavingDemoLogin(false); }
+  };
 
   const openCreate = (preset) => {
     setEditingName(null);
@@ -136,6 +162,21 @@ export default function AdminVariablesPage() {
       </div>}
 
       <div className="admin-panel">
+        <div className="admin-panel-head"><h2>演示账户登录</h2></div>
+        <label className="variable-check">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={demoLoginEnabled}
+            disabled={savingDemoLogin || busy}
+            onChange={(event) => saveDemoLoginEnabled(event.target.checked)}
+          />
+          允许在登录页一键登录演示账户
+        </label>
+        <p className="variable-hint">关闭后，登录页不显示一键登录按钮，服务端也会拒绝演示账户登录。</p>
+      </div>
+
+      <div className="admin-panel">
         <div className="admin-panel-head">
           <h2>变量列表</h2>
           <div className="variable-toolbar">
@@ -191,10 +232,16 @@ export default function AdminVariablesPage() {
                 onChange={(e) => setForm({ ...form, variableName: e.target.value })} />
             </label>
             <label>值
-              <input value={form.variableValue}
-                type={form.isSecret ? "password" : "text"}
-                placeholder={editingName && form.isSecret ? "留空表示不修改" : "变量值"}
-                onChange={(e) => setForm({ ...form, variableValue: e.target.value })} />
+              {form.valueType === "bool"
+                ? <input
+                    type="checkbox"
+                    checked={form.variableValue.toLowerCase() === "true"}
+                    onChange={(e) => setForm({ ...form, variableValue: String(e.target.checked) })}
+                  />
+                : <input value={form.variableValue}
+                    type={form.isSecret ? "password" : "text"}
+                    placeholder={editingName && form.isSecret ? "留空表示不修改" : "变量值"}
+                    onChange={(e) => setForm({ ...form, variableValue: e.target.value })} />}
             </label>
             <label>类型
               <select value={form.valueType} onChange={(e) => setForm({ ...form, valueType: e.target.value })}>

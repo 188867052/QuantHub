@@ -23,6 +23,19 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<SyncRun> SyncRuns => Set<SyncRun>();
     public DbSet<SyncRunLog> SyncRunLogs => Set<SyncRunLog>();
     public DbSet<StockBasic> StockBasics => Set<StockBasic>();
+    public DbSet<StockPremarket> StockPremarkets => Set<StockPremarket>();
+    public DbSet<TradeCal> TradeCals => Set<TradeCal>();
+    public DbSet<StockSt> StockSts => Set<StockSt>();
+    public DbSet<StRiskStock> StRiskStocks => Set<StRiskStock>();
+    public DbSet<HsgtStock> HsgtStocks => Set<HsgtStock>();
+    public DbSet<NameChange> NameChanges => Set<NameChange>();
+    public DbSet<StockCompany> StockCompanies => Set<StockCompany>();
+    public DbSet<StockManager> StockManagers => Set<StockManager>();
+    public DbSet<StockReward> StockRewards => Set<StockReward>();
+    public DbSet<BseMapping> BseMappings => Set<BseMapping>();
+    public DbSet<NewShare> NewShares => Set<NewShare>();
+    public DbSet<BakBasic> BakBasics => Set<BakBasic>();
+    public DbSet<BaiduPanLink> BaiduPanLinks => Set<BaiduPanLink>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -198,6 +211,149 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.HasIndex(x => x.ListStatus);
         });
 
+        modelBuilder.Entity<TradeCal>(entity =>
+        {
+            entity.HasKey(x => new { x.Exchange, x.CalDate });
+            entity.Property(x => x.Exchange).HasMaxLength(16);
+            entity.Property(x => x.CalDate).HasMaxLength(8);
+            entity.Property(x => x.IsOpen).HasMaxLength(4);
+            entity.Property(x => x.PretradeDate).HasMaxLength(8);
+            entity.HasIndex(x => x.CalDate);
+        });
+
+        modelBuilder.Entity<NameChange>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.StartDate, x.Name });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.StartDate).HasMaxLength(8);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.EndDate).HasMaxLength(8);
+            entity.Property(x => x.AnnDate).HasMaxLength(8);
+            entity.Property(x => x.ChangeReason).HasMaxLength(200);
+            entity.HasIndex(x => x.TsCode);
+        });
+
+        modelBuilder.Entity<StockCompany>(entity =>
+        {
+            entity.HasKey(x => x.TsCode);
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.ComName).HasMaxLength(200);
+            entity.Property(x => x.ComId).HasMaxLength(64);
+            entity.Property(x => x.Exchange).HasMaxLength(16);
+            entity.Property(x => x.Chairman).HasMaxLength(64);
+            entity.Property(x => x.Manager).HasMaxLength(64);
+            entity.Property(x => x.Secretary).HasMaxLength(64);
+            entity.Property(x => x.SetupDate).HasMaxLength(8);
+            entity.Property(x => x.Province).HasMaxLength(32);
+            entity.Property(x => x.City).HasMaxLength(32);
+            entity.Property(x => x.Website).HasMaxLength(200);
+            entity.Property(x => x.Email).HasMaxLength(200);
+            entity.Property(x => x.Office).HasMaxLength(200);
+            entity.HasIndex(x => x.Exchange);
+        });
+
+        modelBuilder.Entity<StockPremarket>(entity =>
+        {
+            entity.HasKey(x => new { x.TradeDate, x.TsCode });
+            entity.Property(x => x.TradeDate).HasMaxLength(8);
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.HasIndex(x => x.TsCode);
+        });
+
+        modelBuilder.Entity<StockSt>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.TradeDate });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.TradeDate).HasMaxLength(8);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.Type).HasMaxLength(16);
+            entity.Property(x => x.TypeName).HasMaxLength(32);
+            entity.HasIndex(x => x.TradeDate);
+        });
+
+        modelBuilder.Entity<StRiskStock>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.PubDate, x.ImpDate, x.StType });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.PubDate).HasMaxLength(8);
+            entity.Property(x => x.ImpDate).HasMaxLength(8);
+            entity.Property(x => x.StType).HasMaxLength(32);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.StReason).HasMaxLength(500);
+            entity.HasIndex(x => x.PubDate);
+        });
+
+        modelBuilder.Entity<HsgtStock>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.TradeDate, x.Type });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.TradeDate).HasMaxLength(8);
+            entity.Property(x => x.Type).HasMaxLength(8);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.TypeName).HasMaxLength(32);
+            entity.HasIndex(x => x.TradeDate);
+        });
+
+        modelBuilder.Entity<NewShare>(entity =>
+        {
+            entity.HasKey(x => x.TsCode);
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.SubCode).HasMaxLength(32);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.IpoDate).HasMaxLength(8);
+            entity.Property(x => x.IssueDate).HasMaxLength(8);
+            entity.HasIndex(x => x.IpoDate);
+        });
+
+        modelBuilder.Entity<BakBasic>(entity =>
+        {
+            entity.HasKey(x => new { x.TradeDate, x.TsCode });
+            entity.Property(x => x.TradeDate).HasMaxLength(8);
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.Industry).HasMaxLength(64);
+            entity.Property(x => x.Area).HasMaxLength(64);
+            entity.Property(x => x.ListDate).HasMaxLength(8);
+            entity.HasIndex(x => x.TsCode);
+        });
+
+        modelBuilder.Entity<StockManager>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.AnnDate, x.Name, x.Title, x.BeginDate });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.AnnDate).HasMaxLength(8);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.Title).HasMaxLength(200);
+            entity.Property(x => x.BeginDate).HasMaxLength(8);
+            entity.Property(x => x.Gender).HasMaxLength(8);
+            entity.Property(x => x.Lev).HasMaxLength(64);
+            entity.Property(x => x.Edu).HasMaxLength(64);
+            entity.Property(x => x.National).HasMaxLength(32);
+            entity.Property(x => x.Birthday).HasMaxLength(16);
+            entity.Property(x => x.EndDate).HasMaxLength(8);
+            entity.HasIndex(x => x.Name);
+        });
+
+        modelBuilder.Entity<StockReward>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.EndDate, x.Name, x.Title });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.EndDate).HasMaxLength(8);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.Title).HasMaxLength(200);
+            entity.Property(x => x.AnnDate).HasMaxLength(8);
+            entity.HasIndex(x => x.EndDate);
+        });
+
+        modelBuilder.Entity<BseMapping>(entity =>
+        {
+            entity.HasKey(x => new { x.OCode, x.NCode });
+            entity.Property(x => x.OCode).HasMaxLength(16);
+            entity.Property(x => x.NCode).HasMaxLength(16);
+            entity.Property(x => x.Name).HasMaxLength(64);
+            entity.Property(x => x.ListDate).HasMaxLength(8);
+        });
+
         modelBuilder.Entity<SyncJob>(entity =>
         {
             entity.HasKey(x => x.Id);
@@ -225,6 +381,22 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Level).HasMaxLength(8).IsRequired();
             entity.Property(x => x.Message).HasMaxLength(4000).IsRequired();
             entity.HasIndex(x => new { x.RunId, x.Id });
+        });
+
+        modelBuilder.Entity<BaiduPanLink>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Title).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Category).HasMaxLength(64).IsRequired();
+            entity.Property(x => x.ShareUrl).HasMaxLength(1000).IsRequired();
+            entity.Property(x => x.ExtractCode).HasMaxLength(16);
+            entity.Property(x => x.Description).HasMaxLength(1000);
+            entity.Property(x => x.FileSize).HasMaxLength(64);
+            entity.Property(x => x.Remark).HasMaxLength(1000);
+            entity.Property(x => x.CreatedByEmail).HasMaxLength(320);
+            entity.HasIndex(x => new { x.IsEnabled, x.SortOrder, x.Id });
+            entity.HasIndex(x => x.Category);
+            entity.HasIndex(x => x.UpdatedAtUtc);
         });
     }
 }

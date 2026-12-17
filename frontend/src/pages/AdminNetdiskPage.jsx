@@ -1,0 +1,394 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { apiRequest } from "../api.js";
+import { useAuth } from "../app-context.jsx";
+import { SectionLabel } from "../site-layout.jsx";
+
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
+const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"]];
+const SORT_FIELDS = [
+  ["time", "更新时间"], ["created", "创建时间"], ["title", "标题"], ["category", "分类"],
+  ["status", "状态"], ["order", "排序值"], ["copies", "复制次数"], ["expire", "有效期"]
+];
+const DEFAULT_SORT_DIR = {
+  time: "desc", created: "desc", copies: "desc", expire: "desc",
+  title: "asc", category: "asc", status: "desc", order: "asc"
+};
+const EMPTY_FORM = {
+  title: "", category: "", shareUrl: "", extractCode: "", description: "",
+  fileSize: "", isEnabled: true, sortOrder: 0, expireAtUtc: "", remark: ""
+};
+
+const formatTime = (value) => {
+  if (!value) return "—";
+  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
+};
+const toLocalInput = (value) => {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+const shorten = (value, max = 42) => value.length > max ? `${value.slice(0, max)}…` : value;
+
+export default function AdminNetdiskPage() {
+  const { isAuthenticated, hasPermission, signOut } = useAuth();
+  const canManage = isAuthenticated && hasPermission("netdisk.manage");
+
+  const [data, setData] = useState(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [status, setStatus] = useState("");
+  const [sortBy, setSortBy] = useState("time");
+  const [sortDir, setSortDir] = useState("desc");
+  const [form, setForm] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    const params = new URLSearchParams();
+    params.set("page", String(page));
+    params.set("pageSize", String(pageSize));
+    if (appliedSearch) params.set("search", appliedSearch);
+    if (category) params.set("category", category);
+    if (status) params.set("status", status);
+    params.set("sortBy", sortBy);
+    params.set("sortDir", sortDir);
+    setBusy(true);
+    apiRequest(`/admin/netdisk-links?${params.toString()}`)
+      .then((response) => { if (active) { setData(response); setError(""); } })
+      .catch((requestError) => {
+        if (!active) return;
+        if (requestError.status === 401) signOut();
+        else setError(requestError.message);
+      })
+      .finally(() => { if (active) setBusy(false); });
+    return () => { active = false; };
+  }, [canManage, page, pageSize, appliedSearch, category, status, sortBy, sortDir, reloadKey, signOut]);
+
+  useEffect(() => {
+    if (!form) return undefined;
+    const onKeyDown = (event) => { if (event.key === "Escape") setForm(null); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [form]);
+
+  const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 4000); };
+  const stats = data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalCopies: 0, categoryCount: 0 };
+  const categories = data?.categories ?? [];
+  const items = data?.items ?? [];
+  const total = data?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const sortLabel = `${SORT_FIELDS.find(([value]) => value === sortBy)?.[1] ?? "更新时间"}${sortDir === "asc" ? "升序" : "降序"}`;
+
+  const changeSort = (field) => {
+    if (field === sortBy) setSortDir((direction) => direction === "asc" ? "desc" : "asc");
+    else { setSortBy(field); setSortDir(DEFAULT_SORT_DIR[field] ?? "asc"); }
+    setPage(1);
+  };
+
+  const sortHeader = (field, label) => {
+    const active = sortBy === field;
+    return <th key={field} className="log-sort-head" aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
+      <button type="button" className={`log-sort${active ? " log-sort-active" : ""}`}
+        onClick={() => changeSort(field)} title={`按${label}排序`}>
+        {label}<span className="log-sort-arrow" aria-hidden="true">{active ? (sortDir === "asc" ? "↑" : "↓") : "↕"}</span>
+      </button>
+    </th>;
+  };
+
+  const openCreate = () => { setEditingId(null); setForm({ ...EMPTY_FORM }); };
+  const openEdit = (item) => {
+    setEditingId(item.id);
+    setForm({
+      title: item.title,
+      category: item.category,
+      shareUrl: item.shareUrl,
+      extractCode: item.extractCode ?? "",
+      description: item.description ?? "",
+      fileSize: item.fileSize ?? "",
+      isEnabled: item.isEnabled,
+      sortOrder: item.sortOrder,
+      expireAtUtc: toLocalInput(item.expireAtUtc),
+      remark: item.remark ?? ""
+    });
+  };
+
+  const submitForm = async (event) => {
+    event.preventDefault();
+    setError("");
+    setSaving(true);
+    const payload = {
+      title: form.title.trim(),
+      category: form.category.trim(),
+      shareUrl: form.shareUrl.trim(),
+      extractCode: form.extractCode.trim(),
+      description: form.description.trim(),
+      fileSize: form.fileSize.trim(),
+      isEnabled: form.isEnabled,
+      sortOrder: Number(form.sortOrder) || 0,
+      expireAtUtc: form.expireAtUtc ? new Date(form.expireAtUtc).toISOString() : "",
+      remark: form.remark.trim()
+    };
+    try {
+      await apiRequest(editingId ? `/admin/netdisk-links/${editingId}` : "/admin/netdisk-links", {
+        method: editingId ? "PUT" : "POST",
+        body: JSON.stringify(payload)
+      });
+      flash(editingId ? "链接已更新。" : "链接已新增。");
+      setForm(null);
+      setReloadKey((key) => key + 1);
+    } catch (requestError) { setError(requestError.message); }
+    finally { setSaving(false); }
+  };
+
+  const removeItem = async (item) => {
+    if (!window.confirm(`确定删除链接「${item.title}」吗？此操作不可恢复。`)) return;
+    setError("");
+    try {
+      await apiRequest(`/admin/netdisk-links/${item.id}`, { method: "DELETE" });
+      flash("链接已删除。");
+      setReloadKey((key) => key + 1);
+    } catch (requestError) { setError(requestError.message); }
+  };
+
+  const toggleItem = async (item) => {
+    setError("");
+    try {
+      await apiRequest(`/admin/netdisk-links/${item.id}/toggle`, {
+        method: "POST", body: JSON.stringify({ isEnabled: !item.isEnabled })
+      });
+      flash(item.isEnabled ? "链接已停用。" : "链接已启用。");
+      setReloadKey((key) => key + 1);
+    } catch (requestError) { setError(requestError.message); }
+  };
+
+  const copyText = async (text) => {
+    try {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    } catch { return false; }
+  };
+
+  const copyItem = async (item) => {
+    setError("");
+    try {
+      const result = await apiRequest(`/admin/netdisk-links/${item.id}/copy`, { method: "POST" });
+      const ok = await copyText(result.text);
+      flash(ok ? `已复制「${item.title}」的链接与提取码。` : `复制失败，请手动复制：${result.shareLink}${result.extractCode ? ` 提取码 ${result.extractCode}` : ""}`);
+      setReloadKey((key) => key + 1);
+    } catch (requestError) { setError(requestError.message); }
+  };
+
+  const statusBadge = (item) => item.isExpired
+    ? <span className="netdisk-badge netdisk-badge-expired">已过期</span>
+    : item.isEnabled
+      ? <span className="netdisk-badge netdisk-badge-enabled">已启用</span>
+      : <span className="netdisk-badge netdisk-badge-disabled">已停用</span>;
+
+  const rowActions = (item) => <>
+    <button type="button" className="detail-link" onClick={() => copyItem(item)}>复制链接</button>
+    <button type="button" className="detail-link" onClick={() => openEdit(item)}>编辑</button>
+    <button type="button" className="detail-link" onClick={() => toggleItem(item)}>{item.isEnabled ? "停用" : "启用"}</button>
+    <button type="button" className="detail-link" onClick={() => removeItem(item)}>删除</button>
+  </>;
+
+  return <div className="admin-shell sync-admin-shell netdisk-shell">
+    <div className="admin-heading">
+      <SectionLabel>QUANTFOLD ADMIN · BAIDU NETDISK</SectionLabel>
+      <h1>百度网盘链接</h1>
+      <p>集中维护分享链接与提取码，按分类、有效期和上下架状态管理，支持一键复制并记录复制次数。</p>
+      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
+    </div>
+
+    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问百度网盘链接管理。</div>}
+    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有百度网盘链接管理权限。如需开通，请联系管理员。</div>}
+
+    {canManage && <>
+      {error && <div className="inline-error admin-feedback">{error}</div>}
+      {notice && <div className="success-message admin-feedback">{notice}</div>}
+
+      <div className="orders-admin-stats">
+        <div className="stat-card"><span>链接总数</span><strong>{stats.total}</strong></div>
+        <div className="stat-card"><span>已启用</span><strong>{stats.enabled}</strong></div>
+        <div className="stat-card"><span>已停用 / 已过期</span><strong>{stats.disabled} / {stats.expired}</strong></div>
+        <div className="stat-card"><span>累计复制次数</span><strong>{stats.totalCopies}</strong></div>
+      </div>
+
+      <div className="admin-panel">
+        <div className="admin-panel-head">
+          <h2>链接列表</h2>
+          <div className="variable-toolbar">
+            <button type="button" className="button button-outline" onClick={() => setReloadKey((key) => key + 1)} disabled={busy}>刷新</button>
+            <button type="button" className="button button-lime" onClick={openCreate}>新增链接</button>
+          </div>
+        </div>
+
+        <div className="orders-admin-toolbar">
+          <form className="orders-admin-search" onSubmit={(event) => { event.preventDefault(); setAppliedSearch(search.trim()); setPage(1); }}>
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索标题、链接、分类、描述…" />
+            <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
+          </form>
+          <div className="logs-admin-filters">
+            <label className="logs-filter">分类
+              <select value={category} onChange={(event) => { setCategory(event.target.value); setPage(1); }}>
+                <option value="">全部分类</option>
+                {categories.map((entry) => <option key={entry.category} value={entry.category}>{entry.category} ({entry.count})</option>)}
+              </select>
+            </label>
+            <label className="logs-filter">状态
+              <select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}>
+                {STATUS_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            <label className="logs-filter">排序
+              <select value={sortBy} onChange={(event) => changeSort(event.target.value)}>
+                {SORT_FIELDS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            <label className="logs-filter">每页
+              <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }}>
+                {PAGE_SIZE_OPTIONS.map((value) => <option key={value} value={value}>{value} 条</option>)}
+              </select>
+            </label>
+            <button type="button" className="button button-outline" onClick={() => setSortDir((direction) => direction === "asc" ? "desc" : "asc")}>
+              {sortDir === "asc" ? "升序 ↑" : "降序 ↓"}
+            </button>
+          </div>
+        </div>
+
+        <div className="table-scroll netdisk-admin-table">
+          <table className="data-table">
+            <thead>
+              <tr>
+                {sortHeader("title", "标题")}
+                {sortHeader("category", "分类")}
+                <th>分享链接 / 提取码</th>
+                {sortHeader("status", "状态")}
+                {sortHeader("expire", "有效期")}
+                {sortHeader("copies", "复制次数")}
+                {sortHeader("time", "更新时间")}
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {busy && items.length === 0 && <tr><td colSpan={8} className="empty-state">正在加载…</td></tr>}
+              {!busy && items.length === 0 && <tr><td colSpan={8} className="empty-state">暂无链接，点击「新增链接」开始添加。</td></tr>}
+              {items.map((item) => <tr key={item.id}>
+                <td className="netdisk-title-cell" title={`${item.title}${item.description ? `\n${item.description}` : ""}`}>
+                  <strong>{item.title}</strong>
+                  {item.description && <small>{shorten(item.description, 46)}</small>}
+                </td>
+                <td><span className="releases-type-badge">{item.category}</span></td>
+                <td className="netdisk-link-cell">
+                  <a href={item.shareLink} target="_blank" rel="noreferrer" title={item.shareLink}>{shorten(item.shareUrl, 40)}</a>
+                  {item.extractCode && <code className="netdisk-code" title="提取码">提取码 {item.extractCode}</code>}
+                </td>
+                <td>{statusBadge(item)}</td>
+                <td className="order-time-cell">{formatTime(item.expireAtUtc)}</td>
+                <td>{item.copyCount}</td>
+                <td className="order-time-cell">{formatTime(item.updatedAtUtc)}</td>
+                <td className="netdisk-actions-cell">{rowActions(item)}</td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="netdisk-admin-cards">
+          {!busy && items.length === 0 && <div className="admin-message">暂无链接，点击「新增链接」开始添加。</div>}
+          {items.map((item) => <article className="log-card" key={item.id}>
+            <div className="log-card-top"><strong>{item.title}</strong>{statusBadge(item)}</div>
+            <p className="netdisk-card-link"><a href={item.shareLink} target="_blank" rel="noreferrer">{shorten(item.shareLink, 58)}</a></p>
+            <p className="log-card-meta">{item.category} · 提取码 {item.extractCode || "无"} · 复制 {item.copyCount} 次 · {formatTime(item.updatedAtUtc)}</p>
+            <div className="netdisk-card-actions">{rowActions(item)}</div>
+          </article>)}
+        </div>
+
+        <div className="admin-pagination">
+          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条链接 · 按{sortLabel}</span>
+          <div className="admin-pagination-controls">
+            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
+            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
+          </div>
+        </div>
+      </div>
+    </>}
+
+    {form && <div className="modal-backdrop" onClick={() => setForm(null)}>
+      <div className="offer-modal netdisk-modal" onClick={(event) => event.stopPropagation()}>
+        <div className="offer-modal-head">
+          <strong>{editingId ? `编辑链接 · #${editingId}` : "新增百度网盘链接"}</strong>
+          <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
+        </div>
+        <div className="offer-modal-body">
+          <form className="variable-form netdisk-form" onSubmit={submitForm}>
+            <label>标题 *
+              <input value={form.title} required maxLength={200} placeholder="例如：2026 年 A 股日线数据包"
+                onChange={(event) => setForm({ ...form, title: event.target.value })} />
+            </label>
+            <label>分类
+              <input value={form.category} maxLength={64} placeholder="留空为「未分类」"
+                onChange={(event) => setForm({ ...form, category: event.target.value })} />
+            </label>
+            <label className="netdisk-form-wide">分享链接 *
+              <input value={form.shareUrl} required maxLength={1000} placeholder="https://pan.baidu.com/s/1abcdefg"
+                onChange={(event) => setForm({ ...form, shareUrl: event.target.value })} />
+            </label>
+            <label>提取码
+              <input value={form.extractCode} maxLength={16} placeholder="链接含 pwd 参数时会自动识别"
+                onChange={(event) => setForm({ ...form, extractCode: event.target.value })} />
+            </label>
+            <label>文件大小
+              <input value={form.fileSize} maxLength={64} placeholder="例如 2.4 GB"
+                onChange={(event) => setForm({ ...form, fileSize: event.target.value })} />
+            </label>
+            <label>有效期
+              <input type="datetime-local" value={form.expireAtUtc}
+                onChange={(event) => setForm({ ...form, expireAtUtc: event.target.value })} />
+            </label>
+            <label>排序值
+              <input type="number" value={form.sortOrder}
+                onChange={(event) => setForm({ ...form, sortOrder: event.target.value })} />
+            </label>
+            <label className="netdisk-form-wide">描述
+              <input value={form.description} maxLength={1000} placeholder="链接内容说明（可选）"
+                onChange={(event) => setForm({ ...form, description: event.target.value })} />
+            </label>
+            <label className="netdisk-form-wide">备注
+              <input value={form.remark} maxLength={1000} placeholder="内部备注（可选）"
+                onChange={(event) => setForm({ ...form, remark: event.target.value })} />
+            </label>
+            <label className="variable-check netdisk-form-wide">
+              <input type="checkbox" checked={form.isEnabled} onChange={(event) => setForm({ ...form, isEnabled: event.target.checked })} />
+              启用该链接（停用后仍可在后台查看与编辑）
+            </label>
+            <div className="variable-form-actions netdisk-form-wide">
+              <button type="button" className="button button-outline" onClick={() => setForm(null)}>取消</button>
+              <button type="submit" className="button button-lime" disabled={saving}>{saving ? "保存中…" : "保存"}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>}
+  </div>;
+}

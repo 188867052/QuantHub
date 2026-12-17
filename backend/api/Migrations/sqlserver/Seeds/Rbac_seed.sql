@@ -60,6 +60,10 @@ INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT N'releases.view', N'Release 执行记录', N'查看每次 release 执行的 SQL 脚本记录与批次结果。'
 WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'releases.view');
 
+INSERT INTO [dbo].[Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT N'netdisk.manage', N'百度网盘链接管理', N'维护百度网盘分享链接、提取码、分类、有效期与上下架状态。'
+WHERE NOT EXISTS (SELECT 1 FROM [dbo].[Permissions] WHERE [PermissionKey] = N'netdisk.manage');
+
 -- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [dbo].[RolePermissions] ([RoleKey], [PermissionKey])
 SELECT N'admin', [PermissionKey] FROM [dbo].[Permissions]

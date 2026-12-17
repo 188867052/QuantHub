@@ -33,6 +33,17 @@ public sealed class SystemVariableService
     public async Task<SystemVariable?> GetAsync(string name, CancellationToken ct = default)
         => await _db.SystemVariables.AsNoTracking().FirstOrDefaultAsync(v => v.VariableName == name, ct);
 
+    public async Task<bool> IsDemoAccountOneClickLoginEnabledAsync(CancellationToken ct = default)
+    {
+        var variable = await GetAsync(SystemVariableKeys.DemoAccountOneClickLoginEnabled, ct);
+        if (variable == null)
+            return true;
+        if (!bool.TryParse(variable.VariableValue, out var enabled))
+            throw new InvalidOperationException(
+                $"System variable '{SystemVariableKeys.DemoAccountOneClickLoginEnabled}' must be 'true' or 'false'.");
+        return enabled;
+    }
+
     public async Task<Dictionary<string, string>> GetValuesAsync(IEnumerable<string> names, CancellationToken ct = default)
     {
         var keys = names.Distinct().ToArray();
