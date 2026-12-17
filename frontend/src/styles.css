@@ -516,6 +516,27 @@ h1, h2, h3, p { margin-top: 0; }
 .admin-pagination-info { color: var(--muted); font-size: 10px; }
 .admin-pagination-controls { display: flex; gap: 8px; }
 .admin-pagination .button { padding: 8px 14px; font-size: 11px; }
+.api-tests-shell .admin-panel-head > div { min-width: 0; }
+.api-tests-note, .api-tests-last-run { color: var(--muted); font-size: 10px; line-height: 1.6; }
+.api-tests-note { margin: 6px 0 0; }
+.api-tests-last-run { margin: -4px 0 12px; }
+.api-tests-stats { margin: 14px 0 18px; }
+.api-tests-table { table-layout: fixed; }
+.api-tests-table th:nth-child(1) { width: 9%; }
+.api-tests-table th:nth-child(2) { width: 34%; }
+.api-tests-table th:nth-child(3) { width: 17%; }
+.api-tests-table th:nth-child(4) { width: 10%; }
+.api-tests-table th:nth-child(5) { width: 30%; }
+.api-tests-table td { white-space: normal; overflow-wrap: anywhere; }
+.api-tests-table td code { font-size: 9px; }
+.api-method-badge, .api-test-badge { display: inline-block; padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px; font: 600 9px "DM Mono", monospace; }
+.api-method-get { color: var(--lime); }
+.api-method-post, .api-method-put, .api-method-patch, .api-method-delete { color: #e4c47f; }
+.api-test-success { color: var(--lime); border-color: #4e7828; }
+.api-test-restricted, .api-test-clientError { color: #e4c47f; border-color: #786331; }
+.api-test-failed { color: #e1a795; border-color: #774b42; }
+.api-test-registered, .api-test-pending { color: var(--muted); }
+.api-tests-message { font-size: 10px !important; overflow-wrap: anywhere; }
 .admin-ticket-top { display: flex; justify-content: space-between; gap: 14px; }
 .admin-ticket-top h3 { margin: 5px 0 0; color: var(--text); font-size: 13px; }
 .admin-ticket-type { color: var(--lime); font-size: 9px; }

@@ -22,29 +22,30 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
         var query =
             from ticket in db.SupportTickets.AsNoTracking()
             join user in db.Users.AsNoTracking() on ticket.UserId equals user.Id
-            select new ManagedTicketResponse(
-                ticket.Id,
-                ticket.UserId,
-                user.Email,
-                ticket.Type,
-                ticket.Subject,
-                ticket.Message,
-                ticket.Market,
-                ticket.Symbols,
-                ticket.Frequency,
-                ticket.DateFrom,
-                ticket.DateTo,
-                ticket.RequestedFields,
-                ticket.Status,
-                ticket.CreatedAtUtc);
+            select new { Ticket = ticket, UserEmail = user.Email };
 
         var total = await query.CountAsync(cancellationToken);
         var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
         page = Math.Min(page, totalPages);
         var tickets = await query
-            .OrderByDescending(ticket => ticket.Id)
+            .OrderByDescending(row => row.Ticket.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
+            .Select(row => new ManagedTicketResponse(
+                row.Ticket.Id,
+                row.Ticket.UserId,
+                row.UserEmail,
+                row.Ticket.Type,
+                row.Ticket.Subject,
+                row.Ticket.Message,
+                row.Ticket.Market,
+                row.Ticket.Symbols,
+                row.Ticket.Frequency,
+                row.Ticket.DateFrom,
+                row.Ticket.DateTo,
+                row.Ticket.RequestedFields,
+                row.Ticket.Status,
+                row.Ticket.CreatedAtUtc))
             .ToListAsync(cancellationToken);
         return Ok(new ManagedTicketPageResponse(tickets, total, page, pageSize));
     }

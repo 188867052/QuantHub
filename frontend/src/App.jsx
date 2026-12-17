@@ -15,6 +15,7 @@ import AdminSystemPage from "./pages/AdminSystemPage.jsx";
 import AdminSyncPage from "./pages/AdminSyncPage.jsx";
 import AdminVariablesPage from "./pages/AdminVariablesPage.jsx";
 import AdminTokensPage from "./pages/AdminTokensPage.jsx";
+import AdminApiTestsPage from "./pages/AdminApiTestsPage.jsx";
 import AdminDataMonitorPage from "./pages/AdminDataMonitorPage.jsx";
 import AdminDataMonitorDetailPage from "./pages/AdminDataMonitorDetailPage.jsx";
 import AdminReleasesPage from "./pages/AdminReleasesPage.jsx";
@@ -140,6 +141,7 @@ export default function App() {
           <Route path="data-monitor/:datasetKey" element={<AdminDataMonitorDetailPage />} />
           <Route path="variables" element={<AdminVariablesPage />} />
           <Route path="tokens" element={<AdminTokensPage />} />
+          <Route path="api-tests" element={<AdminApiTestsPage />} />
           <Route path="releases" element={<AdminReleasesPage />} />
           <Route path="netdisk" element={<AdminNetdiskPage />} />
           <Route path="prices" element={<AdminProductsPage />} />

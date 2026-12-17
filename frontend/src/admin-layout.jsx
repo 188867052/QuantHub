@@ -32,6 +32,7 @@ function AdminSidebar() {
     ...(canManageVariables ? [["/admin/tokens", "Token 管理"]] : []),
     ...(canManageVariables ? [["/admin/variables", "系统变量"]] : []),
     ...(canMonitorSystem ? [["/admin/system", "系统监控"]] : []),
+    ...(canMonitorSystem ? [["/admin/api-tests", "API 一键测试"]] : []),
     ...(canViewReleases ? [["/admin/releases", "Release 记录"]] : []),
     ...(canManageNetdisk ? [["/admin/netdisk", "百度网盘链接"]] : [])
   ];

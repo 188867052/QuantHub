@@ -1,0 +1,168 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { apiRequest } from "../api.js";
+import { useAuth } from "../app-context.jsx";
+import { SectionLabel } from "../site-layout.jsx";
+
+const endpointKey = (endpoint) => `${endpoint.method} ${endpoint.route}`;
+const RESULT_LABELS = {
+  success: "正常",
+  restricted: "权限受限",
+  clientError: "接口有响应",
+  failed: "异常",
+  pending: "待测试",
+  registered: "已注册 · 未执行"
+};
+
+export default function AdminApiTestsPage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canTest = isAuthenticated && hasPermission("system.monitor");
+  const [endpoints, setEndpoints] = useState([]);
+  const [results, setResults] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [running, setRunning] = useState(false);
+  const [progress, setProgress] = useState({ done: 0, total: 0 });
+  const [lastRunAt, setLastRunAt] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!canTest) return undefined;
+    let active = true;
+    setLoading(true);
+    apiRequest("/admin/api-tests/endpoints")
+      .then((data) => { if (active) { setEndpoints(data ?? []); setError(""); } })
+      .catch((requestError) => { if (active) setError(requestError.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [canTest]);
+
+  const runTests = async () => {
+    const probeTargets = endpoints.filter((endpoint) => endpoint.canProbe);
+    setRunning(true);
+    setError("");
+    setProgress({ done: 0, total: probeTargets.length });
+    setLastRunAt(null);
+    setResults(Object.fromEntries(endpoints.map((endpoint) => [
+      endpointKey(endpoint),
+      endpoint.canProbe
+        ? { state: "pending", message: "等待检测", durationMs: null }
+        : { state: "registered", message: endpoint.skipReason, durationMs: null }
+    ])));
+
+    try {
+      for (let index = 0; index < probeTargets.length; index++) {
+        const endpoint = probeTargets[index];
+        const startedAt = performance.now();
+        try {
+          await apiRequest(endpoint.requestPath);
+          setResults((current) => ({
+            ...current,
+            [endpointKey(endpoint)]: {
+              state: "success",
+              message: "GET 请求成功",
+              durationMs: Math.round(performance.now() - startedAt)
+            }
+          }));
+        } catch (requestError) {
+          const state = requestError.status === 401 || requestError.status === 403
+            ? "restricted"
+            : requestError.status >= 400 && requestError.status < 500
+              ? "clientError"
+              : "failed";
+          setResults((current) => ({
+            ...current,
+            [endpointKey(endpoint)]: {
+              state,
+              message: requestError.message,
+              statusCode: requestError.status ?? null,
+              durationMs: Math.round(performance.now() - startedAt)
+            }
+          }));
+          if (requestError.status === 401) {
+            for (const remaining of probeTargets.slice(index + 1)) {
+              setResults((current) => ({
+                ...current,
+                [endpointKey(remaining)]: { state: "pending", message: "登录失效，检测已停止", durationMs: null }
+              }));
+            }
+            break;
+          }
+        } finally {
+          setProgress({ done: index + 1, total: probeTargets.length });
+        }
+      }
+      setLastRunAt(new Date().toISOString());
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  const summary = useMemo(() => {
+    const values = Object.values(results);
+    return {
+      passed: values.filter((result) => result.state === "success").length,
+      attention: values.filter((result) => ["restricted", "clientError", "failed"].includes(result.state)).length,
+      registeredOnly: values.filter((result) => result.state === "registered").length
+    };
+  }, [results]);
+
+  const canProbeCount = endpoints.filter((endpoint) => endpoint.canProbe).length;
+
+  return <div className="admin-shell api-tests-shell">
+    <div className="admin-heading">
+      <SectionLabel>QUANTFOLD ADMIN · API DIAGNOSTICS</SectionLabel>
+      <h1>API 一键测试</h1>
+      <p>枚举后端已注册 API，并逐个请求无副作用的 GET 接口。写操作和需要路径参数的接口只列出，不会自动执行。</p>
+      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
+    </div>
+
+    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问 API 测试。</div>}
+    {isAuthenticated && !canTest && <div className="admin-message">当前账户没有系统监控权限。</div>}
+
+    {canTest && <>
+      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <section className="admin-panel">
+        <div className="admin-panel-head">
+          <div>
+            <h2>接口检测</h2>
+            <p className="api-tests-note">写操作不会执行；带路径参数或必填查询参数的 GET 需要人工提供测试数据。</p>
+          </div>
+          <button type="button" className="button button-lime" onClick={runTests}
+            disabled={loading || running || canProbeCount === 0}>
+            {running ? `检测中 ${progress.done}/${progress.total}` : "一键测试"}
+          </button>
+        </div>
+
+        <div className="orders-admin-stats api-tests-stats">
+          <div className="stat-card"><span>已发现 API</span><strong>{endpoints.length}</strong></div>
+          <div className="stat-card"><span>可安全调用</span><strong>{canProbeCount}</strong></div>
+          <div className="stat-card"><span>检测正常</span><strong>{summary.passed}</strong></div>
+          <div className="stat-card"><span>需关注</span><strong>{summary.attention}</strong></div>
+        </div>
+        {lastRunAt && <p className="api-tests-last-run">最近检测：{new Date(lastRunAt).toLocaleString("zh-CN", { hour12: false })} · 仅检测当前登录用户可访问的接口</p>}
+
+        <div className="table-scroll">
+          <table className="data-table api-tests-table">
+            <thead><tr><th>方法</th><th>路由</th><th>检测结果</th><th>耗时</th><th>说明</th></tr></thead>
+            <tbody>
+              {loading && endpoints.length === 0 && <tr><td colSpan={5} className="empty-state">正在读取 API 清单…</td></tr>}
+              {!loading && endpoints.length === 0 && <tr><td colSpan={5} className="empty-state">没有发现可检测的 API。</td></tr>}
+              {endpoints.map((endpoint) => {
+                const result = results[endpointKey(endpoint)];
+                const state = result?.state ?? (endpoint.canProbe ? "pending" : "registered");
+                return <tr key={endpointKey(endpoint)}>
+                  <td><span className={`api-method-badge api-method-${endpoint.method.toLowerCase()}`}>{endpoint.method}</span></td>
+                  <td><code>{endpoint.route}</code></td>
+                  <td><span className={`api-test-badge api-test-${state}`}>{RESULT_LABELS[state]}</span></td>
+                  <td>{result?.durationMs == null ? "—" : `${result.durationMs} ms`}</td>
+                  <td className="api-tests-message">{result?.message ?? (endpoint.canProbe ? "安全 GET，可自动检测" : endpoint.skipReason)}</td>
+                </tr>;
+              })}
+            </tbody>
+          </table>
+        </div>
+        {summary.registeredOnly > 0 && <p className="api-tests-note">另有 {summary.registeredOnly} 个接口只确认了路由注册，未发送业务请求。</p>}
+      </section>
+    </>}
+  </div>;
+}
