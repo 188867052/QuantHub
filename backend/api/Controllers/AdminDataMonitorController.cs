@@ -114,7 +114,12 @@ public sealed class AdminDataMonitorController : ControllerBase
             Describe("bak_basic", "股票历史列表", "BakBasics", "tushare.bak_basic", "最新交易日期",
                 await _db.BakBasics.CountAsync(ct),
                 await _db.BakBasics.MaxAsync(x => x.TradeDate),
-                await _db.BakBasics.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs)
+                await _db.BakBasics.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
+
+            Describe("daily", "A股日线行情", "DailyQuotes", "tushare.daily", "最新交易日期",
+                await _db.DailyQuotes.CountAsync(ct),
+                await _db.DailyQuotes.MaxAsync(x => x.TradeDate),
+                await _db.DailyQuotes.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs)
         };
 
         return datasets;
@@ -191,6 +196,10 @@ public sealed class AdminDataMonitorController : ControllerBase
                 sections.Add(new MonitorSectionDto("行业 Top 10", await TopAsync(_db.BakBasics, x => x.Industry, 10, ct)));
                 sections.Add(new MonitorSectionDto("地区 Top 10", await TopAsync(_db.BakBasics, x => x.Area, 10, ct)));
                 sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.BakBasics, x => x.TradeDate, 10, ct)));
+                break;
+
+            case "daily":
+                sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.DailyQuotes, x => x.TradeDate, 10, ct)));
                 break;
 
             default:

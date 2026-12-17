@@ -14,13 +14,16 @@ public sealed class AdminSyncController : ControllerBase
 {
     private readonly AppDbContext _db;
     private readonly SyncRunService _sync;
+    private readonly SyncJobRegistry _registry;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<AdminSyncController> _logger;
 
-    public AdminSyncController(AppDbContext db, SyncRunService sync, IServiceScopeFactory scopeFactory, ILogger<AdminSyncController> logger)
+    public AdminSyncController(AppDbContext db, SyncRunService sync, SyncJobRegistry registry,
+        IServiceScopeFactory scopeFactory, ILogger<AdminSyncController> logger)
     {
         _db = db;
         _sync = sync;
+        _registry = registry;
         _scopeFactory = scopeFactory;
         _logger = logger;
     }
@@ -43,7 +46,8 @@ public sealed class AdminSyncController : ControllerBase
         var dtos = jobs.Select(j => new SyncJobDto(
             j.Id, j.JobKey, j.DisplayName, j.ApiName, j.IsEnabled, j.DailyRunAt,
             j.NextRunAtUtc, j.LastStatus, j.LastStartedAtUtc, j.LastFinishedAtUtc,
-            j.LastRowsAffected, j.LastErrorMessage, runningIds.Contains(j.Id))).ToList();
+            j.LastRowsAffected, j.LastErrorMessage, runningIds.Contains(j.Id),
+            _registry.Get(j.JobKey)?.Runtime ?? "dotnet")).ToList();
 
         return Ok(dtos);
     }
@@ -233,7 +237,8 @@ public sealed class AdminSyncController : ControllerBase
             Describe("stk_rewards", "管理层薪酬和持股", "StockRewards", "tushare.stk_rewards", await _db.StockRewards.CountAsync(ct), jobs),
             Describe("bse_mapping", "北交所新旧代码对照", "BseMappings", "tushare.bse_mapping", await _db.BseMappings.CountAsync(ct), jobs),
             Describe("new_share", "IPO 新股上市", "NewShares", "tushare.new_share", await _db.NewShares.CountAsync(ct), jobs),
-            Describe("bak_basic", "股票历史列表", "BakBasics", "tushare.bak_basic", await _db.BakBasics.CountAsync(ct), jobs)
+            Describe("bak_basic", "股票历史列表", "BakBasics", "tushare.bak_basic", await _db.BakBasics.CountAsync(ct), jobs),
+            Describe("daily", "A股日线行情", "DailyQuotes", "tushare.daily", await _db.DailyQuotes.CountAsync(ct), jobs)
         };
 
         return Ok(new SyncStatsDto(
@@ -277,7 +282,7 @@ public sealed record SyncJobDto(
     int Id, string JobKey, string DisplayName, string ApiName, bool IsEnabled,
     string DailyRunAt, DateTime? NextRunAtUtc, string? LastStatus,
     DateTime? LastStartedAtUtc, DateTime? LastFinishedAtUtc, int? LastRowsAffected,
-    string? LastErrorMessage, bool IsRunning);
+    string? LastErrorMessage, bool IsRunning, string Runtime);
 
 public sealed record SyncRunDto(
     long Id, string? JobKey, string? JobDisplayName, DateTime StartedAtUtc,

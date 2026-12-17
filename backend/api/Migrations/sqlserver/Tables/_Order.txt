@@ -31,3 +31,4 @@ BseMappings.sql
 NewShares.sql
 BakBasics.sql
 BaiduPanLinks.sql
+DailyQuotes.sql

@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { apiRequest, apiUrl } from "../api.js";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 
-const code = `curl "http://localhost:5081/api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&format=json"`;
+const code = `curl "https://你的域名/api/datasets/cn-daily/records?symbol=600519.SH&limit=8"
+
+# 不传日期时，默认返回库中最近一个已同步交易日的数据
+# A股日线行情对应 Tushare daily：https://tushare.pro/document/2?doc_id=27`;
 
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
@@ -122,12 +125,12 @@ export default function DocsPage() {
       <div className="code-block"><div className="code-toolbar"><span>HTTP Header</span></div><pre><code>Authorization: Bearer &lt;access_token&gt;</code></pre></div>
       <h2 id="datasets">数据目录</h2><p>列出数据集，可使用 <code>q</code> 关键字与 <code>market</code> 市场筛选。</p>
       <div className="endpoint"><span className="method get">GET</span><code>/api/datasets?q=日线&amp;market=A%20股</code></div>
-      <h2 id="records">查询样本</h2><p>按数据集、证券代码和日期范围读取演示记录。格式支持 JSON 和 CSV，单次请求最多 5,000 条。</p>
+      <h2 id="records">查询样本</h2><p>按数据集、证券代码和日期范围读取记录。A股日线行情（cn-daily）来自真实同步库，不传日期时默认返回库中最近一个已同步交易日的数据（自动跳过尚未同步的当天及非交易日）。格式支持 JSON 和 CSV，单次请求最多 5,000 条。</p>
       <div className="endpoint"><span className="method get">GET</span><code>/api/datasets/{'{slug}'}/records</code></div>
       <div className="parameter-table"><div><code>symbol</code><span>证券代码，例如 600519.SH</span></div><div><code>from / to</code><span>可选的起止日期，格式 yyyy-MM-dd</span></div><div><code>format</code><span>输出格式：json（默认）或 csv</span></div><div><code>limit</code><span>返回行数，范围 1–5000</span></div></div>
 
       <h2 id="data-apis">基础数据 API</h2>
-      <p>与「数据监控」一致的 {apis.length || 13} 个基础数据接口，均由 Tushare 基础数据同步入库后提供查询。点击左侧接口查看参数与字段说明，并在下方直接调用测试。</p>
+      <p>与「数据监控」一致的 {apis.length || 14} 个基础数据接口，均由 Tushare 基础数据同步入库后提供查询。点击左侧接口查看参数与字段说明，并在下方直接调用测试；字段定义与 Tushare 官方文档保持一致。</p>
       {apiError && <div className="inline-error docs-api-feedback">接口目录加载失败：{apiError}</div>}
       {apiLoading && <div className="admin-loading">正在加载接口目录…</div>}
       {!apiLoading && !apiError && <div className="docs-api-explorer">

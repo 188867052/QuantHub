@@ -12,6 +12,9 @@ public interface ISyncJob
     string ApiName { get; }
     string DisplayName { get; }
 
+    /// <summary>Implementation runtime shown in the admin sync page ("dotnet" or "python").</summary>
+    string Runtime => "dotnet";
+
     /// <summary>Run the sync. Return the number of rows written.</summary>
     Task<int> ExecuteAsync(SyncRunContext context, CancellationToken cancellationToken);
 }

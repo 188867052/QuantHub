@@ -1337,3 +1337,8 @@ h1, h2, h3, p { margin-top: 0; }
 
 :root[data-theme="light"] .sync-dataset-chip { background: #fff; border-color: #d6dfd1; }
 :root[data-theme="light"] .sync-dataset-chip strong { color: #293426; }
+
+/* ---------- Sync job runtime badge (dotnet / python) ---------- */
+.sync-runtime { display: inline-block; padding: 2px 8px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font: 600 9px "DM Mono", monospace; white-space: nowrap; }
+.sync-runtime-python { color: #a9c6ef; border-color: #3a5a8c; background: rgba(74,124,200,.12); }
+:root[data-theme="light"] .sync-runtime-python { color: #2f5a8c; border-color: #c4d6f0; background: #eef4fc; }

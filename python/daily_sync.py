@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Tushare ``daily`` (doc_id=27, A股日线行情) sync task, written in Python.
+
+This script is launched by the .NET sync job ``tushare.daily`` (see
+``Services/Sync/Jobs/DailyQuoteSyncJob.cs``). It is intentionally dependency-free:
+only the Python standard library is used, so the production host needs nothing
+beyond ``python3``.
+
+Configuration is passed through environment variables (never command-line args,
+so the Tushare token never appears in process listings):
+
+    QDC_TUSHARE_TOKEN        Tushare token (required)
+    QDC_TUSHARE_BASE_URL     Tushare HTTP endpoint, e.g. https://api.886018.xyz
+    QDC_TUSHARE_PAGE_LIMIT   rows per request (default 6000)
+    QDC_TUSHARE_TIMEOUT      per-request timeout in seconds (default 60)
+    QDC_DB_PATH              SQLite database file (required)
+    QDC_DAILY_DAYS           number of most recent trading days (default 5)
+    QDC_DAILY_START_DATE     optional explicit range start, YYYYMMDD
+    QDC_DAILY_END_DATE       optional explicit range end, YYYYMMDD
+    QDC_DAILY_MAX_REQUESTS   hard cap on HTTP requests (default 120)
+
+stdout is a stream of JSON lines consumed by the .NET runner:
+
+    {"level": "INFO", "message": "..."}
+    ...
+    {"event": "result", "rows": 1234, "days": 5, "requests": 5}
+
+The process exits 0 on success and 1 on failure (with an ERROR log line).
+"""
+
+import datetime as _dt
+import json
+import os
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.request
+
+API_NAME = "daily"
+TABLE = "DailyQuotes"
+COLUMNS = [
+    "TsCode", "TradeDate", "Open", "High", "Low", "Close", "PreClose",
+    "Change", "PctChg", "Vol", "Amount", "AhVol", "AhAmount", "SyncedAtUtc",
+]
+NUMERIC = {
+    "open", "high", "low", "close", "pre_close", "change", "pct_chg",
+    "vol", "amount", "ah_vol", "ah_amount",
+}
+
+
+def emit(level, message):
+    print(json.dumps({"level": level, "message": message}, ensure_ascii=False), flush=True)
+
+
+def info(message):
+    emit("INFO", message)
+
+
+def warn(message):
+    emit("WARN", message)
+
+
+def error(message):
+    emit("ERROR", message)
+
+
+def die(message):
+    error(message)
+    sys.exit(1)
+
+
+def env_int(name, default, low, high):
+    raw = os.environ.get(name, "").strip()
+    try:
+        value = int(raw) if raw else default
+    except ValueError:
+        value = default
+    return max(low, min(high, value))
+
+
+def utc_now_text():
+    now = _dt.datetime.now(_dt.timezone.utc)
+    # EF Core SQLite stores DateTime as "yyyy-MM-dd HH:mm:ss.fffffff".
+    return now.strftime("%Y-%m-%d %H:%M:%S.") + f"{now.microsecond:06d}0"
+
+
+def compact(date):
+    return date.strftime("%Y%m%d")
+
+
+def config():
+    token = os.environ.get("QDC_TUSHARE_TOKEN", "").strip()
+    base_url = os.environ.get("QDC_TUSHARE_BASE_URL", "").strip().rstrip("/")
+    db_path = os.environ.get("QDC_DB_PATH", "").strip()
+    if not token:
+        die("Tushare token 未配置（QDC_TUSHARE_TOKEN）。")
+    if not base_url:
+        die("Tushare 接口地址未配置（QDC_TUSHARE_BASE_URL）。")
+    if not db_path:
+        die("SQLite 数据库路径未配置（QDC_DB_PATH）。")
+    return {
+        "token": token,
+        "base_url": base_url,
+        "db_path": db_path,
+        "limit": env_int("QDC_TUSHARE_PAGE_LIMIT", 6000, 1, 10000),
+        "timeout": env_int("QDC_TUSHARE_TIMEOUT", 60, 5, 300),
+        "days": env_int("QDC_DAILY_DAYS", 5, 1, 60),
+        "max_requests": env_int("QDC_DAILY_MAX_REQUESTS", 120, 1, 1000),
+        "start": os.environ.get("QDC_DAILY_START_DATE", "").strip(),
+        "end": os.environ.get("QDC_DAILY_END_DATE", "").strip(),
+    }
+
+
+def workdays_between(start, end):
+    """Fallback when the local TradeCals table has no data: Monday..Friday."""
+    cur = _dt.datetime.strptime(start, "%Y%m%d").date()
+    last = _dt.datetime.strptime(end, "%Y%m%d").date()
+    out = []
+    while cur <= last:
+        if cur.weekday() < 5:
+            out.append(compact(cur))
+        cur += _dt.timedelta(days=1)
+    return out
+
+
+def trading_days(conn, cfg):
+    today = _dt.date.today()
+    explicit = cfg["start"] and cfg["end"]
+    if explicit:
+        start, end = cfg["start"], cfg["end"]
+        if len(start) != 8 or len(end) != 8 or not start.isdigit() or not end.isdigit() or start > end:
+            die(f"同步日期区间无效：{start} ~ {end}（应为 YYYYMMDD 且开始不晚于结束）。")
+        info(f"使用显式日期区间 {start} ~ {end}。")
+    else:
+        start, end = compact(today - _dt.timedelta(days=45)), compact(today)
+        info(f"默认同步最近 {cfg['days']} 个交易日（日历扫描区间 {start} ~ {end}）。")
+
+    try:
+        rows = conn.execute(
+            "SELECT [CalDate] FROM [TradeCals] "
+            "WHERE [Exchange]='SSE' AND [IsOpen]='1' AND [CalDate] >= ? AND [CalDate] <= ? "
+            "ORDER BY [CalDate]", (start, end),
+        ).fetchall()
+        days = [r[0] for r in rows]
+    except sqlite3.Error as exc:
+        warn(f"读取交易日历失败（{exc}），回退到工作日推断。")
+        days = []
+
+    if days:
+        info(f"交易日历命中 {len(days)} 个交易日。")
+        if not explicit:
+            days = days[-cfg["days"]:]
+    else:
+        days = workdays_between(start, end)
+        if not explicit:
+            days = days[-cfg["days"]:]
+        warn(f"本地交易日历无数据，按周一至周五推断出 {len(days)} 个交易日。")
+
+    if not days:
+        die("没有可同步的交易日。")
+    return days
+
+
+def post_json(cfg, params):
+    payload = {"api_name": API_NAME, "token": cfg["token"], "params": params}
+    data = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    # The Tushare endpoint sits behind Cloudflare, which rejects the default
+    # "Python-urllib/x.y" user agent with HTTP 403 (error code 1010).
+    req = urllib.request.Request(
+        cfg["base_url"], data=data,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                          "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        }, method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=cfg["timeout"]) as resp:
+        body = resp.read().decode("utf-8", errors="replace")
+    try:
+        return json.loads(body)
+    except ValueError as exc:
+        raise RuntimeError(f"Tushare 返回不是合法 JSON：{body[:160]}") from exc
+
+
+def fetch_day(cfg, day):
+    """Fetch every page for one trade_date; returns (fields, rows)."""
+    fields, items, offset, pages = [], [], 0, 0
+    while True:
+        params = {"trade_date": day, "limit": cfg["limit"], "offset": offset}
+        try:
+            envelope = post_json(cfg, params)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            raise RuntimeError(f"请求 Tushare daily({day}) 失败：{exc}") from exc
+
+        code = envelope.get("code")
+        if code not in (0, None):
+            raise RuntimeError(
+                f"Tushare daily({day}) 返回错误（code={code}）：{envelope.get('msg') or envelope.get('message') or ''}"
+            )
+        payload = envelope.get("data") or {}
+        fields = payload.get("fields") or fields
+        page = payload.get("items") or []
+        items.extend(page)
+        pages += 1
+
+        has_more = bool(payload.get("has_more"))
+        if not has_more and len(page) < cfg["limit"]:
+            break
+        offset += len(page)
+        if len(page) == 0:
+            break
+        if pages >= 20:
+            warn(f"{day} 已达 20 页上限，停止翻页。")
+            break
+        time.sleep(0.2)
+    return fields, items, pages
+
+
+def cell(row, index, field):
+    pos = index.get(field)
+    if pos is None or pos >= len(row):
+        return None
+    value = row[pos]
+    if value is None or value == "":
+        return None
+    if field in NUMERIC:
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return None
+    return str(value)
+
+
+def to_rows(fields, items, synced_at):
+    index = {name: i for i, name in enumerate(fields)}
+    unique = {}
+    for item in items:
+        ts_code = cell(item, index, "ts_code")
+        trade_date = cell(item, index, "trade_date")
+        if not ts_code or not trade_date:
+            continue
+        unique[(ts_code, trade_date)] = (
+            ts_code, trade_date,
+            cell(item, index, "open"), cell(item, index, "high"), cell(item, index, "low"),
+            cell(item, index, "close"), cell(item, index, "pre_close"),
+            cell(item, index, "change"), cell(item, index, "pct_chg"),
+            cell(item, index, "vol"), cell(item, index, "amount"),
+            cell(item, index, "ah_vol"), cell(item, index, "ah_amount"), synced_at,
+        )
+    return list(unique.values())
+
+
+UPSERT_SQL = (
+    "INSERT INTO [DailyQuotes] (" + ", ".join(f"[{c}]" for c in COLUMNS) + ") VALUES ("
+    + ", ".join("?" for _ in COLUMNS) + ") "
+    "ON CONFLICT([TsCode], [TradeDate]) DO UPDATE SET "
+    + ", ".join(f"[{c}]=excluded.[{c}]" for c in COLUMNS[2:])
+)
+
+
+def open_db(path):
+    """Open a short-lived connection; never hold it while doing HTTP requests.
+
+    The .NET host writes sync run logs to the same SQLite file, so a long-lived
+    Python connection/transaction can cause 'database is locked' on its side.
+    """
+    conn = sqlite3.connect(path, timeout=30)
+    conn.execute("PRAGMA busy_timeout=30000")
+    return conn
+
+
+def write_rows(conn, rows):
+    if not rows:
+        return 0
+    conn.executemany(UPSERT_SQL, rows)
+    conn.commit()
+    return len(rows)
+
+
+def main():
+    cfg = config()
+    info(
+        f"启动 Python 同步任务：{API_NAME}（doc_id=27 A股日线行情）→ {TABLE}，"
+        f"接口 {cfg['base_url']}，单页 {cfg['limit']} 行，超时 {cfg['timeout']}s。"
+    )
+    if not os.path.isfile(cfg["db_path"]):
+        die(f"SQLite 数据库文件不存在：{cfg['db_path']}")
+
+    conn = open_db(cfg["db_path"])
+    try:
+        exists = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (TABLE,)
+        ).fetchone()
+        if not exists:
+            die(f"数据表 {TABLE} 不存在，请确认发布包中的迁移脚本已执行。")
+
+        days = trading_days(conn, cfg)
+    finally:
+        conn.close()
+    info(f"待同步交易日：{', '.join(days)}。")
+
+    try:
+        total, requests, synced_at = 0, 0, utc_now_text()
+        for day in days:
+            fields, items, pages = fetch_day(cfg, day)
+            requests += pages
+            rows = to_rows(fields, items, synced_at)
+            writer = open_db(cfg["db_path"])
+            try:
+                written = write_rows(writer, rows)
+            finally:
+                writer.close()
+            total += written
+            info(f"{day}：接口返回 {len(items)} 行（{pages} 次请求），去重写入 {written} 行。")
+            if requests >= cfg["max_requests"]:
+                warn(f"已达请求数上限 {cfg['max_requests']}，提前结束本次同步。")
+                break
+            time.sleep(0.25)
+
+        info(f"同步完成：{len(days)} 个交易日、{requests} 次请求、累计写入 {total} 行。")
+        print(json.dumps({"event": "result", "rows": total, "days": len(days), "requests": requests}), flush=True)
+    except Exception as exc:  # noqa: BLE001 - surface every failure to the .NET runner
+        die(f"Python 同步任务失败：{type(exc).__name__}: {exc}")
+
+
+if __name__ == "__main__":
+    main()

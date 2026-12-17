@@ -25,7 +25,7 @@ if [[ "$(uname -m)" != "x86_64" ]]; then
     exit 1
 fi
 
-for command_name in tar systemctl curl; do
+for command_name in tar systemctl curl python3; do
     if ! command -v "$command_name" >/dev/null 2>&1; then
         echo "Required command is missing: $command_name" >&2
         exit 1

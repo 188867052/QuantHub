@@ -311,17 +311,20 @@ export default function AdminSyncPage() {
           <table className="data-table">
             <thead>
               <tr>
-                <th>任务</th><th>接口</th><th>调度</th><th>下次运行</th><th>上次运行</th><th>状态</th><th>行数</th><th>操作</th>
+                <th>任务</th><th>接口</th><th>运行时</th><th>调度</th><th>下次运行</th><th>上次运行</th><th>状态</th><th>行数</th><th>操作</th>
               </tr>
             </thead>
             <tbody>
-              {jobs.length === 0 && <tr><td colSpan={8} className="empty-state">暂无同步任务。</td></tr>}
+              {jobs.length === 0 && <tr><td colSpan={9} className="empty-state">暂无同步任务。</td></tr>}
               {jobs.map((job) => <tr key={job.jobKey}>
                 <td>
                   <div className="sync-job-name">{job.displayName}</div>
                   <code className="sync-job-key">{job.jobKey}</code>
                 </td>
                 <td><code>{job.apiName}</code></td>
+                <td>{job.runtime === "python"
+                  ? <span className="sync-runtime sync-runtime-python" title="由 Python 脚本实现">Python</span>
+                  : <span className="sync-runtime" title="由 .NET 实现">.NET</span>}</td>
                 <td>
                   {editingSchedule === job.jobKey ? (
                     <span className="sync-schedule-edit">

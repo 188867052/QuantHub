@@ -62,6 +62,10 @@ public sealed class DataSetsController(AppDbContext db) : ControllerBase
         if (!await db.DataSets.AnyAsync(x => x.Slug == slug, cancellationToken))
             return NotFound(new { message = "没有找到该数据集。" });
 
+        // A股日线行情读取真实同步库 DailyQuotes；其余数据集仍是演示样本。
+        if (string.Equals(slug, "cn-daily", StringComparison.OrdinalIgnoreCase))
+            return await DailyRecordsAsync(symbol, from, to, format, limit, cancellationToken);
+
         var query = db.MarketRecords.AsNoTracking().Where(x => x.DataSetSlug == slug);
         if (!string.IsNullOrWhiteSpace(symbol))
             query = query.Where(x => x.Symbol == symbol);
@@ -77,6 +81,87 @@ public sealed class DataSetsController(AppDbContext db) : ControllerBase
         if (!format.Equals("csv", StringComparison.OrdinalIgnoreCase))
             return Ok(rows);
 
+        return CsvResult(slug, rows);
+    }
+
+    /// <summary>
+    /// 从真实同步库 DailyQuotes 读取 A股日线行情。默认返回库中实际存在的最新交易日
+    /// （而不是系统当天）：当天的行情往往尚未同步，非交易日也没有数据，取库中最新
+    /// 交易日可保证样例始终展示最近一个已完成同步的交易日。显式指定 from/to 时按区间查询。
+    /// DailyQuotes.TradeDate 为 yyyyMMdd 字符串，字典序与时间序一致。
+    /// </summary>
+    private async Task<IActionResult> DailyRecordsAsync(
+        string? symbol,
+        DateOnly? from,
+        DateOnly? to,
+        string format,
+        int limit,
+        CancellationToken cancellationToken)
+    {
+        var effectiveLimit = Math.Clamp(limit, 1, 5000);
+
+        DateOnly? targetDay = null;
+        if (!from.HasValue && !to.HasValue)
+        {
+            var latest = await db.DailyQuotes.AsNoTracking()
+                .Select(x => x.TradeDate)
+                .OrderByDescending(x => x)
+                .FirstOrDefaultAsync(cancellationToken);
+            if (string.IsNullOrWhiteSpace(latest)
+                || !DateOnly.TryParseExact(latest, "yyyyMMdd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out var parsed))
+                targetDay = null;
+            else
+                targetDay = parsed;
+        }
+
+        var query = db.DailyQuotes.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(symbol))
+            query = query.Where(x => x.TsCode == symbol);
+        if (targetDay.HasValue)
+        {
+            var day = targetDay.Value.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+            query = query.Where(x => x.TradeDate == day);
+        }
+        else
+        {
+            if (from.HasValue)
+            {
+                var lower = from.Value.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+                query = query.Where(x => string.Compare(x.TradeDate, lower) >= 0);
+            }
+            if (to.HasValue)
+            {
+                var upper = to.Value.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+                query = query.Where(x => string.Compare(x.TradeDate, upper) <= 0);
+            }
+        }
+
+        var raw = await query.OrderBy(x => x.TsCode)
+            .Take(effectiveLimit)
+            .Select(x => new { x.TradeDate, x.TsCode, x.Open, x.High, x.Low, x.Close, x.Vol, x.Amount })
+            .ToListAsync(cancellationToken);
+
+        // TradeDate 解析放到内存中进行，EF 无法把 ParseExact 翻译成 SQL。
+        var rows = raw.Select(x => new MarketRecordDto(
+                DateOnly.ParseExact(x.TradeDate, "yyyyMMdd", CultureInfo.InvariantCulture),
+                x.TsCode,
+                (decimal)(x.Open ?? 0),
+                (decimal)(x.High ?? 0),
+                (decimal)(x.Low ?? 0),
+                (decimal)(x.Close ?? 0),
+                (long)(x.Vol ?? 0),
+                (decimal)(x.Amount ?? 0)))
+            .ToList();
+
+        if (!format.Equals("csv", StringComparison.OrdinalIgnoreCase))
+            return Ok(rows);
+
+        return CsvResult("cn-daily", rows);
+    }
+
+    private IActionResult CsvResult(string slug, IReadOnlyList<MarketRecordDto> rows)
+    {
         var csv = new StringBuilder("tradeDate,symbol,open,high,low,close,volume,amount\r\n");
         foreach (var row in rows)
             csv.Append(row.TradeDate.ToString("yyyy-MM-dd")).Append(',')

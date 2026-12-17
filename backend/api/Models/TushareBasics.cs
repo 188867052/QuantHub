@@ -185,3 +185,22 @@ public sealed class BakBasic
     public int? HolderNum { get; set; }
     public DateTime SyncedAtUtc { get; set; }
 }
+
+/// <summary>A股日线行情 daily (doc_id=27)。主键 (TsCode, TradeDate)；由 Python 任务 python/daily_sync.py 写入。</summary>
+public sealed class DailyQuote
+{
+    public string TsCode { get; set; } = string.Empty;
+    public string TradeDate { get; set; } = string.Empty;
+    public double? Open { get; set; }
+    public double? High { get; set; }
+    public double? Low { get; set; }
+    public double? Close { get; set; }
+    public double? PreClose { get; set; }
+    public double? Change { get; set; }
+    public double? PctChg { get; set; }
+    public double? Vol { get; set; }
+    public double? Amount { get; set; }
+    public double? AhVol { get; set; }
+    public double? AhAmount { get; set; }
+    public DateTime SyncedAtUtc { get; set; }
+}

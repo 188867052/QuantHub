@@ -35,7 +35,8 @@ public sealed class DataApiController(AppDbContext db, IConfiguration configurat
         ["stk_rewards"] = "管理层薪酬和持股",
         ["bse_mapping"] = "北交所新旧代码对照",
         ["new_share"] = "IPO 新股上市",
-        ["bak_basic"] = "股票历史列表"
+        ["bak_basic"] = "股票历史列表",
+        ["daily"] = "A股日线行情"
     };
 
     /// <summary>Date column used by start_date / end_date range filters (PascalCase table columns).</summary>
@@ -52,7 +53,8 @@ public sealed class DataApiController(AppDbContext db, IConfiguration configurat
         ["stk_rewards"] = "EndDate",
         ["bse_mapping"] = "ListDate",
         ["new_share"] = "IpoDate",
-        ["bak_basic"] = "TradeDate"
+        ["bak_basic"] = "TradeDate",
+        ["daily"] = "TradeDate"
     };
 
     /// <summary>Every dataset API, with its parameters and response fields.</summary>

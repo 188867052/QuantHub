@@ -36,6 +36,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<NewShare> NewShares => Set<NewShare>();
     public DbSet<BakBasic> BakBasics => Set<BakBasic>();
     public DbSet<BaiduPanLink> BaiduPanLinks => Set<BaiduPanLink>();
+    public DbSet<DailyQuote> DailyQuotes => Set<DailyQuote>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -381,6 +382,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Level).HasMaxLength(8).IsRequired();
             entity.Property(x => x.Message).HasMaxLength(4000).IsRequired();
             entity.HasIndex(x => new { x.RunId, x.Id });
+        });
+
+        modelBuilder.Entity<DailyQuote>(entity =>
+        {
+            entity.HasKey(x => new { x.TsCode, x.TradeDate });
+            entity.Property(x => x.TsCode).HasMaxLength(32);
+            entity.Property(x => x.TradeDate).HasMaxLength(8);
+            entity.HasIndex(x => x.TradeDate);
         });
 
         modelBuilder.Entity<BaiduPanLink>(entity =>

@@ -357,6 +357,36 @@ public static class TushareDatasetCatalog
                 new ApiField("gpr", "float", "Y", "毛利率（%）"),
                 new ApiField("npr", "float", "Y", "净利润率（%）"),
                 new ApiField("holder_num", "int", "Y", "股东人数")
+            }),
+
+        ["daily"] = new(
+            "daily", "daily", 27,
+            "A股日线行情（未复权），交易日每天 15～16 点之间入库；停牌期间不提供数据。可通过通用行情接口获取前复权/后复权数据。",
+            "最低 120 积分可免费试用，每分钟 50 次；5000 积分每分钟 500 次，每次 6000 条（一次约可提取单只股票 23 年历史）。",
+            "Python 任务逐交易日拉取（trade_date 取全市场，不按 ts_code 循环历史），按 (TsCode, TradeDate) 幂等 upsert；默认最近 5 个交易日，可用 Sync.DailyDays / Sync.DailyStartDate / Sync.DailyEndDate 调整。",
+            "DailyQuotes", "TsCode + TradeDate",
+            new[]
+            {
+                new ApiField("ts_code", "str", "N", "股票代码，如 000001.SZ"),
+                new ApiField("trade_date", "str", "N", "交易日期 YYYYMMDD"),
+                new ApiField("start_date", "str", "N", "开始日期 YYYYMMDD"),
+                new ApiField("end_date", "str", "N", "结束日期 YYYYMMDD")
+            },
+            new[]
+            {
+                new ApiField("ts_code", "str", "Y", "TS 股票代码"),
+                new ApiField("trade_date", "str", "Y", "交易日期"),
+                new ApiField("open", "float", "Y", "开盘价"),
+                new ApiField("high", "float", "Y", "最高价"),
+                new ApiField("low", "float", "Y", "最低价"),
+                new ApiField("close", "float", "Y", "收盘价"),
+                new ApiField("pre_close", "float", "Y", "昨收价【除权价】"),
+                new ApiField("change", "float", "Y", "涨跌额"),
+                new ApiField("pct_chg", "float", "Y", "涨跌幅（%），基于除权后的昨收计算"),
+                new ApiField("vol", "float", "Y", "成交量（手，不含盘后成交量）"),
+                new ApiField("amount", "float", "Y", "成交额（千元，不含盘后成交额）"),
+                new ApiField("ah_vol", "float", "N", "盘后成交量（手，2026-07-06 起有数据）"),
+                new ApiField("ah_amount", "float", "N", "盘后成交额（千元，2026-07-06 起有数据）")
             })
     };
 

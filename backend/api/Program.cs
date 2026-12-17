@@ -133,6 +133,9 @@ public partial class Program
         builder.Services.AddSingleton<ISyncJob, BseMappingSyncJob>();
         builder.Services.AddSingleton<ISyncJob, NewShareSyncJob>();
         builder.Services.AddSingleton<ISyncJob, BakBasicSyncJob>();
+        // Python-implemented sync task (Tushare daily, doc_id=27).
+        builder.Services.AddSingleton<PythonSyncJobRunner>();
+        builder.Services.AddSingleton<ISyncJob, DailyQuoteSyncJob>();
         builder.Services.AddSingleton<SyncJobRegistry>();
         builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddScoped<SyncRunService>();
