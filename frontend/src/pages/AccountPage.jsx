@@ -4,7 +4,6 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 import { openPasswordDialog } from "../components/password-dialog.jsx";
-import OrderHistory from "../components/order-history.jsx";
 
 const DEMO_ACCOUNT = { email: "demo@quantfold.dev", password: "QuantFold2026" };
 
@@ -86,6 +85,5 @@ export default function AccountPage() {
       </>}
     </div>
 
-    <OrderHistory />
   </main></Layout>;
 }

@@ -41,7 +41,7 @@ export default function CheckoutPage() {
   };
 
   return <Layout><main className="page-shell checkout-page">
-    <div className="page-intro centered-intro"><SectionLabel>确认订单</SectionLabel><h1>{order ? "订单已生成。" : "再确认一下你要的数据。"}</h1><p>{order ? "这是演示订单，不会扣款或发货。" : "数据会记到当前账号名下，可在账户页查看订单记录。"}</p></div>
+    <div className="page-intro centered-intro"><SectionLabel>确认订单</SectionLabel><h1>{order ? "订单已生成。" : "再确认一下你要的数据。"}</h1><p>{order ? "这是演示订单，不会扣款或发货。" : "数据会记到当前账号名下，可在我的订单页面查看记录。"}</p></div>
 
     {state === "empty" && <div className="checkout-card"><p className="checkout-hint">没有选择任何商品。</p><Link className="button button-lime" to="/pricing">返回购买页 <span>↗</span></Link></div>}
     {state === "loading" && <div className="checkout-card"><p className="checkout-hint">正在核价…</p></div>}
@@ -75,7 +75,7 @@ export default function CheckoutPage() {
       </div>)}</div>
       {order.creditAmount > 0 && <p className="checkout-credit-line">原价 {money(order.listAmount)} · 已购抵扣 {money(order.creditAmount)}</p>}
       <div className="checkout-total"><span>合计（演示）</span><strong>{money(order.totalAmount)}</strong></div>
-      <div className="checkout-actions"><Link className="button button-lime" to="/account">查看我的订单 <span>↗</span></Link><Link className="button button-outline" to="/pricing">继续挑选数据</Link></div>
+      <div className="checkout-actions"><Link className="button button-lime" to="/orders">查看我的订单 <span>↗</span></Link><Link className="button button-outline" to="/pricing">继续挑选数据</Link></div>
     </div>}
   </main></Layout>;
 }
