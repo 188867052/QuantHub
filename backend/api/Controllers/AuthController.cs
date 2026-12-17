@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
-using QdcData.Api.Services.Sync;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+using QuantFold.Api.Services.Sync;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]

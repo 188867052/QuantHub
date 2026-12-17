@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Models;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Services.Sync.Jobs;
+namespace QuantFold.Api.Services.Sync.Jobs;
 
 /// <summary>
 /// 同步 Tushare <c>st</c>（doc_id=423，ST 风险警示板股票）。

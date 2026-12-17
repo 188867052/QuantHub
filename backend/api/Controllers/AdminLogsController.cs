@@ -1,11 +1,11 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+using QuantFold.Api.Security;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 /// <summary>API call log management for authorized operators.</summary>
 [ApiController]

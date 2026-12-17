@@ -64,6 +64,14 @@ INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT 'netdisk.manage', '百度网盘链接管理', '维护百度网盘分享链接、提取码、分类、有效期与上下架状态。'
 WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'netdisk.manage');
 
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'prices.manage', '价格管理', '配置商品与套餐的售价、原价与上架状态。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'prices.manage');
+
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'products.manage', '商品管理', '维护商品目录：新增、编辑、删除商品及上架下架。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'products.manage');
+
 -- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
 SELECT 'admin', [PermissionKey] FROM [Permissions]

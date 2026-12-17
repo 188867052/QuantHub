@@ -8,3 +8,4 @@
 ApiLogs_add_requested_at_unix_ms.sql
 BaiduPanLinks_add_visit_quota.sql
 BaiduPanLinks_add_check_status.sql
+Offers_init.sql

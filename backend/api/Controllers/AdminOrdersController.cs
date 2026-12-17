@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Security;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 /// <summary>Read-only order list for authorized operators (order management).</summary>
 [ApiController]
@@ -12,11 +12,15 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
 {
     [HttpGet]
     [RequirePermission("orders.manage")]
-    public async Task<ActionResult<IReadOnlyList<ManagedOrderResponse>>> GetAll(
+    public async Task<ActionResult<ManagedOrderPageResponse>> GetAll(
         [FromQuery] string? status,
         [FromQuery] string? search,
-        CancellationToken cancellationToken)
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
         var statusFilter = (status ?? string.Empty).Trim();
         var searchFilter = (search ?? string.Empty).Trim();
 
@@ -33,9 +37,19 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
                 x.Order.OrderNo.Contains(searchFilter) ||
                 x.Email.Contains(searchFilter));
 
+        var total = await query.CountAsync(cancellationToken);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+        page = Math.Min(page, totalPages);
+        var stats = new ManagedOrderStats(
+            total,
+            total == 0 ? 0 : await query.Select(x => x.Order.UserId).Distinct().CountAsync(cancellationToken),
+            total == 0 ? 0 : await query.SumAsync(x => x.Order.TotalAmount, cancellationToken),
+            total == 0 ? 0 : await query.SumAsync(x => x.Order.CreditAmount, cancellationToken));
+
         var rows = await query
             .OrderByDescending(x => x.Order.Id)
-            .Take(500)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(x => new
             {
                 x.Order.Id,
@@ -60,7 +74,7 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
                 x => x.Key,
                 x => x.Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray());
 
-        return Ok(rows.Select(x => new ManagedOrderResponse(
+        var orders = rows.Select(x => new ManagedOrderResponse(
             x.Id,
             x.OrderNo,
             x.Email,
@@ -69,7 +83,9 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
             x.CreditAmount,
             x.TotalAmount,
             x.CreatedAtUtc,
-            grouped.TryGetValue(x.Id, out var lines) ? lines : [])).ToArray());
+            grouped.TryGetValue(x.Id, out var lines) ? lines : [])).ToArray();
+
+        return Ok(new ManagedOrderPageResponse(orders, total, page, pageSize, stats));
     }
 }
 
@@ -84,3 +100,12 @@ public sealed record ManagedOrderResponse(
     decimal TotalAmount,
     DateTimeOffset CreatedAtUtc,
     IReadOnlyList<OrderLine> Items);
+
+public sealed record ManagedOrderPageResponse(
+    IReadOnlyList<ManagedOrderResponse> Items,
+    int Total,
+    int Page,
+    int PageSize,
+    ManagedOrderStats Stats);
+
+public sealed record ManagedOrderStats(int Count, int Customers, decimal Revenue, decimal Credit);

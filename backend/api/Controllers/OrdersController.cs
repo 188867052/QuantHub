@@ -3,21 +3,25 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+using QuantFold.Api.Services;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public sealed class OrdersController(AppDbContext db) : ControllerBase
+public sealed class OrdersController(AppDbContext db, OfferPricingService pricing) : ControllerBase
 {
     /// <summary>Prices a selection. Safe to call anonymously; credits require a signed-in account.</summary>
     [HttpPost("quote")]
     [AllowAnonymous]
     public async Task<ActionResult<QuoteResponse>> Quote(QuoteRequest request, CancellationToken cancellationToken)
     {
-        if (!TryNormalize(request.OfferIds, out var ids, out var error))
+        var activeById = (await pricing.GetActiveOffersAsync(cancellationToken))
+            .ToDictionary(x => x.Id, StringComparer.OrdinalIgnoreCase);
+        var allById = await pricing.GetAllByIdAsync(cancellationToken);
+        if (!TryNormalize(request.OfferIds, activeById, allById, out var ids, out var error))
             return BadRequest(new { message = error });
 
         var quote = await BuildQuoteAsync(ids, cancellationToken);
@@ -38,7 +42,10 @@ public sealed class OrdersController(AppDbContext db) : ControllerBase
     {
         if (!TryGetUserId(out var userId))
             return Unauthorized(new { message = "请先登录后再提交订单。" });
-        if (!TryNormalize(request.OfferIds, out var ids, out var error))
+        var activeById = (await pricing.GetActiveOffersAsync(cancellationToken))
+            .ToDictionary(x => x.Id, StringComparer.OrdinalIgnoreCase);
+        var allById = await pricing.GetAllByIdAsync(cancellationToken);
+        if (!TryNormalize(request.OfferIds, activeById, allById, out var ids, out var error))
             return BadRequest(new { message = error });
 
         var quote = await BuildQuoteAsync(ids, cancellationToken);
@@ -127,7 +134,9 @@ public sealed class OrdersController(AppDbContext db) : ControllerBase
 
     private async Task<QuoteResult> BuildQuoteAsync(IReadOnlyList<string> ids, CancellationToken cancellationToken)
     {
-        var offers = ids.Select(id => OfferCatalog.ById[id]).ToArray();
+        var byId = (await pricing.GetActiveOffersAsync(cancellationToken))
+            .ToDictionary(x => x.Id, StringComparer.OrdinalIgnoreCase);
+        var offers = ids.Select(id => byId[id]).ToArray();
         var listPrice = offers.Sum(x => x.Price);
         var signedIn = TryGetUserId(out var userId);
         if (!signedIn)
@@ -150,7 +159,7 @@ public sealed class OrdersController(AppDbContext db) : ControllerBase
                 .SelectMany(x => x.CreditCategories)
                 .ToHashSet(StringComparer.Ordinal);
             credit = owned.Where(x => x.Kind == "Item")
-                .Select(x => OfferCatalog.ById.TryGetValue(x.OfferId, out var offer) ? offer : null)
+                .Select(x => byId.TryGetValue(x.OfferId, out var offer) ? offer : null)
                 .Where(x => x is not null && covered.Contains(x.Category))
                 .Sum(x => x!.Price);
             credit = Math.Min(credit, listPrice);
@@ -159,7 +168,12 @@ public sealed class OrdersController(AppDbContext db) : ControllerBase
         return new QuoteResult(offers, listPrice, credit, Math.Max(0m, listPrice - credit), alreadyOwned, true);
     }
 
-    private static bool TryNormalize(IReadOnlyList<string>? offerIds, out IReadOnlyList<string> ids, out string error)
+    private static bool TryNormalize(
+        IReadOnlyList<string>? offerIds,
+        IReadOnlyDictionary<string, OfferDefinition> activeById,
+        IReadOnlyDictionary<string, OfferDefinition> allById,
+        out IReadOnlyList<string> ids,
+        out string error)
     {
         ids = [];
         error = string.Empty;
@@ -180,9 +194,11 @@ public sealed class OrdersController(AppDbContext db) : ControllerBase
         {
             var id = raw?.Trim() ?? string.Empty;
             if (id.Length == 0) continue;
-            if (!OfferCatalog.ById.TryGetValue(id, out var offer))
+            if (!activeById.TryGetValue(id, out var offer))
             {
-                error = $"商品编号无效：{id}";
+                error = allById.ContainsKey(id)
+                    ? $"商品已下架：{id}"
+                    : $"商品编号无效：{id}";
                 return false;
             }
             if (seen.Add(offer.Id)) normalized.Add(offer.Id);

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Models;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Services.Sync.Jobs;
+namespace QuantFold.Api.Services.Sync.Jobs;
 
 /// <summary>
 /// 同步 Tushare <c>stk_rewards</c>（doc_id=194，管理层薪酬和持股）。

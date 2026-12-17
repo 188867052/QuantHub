@@ -13,15 +13,19 @@ const formatTime = (value) => {
 };
 const EMPTY_FORM = { variableName: "", variableValue: "", valueType: "string", description: "", isSecret: false };
 const DEMO_LOGIN_VARIABLE = "DemoAccount.OneClickLoginEnabled";
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 export default function AdminVariablesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("system.variables.manage");
 
   const [items, setItems] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [demoLoginEnabled, setDemoLoginEnabled] = useState(true);
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
-  const [tushare, setTushare] = useState(null);
   const [form, setForm] = useState(null);
   const [editingName, setEditingName] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -34,29 +38,33 @@ export default function AdminVariablesPage() {
     if (!canManage) return undefined;
     let active = true;
     setBusy(true);
-    const params = new URLSearchParams();
+    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
     if (appliedSearch) params.set("search", appliedSearch);
     apiRequest(`/admin/system-variables?${params.toString()}`)
-      .then((data) => { if (active) { setItems(data ?? []); setError(""); } })
+      .then((data) => {
+        if (active) {
+          setItems(data.items ?? []);
+          setTotal(data.total ?? 0);
+          setPage(data.page ?? page);
+          setError("");
+        }
+      })
       .catch((e) => { if (active) setError(e.message); })
       .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
-  }, [canManage, appliedSearch, reloadTick]);
+  }, [canManage, appliedSearch, page, pageSize, reloadTick]);
 
   useEffect(() => {
     if (!canManage) return undefined;
     let active = true;
-    apiRequest("/admin/system-variables/tushare")
-      .then((data) => { if (active) setTushare(data); })
-      .catch(() => { /* 状态卡片失败不影响主流程 */ });
+    apiRequest("/admin/system-variables/demo-login")
+      .then((enabled) => { if (active) setDemoLoginEnabled(Boolean(enabled)); })
+      .catch((e) => { if (active) setError(e.message); });
     return () => { active = false; };
   }, [canManage, reloadTick]);
 
   const flash = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
-  const demoLoginVariable = items.find((item) => item.variableName === DEMO_LOGIN_VARIABLE);
-  const demoLoginEnabled = demoLoginVariable
-    ? demoLoginVariable.variableValue?.toLowerCase() === "true"
-    : true;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const saveDemoLoginEnabled = async (enabled) => {
     setError("");
@@ -72,6 +80,7 @@ export default function AdminVariablesPage() {
           isSecret: false
         })
       });
+      setDemoLoginEnabled(enabled);
       flash(enabled ? "演示账户一键登录已启用。" : "演示账户一键登录已关闭。");
       setReloadTick((t) => t + 1);
     } catch (e) { setError(e.message); }
@@ -128,7 +137,7 @@ export default function AdminVariablesPage() {
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · SYSTEM VARIABLES</SectionLabel>
       <h1>系统变量</h1>
-      <p>集中维护运行时配置（接口地址、访问凭据、超时与分页参数等）。修改后立即生效，无需重启服务。</p>
+      <p>集中维护运行时开关与参数。Token 凭据请在独立的 Token 管理模块维护。</p>
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
@@ -138,28 +147,6 @@ export default function AdminVariablesPage() {
     {canManage && <>
       {error && <div className="inline-error admin-feedback">{error}</div>}
       {notice && <div className="success-message admin-feedback">{notice}</div>}
-
-      {tushare && <div className="admin-panel">
-        <div className="admin-panel-head"><h2>Tushare 接口配置状态</h2></div>
-        <div className="variable-status-grid">
-          <div className="variable-status-item">
-            <span>接口地址</span>
-            <code>{tushare.baseUrl || "—"}</code>
-          </div>
-          <div className="variable-status-item">
-            <span>访问 Token</span>
-            {tushare.tokenConfigured
-              ? <code>{tushare.maskedToken}</code>
-              : <strong className="variable-status-warn">未配置</strong>}
-          </div>
-          <div className="variable-status-item"><span>请求超时</span><code>{tushare.timeoutSeconds}s</code></div>
-          <div className="variable-status-item"><span>单页条数</span><code>{tushare.pageLimit}</code></div>
-        </div>
-        {!tushare.tokenConfigured && <div className="variable-hint">
-          尚未配置 <code>Tushare.Token</code>，同步任务会失败。
-          <button type="button" className="detail-link" onClick={() => openCreate({ variableName: "Tushare.Token", isSecret: true, description: "Tushare 接口访问 token" })}>立即配置</button>
-        </div>}
-      </div>}
 
       <div className="admin-panel">
         <div className="admin-panel-head"><h2>演示账户登录</h2></div>
@@ -180,7 +167,7 @@ export default function AdminVariablesPage() {
         <div className="admin-panel-head">
           <h2>变量列表</h2>
           <div className="variable-toolbar">
-            <form className="orders-admin-search" onSubmit={(e) => { e.preventDefault(); setAppliedSearch(search.trim()); }}>
+            <form className="orders-admin-search" onSubmit={(e) => { e.preventDefault(); setAppliedSearch(search.trim()); setPage(1); }}>
               <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索变量名或说明…" />
               <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
             </form>
@@ -215,6 +202,18 @@ export default function AdminVariablesPage() {
             </tbody>
           </table>
         </div>
+        {total > 0 && <div className="admin-pagination">
+          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 个变量</span>
+          <label className="admin-page-size">每页
+            <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
+              {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
+            </select>
+          </label>
+          <div className="admin-pagination-controls">
+            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
+            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
+          </div>
+        </div>}
       </div>
     </>}
 

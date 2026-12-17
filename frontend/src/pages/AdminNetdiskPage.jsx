@@ -82,6 +82,7 @@ export default function AdminNetdiskPage() {
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState(false);
   const [checkingId, setCheckingId] = useState(null);
+  const [checkingAll, setCheckingAll] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -256,6 +257,18 @@ export default function AdminNetdiskPage() {
     finally { setCheckingId(null); }
   };
 
+  const checkAll = async () => {
+    if (checkingAll || checkingId !== null) return;
+    setError("");
+    setCheckingAll(true);
+    try {
+      const result = await apiRequest("/admin/netdisk-links/check-all", { method: "POST" });
+      setReloadKey((key) => key + 1);
+      flash(`一键检测完成：共 ${result.total} 个 · 可打开 ${result.valid} · 已失效 ${result.invalid} · 无法确定 ${result.unknown}${result.disabled > 0 ? ` · 已自动停用 ${result.disabled} 个失效链接` : ""}`);
+    } catch (requestError) { setError(requestError.message); }
+    finally { setCheckingAll(false); }
+  };
+
   const checkBadge = (item) => {
     const status = item.checkStatus ?? "unknown";
     const label = item.checkStatus ? (CHECK_LABELS[status] ?? status) : "未检测";
@@ -274,7 +287,7 @@ export default function AdminNetdiskPage() {
         : <span className="netdisk-badge netdisk-badge-disabled">已停用</span>;
 
   const rowActions = (item) => <>
-    <button type="button" className="detail-link" onClick={() => checkItem(item)} disabled={checkingId !== null}>
+    <button type="button" className="detail-link" onClick={() => checkItem(item)} disabled={checkingId !== null || checkingAll}>
       {checkingId === item.id ? "检测中…" : "检测"}
     </button>
     <button type="button" className="detail-link" onClick={() => copyItem(item)}>复制链接</button>
@@ -309,8 +322,11 @@ export default function AdminNetdiskPage() {
         <div className="admin-panel-head">
           <h2>链接列表</h2>
           <div className="variable-toolbar">
-            <button type="button" className="button button-outline" onClick={() => setReloadKey((key) => key + 1)} disabled={busy}>刷新</button>
-            <button type="button" className="button button-lime" onClick={openCreate}>新增链接</button>
+            <button type="button" className="button button-outline" onClick={() => setReloadKey((key) => key + 1)} disabled={busy || checkingAll}>刷新</button>
+            <button type="button" className="button button-outline" onClick={checkAll} disabled={busy || checkingAll || checkingId !== null} title="检测全部链接是否可打开，并自动停用检测为失效的链接">
+              {checkingAll ? "检测中…" : "一键检测"}
+            </button>
+            <button type="button" className="button button-lime" onClick={openCreate} disabled={checkingAll}>新增链接</button>
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>
 /// Tushare stock_basic (doc_id=25) — basic information for every A-share instrument.

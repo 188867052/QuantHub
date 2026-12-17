@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>
 /// 系统变量：可在管理后台维护的运行时配置项（键值 + 类型 + 说明）。
@@ -19,6 +19,7 @@ public static class SystemVariableKeys
 {
     public const string TushareBaseUrl = "Tushare.BaseUrl";
     public const string TushareToken = "Tushare.Token";
+    public const string TushareTokenExpiresAtUtc = "Tushare.TokenExpiresAtUtc";
     public const string TushareTimeoutSeconds = "Tushare.TimeoutSeconds";
     public const string TusharePageLimit = "Tushare.PageLimit";
     public const string DemoAccountOneClickLoginEnabled = "DemoAccount.OneClickLoginEnabled";

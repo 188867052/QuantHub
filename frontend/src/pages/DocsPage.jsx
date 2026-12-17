@@ -108,34 +108,31 @@ export default function DocsPage() {
   const showTable = call.state === "done" && rows.length > 0;
 
   return <Layout><main className="page-shell docs-layout">
-    <aside className="docs-sidebar"><span className="sidebar-title">开发者文档</span><a className="sidebar-link active" href="#data-apis">基础数据 API</a><a className="sidebar-link" href="#console">在线调用测试</a></aside>
+    <aside className="docs-sidebar">
+      {apiError && <div className="inline-error docs-api-feedback">接口目录加载失败：{apiError}</div>}
+      {apiLoading && <div className="admin-loading">正在加载接口目录…</div>}
+      {!apiLoading && !apiError && <div className="docs-api-list">
+        <label className="docs-api-search">
+          <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索接口 / 数据集 / 表名…" />
+        </label>
+        <div className="docs-api-count">{filtered.length} / {apis.length} 个接口</div>
+        <div className="docs-api-items">
+          {filtered.length === 0 && <div className="empty-state">没有匹配的接口。</div>}
+          {filtered.map((api) => <button type="button" key={api.key}
+            className={`docs-api-item${api.key === selectedKey ? " is-active" : ""}`}
+            onClick={() => selectApi(api.key)}>
+            <span className="docs-api-item-name">{api.displayName}</span>
+            <code>{api.apiName}</code>
+            <small>{api.table}</small>
+          </button>)}
+        </div>
+      </div>}
+    </aside>
     <article className="docs-content">
       <div className="breadcrumbs"><Link to="/">首页</Link><span>/</span><span>API 文档</span></div>
       <SectionLabel>API 参考 · v1</SectionLabel><h1>基础数据 API。</h1><p className="docs-lead">参数与字段说明与 Tushare 官方文档保持一致，无需 API Key 即可在页面直接发起真实请求测试。</p>
 
-      <h2 id="data-apis">基础数据 API</h2>
-      <p>与「数据监控」一致的 {apis.length || 14} 个基础数据接口，均由 Tushare 基础数据同步入库后提供查询。点击左侧接口查看参数与字段说明，并在下方直接调用测试；字段定义与 Tushare 官方文档保持一致。</p>
-      {apiError && <div className="inline-error docs-api-feedback">接口目录加载失败：{apiError}</div>}
-      {apiLoading && <div className="admin-loading">正在加载接口目录…</div>}
-      {!apiLoading && !apiError && <div className="docs-api-explorer">
-        <div className="docs-api-list">
-          <label className="docs-api-search">
-            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索接口 / 数据集 / 表名…" />
-          </label>
-          <div className="docs-api-count">{filtered.length} / {apis.length} 个接口</div>
-          <div className="docs-api-items">
-            {filtered.length === 0 && <div className="empty-state">没有匹配的接口。</div>}
-            {filtered.map((api) => <button type="button" key={api.key}
-              className={`docs-api-item${api.key === selectedKey ? " is-active" : ""}`}
-              onClick={() => selectApi(api.key)}>
-              <span className="docs-api-item-name">{api.displayName}</span>
-              <code>{api.apiName}</code>
-              <small>{api.table}</small>
-            </button>)}
-          </div>
-        </div>
-
-        <div className="docs-api-detail">
+      <div className="docs-api-detail">
           {!selected && <div className="empty-state">请选择一个接口。</div>}
           {selected && <>
             <div className="docs-api-head">
@@ -219,8 +216,7 @@ export default function DocsPage() {
               </div>}
             </div>
           </>}
-        </div>
-      </div>}
+      </div>
     </article>
   </main></Layout>;
 }

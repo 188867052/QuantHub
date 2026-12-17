@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>One sampling point used by the admin dashboard sparklines.</summary>
 public sealed record MetricSample(

@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>A demo order. No payment is collected; status only records that the order was placed.</summary>
 public sealed class Order

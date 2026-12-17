@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
-using QdcData.Api.Models;
-using QdcData.Api.Security;
-using QdcData.Api.Services.Sync;
+using QuantFold.Api.Models;
+using QuantFold.Api.Security;
+using QuantFold.Api.Services.Sync;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/admin/system-variables")]
@@ -15,26 +15,25 @@ public sealed class AdminSystemVariablesController : ControllerBase
     public AdminSystemVariablesController(SystemVariableService variables) => _variables = variables;
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<SystemVariableDto>>> List(
+    public async Task<ActionResult<SystemVariablePageDto>> List(
         [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
         CancellationToken ct = default)
     {
-        var rows = await _variables.ListAsync(search, ct);
-        return Ok(rows.Select(ToDto).ToList());
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+        var result = await _variables.ListPageAsync(search, page, pageSize, ct);
+        return Ok(new SystemVariablePageDto(
+            result.Items.Select(ToDto).ToList(),
+            result.Total,
+            result.Page,
+            result.PageSize));
     }
 
-    /// <summary>当前生效的 Tushare 连接参数（token 脱敏），供页面展示配置状态。</summary>
-    [HttpGet("tushare")]
-    public async Task<ActionResult<TushareConfigStatusDto>> GetTushareStatus(CancellationToken ct)
-    {
-        var connection = await _variables.GetTushareConnectionAsync(ct);
-        return Ok(new TushareConfigStatusDto(
-            connection.BaseUrl,
-            SystemVariableService.Mask(connection.Token),
-            !string.IsNullOrWhiteSpace(connection.Token),
-            connection.TimeoutSeconds,
-            connection.PageLimit));
-    }
+    [HttpGet("demo-login")]
+    public async Task<ActionResult<bool>> GetDemoLoginStatus(CancellationToken ct)
+        => Ok(await _variables.IsDemoAccountOneClickLoginEnabledAsync(ct));
 
     [HttpPost]
     public async Task<ActionResult<SystemVariableDto>> Upsert(
@@ -46,6 +45,8 @@ public sealed class AdminSystemVariablesController : ControllerBase
             return BadRequest(new { message = "变量名不能为空。" });
         if (name.Length > 120)
             return BadRequest(new { message = "变量名最长 120 个字符。" });
+        if (IsTokenVariable(name))
+            return BadRequest(new { message = "Token 配置请前往独立的 Token 管理模块维护。" });
         if (name == SystemVariableKeys.DemoAccountOneClickLoginEnabled
             && !bool.TryParse(request.VariableValue, out _))
             return BadRequest(new { message = "演示账户一键登录开关的值必须为 true 或 false。" });
@@ -71,6 +72,8 @@ public sealed class AdminSystemVariablesController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(name))
             return BadRequest(new { message = "变量名不能为空。" });
+        if (IsTokenVariable(name.Trim()))
+            return BadRequest(new { message = "Token 配置请前往独立的 Token 管理模块维护。" });
 
         return await _variables.DeleteAsync(name.Trim(), ct)
             ? NoContent()
@@ -85,7 +88,16 @@ public sealed class AdminSystemVariablesController : ControllerBase
         variable.IsSecret,
         variable.UpdatedAtUtc,
         !string.IsNullOrWhiteSpace(variable.VariableValue));
+
+    private static bool IsTokenVariable(string name)
+        => name is SystemVariableKeys.TushareToken or SystemVariableKeys.TushareTokenExpiresAtUtc;
 }
+
+public sealed record SystemVariablePageDto(
+    IReadOnlyList<SystemVariableDto> Items,
+    int Total,
+    int Page,
+    int PageSize);
 
 public sealed record SystemVariableDto(
     string VariableName,
@@ -103,9 +115,3 @@ public sealed record UpsertSystemVariableRequest(
     string? Description,
     bool IsSecret);
 
-public sealed record TushareConfigStatusDto(
-    string BaseUrl,
-    string MaskedToken,
-    bool TokenConfigured,
-    int TimeoutSeconds,
-    int PageLimit);

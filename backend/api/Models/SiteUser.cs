@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 public sealed class SiteUser
 {

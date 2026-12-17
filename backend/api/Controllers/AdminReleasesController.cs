@@ -1,10 +1,10 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Security;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 /// <summary>
 /// Read-only view of the SQL migration/release execution log (__MigrationLogs).

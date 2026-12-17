@@ -1,20 +1,26 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using QdcData.Api.Models;
+using QuantFold.Api.Models;
+using QuantFold.Api.Services;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [AllowAnonymous]
 [Route("api/offers")]
-public sealed class OffersController : ControllerBase
+public sealed class OffersController(OfferPricingService pricing) : ControllerBase
 {
-    /// <summary>Returns the demo catalog: packages and individually purchasable datasets.</summary>
+    /// <summary>Returns the demo catalog: packages and individually purchasable datasets (active only).</summary>
     [HttpGet]
-    public ActionResult<OffersResponse> Get() => Ok(new OffersResponse(
-        OfferCatalog.Categories,
-        OfferCatalog.Packages.Select(ToDto).ToArray(),
-        OfferCatalog.Items.Select(ToDto).ToArray()));
+    public async Task<ActionResult<OffersResponse>> Get(CancellationToken cancellationToken)
+    {
+        var offers = await pricing.GetActiveOffersAsync(cancellationToken);
+        var categories = await pricing.GetCategoriesAsync(cancellationToken);
+        return Ok(new OffersResponse(
+            categories,
+            offers.Where(x => x.Kind == "Package").Select(ToDto).ToArray(),
+            offers.Where(x => x.Kind == "Item").Select(ToDto).ToArray()));
+    }
 
     internal static OfferDto ToDto(OfferDefinition offer) => new(
         offer.Id,

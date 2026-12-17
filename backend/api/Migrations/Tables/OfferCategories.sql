@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS [OfferCategories] (
+    [Name] TEXT NOT NULL CONSTRAINT [PK_OfferCategories] PRIMARY KEY,
+    [SortOrder] INTEGER NOT NULL DEFAULT 0
+);

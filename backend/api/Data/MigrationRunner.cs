@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 
-namespace QdcData.Api.Data;
+namespace QuantFold.Api.Data;
 
 public static class MigrationRunner
 {

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// Background scheduler that seeds sync jobs on startup and triggers each enabled job

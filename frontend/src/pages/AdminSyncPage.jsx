@@ -5,14 +5,33 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
+const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
 
 // 后端时间字段为 UTC 但未带时区标记，直接 new Date() 会被当成本地时间；
-// 缺少 Z / 偏移量时按 UTC 解析，再交给浏览器转成用户时区。
+// 缺少 Z / 偏移量时按 UTC 解析，统一按北京时间显示。
 const formatTime = (value) => {
   if (!value) return "—";
   const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
   const date = new Date(raw);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
+  return Number.isNaN(date.getTime())
+    ? "—"
+    : date.toLocaleString("zh-CN", { hour12: false, timeZone: "Asia/Shanghai" });
+};
+// 表格内紧凑时间：MM-DD HH:mm（北京时间），完整值放到 title，避免撑宽列
+const formatCompactTime = (value) => {
+  if (!value) return "—";
+  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) return "—";
+  const bj = new Date(date.getTime() + BEIJING_UTC_OFFSET_MINUTES * 60 * 1000);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${p(bj.getUTCMonth() + 1)}-${p(bj.getUTCDate())} ${p(bj.getUTCHours())}:${p(bj.getUTCMinutes())}`;
+};
+const shiftDailyRunTime = (value, offsetMinutes) => {
+  const match = /^(\d{1,2}):(\d{2})/.exec(value ?? "");
+  if (!match) return value ?? "";
+  const totalMinutes = (Number(match[1]) * 60 + Number(match[2]) + offsetMinutes + 1440) % 1440;
+  return `${String(Math.floor(totalMinutes / 60)).padStart(2, "0")}:${String(totalMinutes % 60).padStart(2, "0")}`;
 };
 const formatDuration = (ms) => {
   const v = Number(ms ?? 0);
@@ -233,21 +252,26 @@ export default function AdminSyncPage() {
     try {
       await apiRequest(`/admin/sync/jobs/${encodeURIComponent(jobKey)}/schedule`, {
         method: "POST",
-        body: JSON.stringify({ dailyRunAt: scheduleDraft.trim() })
+        body: JSON.stringify({
+          dailyRunAt: shiftDailyRunTime(scheduleDraft.trim(), -BEIJING_UTC_OFFSET_MINUTES)
+        })
       });
       setEditingSchedule(null);
-      flashNotice("调度时间已更新。");
+      flashNotice("北京时间调度时间已更新。");
       setReloadTick((t) => t + 1);
     } catch (e) { setError(e.message); }
   };
 
-  const startEditSchedule = (job) => { setScheduleDraft(job.dailyRunAt); setEditingSchedule(job.jobKey); };
+  const startEditSchedule = (job) => {
+    setScheduleDraft(shiftDailyRunTime(job.dailyRunAt, BEIJING_UTC_OFFSET_MINUTES));
+    setEditingSchedule(job.jobKey);
+  };
 
   return <div className="admin-shell sync-admin-shell">
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · DATA SYNC</SectionLabel>
       <h1>数据同步管理</h1>
-      <p>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、失败重试、启停与调整调度时间。</p>
+      <p>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、失败重试、启停与调整调度时间；时间均按北京时间显示和编辑。</p>
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
@@ -308,38 +332,36 @@ export default function AdminSyncPage() {
           <button type="button" className="button button-outline" onClick={() => setReloadTick((t) => t + 1)}>刷新</button>
         </div>
         <div className="table-scroll">
-          <table className="data-table">
+          <table className="data-table sync-jobs-table">
             <thead>
               <tr>
-                <th>任务</th><th>接口</th><th>运行时</th><th>调度</th><th>下次运行</th><th>上次运行</th><th>状态</th><th>行数</th><th>操作</th>
+                <th>任务</th><th>运行时</th><th>调度</th><th>下次运行</th><th>上次运行</th><th>状态</th><th>行数</th><th>操作</th>
               </tr>
             </thead>
             <tbody>
-              {jobs.length === 0 && <tr><td colSpan={9} className="empty-state">暂无同步任务。</td></tr>}
+              {jobs.length === 0 && <tr><td colSpan={8} className="empty-state">暂无同步任务。</td></tr>}
               {jobs.map((job) => <tr key={job.jobKey}>
-                <td>
+                <td title={job.jobKey}>
                   <div className="sync-job-name">{job.displayName}</div>
-                  <code className="sync-job-key">{job.jobKey}</code>
                 </td>
-                <td><code>{job.apiName}</code></td>
                 <td>{job.runtime === "python"
                   ? <span className="sync-runtime sync-runtime-python" title="由 Python 脚本实现">Python</span>
                   : <span className="sync-runtime" title="由 .NET 实现">.NET</span>}</td>
                 <td>
                   {editingSchedule === job.jobKey ? (
                     <span className="sync-schedule-edit">
-                      <input type="time" value={scheduleDraft} onChange={(e) => setScheduleDraft(e.target.value)} />
+                      <input type="time" value={scheduleDraft} onChange={(e) => setScheduleDraft(e.target.value)} title="北京时间" />
                       <button type="button" className="button button-outline" onClick={() => saveSchedule(job.jobKey)}>保存</button>
                       <button type="button" className="detail-link" onClick={() => setEditingSchedule(null)}>取消</button>
                     </span>
                   ) : (
-                    <button type="button" className="detail-link" onClick={() => startEditSchedule(job)} title="点击修改调度时间（UTC）">
-                      每天 {job.dailyRunAt} UTC
+                    <button type="button" className="detail-link" onClick={() => startEditSchedule(job)} title="每天 {shiftDailyRunTime(job.dailyRunAt, BEIJING_UTC_OFFSET_MINUTES)}（北京时间），点击修改">
+                      每天 {shiftDailyRunTime(job.dailyRunAt, BEIJING_UTC_OFFSET_MINUTES)}
                     </button>
                   )}
                 </td>
-                <td className="order-time-cell">{formatTime(job.nextRunAtUtc)}</td>
-                <td className="order-time-cell">{formatTime(job.lastStartedAtUtc)}</td>
+                <td className="order-time-cell" title={formatTime(job.nextRunAtUtc)}>{formatCompactTime(job.nextRunAtUtc)}</td>
+                <td className="order-time-cell" title={formatTime(job.lastStartedAtUtc)}>{formatCompactTime(job.lastStartedAtUtc)}</td>
                 <td>
                   {job.isRunning
                     ? <span className="sync-badge sync-badge-running">运行中</span>

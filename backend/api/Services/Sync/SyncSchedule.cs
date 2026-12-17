@@ -1,4 +1,4 @@
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>Helpers for computing the next scheduled run time.</summary>
 public static class SyncSchedule

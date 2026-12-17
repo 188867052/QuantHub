@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// Hosts a Python sync task: starts the interpreter, passes configuration through

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// 系统变量的读写服务。运行时配置（如 Tushare 的地址与 token）优先取自 SystemVariables 表，
@@ -20,15 +20,31 @@ public sealed class SystemVariableService
         _fallback = fallback.Value;
     }
 
-    public async Task<List<SystemVariable>> ListAsync(string? search, CancellationToken ct = default)
+    public async Task<SystemVariablePage> ListPageAsync(
+        string? search,
+        int page,
+        int pageSize,
+        CancellationToken ct = default)
     {
         var filter = (search ?? string.Empty).Trim();
         var query = _db.SystemVariables.AsNoTracking().AsQueryable();
+        query = query.Where(v => v.VariableName != SystemVariableKeys.TushareToken
+            && v.VariableName != SystemVariableKeys.TushareTokenExpiresAtUtc);
         if (filter.Length > 0)
             query = query.Where(v => v.VariableName.Contains(filter)
                 || (v.Description != null && v.Description.Contains(filter)));
-        return await query.OrderBy(v => v.VariableName).ToListAsync(ct);
+
+        var total = await query.CountAsync(ct);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+        page = Math.Min(Math.Max(1, page), totalPages);
+        var items = await query.OrderBy(v => v.VariableName)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(ct);
+        return new SystemVariablePage(items, total, page, pageSize);
     }
+
+    public sealed record SystemVariablePage(List<SystemVariable> Items, int Total, int Page, int PageSize);
 
     public async Task<SystemVariable?> GetAsync(string name, CancellationToken ct = default)
         => await _db.SystemVariables.AsNoTracking().FirstOrDefaultAsync(v => v.VariableName == name, ct);

@@ -3,17 +3,17 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using QdcData.Api.Data;
-using QdcData.Api.Middleware;
-using QdcData.Api.Models;
-using QdcData.Api.Monitoring;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Middleware;
+using QuantFold.Api.Models;
+using QuantFold.Api.Monitoring;
+using QuantFold.Api.Security;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
-using QdcData.Api.Services;
-using QdcData.Api.Services.Sync;
-using QdcData.Api.Services.Sync.Jobs;
+using QuantFold.Api.Services;
+using QuantFold.Api.Services.Sync;
+using QuantFold.Api.Services.Sync.Jobs;
 
 public partial class Program
 {
@@ -139,6 +139,7 @@ public partial class Program
         builder.Services.AddSingleton<SyncJobRegistry>();
         builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddScoped<SyncRunService>();
+        builder.Services.AddScoped<OfferPricingService>();
         builder.Services.AddHostedService<SyncSchedulerHostedService>();
 
         var app = builder.Build();

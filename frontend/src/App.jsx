@@ -14,10 +14,12 @@ import AdminLoginRecordsPage from "./pages/AdminLoginRecordsPage.jsx";
 import AdminSystemPage from "./pages/AdminSystemPage.jsx";
 import AdminSyncPage from "./pages/AdminSyncPage.jsx";
 import AdminVariablesPage from "./pages/AdminVariablesPage.jsx";
+import AdminTokensPage from "./pages/AdminTokensPage.jsx";
 import AdminDataMonitorPage from "./pages/AdminDataMonitorPage.jsx";
 import AdminDataMonitorDetailPage from "./pages/AdminDataMonitorDetailPage.jsx";
 import AdminReleasesPage from "./pages/AdminReleasesPage.jsx";
 import AdminNetdiskPage from "./pages/AdminNetdiskPage.jsx";
+import AdminProductsPage from "./pages/AdminProductsPage.jsx";
 import DocsPage from "./pages/DocsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import { LearnPage } from "./pages/InfoPages.jsx";
@@ -137,8 +139,11 @@ export default function App() {
           <Route path="data-monitor" element={<AdminDataMonitorPage />} />
           <Route path="data-monitor/:datasetKey" element={<AdminDataMonitorDetailPage />} />
           <Route path="variables" element={<AdminVariablesPage />} />
+          <Route path="tokens" element={<AdminTokensPage />} />
           <Route path="releases" element={<AdminReleasesPage />} />
           <Route path="netdisk" element={<AdminNetdiskPage />} />
+          <Route path="prices" element={<AdminProductsPage />} />
+          <Route path="products" element={<AdminProductsPage />} />
         </Route>
         <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
         <Route path="/support" element={<SupportPage type="Support" />} />

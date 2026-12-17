@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// Orchestrates a single sync run: creates the run row, enforces a concurrency guard,

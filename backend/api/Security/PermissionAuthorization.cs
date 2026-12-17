@@ -2,9 +2,9 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using QdcData.Api.Data;
+using QuantFold.Api.Data;
 
-namespace QdcData.Api.Security;
+namespace QuantFold.Api.Security;
 
 public sealed class PermissionRequirement(string permissionKey) : IAuthorizationRequirement
 {

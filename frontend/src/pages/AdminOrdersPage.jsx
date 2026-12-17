@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
@@ -14,6 +14,7 @@ const STATUS_OPTIONS = [
   ["Submitted", "待确认"],
   ["Cancelled", "已取消"]
 ];
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 function statusClass(status) {
   return `order-status order-status-${(status || "unknown").toLowerCase()}`;
@@ -30,6 +31,10 @@ export default function AdminOrdersPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canManage = isAuthenticated && hasPermission("orders.manage");
   const [orders, setOrders] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [stats, setStats] = useState({ count: 0, customers: 0, revenue: 0, credit: 0 });
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [status, setStatus] = useState("");
@@ -40,11 +45,21 @@ export default function AdminOrdersPage() {
     if (!canManage) return undefined;
     let active = true;
     const params = new URLSearchParams();
+    params.set("page", String(page));
+    params.set("pageSize", String(pageSize));
     if (status) params.set("status", status);
     if (appliedSearch) params.set("search", appliedSearch);
     setBusy(true);
     apiRequest(`/admin/orders?${params.toString()}`)
-      .then((result) => { if (active) { setOrders(result); setError(""); } })
+      .then((result) => {
+        if (active) {
+          setOrders(result.items ?? []);
+          setTotal(result.total ?? 0);
+          setStats(result.stats ?? { count: 0, customers: 0, revenue: 0, credit: 0 });
+          setPage(result.page ?? page);
+          setError("");
+        }
+      })
       .catch((requestError) => {
         if (!active) return;
         if (requestError.status === 401) signOut();
@@ -52,18 +67,14 @@ export default function AdminOrdersPage() {
       })
       .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
-  }, [canManage, status, appliedSearch, signOut]);
+  }, [canManage, status, appliedSearch, page, pageSize, signOut]);
 
-  const stats = useMemo(() => {
-    const customers = new Set(orders.map((o) => o.userEmail)).size;
-    const revenue = orders.reduce((sum, o) => sum + Number(o.totalAmount ?? 0), 0);
-    const credit = orders.reduce((sum, o) => sum + Number(o.creditAmount ?? 0), 0);
-    return { count: orders.length, customers, revenue, credit };
-  }, [orders]);
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const submitSearch = (event) => {
     event.preventDefault();
     setAppliedSearch(search.trim());
+    setPage(1);
   };
 
   return <div className="admin-shell orders-admin-shell">
@@ -104,12 +115,12 @@ export default function AdminOrdersPage() {
             type="button"
             key={value || "all"}
             className={status === value ? "filter-pill on" : "filter-pill"}
-            onClick={() => setStatus(value)}
+            onClick={() => { setStatus(value); setPage(1); }}
           >{label}</button>)}
         </div>
       </div>
 
-      {orders.length === 0 && !error && <div className="empty-state">{appliedSearch || status ? "没有符合条件的订单。" : "目前还没有订单。"}</div>}
+      {orders.length === 0 && !error && !busy && <div className="empty-state">{appliedSearch || status ? "没有符合条件的订单。" : "目前还没有订单。"}</div>}
 
       {orders.length > 0 && <>
         <div className="table-scroll orders-admin-table">
@@ -152,6 +163,18 @@ export default function AdminOrdersPage() {
           </article>)}
         </div>
       </>}
+      {total > 0 && <div className="admin-pagination">
+        <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 条订单</span>
+        <label className="admin-page-size">每页
+          <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
+            {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
+          </select>
+        </label>
+        <div className="admin-pagination-controls">
+          <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
+          <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
+        </div>
+      </div>}
     </>}
   </div>;
 }

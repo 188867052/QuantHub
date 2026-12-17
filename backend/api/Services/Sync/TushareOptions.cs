@@ -1,4 +1,4 @@
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// Tushare API connection settings. Bound from the "Tushare" configuration section;

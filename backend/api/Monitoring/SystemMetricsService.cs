@@ -4,10 +4,10 @@ using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Monitoring;
+namespace QuantFold.Api.Monitoring;
 
 /// <summary>
 /// Samples host CPU, memory and network counters on a fixed interval and keeps a short

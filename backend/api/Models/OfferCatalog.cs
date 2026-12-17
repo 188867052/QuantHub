@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>
 /// A purchasable offer. Prices are illustrative demo values; no payment is processed.

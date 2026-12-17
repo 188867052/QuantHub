@@ -1,6 +1,6 @@
-using QdcData.Api.Data;
+using QuantFold.Api.Data;
 
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// A pluggable sync unit, keyed by <see cref="JobKey"/>. Registered implementations are

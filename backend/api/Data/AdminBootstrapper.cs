@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace QdcData.Api.Data;
+namespace QuantFold.Api.Data;
 
 public static class AdminBootstrapper
 {

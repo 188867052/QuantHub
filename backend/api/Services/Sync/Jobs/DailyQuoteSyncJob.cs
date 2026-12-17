@@ -1,7 +1,7 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace QdcData.Api.Services.Sync.Jobs;
+namespace QuantFold.Api.Services.Sync.Jobs;
 
 /// <summary>
 /// 同步 Tushare <c>daily</c>（doc_id=27，A股日线行情）。

@@ -2,11 +2,11 @@ using System.Globalization;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+using QuantFold.Api.Security;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/admin/login-records")]
@@ -64,6 +64,22 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
                 : query.Where(log => log.RequestedAtUnixMs <= toMs);
         }
 
+        var (todayStartMs, tomorrowStartMs) = GetBeijingTodayRange();
+        var todayLoginAttempts = await db.ApiLogs.AsNoTracking()
+            .Where(log => log.Method == "POST"
+                && log.Path == "/api/auth/login"
+                && log.Succeeded
+                && log.RequestedAtUnixMs >= todayStartMs
+                && log.RequestedAtUnixMs < tomorrowStartMs)
+            .Select(log => new { log.UserEmail, log.RequestBody })
+            .ToListAsync(cancellationToken);
+        var todayLoginUsers = todayLoginAttempts
+            .Select(log => log.UserEmail ?? ExtractEmail(log.RequestBody))
+            .Where(email => !string.IsNullOrWhiteSpace(email))
+            .Select(email => email!.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Count();
+
         var total = await query.LongCountAsync(cancellationToken);
         var records = await query
             .OrderByDescending(log => log.Id)
@@ -93,7 +109,15 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
             log.ClientIp,
             log.UserAgent)).ToArray();
 
-        return Ok(new LoginRecordPageResponse(items, total, page, pageSize));
+        return Ok(new LoginRecordPageResponse(items, total, page, pageSize, todayLoginUsers));
+    }
+
+    private static (long StartMs, long EndMs) GetBeijingTodayRange()
+    {
+        var offset = TimeSpan.FromHours(8);
+        var now = DateTimeOffset.UtcNow.ToOffset(offset);
+        var start = new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, offset);
+        return (start.ToUnixTimeMilliseconds(), start.AddDays(1).ToUnixTimeMilliseconds());
     }
 
     private static string? ExtractEmail(string? requestBody)
@@ -132,4 +156,5 @@ public sealed record LoginRecordPageResponse(
     IReadOnlyList<LoginRecordResponse> Items,
     long Total,
     int Page,
-    int PageSize);
+    int PageSize,
+    int TodayLoginUsers);

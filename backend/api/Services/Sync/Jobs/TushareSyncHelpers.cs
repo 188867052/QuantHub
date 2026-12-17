@@ -1,8 +1,8 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
+using QuantFold.Api.Data;
 
-namespace QdcData.Api.Services.Sync.Jobs;
+namespace QuantFold.Api.Services.Sync.Jobs;
 
 /// <summary>
 /// 「基础数据」同步任务的公共工具：日期分片、数值解析与幂等 upsert。

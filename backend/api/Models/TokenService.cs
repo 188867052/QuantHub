@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 public sealed class TokenService(IConfiguration configuration)
 {

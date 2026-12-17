@@ -3,10 +3,10 @@ using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Services.Sync;
+using QuantFold.Api.Data;
+using QuantFold.Api.Services.Sync;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 /// <summary>
 /// Public, read-only data API for the "basic data" datasets shown in admin data-monitor.

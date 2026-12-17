@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 // Tushare「基础数据」菜单的本地落库实体，每个实体对应一个同步任务（Services/Sync/Jobs）。
 // 日期字段与 Tushare 一致，使用 YYYYMMDD 字符串保存；金额/比例等指标使用可空 double。

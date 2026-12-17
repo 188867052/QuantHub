@@ -33,3 +33,6 @@ NewShares.sql
 BakBasics.sql
 BaiduPanLinks.sql
 DailyQuotes.sql
+OfferConfigs.sql
+Offers.sql
+OfferCategories.sql

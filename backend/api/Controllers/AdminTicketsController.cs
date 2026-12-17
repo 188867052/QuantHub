@@ -1,10 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Security;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/admin/tickets")]
@@ -12,13 +12,16 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
 {
     [HttpGet]
     [RequirePermission("tickets.manage")]
-    public async Task<ActionResult<IReadOnlyList<ManagedTicketResponse>>> GetAll(
-        CancellationToken cancellationToken)
+    public async Task<ActionResult<ManagedTicketPageResponse>> GetAll(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
-        var tickets = await (
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
+        var query =
             from ticket in db.SupportTickets.AsNoTracking()
             join user in db.Users.AsNoTracking() on ticket.UserId equals user.Id
-            orderby ticket.Id descending
             select new ManagedTicketResponse(
                 ticket.Id,
                 ticket.UserId,
@@ -33,10 +36,17 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
                 ticket.DateTo,
                 ticket.RequestedFields,
                 ticket.Status,
-                ticket.CreatedAtUtc))
-            .Take(250)
+                ticket.CreatedAtUtc);
+
+        var total = await query.CountAsync(cancellationToken);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+        page = Math.Min(page, totalPages);
+        var tickets = await query
+            .OrderByDescending(ticket => ticket.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
-        return Ok(tickets);
+        return Ok(new ManagedTicketPageResponse(tickets, total, page, pageSize));
     }
 
     [HttpPatch("{id:int}/status")]
@@ -73,6 +83,12 @@ public sealed record ManagedTicketResponse(
     string? RequestedFields,
     string Status,
     DateTimeOffset CreatedAtUtc);
+
+public sealed record ManagedTicketPageResponse(
+    IReadOnlyList<ManagedTicketResponse> Items,
+    int Total,
+    int Page,
+    int PageSize);
 
 /// <summary>Payload for updating a support ticket status.</summary>
 public sealed record UpdateTicketStatusRequest

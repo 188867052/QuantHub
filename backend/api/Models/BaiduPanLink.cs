@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>A Baidu Netdisk share link managed from the admin console.</summary>
 public sealed class BaiduPanLink

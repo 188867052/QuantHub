@@ -3,10 +3,10 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc.Controllers;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Middleware;
+namespace QuantFold.Api.Middleware;
 
 /// <summary>
 /// Records every /api request into [ApiLogs]. Logging is best-effort: a failure to

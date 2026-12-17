@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Models;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Services.Sync.Jobs;
+namespace QuantFold.Api.Services.Sync.Jobs;
 
 /// <summary>
 /// Syncs Tushare <c>stock_basic</c> (doc_id=25) — basic info for every A-share instrument.

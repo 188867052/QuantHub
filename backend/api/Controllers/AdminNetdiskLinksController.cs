@@ -2,12 +2,12 @@ using System.Globalization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Data;
-using QdcData.Api.Models;
-using QdcData.Api.Security;
-using QdcData.Api.Services;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+using QuantFold.Api.Security;
+using QuantFold.Api.Services;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 /// <summary>
 /// Admin console CRUD for Baidu Netdisk share links. All filtering/sorting happens in
@@ -262,15 +262,98 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             httpClientFactory, link.ShareUrl, link.ExtractCode, cancellationToken);
 
         var now = DateTimeOffset.UtcNow;
+        var disabled = ApplyCheckResult(link, result, now);
+        await db.SaveChangesAsync(cancellationToken);
+
+        var message = result.Message.Length > 500 ? result.Message[..500] : result.Message;
+        return Ok(new NetdiskCheckResponse(link.Id, link.IsInvalid, result.Status,
+            message, result.HttpStatus, result.FinalUrl, FormatDate(now), IsAvailable(link, now), disabled));
+    }
+
+    /// <summary>
+    /// Checks every share link (including already-invalid ones, which may have recovered) with
+    /// bounded concurrency, stores each result, and auto-disables links detected as invalid.
+    /// Never counts as a visit. Returns a summary plus per-link details.
+    /// </summary>
+    [HttpPost("check-all")]
+    public async Task<ActionResult<NetdiskCheckAllResponse>> CheckAllLinks(CancellationToken cancellationToken = default)
+    {
+        var links = await db.BaiduPanLinks.AsNoTracking()
+            .OrderBy(x => x.SortOrder).ThenBy(x => x.Id)
+            .ToListAsync(cancellationToken);
+        if (links.Count == 0)
+            return Ok(new NetdiskCheckAllResponse(0, 0, 0, 0, 0, []));
+
+        // Bounded concurrency: avoid hammering Baidu and keep server resources predictable.
+        using var gate = new SemaphoreSlim(4, 4);
+        var checkedResults = new NetdiskCheckResult[links.Count];
+        await Task.WhenAll(links.Select(async (link, index) =>
+        {
+            await gate.WaitAsync(cancellationToken);
+            try
+            {
+                checkedResults[index] = await NetdiskLinkChecker.CheckAsync(
+                    httpClientFactory, link.ShareUrl, link.ExtractCode, cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception error)
+            {
+                checkedResults[index] = new NetdiskCheckResult("unknown", TrimForMessage(error.Message), null, null);
+            }
+            finally
+            {
+                gate.Release();
+            }
+        }));
+
+        // Apply all results to tracked entities in one pass.
+        var now = DateTimeOffset.UtcNow;
+        var details = new List<NetdiskCheckItemResult>();
+        var disabledCount = 0;
+        for (var i = 0; i < links.Count; i++)
+        {
+            var result = checkedResults[i];
+            if (result is null) continue;
+            var tracked = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == links[i].Id, cancellationToken);
+            if (tracked is null) continue;
+            var disabled = ApplyCheckResult(tracked, result, now);
+            if (disabled) disabledCount++;
+            details.Add(new NetdiskCheckItemResult(links[i].Id, links[i].Title, result.Status, result.Message, disabled));
+        }
+        await db.SaveChangesAsync(cancellationToken);
+
+        var valid = details.Count(x => x.Status == "valid");
+        var invalid = details.Count(x => x.Status == "invalid");
+        var unknown = details.Count(x => x.Status == "unknown");
+        return Ok(new NetdiskCheckAllResponse(details.Count, valid, invalid, unknown, disabledCount, details));
+    }
+
+    /// <summary>Applies a check result to a tracked link. Returns true if the link was auto-disabled.</summary>
+    private static bool ApplyCheckResult(BaiduPanLink link, NetdiskCheckResult result, DateTimeOffset now)
+    {
+        var wasEnabled = link.IsEnabled;
         link.IsInvalid = result.Status == "invalid";
         link.CheckStatus = result.Status;
         link.CheckMessage = result.Message.Length > 500 ? result.Message[..500] : result.Message;
         link.CheckHttpStatus = result.HttpStatus;
         link.LastCheckedAtUtc = now;
-        await db.SaveChangesAsync(cancellationToken);
+        // Auto-disable links detected as invalid so visitors never hit a dead share.
+        if (link.IsInvalid && link.IsEnabled)
+        {
+            link.IsEnabled = false;
+            link.UpdatedAtUtc = now;
+            return wasEnabled;
+        }
+        return false;
+    }
 
-        return Ok(new NetdiskCheckResponse(link.Id, link.IsInvalid, result.Status,
-            link.CheckMessage, result.HttpStatus, result.FinalUrl, FormatDate(now), IsAvailable(link, now)));
+    private static string TrimForMessage(string text)
+    {
+        var clean = text.ReplaceLineEndings(" ").Trim();
+        return clean.Length > 200 ? clean[..200] : clean;
     }
 
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
@@ -554,7 +637,14 @@ public sealed record NetdiskVisitResponse(
 
 public sealed record NetdiskCheckResponse(
     int Id, bool IsInvalid, string CheckStatus, string CheckMessage,
-    int? HttpStatus, string? FinalUrl, string? CheckedAtUtc, bool IsAvailable);
+    int? HttpStatus, string? FinalUrl, string? CheckedAtUtc, bool IsAvailable, bool Disabled = false);
+
+public sealed record NetdiskCheckItemResult(
+    int Id, string Title, string Status, string Message, bool Disabled);
+
+public sealed record NetdiskCheckAllResponse(
+    int Total, int Valid, int Invalid, int Unknown, int Disabled,
+    IReadOnlyList<NetdiskCheckItemResult> Results);
 
 public sealed record NetdiskCategoryStat(string Category, int Count);
 

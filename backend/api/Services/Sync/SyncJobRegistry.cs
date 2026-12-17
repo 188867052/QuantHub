@@ -1,4 +1,4 @@
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>
 /// Resolves registered <see cref="ISyncJob"/> implementations by their <see cref="ISyncJob.JobKey"/>.

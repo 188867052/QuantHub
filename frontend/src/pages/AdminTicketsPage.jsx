@@ -10,22 +10,36 @@ const ticketStatuses = [
   ["Resolved", "已解决"],
   ["Closed", "已关闭"]
 ];
+const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 export default function AdminTicketsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManageTickets = isAuthenticated && hasPermission("tickets.manage");
   const [tickets, setTickets] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (!canManageTickets) return undefined;
     let active = true;
-    apiRequest("/admin/tickets")
-      .then((result) => { if (active) { setTickets(result); setError(""); } })
-      .catch((requestError) => { if (active) setError(requestError.message); });
+    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+    setBusy(true);
+    apiRequest(`/admin/tickets?${params.toString()}`)
+      .then((result) => {
+        if (active) {
+          setTickets(result.items);
+          setTotal(result.total);
+          setError("");
+        }
+      })
+      .catch((requestError) => { if (active) setError(requestError.message); })
+      .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
-  }, [canManageTickets]);
+  }, [canManageTickets, page, pageSize]);
 
   const updateTicketStatus = async (ticketId, status) => {
     setError("");
@@ -42,6 +56,8 @@ export default function AdminTicketsPage() {
     }
   };
 
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
   return (
     <div className="admin-shell">
       <div className="admin-heading">
@@ -56,8 +72,9 @@ export default function AdminTicketsPage() {
         {notice && <div className="success-message admin-feedback">{notice}</div>}
 
         <section className="admin-panel">
-          <div className="admin-panel-heading"><div /><span className="admin-count">最近 {tickets.length} 条</span></div>
-          {tickets.length === 0 && <p className="admin-empty">目前没有客户工单。</p>}
+          <div className="admin-panel-heading"><div /><span className="admin-count">共 {total.toLocaleString("zh-CN")} 条</span></div>
+          {busy && tickets.length === 0 && <div className="admin-loading">正在加载工单…</div>}
+          {!busy && tickets.length === 0 && <p className="admin-empty">目前没有客户工单。</p>}
           <div className="admin-ticket-list">
             {tickets.map((ticket) => <article className="admin-ticket-card" key={ticket.id}>
               <div className="admin-ticket-top"><div><span className="admin-ticket-type">{ticket.type === "CustomData" ? "定制数据" : "客服咨询"}</span><h3>{ticket.subject}</h3></div><time>{new Date(ticket.createdAtUtc).toLocaleString("zh-CN")}</time></div>
@@ -77,6 +94,18 @@ export default function AdminTicketsPage() {
               </label>
             </article>)}
           </div>
+          {total > 0 && <div className="admin-pagination">
+            <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 条工单</span>
+            <label className="admin-page-size">每页
+              <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
+                {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
+              </select>
+            </label>
+            <div className="admin-pagination-controls">
+              <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
+              <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
+            </div>
+          </div>}
         </section>
       </>}
     </div>

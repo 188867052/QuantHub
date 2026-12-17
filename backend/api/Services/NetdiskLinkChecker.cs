@@ -1,6 +1,6 @@
-using QdcData.Api.Controllers;
+using QuantFold.Api.Controllers;
 
-namespace QdcData.Api.Services;
+namespace QuantFold.Api.Services;
 
 /// <summary>Result of a manual reachability check against a Baidu Netdisk share page.</summary>
 public sealed record NetdiskCheckResult(

@@ -1,4 +1,4 @@
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 /// <summary>A single HTTP API call recorded by the API logging middleware.</summary>
 public sealed class ApiLog

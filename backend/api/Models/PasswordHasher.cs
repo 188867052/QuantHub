@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace QdcData.Api.Models;
+namespace QuantFold.Api.Models;
 
 public interface IPasswordHasher<TUser>
 {

@@ -1,11 +1,11 @@
 using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Mvc;
-using QdcData.Api.Data;
-using QdcData.Api.Monitoring;
-using QdcData.Api.Models;
-using QdcData.Api.Security;
+using QuantFold.Api.Data;
+using QuantFold.Api.Monitoring;
+using QuantFold.Api.Models;
+using QuantFold.Api.Security;
 
-namespace QdcData.Api.Controllers;
+namespace QuantFold.Api.Controllers;
 
 /// <summary>Live host resource metrics and SQLite file sizes for the admin dashboard.</summary>
 [ApiController]

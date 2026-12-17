@@ -12,6 +12,7 @@ export default function AdminLoginRecordsPage() {
   const canManage = isAuthenticated && hasPermission("logs.manage");
   const [records, setRecords] = useState([]);
   const [total, setTotal] = useState(0);
+  const [todayLoginUsers, setTodayLoginUsers] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [search, setSearch] = useState("");
@@ -39,6 +40,7 @@ export default function AdminLoginRecordsPage() {
         if (!active) return;
         setRecords(response.items);
         setTotal(response.total);
+        setTodayLoginUsers(response.todayLoginUsers ?? 0);
         setError("");
       })
       .catch((requestError) => {
@@ -80,6 +82,12 @@ export default function AdminLoginRecordsPage() {
 
     {canManage && <>
       {error && <div className="inline-error admin-feedback">{error}</div>}
+      <div className="orders-admin-stats">
+        <div className="stat-card">
+          <span>今日成功登录用户（北京时间去重）</span>
+          <strong>{todayLoginUsers.toLocaleString("zh-CN")}</strong>
+        </div>
+      </div>
       <div className="login-records-toolbar">
         <form className="orders-admin-search" onSubmit={submitSearch}>
           <input

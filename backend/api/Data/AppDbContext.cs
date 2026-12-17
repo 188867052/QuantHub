@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using QdcData.Api.Models;
+using QuantFold.Api.Models;
 
-namespace QdcData.Api.Data;
+namespace QuantFold.Api.Data;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
@@ -37,6 +37,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<BakBasic> BakBasics => Set<BakBasic>();
     public DbSet<BaiduPanLink> BaiduPanLinks => Set<BaiduPanLink>();
     public DbSet<DailyQuote> DailyQuotes => Set<DailyQuote>();
+    public DbSet<OfferConfig> OfferConfigs => Set<OfferConfig>();
+    public DbSet<Offer> Offers => Set<Offer>();
+    public DbSet<OfferCategory> OfferCategories => Set<OfferCategory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

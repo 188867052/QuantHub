@@ -1,4 +1,4 @@
-namespace QdcData.Api.Services.Sync;
+namespace QuantFold.Api.Services.Sync;
 
 /// <summary>接口参数/字段说明。</summary>
 public sealed record ApiField(string Name, string Type, string Required, string Description);
