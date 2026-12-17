@@ -1281,6 +1281,9 @@ h1, h2, h3, p { margin-top: 0; }
 .netdisk-badge-enabled { color: #b7dc95; border-color: #3f5a32; background: rgba(137,186,95,.12); }
 .netdisk-badge-disabled { color: #a9c6ef; border-color: #3a5a8c; background: rgba(74,124,200,.12); }
 .netdisk-badge-expired { color: #e1a795; border-color: #774b42; background: rgba(200,90,70,.10); }
+.netdisk-badge-full { color: #e8d29a; border-color: #5a5332; background: rgba(232,210,154,.10); }
+.netdisk-visits-cell { color: var(--text); font: 10px "DM Mono", monospace; white-space: nowrap; }
+.netdisk-form-hint { color: var(--muted); font-size: 9.5px; line-height: 1.5; }
 .netdisk-actions-cell { white-space: nowrap; }
 .netdisk-admin-cards { display: none; }
 .netdisk-card-link { margin: 9px 0 0 !important; }
@@ -1300,3 +1303,4 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .netdisk-badge-enabled { color: #426b22; border-color: #c9ddb9; background: #eef6e4; }
 :root[data-theme="light"] .netdisk-badge-disabled { color: #2f5a8c; border-color: #c4d6f0; background: #eef4fc; }
 :root[data-theme="light"] .netdisk-badge-expired { color: #923e2f; border-color: #e8c5bb; background: #fff4f0; }
+:root[data-theme="light"] .netdisk-badge-full { color: #806c25; border-color: #e2d7ae; background: #fbf6e6; }

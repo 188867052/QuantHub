@@ -13,8 +13,6 @@ BEGIN
         [SortOrder] int NOT NULL CONSTRAINT [DF_BaiduPanLinks_SortOrder] DEFAULT 0,
         [ExpireAtUtc] datetimeoffset NULL,
         [Remark] nvarchar(1000) NULL,
-        [CopyCount] int NOT NULL CONSTRAINT [DF_BaiduPanLinks_CopyCount] DEFAULT 0,
-        [LastCopiedAtUtc] datetimeoffset NULL,
         [CreatedAtUtc] datetimeoffset NOT NULL,
         [UpdatedAtUtc] datetimeoffset NOT NULL,
         [CreatedByEmail] nvarchar(320) NULL,

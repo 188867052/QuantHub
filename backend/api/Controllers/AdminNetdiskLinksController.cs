@@ -52,13 +52,16 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         switch ((status ?? string.Empty).Trim().ToLowerInvariant())
         {
             case "enabled":
-                query = query.Where(x => x.IsEnabled && !IsExpired(x, now));
+                query = query.Where(x => IsAvailable(x, now));
                 break;
             case "disabled":
                 query = query.Where(x => !x.IsEnabled);
                 break;
             case "expired":
                 query = query.Where(x => IsExpired(x, now));
+                break;
+            case "full":
+                query = query.Where(IsFull);
                 break;
         }
 
@@ -77,10 +80,11 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
 
         var stats = new NetdiskStatsResponse(
             all.Count,
-            all.Count(x => x.IsEnabled && !IsExpired(x, now)),
+            all.Count(x => IsAvailable(x, now)),
             all.Count(x => !x.IsEnabled),
             all.Count(x => IsExpired(x, now)),
-            all.Sum(x => x.CopyCount),
+            all.Sum(x => x.VisitCount),
+            all.Count(IsFull),
             categories.Length);
 
         return Ok(new NetdiskLinkPageResponse(
@@ -115,7 +119,8 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             SortOrder = fields.SortOrder,
             ExpireAtUtc = fields.ExpireAtUtc,
             Remark = fields.Remark,
-            CopyCount = 0,
+            VisitLimit = fields.VisitLimit,
+            VisitCount = 0,
             CreatedAtUtc = now,
             UpdatedAtUtc = now,
             CreatedByEmail = User.FindFirstValue(ClaimTypes.Email)
@@ -148,6 +153,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         link.SortOrder = fields.SortOrder;
         link.ExpireAtUtc = fields.ExpireAtUtc;
         link.Remark = fields.Remark;
+        link.VisitLimit = fields.VisitLimit;
         link.UpdatedAtUtc = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync(cancellationToken);
         return Ok(ToResponse(link, DateTimeOffset.UtcNow));
@@ -180,23 +186,46 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         return Ok(ToResponse(link, DateTimeOffset.UtcNow));
     }
 
-    /// <summary>Records one "copy/open" action and returns the ready-to-share text.</summary>
+    /// <summary>Returns just the share link and (when present) its extraction code. No counters involved.</summary>
     [HttpPost("{id:int}/copy")]
     public async Task<ActionResult<NetdiskCopyResponse>> CopyLink(int id, CancellationToken cancellationToken = default)
+    {
+        var link = await db.BaiduPanLinks.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (link is null)
+            return NotFound(new { message = "链接不存在。" });
+
+        var shareLink = BaiduPanLinkFormatter.BuildShareLink(link.ShareUrl, link.ExtractCode);
+        var text = string.IsNullOrWhiteSpace(link.ExtractCode)
+            ? shareLink
+            : $"{shareLink}\n提取码: {link.ExtractCode}";
+        return Ok(new NetdiskCopyResponse(link.Id, shareLink, link.ExtractCode, text));
+    }
+
+    /// <summary>
+    /// Records one visit (opening the share link) and returns the URL to open. Visits are
+    /// rejected once the link is disabled, expired or its configured visit quota is reached.
+    /// </summary>
+    [HttpPost("{id:int}/visit")]
+    public async Task<ActionResult<NetdiskVisitResponse>> VisitLink(int id, CancellationToken cancellationToken = default)
     {
         var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (link is null)
             return NotFound(new { message = "链接不存在。" });
         var now = DateTimeOffset.UtcNow;
-        link.CopyCount++;
-        link.LastCopiedAtUtc = now;
+        if (!link.IsEnabled)
+            return BadRequest(new { message = "该链接已停用，无法访问。" });
+        if (IsExpired(link, now))
+            return BadRequest(new { message = "该链接已过期，无法访问。" });
+        if (IsFull(link))
+            return BadRequest(new { message = "该链接已达到访问人数上限，无法访问。" });
+
+        link.VisitCount++;
+        link.LastVisitedAtUtc = now;
         await db.SaveChangesAsync(cancellationToken);
 
         var shareLink = BaiduPanLinkFormatter.BuildShareLink(link.ShareUrl, link.ExtractCode);
-        var text = string.IsNullOrWhiteSpace(link.ExtractCode)
-            ? $"{link.Title}\n{shareLink}"
-            : $"{link.Title}\n链接: {shareLink}\n提取码: {link.ExtractCode}";
-        return Ok(new NetdiskCopyResponse(link.Id, shareLink, link.ExtractCode, text, link.CopyCount));
+        return Ok(new NetdiskVisitResponse(link.Id, shareLink, link.ExtractCode,
+            link.VisitCount, link.VisitLimit, IsFull(link)));
     }
 
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
@@ -207,7 +236,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             "category" => "category",
             "status" => "status",
             "order" => "order",
-            "copies" => "copies",
+            "visits" => "visits",
             "expire" => "expire",
             "created" => "created",
             "time" or "" => "time",
@@ -217,7 +246,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         {
             "asc" => false,
             "desc" => true,
-            _ => field is "time" or "created" or "copies" or "expire"
+            _ => field is "time" or "created" or "visits" or "expire"
         };
         return (field, descending);
     }
@@ -230,7 +259,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             "category" => descending ? rows.OrderByDescending(x => x.Category, StringComparer.OrdinalIgnoreCase) : rows.OrderBy(x => x.Category, StringComparer.OrdinalIgnoreCase),
             "status" => descending ? rows.OrderByDescending(x => x.IsEnabled) : rows.OrderBy(x => x.IsEnabled),
             "order" => descending ? rows.OrderByDescending(x => x.SortOrder) : rows.OrderBy(x => x.SortOrder),
-            "copies" => descending ? rows.OrderByDescending(x => x.CopyCount) : rows.OrderBy(x => x.CopyCount),
+            "visits" => descending ? rows.OrderByDescending(x => x.VisitCount) : rows.OrderBy(x => x.VisitCount),
             "expire" => descending ? rows.OrderByDescending(x => x.ExpireAtUtc ?? DateTimeOffset.MaxValue) : rows.OrderBy(x => x.ExpireAtUtc ?? DateTimeOffset.MaxValue),
             "created" => descending ? rows.OrderByDescending(x => x.CreatedAtUtc) : rows.OrderBy(x => x.CreatedAtUtc),
             _ => descending ? rows.OrderByDescending(x => x.UpdatedAtUtc) : rows.OrderBy(x => x.UpdatedAtUtc)
@@ -240,6 +269,12 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
 
     private static bool IsExpired(BaiduPanLink link, DateTimeOffset now)
         => link.ExpireAtUtc.HasValue && link.ExpireAtUtc.Value <= now;
+
+    private static bool IsFull(BaiduPanLink link)
+        => link.VisitLimit > 0 && link.VisitCount >= link.VisitLimit;
+
+    private static bool IsAvailable(BaiduPanLink link, DateTimeOffset now)
+        => link.IsEnabled && !IsExpired(link, now) && !IsFull(link);
 
     private static bool TryBuild(SaveNetdiskLinkRequest? request, out LinkFields fields, out string error)
     {
@@ -284,6 +319,12 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         var fileSize = TrimTo(request.FileSize, 64, "文件大小", out error);
         if (error.Length > 0) return false;
 
+        if (request.VisitLimit is < 0 or > 1000000)
+        {
+            error = "访问人数上限须在 0–1000000 之间，0 表示不限制。";
+            return false;
+        }
+
         DateTimeOffset? expireAt = null;
         var rawExpire = (request.ExpireAtUtc ?? string.Empty).Trim();
         if (rawExpire.Length > 0)
@@ -291,7 +332,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             if (!DateTimeOffset.TryParse(rawExpire, CultureInfo.InvariantCulture,
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed))
             {
-                error = "有效期格式不正确，请使用 ISO 日期时间。";
+                error = "过期时间格式不正确，请使用 ISO 日期时间。";
                 return false;
             }
             expireAt = parsed.ToUniversalTime();
@@ -300,7 +341,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         fields = new LinkFields(
             title, category, url, code.Length == 0 ? null : code.ToLowerInvariant(),
             description, fileSize, request.IsEnabled, Math.Clamp(request.SortOrder, -100000, 100000),
-            expireAt, remark);
+            expireAt, request.VisitLimit, remark);
         return true;
     }
 
@@ -327,11 +368,14 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         link.FileSize,
         link.IsEnabled,
         IsExpired(link, now),
+        IsFull(link),
+        IsAvailable(link, now),
         link.SortOrder,
         FormatDate(link.ExpireAtUtc),
+        link.VisitLimit,
+        link.VisitCount,
+        FormatDate(link.LastVisitedAtUtc),
         link.Remark,
-        link.CopyCount,
-        FormatDate(link.LastCopiedAtUtc),
         FormatDate(link.CreatedAtUtc),
         FormatDate(link.UpdatedAtUtc),
         link.CreatedByEmail);
@@ -342,7 +386,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
     private readonly record struct LinkFields(
         string Title, string Category, string ShareUrl, string? ExtractCode,
         string? Description, string? FileSize, bool IsEnabled, int SortOrder,
-        DateTimeOffset? ExpireAtUtc, string? Remark);
+        DateTimeOffset? ExpireAtUtc, int VisitLimit, string? Remark);
 }
 
 /// <summary>Parses and normalizes pan.baidu.com share links and appends the extraction code.</summary>
@@ -436,23 +480,28 @@ public sealed record SaveNetdiskLinkRequest(
     bool IsEnabled,
     int SortOrder,
     string? ExpireAtUtc,
+    int VisitLimit,
     string? Remark);
 
 public sealed record ToggleNetdiskLinkRequest(bool? IsEnabled);
 
 public sealed record NetdiskLinkResponse(
     int Id, string Title, string Category, string ShareUrl, string ShareLink,
-    string? ExtractCode, string? Description, string? FileSize, bool IsEnabled, bool IsExpired,
-    int SortOrder, string? ExpireAtUtc, string? Remark, int CopyCount,
-    string? LastCopiedAtUtc, string? CreatedAtUtc, string? UpdatedAtUtc, string? CreatedByEmail);
+    string? ExtractCode, string? Description, string? FileSize, bool IsEnabled,
+    bool IsExpired, bool IsFull, bool IsAvailable, int SortOrder, string? ExpireAtUtc,
+    int VisitLimit, int VisitCount, string? LastVisitedAtUtc, string? Remark,
+    string? CreatedAtUtc, string? UpdatedAtUtc, string? CreatedByEmail);
 
 public sealed record NetdiskCopyResponse(
-    int Id, string ShareLink, string? ExtractCode, string Text, int CopyCount);
+    int Id, string ShareLink, string? ExtractCode, string Text);
+
+public sealed record NetdiskVisitResponse(
+    int Id, string ShareLink, string? ExtractCode, int VisitCount, int VisitLimit, bool IsFull);
 
 public sealed record NetdiskCategoryStat(string Category, int Count);
 
 public sealed record NetdiskStatsResponse(
-    int Total, int Enabled, int Disabled, int Expired, int TotalCopies, int CategoryCount);
+    int Total, int Enabled, int Disabled, int Expired, int TotalVisits, int FullCount, int CategoryCount);
 
 public sealed record NetdiskLinkPageResponse(
     IReadOnlyList<NetdiskLinkResponse> Items,

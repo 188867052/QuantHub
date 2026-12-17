@@ -5,19 +5,26 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
-const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"]];
+const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"]];
 const SORT_FIELDS = [
   ["time", "更新时间"], ["created", "创建时间"], ["title", "标题"], ["category", "分类"],
-  ["status", "状态"], ["order", "排序值"], ["copies", "复制次数"], ["expire", "有效期"]
+  ["status", "状态"], ["order", "排序值"], ["visits", "访问人数"], ["expire", "过期时间"]
 ];
 const DEFAULT_SORT_DIR = {
-  time: "desc", created: "desc", copies: "desc", expire: "desc",
+  time: "desc", created: "desc", visits: "desc", expire: "desc",
   title: "asc", category: "asc", status: "desc", order: "asc"
 };
 const EMPTY_FORM = {
   title: "", category: "", shareUrl: "", extractCode: "", description: "",
-  fileSize: "", isEnabled: true, sortOrder: 0, expireAtUtc: "", remark: ""
+  fileSize: "", isEnabled: true, sortOrder: 0, expirePreset: "never", expireAtUtc: "", visitLimit: 0, remark: ""
 };
+const EXPIRY_OPTIONS = [
+  ["1d", "1天"],
+  ["7d", "7天"],
+  ["30d", "30天"],
+  ["1y", "1年"],
+  ["never", "永久有效"]
+];
 
 const formatTime = (value) => {
   if (!value) return "—";
@@ -31,6 +38,28 @@ const toLocalInput = (value) => {
   if (Number.isNaN(date.getTime())) return "";
   const pad = (n) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+const getExpiryPreset = (expireAtUtc, createdAtUtc) => {
+  if (!expireAtUtc) return "never";
+  const created = new Date(createdAtUtc);
+  const expires = new Date(expireAtUtc);
+  if (Number.isNaN(created.getTime()) || Number.isNaN(expires.getTime())) return "custom";
+  const toleranceMs = 5 * 60 * 1000;
+  for (const [preset, amount] of [["1d", 1], ["7d", 7], ["30d", 30]]) {
+    const expected = new Date(created);
+    expected.setUTCDate(expected.getUTCDate() + amount);
+    if (Math.abs(expires.getTime() - expected.getTime()) <= toleranceMs) return preset;
+  }
+  const oneYearLater = new Date(created);
+  oneYearLater.setUTCFullYear(oneYearLater.getUTCFullYear() + 1);
+  return Math.abs(expires.getTime() - oneYearLater.getTime()) <= toleranceMs ? "1y" : "custom";
+};
+const getExpiryForPreset = (preset) => {
+  const date = new Date();
+  if (preset === "never" || preset === "custom") return "";
+  if (preset === "1y") date.setUTCFullYear(date.getUTCFullYear() + 1);
+  else date.setUTCDate(date.getUTCDate() + Number.parseInt(preset, 10));
+  return toLocalInput(date.toISOString());
 };
 const shorten = (value, max = 42) => value.length > max ? `${value.slice(0, max)}…` : value;
 
@@ -86,7 +115,7 @@ export default function AdminNetdiskPage() {
   }, [form]);
 
   const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 4000); };
-  const stats = data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalCopies: 0, categoryCount: 0 };
+  const stats = data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, categoryCount: 0 };
   const categories = data?.categories ?? [];
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
@@ -121,7 +150,10 @@ export default function AdminNetdiskPage() {
       fileSize: item.fileSize ?? "",
       isEnabled: item.isEnabled,
       sortOrder: item.sortOrder,
+      expirePreset: getExpiryPreset(item.expireAtUtc, item.createdAtUtc),
       expireAtUtc: toLocalInput(item.expireAtUtc),
+      visitLimit: item.visitLimit ?? 0,
+      visitCount: item.visitCount ?? 0,
       remark: item.remark ?? ""
     });
   };
@@ -140,6 +172,7 @@ export default function AdminNetdiskPage() {
       isEnabled: form.isEnabled,
       sortOrder: Number(form.sortOrder) || 0,
       expireAtUtc: form.expireAtUtc ? new Date(form.expireAtUtc).toISOString() : "",
+      visitLimit: Number(form.visitLimit) || 0,
       remark: form.remark.trim()
     };
     try {
@@ -200,11 +233,23 @@ export default function AdminNetdiskPage() {
     } catch (requestError) { setError(requestError.message); }
   };
 
-  const statusBadge = (item) => item.isExpired
-    ? <span className="netdisk-badge netdisk-badge-expired">已过期</span>
-    : item.isEnabled
-      ? <span className="netdisk-badge netdisk-badge-enabled">已启用</span>
-      : <span className="netdisk-badge netdisk-badge-disabled">已停用</span>;
+  const openItem = async (item, event) => {
+    event?.preventDefault();
+    setError("");
+    try {
+      const result = await apiRequest(`/admin/netdisk-links/${item.id}/visit`, { method: "POST" });
+      window.open(result.shareLink, "_blank", "noopener,noreferrer");
+      setReloadKey((key) => key + 1);
+    } catch (requestError) { setError(requestError.message); }
+  };
+
+  const statusBadge = (item) => item.isFull
+    ? <span className="netdisk-badge netdisk-badge-full">已达上限</span>
+    : item.isExpired
+      ? <span className="netdisk-badge netdisk-badge-expired">已过期</span>
+      : item.isEnabled
+        ? <span className="netdisk-badge netdisk-badge-enabled">已启用</span>
+        : <span className="netdisk-badge netdisk-badge-disabled">已停用</span>;
 
   const rowActions = (item) => <>
     <button type="button" className="detail-link" onClick={() => copyItem(item)}>复制链接</button>
@@ -217,7 +262,7 @@ export default function AdminNetdiskPage() {
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · BAIDU NETDISK</SectionLabel>
       <h1>百度网盘链接</h1>
-      <p>集中维护分享链接与提取码，按分类、有效期和上下架状态管理，支持一键复制并记录复制次数。</p>
+      <p>集中维护分享链接与提取码，按分类、过期时间、访问人数上限和上下架状态管理；复制链接只含链接与提取码，打开链接会计入访问人数。</p>
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
@@ -232,7 +277,7 @@ export default function AdminNetdiskPage() {
         <div className="stat-card"><span>链接总数</span><strong>{stats.total}</strong></div>
         <div className="stat-card"><span>已启用</span><strong>{stats.enabled}</strong></div>
         <div className="stat-card"><span>已停用 / 已过期</span><strong>{stats.disabled} / {stats.expired}</strong></div>
-        <div className="stat-card"><span>累计复制次数</span><strong>{stats.totalCopies}</strong></div>
+        <div className="stat-card"><span>累计访问人数 · 已达上限</span><strong>{stats.totalVisits} · {stats.fullCount}</strong></div>
       </div>
 
       <div className="admin-panel">
@@ -285,8 +330,8 @@ export default function AdminNetdiskPage() {
                 {sortHeader("category", "分类")}
                 <th>分享链接 / 提取码</th>
                 {sortHeader("status", "状态")}
-                {sortHeader("expire", "有效期")}
-                {sortHeader("copies", "复制次数")}
+                {sortHeader("expire", "过期时间")}
+                {sortHeader("visits", "访问人数")}
                 {sortHeader("time", "更新时间")}
                 <th>操作</th>
               </tr>
@@ -301,12 +346,13 @@ export default function AdminNetdiskPage() {
                 </td>
                 <td><span className="releases-type-badge">{item.category}</span></td>
                 <td className="netdisk-link-cell">
-                  <a href={item.shareLink} target="_blank" rel="noreferrer" title={item.shareLink}>{shorten(item.shareUrl, 40)}</a>
+                  <a href={item.shareLink} target="_blank" rel="noreferrer" title={item.shareLink}
+                    onClick={(event) => openItem(item, event)}>{shorten(item.shareUrl, 40)}</a>
                   {item.extractCode && <code className="netdisk-code" title="提取码">提取码 {item.extractCode}</code>}
                 </td>
                 <td>{statusBadge(item)}</td>
                 <td className="order-time-cell">{formatTime(item.expireAtUtc)}</td>
-                <td>{item.copyCount}</td>
+                <td className="netdisk-visits-cell">{item.visitCount} / {item.visitLimit || "不限"}</td>
                 <td className="order-time-cell">{formatTime(item.updatedAtUtc)}</td>
                 <td className="netdisk-actions-cell">{rowActions(item)}</td>
               </tr>)}
@@ -318,8 +364,9 @@ export default function AdminNetdiskPage() {
           {!busy && items.length === 0 && <div className="admin-message">暂无链接，点击「新增链接」开始添加。</div>}
           {items.map((item) => <article className="log-card" key={item.id}>
             <div className="log-card-top"><strong>{item.title}</strong>{statusBadge(item)}</div>
-            <p className="netdisk-card-link"><a href={item.shareLink} target="_blank" rel="noreferrer">{shorten(item.shareLink, 58)}</a></p>
-            <p className="log-card-meta">{item.category} · 提取码 {item.extractCode || "无"} · 复制 {item.copyCount} 次 · {formatTime(item.updatedAtUtc)}</p>
+            <p className="netdisk-card-link"><a href={item.shareLink} target="_blank" rel="noreferrer"
+              onClick={(event) => openItem(item, event)}>{shorten(item.shareLink, 58)}</a></p>
+            <p className="log-card-meta">{item.category} · 提取码 {item.extractCode || "无"} · 访问 {item.visitCount}/{item.visitLimit || "不限"} · 过期 {formatTime(item.expireAtUtc)}</p>
             <div className="netdisk-card-actions">{rowActions(item)}</div>
           </article>)}
         </div>
@@ -363,8 +410,34 @@ export default function AdminNetdiskPage() {
                 onChange={(event) => setForm({ ...form, fileSize: event.target.value })} />
             </label>
             <label>有效期
-              <input type="datetime-local" value={form.expireAtUtc}
-                onChange={(event) => setForm({ ...form, expireAtUtc: event.target.value })} />
+              <select value={form.expirePreset} onChange={(event) => {
+                const expirePreset = event.target.value;
+                setForm({
+                  ...form,
+                  expirePreset,
+                  expireAtUtc: expirePreset === "custom" ? form.expireAtUtc : getExpiryForPreset(expirePreset)
+                });
+              }}>
+                {EXPIRY_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                {form.expirePreset === "custom" && <option value="custom">自定义</option>}
+              </select>
+              <small className="netdisk-form-hint">选择后自动计算到期时间；永久有效不设置到期时间。</small>
+            </label>
+            <label>过期时间
+              <input type={form.expirePreset === "never" ? "text" : "datetime-local"}
+                value={form.expirePreset === "never" ? "永久有效" : form.expireAtUtc}
+                disabled={form.expirePreset === "never"}
+                onChange={(event) => setForm({
+                  ...form,
+                  expirePreset: event.target.value ? "custom" : "never",
+                  expireAtUtc: event.target.value
+                })} />
+              <small className="netdisk-form-hint">到期后链接不可访问；可手动调整具体时间。</small>
+            </label>
+            <label>访问人数上限
+              <input type="number" min="0" max="1000000" value={form.visitLimit}
+                onChange={(event) => setForm({ ...form, visitLimit: event.target.value })} />
+              <small className="netdisk-form-hint">0 或留空表示不限制；{editingId ? `当前已访问 ${form.visitCount ?? 0} 人。` : "打开链接时计入访问人数。"}</small>
             </label>
             <label>排序值
               <input type="number" value={form.sortOrder}

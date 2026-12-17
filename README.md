@@ -25,7 +25,7 @@ frontend/               React、Vite、响应式网站
 - 管理后台「用户登录记录」页检索成功/失败的登录尝试，支持按邮箱、IP、客户端和日期搜索（需 `logs.manage` 权限）
 - 管理后台「系统监控」页（需 `system.monitor` 权限）：每 2 秒采样 CPU、内存、网络吞吐，展示趋势图、网卡累计流量、SQLite 主文件/WAL/SHM 大小与磁盘容量
 - 管理后台「Release 执行记录」页（需 `releases.view` 权限）：按批次查看每次发布/启动执行的 SQL 脚本、状态、耗时与校验和
-- 管理后台「百度网盘链接」页（需 `netdisk.manage` 权限）：维护分享链接与提取码、分类、文件大小、有效期、排序与启停状态，支持搜索筛选排序、一键复制（含提取码）与复制次数统计
+- 管理后台「百度网盘链接」页（需 `netdisk.manage` 权限）：维护分享链接与提取码、分类、文件大小、过期时间、访问人数上限、排序与启停状态；支持搜索筛选排序、一键复制（仅链接+提取码），打开链接计入访问人数，达到上限/过期/停用后拒绝访问
 - 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
 - Vite 本地开发服务器代理 API 请求
 
@@ -64,7 +64,7 @@ npm run dev
 
 - `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表，`BaiduPanLinks.sql` 创建百度网盘分享链接表（含 SQLite 与 SQL Server 两版）。
 - `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `_Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
-- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）。
+- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）；`BaiduPanLinks_add_visit_quota.sql` 为链接表补充 `VisitLimit` / `VisitCount` / `LastVisitedAtUtc` 访问配额列（旧版 `CopyCount` / `LastCopiedAtUtc` 列保留但不再使用）。
 - `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
 - 默认 SQLite 使用上述目录；可选 SQL Server 使用 `backend/api/Migrations/sqlserver/Tables/` 和 `backend/api/Migrations/sqlserver/once/`，采用相同的目录和清单结构。
 - 旧版 `QdcDataScriptLog` 中的执行记录会导入新日志表，旧表保留。脚本失败会记录失败状态并使 API 启动失败。
@@ -100,10 +100,11 @@ POST   /api/admin/netdisk-links
 PUT    /api/admin/netdisk-links/{id}
 DELETE /api/admin/netdisk-links/{id}
 POST   /api/admin/netdisk-links/{id}/toggle   {"isEnabled": false}   # 省略 body 则切换当前状态
-POST   /api/admin/netdisk-links/{id}/copy                            # 复制次数 +1，返回带提取码的分享文本
+POST   /api/admin/netdisk-links/{id}/copy                            # 仅返回链接 + 提取码的分享文本
+POST   /api/admin/netdisk-links/{id}/visit                           # 访问人数 +1，校验过期时间/人数上限/启停
 ```
 
-列表响应包含 `items`、`total`、`sortBy`、`sortDir`、`stats`（总数/启用/停用/过期/累计复制次数/分类数）与 `categories`（分类及数量），便于页面直接渲染统计卡片和筛选器。权限由 `Seeds/Rbac_seed.sql` 维护，admin 角色自动获得全部权限。
+`visitLimit` 为访问人数上限（0 表示不限制），`expireAtUtc` 为过期时间（留空长期有效）。`/copy` 只返回 `shareLink` 与 `text`（链接 + 提取码，不含标题、不计数）；`/visit` 才计入访问人数，链接停用、已过期或达到上限时返回 400，成功后返回可打开的 `shareLink`。列表响应包含 `items`、`total`、`sortBy`、`sortDir`、`stats`（总数/启用/停用/过期/累计访问人数/已达上限数/分类数）与 `categories`（分类及数量）；`status=full` 可筛选已达上限的链接，`sortBy=visits` 按访问人数排序。权限由 `Seeds/Rbac_seed.sql` 维护，admin 角色自动获得全部权限。
 
 ### 基础数据 API（可在 `/docs` 在线调用）
 

@@ -14,8 +14,10 @@ public sealed class BaiduPanLink
     public int SortOrder { get; set; }
     public DateTimeOffset? ExpireAtUtc { get; set; }
     public string? Remark { get; set; }
-    public int CopyCount { get; set; }
-    public DateTimeOffset? LastCopiedAtUtc { get; set; }
+    /// <summary>Maximum number of visits allowed; 0 means unlimited.</summary>
+    public int VisitLimit { get; set; }
+    public int VisitCount { get; set; }
+    public DateTimeOffset? LastVisitedAtUtc { get; set; }
     public DateTimeOffset CreatedAtUtc { get; set; }
     public DateTimeOffset UpdatedAtUtc { get; set; }
     public string? CreatedByEmail { get; set; }

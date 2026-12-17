@@ -6,3 +6,4 @@
 # 上级 Seeds/ 目录，改为每次启动“先清理再插入”重复执行；对应 once 文件已删除
 # （均已执行过，删除不会触发校验和校验）。
 ApiLogs_add_requested_at_unix_ms.sql
+BaiduPanLinks_add_visit_quota.sql

@@ -11,8 +11,6 @@ CREATE TABLE IF NOT EXISTS [BaiduPanLinks] (
     [SortOrder] INTEGER NOT NULL DEFAULT 0,
     [ExpireAtUtc] TEXT NULL,
     [Remark] TEXT NULL,
-    [CopyCount] INTEGER NOT NULL DEFAULT 0,
-    [LastCopiedAtUtc] TEXT NULL,
     [CreatedAtUtc] TEXT NOT NULL,
     [UpdatedAtUtc] TEXT NOT NULL,
     [CreatedByEmail] TEXT NULL
