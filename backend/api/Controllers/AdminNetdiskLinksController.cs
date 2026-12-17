@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using QdcData.Api.Data;
 using QdcData.Api.Models;
 using QdcData.Api.Security;
+using QdcData.Api.Services;
 
 namespace QdcData.Api.Controllers;
 
@@ -16,7 +17,7 @@ namespace QdcData.Api.Controllers;
 [ApiController]
 [Route("api/admin/netdisk-links")]
 [RequirePermission("netdisk.manage")]
-public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBase
+public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFactory httpClientFactory) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<NetdiskLinkPageResponse>> GetLinks(
@@ -63,6 +64,9 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             case "full":
                 query = query.Where(IsFull);
                 break;
+            case "invalid":
+                query = query.Where(x => x.IsInvalid);
+                break;
         }
 
         var filtered = ApplyOrder(query.ToList(), sortField, descending);
@@ -85,6 +89,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             all.Count(x => IsExpired(x, now)),
             all.Sum(x => x.VisitCount),
             all.Count(IsFull),
+            all.Count(x => x.IsInvalid),
             categories.Length);
 
         return Ok(new NetdiskLinkPageResponse(
@@ -142,6 +147,18 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (link is null)
             return NotFound(new { message = "链接不存在。" });
+
+        // A stored check result only applies to the exact URL/code it was obtained for.
+        var linkChanged = !string.Equals(link.ShareUrl, fields.ShareUrl, StringComparison.Ordinal)
+            || !string.Equals(link.ExtractCode ?? string.Empty, fields.ExtractCode ?? string.Empty, StringComparison.Ordinal);
+        if (linkChanged)
+        {
+            link.IsInvalid = false;
+            link.CheckStatus = null;
+            link.CheckMessage = null;
+            link.CheckHttpStatus = null;
+            link.LastCheckedAtUtc = null;
+        }
 
         link.Title = fields.Title;
         link.Category = fields.Category;
@@ -214,6 +231,8 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         var now = DateTimeOffset.UtcNow;
         if (!link.IsEnabled)
             return BadRequest(new { message = "该链接已停用，无法访问。" });
+        if (link.IsInvalid)
+            return BadRequest(new { message = "该链接检测结果为已失效，请先重新检测确认后再访问。" });
         if (IsExpired(link, now))
             return BadRequest(new { message = "该链接已过期，无法访问。" });
         if (IsFull(link))
@@ -228,6 +247,32 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             link.VisitCount, link.VisitLimit, IsFull(link)));
     }
 
+    /// <summary>
+    /// Manually checks whether the share link can still be opened on Baidu's side and stores
+    /// the result (IsInvalid / CheckStatus / CheckMessage / LastCheckedAtUtc). Never counted as a visit.
+    /// </summary>
+    [HttpPost("{id:int}/check")]
+    public async Task<ActionResult<NetdiskCheckResponse>> CheckLink(int id, CancellationToken cancellationToken = default)
+    {
+        var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (link is null)
+            return NotFound(new { message = "链接不存在。" });
+
+        var result = await NetdiskLinkChecker.CheckAsync(
+            httpClientFactory, link.ShareUrl, link.ExtractCode, cancellationToken);
+
+        var now = DateTimeOffset.UtcNow;
+        link.IsInvalid = result.Status == "invalid";
+        link.CheckStatus = result.Status;
+        link.CheckMessage = result.Message.Length > 500 ? result.Message[..500] : result.Message;
+        link.CheckHttpStatus = result.HttpStatus;
+        link.LastCheckedAtUtc = now;
+        await db.SaveChangesAsync(cancellationToken);
+
+        return Ok(new NetdiskCheckResponse(link.Id, link.IsInvalid, result.Status,
+            link.CheckMessage, result.HttpStatus, result.FinalUrl, FormatDate(now), IsAvailable(link, now)));
+    }
+
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
     {
         var field = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
@@ -238,6 +283,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             "order" => "order",
             "visits" => "visits",
             "expire" => "expire",
+            "check" => "check",
             "created" => "created",
             "time" or "" => "time",
             _ => "time"
@@ -246,7 +292,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         {
             "asc" => false,
             "desc" => true,
-            _ => field is "time" or "created" or "visits" or "expire"
+            _ => field is "time" or "created" or "visits" or "expire" or "check"
         };
         return (field, descending);
     }
@@ -261,6 +307,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
             "order" => descending ? rows.OrderByDescending(x => x.SortOrder) : rows.OrderBy(x => x.SortOrder),
             "visits" => descending ? rows.OrderByDescending(x => x.VisitCount) : rows.OrderBy(x => x.VisitCount),
             "expire" => descending ? rows.OrderByDescending(x => x.ExpireAtUtc ?? DateTimeOffset.MaxValue) : rows.OrderBy(x => x.ExpireAtUtc ?? DateTimeOffset.MaxValue),
+            "check" => descending ? rows.OrderByDescending(x => x.LastCheckedAtUtc ?? DateTimeOffset.MinValue) : rows.OrderBy(x => x.LastCheckedAtUtc ?? DateTimeOffset.MinValue),
             "created" => descending ? rows.OrderByDescending(x => x.CreatedAtUtc) : rows.OrderBy(x => x.CreatedAtUtc),
             _ => descending ? rows.OrderByDescending(x => x.UpdatedAtUtc) : rows.OrderBy(x => x.UpdatedAtUtc)
         };
@@ -274,7 +321,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         => link.VisitLimit > 0 && link.VisitCount >= link.VisitLimit;
 
     private static bool IsAvailable(BaiduPanLink link, DateTimeOffset now)
-        => link.IsEnabled && !IsExpired(link, now) && !IsFull(link);
+        => link.IsEnabled && !link.IsInvalid && !IsExpired(link, now) && !IsFull(link);
 
     private static bool TryBuild(SaveNetdiskLinkRequest? request, out LinkFields fields, out string error)
     {
@@ -375,6 +422,11 @@ public sealed class AdminNetdiskLinksController(AppDbContext db) : ControllerBas
         link.VisitLimit,
         link.VisitCount,
         FormatDate(link.LastVisitedAtUtc),
+        link.IsInvalid,
+        link.CheckStatus,
+        link.CheckMessage,
+        link.CheckHttpStatus,
+        FormatDate(link.LastCheckedAtUtc),
         link.Remark,
         FormatDate(link.CreatedAtUtc),
         FormatDate(link.UpdatedAtUtc),
@@ -489,7 +541,9 @@ public sealed record NetdiskLinkResponse(
     int Id, string Title, string Category, string ShareUrl, string ShareLink,
     string? ExtractCode, string? Description, string? FileSize, bool IsEnabled,
     bool IsExpired, bool IsFull, bool IsAvailable, int SortOrder, string? ExpireAtUtc,
-    int VisitLimit, int VisitCount, string? LastVisitedAtUtc, string? Remark,
+    int VisitLimit, int VisitCount, string? LastVisitedAtUtc,
+    bool IsInvalid, string? CheckStatus, string? CheckMessage, int? CheckHttpStatus,
+    string? LastCheckedAtUtc, string? Remark,
     string? CreatedAtUtc, string? UpdatedAtUtc, string? CreatedByEmail);
 
 public sealed record NetdiskCopyResponse(
@@ -498,10 +552,15 @@ public sealed record NetdiskCopyResponse(
 public sealed record NetdiskVisitResponse(
     int Id, string ShareLink, string? ExtractCode, int VisitCount, int VisitLimit, bool IsFull);
 
+public sealed record NetdiskCheckResponse(
+    int Id, bool IsInvalid, string CheckStatus, string CheckMessage,
+    int? HttpStatus, string? FinalUrl, string? CheckedAtUtc, bool IsAvailable);
+
 public sealed record NetdiskCategoryStat(string Category, int Count);
 
 public sealed record NetdiskStatsResponse(
-    int Total, int Enabled, int Disabled, int Expired, int TotalVisits, int FullCount, int CategoryCount);
+    int Total, int Enabled, int Disabled, int Expired, int TotalVisits, int FullCount,
+    int InvalidCount, int CategoryCount);
 
 public sealed record NetdiskLinkPageResponse(
     IReadOnlyList<NetdiskLinkResponse> Items,

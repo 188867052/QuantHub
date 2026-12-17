@@ -393,6 +393,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Description).HasMaxLength(1000);
             entity.Property(x => x.FileSize).HasMaxLength(64);
             entity.Property(x => x.Remark).HasMaxLength(1000);
+            entity.Property(x => x.CheckStatus).HasMaxLength(16);
+            entity.Property(x => x.CheckMessage).HasMaxLength(500);
             entity.Property(x => x.CreatedByEmail).HasMaxLength(320);
             entity.HasIndex(x => new { x.IsEnabled, x.SortOrder, x.Id });
             entity.HasIndex(x => x.Category);

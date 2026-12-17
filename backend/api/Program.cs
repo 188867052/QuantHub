@@ -11,6 +11,7 @@ using QdcData.Api.Security;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
+using QdcData.Api.Services;
 using QdcData.Api.Services.Sync;
 using QdcData.Api.Services.Sync.Jobs;
 
@@ -106,6 +107,19 @@ public partial class Program
         // Tushare data sync
         builder.Services.Configure<TushareOptions>(builder.Configuration.GetSection(TushareOptions.SectionName));
         builder.Services.AddHttpClient<TushareClient>();
+        // Manual reachability checks for Baidu Netdisk share links (admin console).
+        builder.Services.AddHttpClient(NetdiskLinkChecker.ClientName, client =>
+            {
+                client.Timeout = TimeSpan.FromSeconds(20);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = true,
+                MaxAutomaticRedirections = 10,
+                UseCookies = false
+            });
         builder.Services.AddSingleton<ISyncJob, StockBasicSyncJob>();
         builder.Services.AddSingleton<ISyncJob, StockPremarketSyncJob>();
         builder.Services.AddSingleton<ISyncJob, TradeCalSyncJob>();

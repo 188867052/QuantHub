@@ -5,15 +5,16 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 
 const PAGE_SIZE_OPTIONS = [10, 20, 50];
-const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"]];
+const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"], ["invalid", "已失效"]];
 const SORT_FIELDS = [
   ["time", "更新时间"], ["created", "创建时间"], ["title", "标题"], ["category", "分类"],
-  ["status", "状态"], ["order", "排序值"], ["visits", "访问人数"], ["expire", "过期时间"]
+  ["status", "状态"], ["order", "排序值"], ["visits", "访问人数"], ["expire", "过期时间"], ["check", "检测时间"]
 ];
 const DEFAULT_SORT_DIR = {
-  time: "desc", created: "desc", visits: "desc", expire: "desc",
+  time: "desc", created: "desc", visits: "desc", expire: "desc", check: "desc",
   title: "asc", category: "asc", status: "desc", order: "asc"
 };
+const CHECK_LABELS = { valid: "可打开", invalid: "已失效", unknown: "无法确定" };
 const EMPTY_FORM = {
   title: "", category: "", shareUrl: "", extractCode: "", description: "",
   fileSize: "", isEnabled: true, sortOrder: 0, expirePreset: "never", expireAtUtc: "", visitLimit: 0, remark: ""
@@ -80,6 +81,7 @@ export default function AdminNetdiskPage() {
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [checkingId, setCheckingId] = useState(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -115,7 +117,7 @@ export default function AdminNetdiskPage() {
   }, [form]);
 
   const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 4000); };
-  const stats = data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, categoryCount: 0 };
+  const stats = data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, invalidCount: 0, categoryCount: 0 };
   const categories = data?.categories ?? [];
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
@@ -128,11 +130,11 @@ export default function AdminNetdiskPage() {
     setPage(1);
   };
 
-  const sortHeader = (field, label) => {
+  const sortHeader = (field, label, sortTitle = label) => {
     const active = sortBy === field;
     return <th key={field} className="log-sort-head" aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
       <button type="button" className={`log-sort${active ? " log-sort-active" : ""}`}
-        onClick={() => changeSort(field)} title={`按${label}排序`}>
+        onClick={() => changeSort(field)} title={`按${sortTitle}排序`}>
         {label}<span className="log-sort-arrow" aria-hidden="true">{active ? (sortDir === "asc" ? "↑" : "↓") : "↕"}</span>
       </button>
     </th>;
@@ -243,7 +245,27 @@ export default function AdminNetdiskPage() {
     } catch (requestError) { setError(requestError.message); }
   };
 
-  const statusBadge = (item) => item.isFull
+  const checkItem = async (item) => {
+    setError("");
+    setCheckingId(item.id);
+    try {
+      const result = await apiRequest(`/admin/netdisk-links/${item.id}/check`, { method: "POST" });
+      flash(`${item.title}：${result.checkStatus === "invalid" ? "❌ " : result.checkStatus === "valid" ? "✅ " : "⚠️ "}${result.checkMessage}`);
+      setReloadKey((key) => key + 1);
+    } catch (requestError) { setError(requestError.message); }
+    finally { setCheckingId(null); }
+  };
+
+  const checkBadge = (item) => {
+    const status = item.checkStatus ?? "unknown";
+    const label = item.checkStatus ? (CHECK_LABELS[status] ?? status) : "未检测";
+    const cls = item.checkStatus ? `netdisk-badge-${status}` : "netdisk-badge-unchecked";
+    return <span className={`netdisk-badge ${cls}`} title={item.checkMessage || "尚未检测该链接是否可以打开"}>{label}</span>;
+  };
+
+  const statusBadge = (item) => item.isInvalid
+    ? <span className="netdisk-badge netdisk-badge-invalid">已失效</span>
+    : item.isFull
     ? <span className="netdisk-badge netdisk-badge-full">已达上限</span>
     : item.isExpired
       ? <span className="netdisk-badge netdisk-badge-expired">已过期</span>
@@ -252,6 +274,9 @@ export default function AdminNetdiskPage() {
         : <span className="netdisk-badge netdisk-badge-disabled">已停用</span>;
 
   const rowActions = (item) => <>
+    <button type="button" className="detail-link" onClick={() => checkItem(item)} disabled={checkingId !== null}>
+      {checkingId === item.id ? "检测中…" : "检测"}
+    </button>
     <button type="button" className="detail-link" onClick={() => copyItem(item)}>复制链接</button>
     <button type="button" className="detail-link" onClick={() => openEdit(item)}>编辑</button>
     <button type="button" className="detail-link" onClick={() => toggleItem(item)}>{item.isEnabled ? "停用" : "启用"}</button>
@@ -262,7 +287,7 @@ export default function AdminNetdiskPage() {
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · BAIDU NETDISK</SectionLabel>
       <h1>百度网盘链接</h1>
-      <p>集中维护分享链接与提取码，按分类、过期时间、访问人数上限和上下架状态管理；复制链接只含链接与提取码，打开链接会计入访问人数。</p>
+      <p>集中维护分享链接与提取码，按分类、过期时间、访问人数上限和上下架状态管理；可手动检测链接是否可以打开并标记是否已失效，复制链接只含链接与提取码，打开链接会计入访问人数。</p>
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
@@ -276,7 +301,7 @@ export default function AdminNetdiskPage() {
       <div className="orders-admin-stats">
         <div className="stat-card"><span>链接总数</span><strong>{stats.total}</strong></div>
         <div className="stat-card"><span>已启用</span><strong>{stats.enabled}</strong></div>
-        <div className="stat-card"><span>已停用 / 已过期</span><strong>{stats.disabled} / {stats.expired}</strong></div>
+        <div className="stat-card"><span>已停用 / 已过期 / 已失效</span><strong>{stats.disabled} / {stats.expired} / {stats.invalidCount}</strong></div>
         <div className="stat-card"><span>累计访问人数 · 已达上限</span><strong>{stats.totalVisits} · {stats.fullCount}</strong></div>
       </div>
 
@@ -330,6 +355,7 @@ export default function AdminNetdiskPage() {
                 {sortHeader("category", "分类")}
                 <th>分享链接 / 提取码</th>
                 {sortHeader("status", "状态")}
+                {sortHeader("check", "检测结果", "检测时间")}
                 {sortHeader("expire", "过期时间")}
                 {sortHeader("visits", "访问人数")}
                 {sortHeader("time", "更新时间")}
@@ -337,8 +363,8 @@ export default function AdminNetdiskPage() {
               </tr>
             </thead>
             <tbody>
-              {busy && items.length === 0 && <tr><td colSpan={8} className="empty-state">正在加载…</td></tr>}
-              {!busy && items.length === 0 && <tr><td colSpan={8} className="empty-state">暂无链接，点击「新增链接」开始添加。</td></tr>}
+              {busy && items.length === 0 && <tr><td colSpan={9} className="empty-state">正在加载…</td></tr>}
+              {!busy && items.length === 0 && <tr><td colSpan={9} className="empty-state">暂无链接，点击「新增链接」开始添加。</td></tr>}
               {items.map((item) => <tr key={item.id}>
                 <td className="netdisk-title-cell" title={`${item.title}${item.description ? `\n${item.description}` : ""}`}>
                   <strong>{item.title}</strong>
@@ -350,8 +376,12 @@ export default function AdminNetdiskPage() {
                     onClick={(event) => openItem(item, event)}>{shorten(item.shareUrl, 40)}</a>
                   {item.extractCode && <code className="netdisk-code" title="提取码">提取码 {item.extractCode}</code>}
                 </td>
-                <td>{statusBadge(item)}</td>
-                <td className="order-time-cell">{formatTime(item.expireAtUtc)}</td>
+                <td className="netdisk-status-cell">{statusBadge(item)}</td>
+                <td className="netdisk-check-cell">
+                  {checkBadge(item)}
+                  {item.lastCheckedAtUtc && <small title={item.checkMessage || ""}>{formatTime(item.lastCheckedAtUtc)}</small>}
+                </td>
+                <td className="order-time-cell">{item.expireAtUtc ? formatTime(item.expireAtUtc) : <span className="netdisk-forever">永久有效</span>}</td>
                 <td className="netdisk-visits-cell">{item.visitCount} / {item.visitLimit || "不限"}</td>
                 <td className="order-time-cell">{formatTime(item.updatedAtUtc)}</td>
                 <td className="netdisk-actions-cell">{rowActions(item)}</td>
@@ -366,7 +396,8 @@ export default function AdminNetdiskPage() {
             <div className="log-card-top"><strong>{item.title}</strong>{statusBadge(item)}</div>
             <p className="netdisk-card-link"><a href={item.shareLink} target="_blank" rel="noreferrer"
               onClick={(event) => openItem(item, event)}>{shorten(item.shareLink, 58)}</a></p>
-            <p className="log-card-meta">{item.category} · 提取码 {item.extractCode || "无"} · 访问 {item.visitCount}/{item.visitLimit || "不限"} · 过期 {formatTime(item.expireAtUtc)}</p>
+            <p className="log-card-meta">{item.category} · 提取码 {item.extractCode || "无"} · 访问 {item.visitCount}/{item.visitLimit || "不限"} · 过期 {item.expireAtUtc ? formatTime(item.expireAtUtc) : "永久有效"}</p>
+            <p className="log-card-meta">检测结果 {checkBadge(item)}{item.checkMessage ? ` · ${item.checkMessage}` : ""}{item.lastCheckedAtUtc ? ` · ${formatTime(item.lastCheckedAtUtc)}` : ""}</p>
             <div className="netdisk-card-actions">{rowActions(item)}</div>
           </article>)}
         </div>
