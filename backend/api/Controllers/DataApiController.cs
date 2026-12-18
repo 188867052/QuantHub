@@ -16,7 +16,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Route("api")]
 [AllowAnonymous]
-public sealed class DataApiController(AppDbContext db, IConfiguration configuration) : ControllerBase
+public sealed class DataApiController(AppDbContext db) : ControllerBase
 {
     private const int MaxLimit = 200;
 
@@ -83,14 +83,13 @@ public sealed class DataApiController(AppDbContext db, IConfiguration configurat
         var effectiveLimit = int.TryParse(limit, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed)
             ? Math.Clamp(parsed, 1, MaxLimit)
             : 20;
-        var isSqlServer = string.Equals(configuration["Database:Provider"], "sqlserver", StringComparison.OrdinalIgnoreCase);
         var watch = Stopwatch.StartNew();
 
         var connection = db.Database.GetDbConnection();
         await connection.OpenAsync(cancellationToken);
         try
         {
-            var columns = await LoadColumnsAsync(connection, doc.Table, isSqlServer, cancellationToken);
+            var columns = await LoadColumnsAsync(connection, doc.Table, cancellationToken);
             if (columns.Count == 0)
                 return Ok(BuildResult(doc, effectiveLimit, [], [], 0, watch));
 
@@ -144,9 +143,7 @@ public sealed class DataApiController(AppDbContext db, IConfiguration configurat
             var total = Convert.ToInt64(await countCommand.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture);
 
             var limitName = "@p_limit";
-            var dataSql = isSqlServer
-                ? $"SELECT TOP ({limitName}) {columnList} FROM {table}{where} ORDER BY 1"
-                : $"SELECT {columnList} FROM {table}{where} ORDER BY 1 LIMIT {limitName}";
+            var dataSql = $"SELECT {columnList} FROM {table}{where} ORDER BY 1 LIMIT {limitName}";
 
             using var command = connection.CreateCommand();
             command.CommandText = dataSql;
@@ -226,26 +223,14 @@ public sealed class DataApiController(AppDbContext db, IConfiguration configurat
     private static async Task<HashSet<string>> LoadColumnsAsync(
         System.Data.Common.DbConnection connection,
         string table,
-        bool isSqlServer,
         CancellationToken ct)
     {
         using var command = connection.CreateCommand();
-        if (isSqlServer)
-        {
-            command.CommandText = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = @t";
-            var p = command.CreateParameter();
-            p.ParameterName = "@t";
-            p.Value = table;
-            command.Parameters.Add(p);
-        }
-        else
-        {
-            command.CommandText = $"PRAGMA table_info({Quote(table)})";
-        }
+        command.CommandText = $"PRAGMA table_info({Quote(table)})";
 
         var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        // SQLite PRAGMA table_info: [0]=cid, [1]=name. SQL Server INFORMATION_SCHEMA: [0]=COLUMN_NAME.
-        var nameIndex = isSqlServer ? 0 : 1;
+        // SQLite PRAGMA table_info: [0]=cid, [1]=name.
+        const int nameIndex = 1;
         using var reader = await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
             result.Add(reader.GetString(nameIndex));

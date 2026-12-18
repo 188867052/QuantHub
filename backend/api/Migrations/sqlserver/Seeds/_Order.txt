@@ -1,8 +1,0 @@
-# 每次启动执行的数据种子脚本（先清理再插入）；按依赖顺序排列。
-# Rbac 先建角色/权限；DemoAccount 先建演示用户；UserRoles 依赖角色与用户都存在；
-# MarketRecords 依赖 DataSets（由 Tables/DataSets.sql 维护），放最后。
-Rbac_seed.sql
-DemoAccount_seed.sql
-UserRoles_seed.sql
-MarketRecords_seed.sql
-SystemVariables_seed.sql

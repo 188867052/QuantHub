@@ -70,18 +70,35 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
             }).ToList()
         };
 
-        db.Orders.Add(order);
-        await db.SaveChangesAsync(cancellationToken);
+        var orderManagerIds = await (
+            from userRole in db.UserRoles.AsNoTracking()
+            join rolePermission in db.RolePermissions.AsNoTracking()
+                on userRole.RoleKey equals rolePermission.RoleKey
+            where rolePermission.PermissionKey == "orders.manage"
+            select userRole.UserId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
 
+        var createdAtUtc = DateTimeOffset.UtcNow;
+        db.Orders.Add(order);
         db.Notifications.Add(new Notification
         {
             UserId = userId,
             Kind = "Order",
             Title = "订单已确认",
             Message = $"订单 {order.OrderNo} 已确认，共 {order.Items.Count} 项，应付 ¥{order.TotalAmount:N2}。",
-            LinkUrl = "/account",
-            CreatedAtUtc = DateTimeOffset.UtcNow
+            LinkUrl = "/orders",
+            CreatedAtUtc = createdAtUtc
         });
+        db.Notifications.AddRange(orderManagerIds.Select(adminId => new Notification
+        {
+            UserId = adminId,
+            Kind = "OrderAdmin",
+            Title = "收到新订单",
+            Message = $"订单 {order.OrderNo} 已创建，包含 {order.Items.Count} 项，订单金额 ¥{order.TotalAmount:N2}，请前往后台查看。",
+            LinkUrl = "/admin/orders",
+            CreatedAtUtc = createdAtUtc
+        }));
         await db.SaveChangesAsync(cancellationToken);
 
         return Ok(ToResponse(order));
@@ -93,6 +110,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
     public async Task<ActionResult<OrderHistoryPage>> GetMine(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
+        [FromQuery] string? search = null,
         CancellationToken cancellationToken = default)
     {
         if (!TryGetUserId(out var userId))
@@ -102,25 +120,39 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         pageSize = pageSize < 1 ? 10 : Math.Min(pageSize, 100);
 
         var baseQuery = db.Orders.AsNoTracking().Where(x => x.UserId == userId);
-        var total = await baseQuery.CountAsync(cancellationToken);
 
         // SQLite 不支持对 decimal 做服务端 SUM，订单量小，取回内存求和即可。
-        var amounts = total == 0
-            ? new List<decimal>()
-            : await baseQuery.Select(x => x.TotalAmount).ToListAsync(cancellationToken);
+        var amounts = await baseQuery
+            .Select(x => x.TotalAmount)
+            .ToListAsync(cancellationToken);
         var totalAmount = amounts.Sum();
 
-        var orders = await baseQuery
+        var query = baseQuery;
+        var searchFilter = (search ?? string.Empty).Trim();
+        if (searchFilter.Length > 0)
+        {
+            query = query.Where(x =>
+                x.OrderNo.Contains(searchFilter) ||
+                x.Items.Any(item =>
+                    item.Name.Contains(searchFilter) ||
+                    item.OfferId.Contains(searchFilter)));
+        }
+
+        var total = await query.CountAsync(cancellationToken);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+        page = Math.Min(page, totalPages);
+
+        var orders = await query
             .OrderByDescending(x => x.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
         var orderIds = orders.Select(x => x.Id).ToArray();
         var items = orderIds.Length == 0
-            ? new List<OrderItem>()
+            ? Array.Empty<OrderItem>()
             : await db.OrderItems.AsNoTracking()
                 .Where(x => orderIds.Contains(x.OrderId))
-                .ToListAsync(cancellationToken);
+                .ToArrayAsync(cancellationToken);
         var grouped = items.GroupBy(x => x.OrderId)
             .ToDictionary(x => x.Key, x => x.ToArray());
 
@@ -130,6 +162,54 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
                 .Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray())).ToArray();
 
         return Ok(new OrderHistoryPage(pageItems, total, page, pageSize, totalAmount));
+    }
+
+    /// <summary>Confirmed data products owned by the signed-in account.</summary>
+    [HttpGet("my-data")]
+    [Authorize]
+    public async Task<ActionResult<MyDataResponse>> GetMyData(CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized(new { message = "请先登录。" });
+
+        var purchasedItems = await (
+            from order in db.Orders.AsNoTracking()
+            join item in db.OrderItems.AsNoTracking() on order.Id equals item.OrderId
+            where order.UserId == userId && order.Status == "Confirmed"
+            // SQLite cannot sort DateTimeOffset values; order IDs increase with creation time.
+            orderby order.Id descending, item.Id
+            select new
+            {
+                item.OfferId,
+                item.Name,
+                item.Kind,
+                item.Price,
+                order.OrderNo,
+                PurchasedAtUtc = order.CreatedAtUtc
+            }).ToListAsync(cancellationToken);
+
+        var offers = await pricing.GetAllByIdAsync(cancellationToken);
+        var items = purchasedItems
+            .GroupBy(item => item.OfferId, StringComparer.OrdinalIgnoreCase)
+            .Select(group => group.First())
+            .Select(item =>
+            {
+                offers.TryGetValue(item.OfferId, out var offer);
+                return new MyDataItem(
+                    item.OfferId,
+                    item.Name,
+                    item.Kind,
+                    offer?.Category ?? "数据",
+                    offer?.Channel ?? "download",
+                    offer?.Description ?? string.Empty,
+                    offer?.Coverage ?? string.Empty,
+                    item.Price,
+                    item.OrderNo,
+                    item.PurchasedAtUtc);
+            })
+            .ToArray();
+
+        return Ok(new MyDataResponse(items, items.Length));
     }
 
     private async Task<QuoteResult> BuildQuoteAsync(IReadOnlyList<string> ids, CancellationToken cancellationToken)
@@ -273,3 +353,17 @@ public sealed record OrderHistoryPage(
     int Page,
     int PageSize,
     decimal TotalAmount);
+
+public sealed record MyDataResponse(IReadOnlyList<MyDataItem> Items, int Total);
+
+public sealed record MyDataItem(
+    string OfferId,
+    string Name,
+    string Kind,
+    string Category,
+    string Channel,
+    string Description,
+    string Coverage,
+    decimal Price,
+    string OrderNo,
+    DateTimeOffset PurchasedAtUtc);

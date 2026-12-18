@@ -11,8 +11,8 @@ namespace QuantFold.Api.Controllers;
 
 /// <summary>
 /// Admin console CRUD for Baidu Netdisk share links. All filtering/sorting happens in
-/// memory (the collection is small), which keeps behaviour identical on SQLite and SQL Server
-/// and avoids SQLite's lack of DateTimeOffset comparison support.
+/// memory (the collection is small), which avoids SQLite's lack of DateTimeOffset
+/// comparison support.
 /// </summary>
 [ApiController]
 [Route("api/admin/netdisk-links")]

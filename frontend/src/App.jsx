@@ -4,6 +4,7 @@ import { AuthContext, ThemeContext } from "./app-context.jsx";
 import AccountPage from "./pages/AccountPage.jsx";
 import { CatalogPage, DatasetPage } from "./pages/CatalogPages.jsx";
 import AdminLayout from "./admin-layout.jsx";
+import MemberLayout from "./member-layout.jsx";
 import AdminOverviewPage from "./pages/AdminOverviewPage.jsx";
 import AdminRolesPage from "./pages/AdminRolesPage.jsx";
 import AdminUsersPage from "./pages/AdminUsersPage.jsx";
@@ -26,6 +27,7 @@ import HomePage from "./pages/HomePage.jsx";
 import { LearnPage } from "./pages/InfoPages.jsx";
 import CheckoutPage from "./pages/CheckoutPage.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
+import MyDataPage from "./pages/MyDataPage.jsx";
 import PricingPage from "./pages/PricingPage.jsx";
 import SupportPage from "./pages/SupportPage.jsx";
 import { Layout, SectionLabel } from "./site-layout.jsx";
@@ -126,7 +128,11 @@ export default function App() {
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
-        <Route path="/orders" element={<OrdersPage />} />
+        <Route element={<MemberLayout />}>
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/my-data" element={<MyDataPage />} />
+          <Route path="/account" element={<AccountPage />} />
+        </Route>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminOverviewPage />} />
           <Route path="roles" element={<AdminRolesPage />} />
@@ -149,7 +155,6 @@ export default function App() {
         </Route>
         <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
         <Route path="/support" element={<SupportPage type="Support" />} />
-        <Route path="/account" element={<AccountPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <PasswordDialog />

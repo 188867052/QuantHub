@@ -31,21 +31,8 @@ public partial class Program
         if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
             throw new InvalidOperationException("Jwt:Key must be at least 32 bytes.");
 
-        var databaseProvider = builder.Configuration["Database:Provider"] ?? "Sqlite";
         builder.Services.AddDbContext<AppDbContext>(options =>
-        {
-            switch (databaseProvider.ToLowerInvariant())
-            {
-                case "sqlserver":
-                    options.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
-                    break;
-                case "sqlite":
-                    options.UseSqlite(builder.Configuration.GetConnectionString("Default"));
-                    break;
-                default:
-                    throw new InvalidOperationException($"Unsupported database provider '{databaseProvider}'.");
-            }
-        });
+            options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
         builder.Services.AddControllers().AddJsonOptions(options =>
@@ -162,7 +149,6 @@ public partial class Program
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await MigrationRunner.ApplyAsync(
                 db.Database.GetDbConnection(),
-                databaseProvider,
                 Path.Combine(AppContext.BaseDirectory, "Migrations"));
             await AdminBootstrapper.ProvisionAsync(db, builder.Configuration["Bootstrap:AdminEmail"]);
 

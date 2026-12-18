@@ -31,7 +31,7 @@ function AccountMenu({ onClose }) {
       <strong>{accountEmail}</strong>
     </div>
     <Link to="/account" onClick={onClose} role="menuitem">
-      <span className="account-menu-item-label"><AccountMenuIcon name="user" />账户中心</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
+      <span className="account-menu-item-label"><AccountMenuIcon name="user" />会员中心</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
     </Link>
     <Link to="/orders" onClick={onClose} role="menuitem">
       <span className="account-menu-item-label"><AccountMenuIcon name="orders" />我的订单</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
@@ -115,7 +115,7 @@ function Footer() {
         <div className="footer-links">
           <Link to="/catalog">数据目录</Link><Link to="/docs">API 文档</Link>
           <Link to="/learn">研究指南</Link><Link to="/custom-data">定制数据</Link>
-          <Link to="/support">联系客服</Link><Link to="/account">账户</Link>
+          <Link to="/support">联系客服</Link><Link to="/account">会员中心</Link>
         </div>
       </div>
       <div className="footer-bottom"><span>© 2026 QuantFold · 面向研究，不构成投资建议</span><span>数据样本为演示内容</span></div>

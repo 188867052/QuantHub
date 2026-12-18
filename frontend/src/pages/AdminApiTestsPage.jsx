@@ -13,12 +13,22 @@ const RESULT_LABELS = {
   pending: "待测试",
   registered: "已注册 · 未执行"
 };
+const STATUS_FILTERS = [
+  ["success", "正常"],
+  ["restricted", "权限受限"],
+  ["clientError", "4xx 响应"],
+  ["failed", "异常"],
+  ["pending", "待测试"],
+  ["registered", "未执行"]
+];
 
 export default function AdminApiTestsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canTest = isAuthenticated && hasPermission("system.monitor");
   const [endpoints, setEndpoints] = useState([]);
   const [results, setResults] = useState({});
+  const [search, setSearch] = useState("");
+  const [selectedStatuses, setSelectedStatuses] = useState([]);
   const [loading, setLoading] = useState(false);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
@@ -107,6 +117,36 @@ export default function AdminApiTestsPage() {
   }, [results]);
 
   const canProbeCount = endpoints.filter((endpoint) => endpoint.canProbe).length;
+  const statusCounts = useMemo(() => endpoints.reduce((counts, endpoint) => {
+    const result = results[endpointKey(endpoint)];
+    const state = result?.state ?? (endpoint.canProbe ? "pending" : "registered");
+    counts[state] = (counts[state] ?? 0) + 1;
+    return counts;
+  }, {}), [endpoints, results]);
+  const visibleEndpoints = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return endpoints.filter((endpoint) => {
+      const result = results[endpointKey(endpoint)];
+      const state = result?.state ?? (endpoint.canProbe ? "pending" : "registered");
+      if (selectedStatuses.length > 0 && !selectedStatuses.includes(state)) return false;
+      if (!query) return true;
+      const searchable = [
+        endpoint.method,
+        endpoint.route,
+        endpoint.requestPath,
+        endpoint.skipReason,
+        RESULT_LABELS[state],
+        result?.message
+      ].filter(Boolean).join(" ").toLowerCase();
+      return searchable.includes(query);
+    });
+  }, [endpoints, results, search, selectedStatuses]);
+  const toggleStatus = (status) => {
+    setSelectedStatuses((current) => current.includes(status)
+      ? current.filter((value) => value !== status)
+      : [...current, status]);
+  };
+  const showAllStatuses = selectedStatuses.length === 0 || selectedStatuses.length === STATUS_FILTERS.length;
 
   return <div className="admin-shell api-tests-shell">
     <div className="admin-heading">
@@ -141,13 +181,35 @@ export default function AdminApiTestsPage() {
         </div>
         {lastRunAt && <p className="api-tests-last-run">最近检测：{new Date(lastRunAt).toLocaleString("zh-CN", { hour12: false })} · 仅检测当前登录用户可访问的接口</p>}
 
+        <div className="api-tests-toolbar">
+          <label className="search-field api-tests-search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)}
+              placeholder="搜索方法、路由、状态或说明…" aria-label="搜索 API 接口" />
+          </label>
+          <div className="api-tests-status-filters" role="group" aria-label="按检测状态筛选">
+            <button type="button" className={showAllStatuses ? "filter-pill on" : "filter-pill"}
+              aria-pressed={showAllStatuses} onClick={() => setSelectedStatuses([])}>
+              全部 <span>{endpoints.length}</span>
+            </button>
+            {STATUS_FILTERS.map(([status, label]) => {
+              const active = selectedStatuses.includes(status);
+              return <button type="button" key={status} className={active ? "filter-pill on" : "filter-pill"}
+                aria-pressed={active} onClick={() => toggleStatus(status)}>
+                {label} <span>{statusCounts[status] ?? 0}</span>
+              </button>;
+            })}
+          </div>
+        </div>
+
         <div className="table-scroll">
           <table className="data-table api-tests-table">
             <thead><tr><th>方法</th><th>路由</th><th>检测结果</th><th>耗时</th><th>说明</th></tr></thead>
             <tbody>
               {loading && endpoints.length === 0 && <tr><td colSpan={5} className="empty-state">正在读取 API 清单…</td></tr>}
               {!loading && endpoints.length === 0 && <tr><td colSpan={5} className="empty-state">没有发现可检测的 API。</td></tr>}
-              {endpoints.map((endpoint) => {
+              {!loading && endpoints.length > 0 && visibleEndpoints.length === 0 && <tr><td colSpan={5} className="empty-state">没有匹配的接口，请调整搜索内容或状态筛选。</td></tr>}
+              {visibleEndpoints.map((endpoint) => {
                 const result = results[endpointKey(endpoint)];
                 const state = result?.state ?? (endpoint.canProbe ? "pending" : "registered");
                 return <tr key={endpointKey(endpoint)}>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "./api.js";
 import { useAuth } from "./app-context.jsx";
 
-const kindLabels = { Support: "工单", Order: "订单", System: "系统" };
+const kindLabels = { Support: "工单", Order: "订单", OrderAdmin: "新订单", System: "系统" };
 
 const formatTime = (value) =>
   new Date(value).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });

@@ -12,22 +12,15 @@ public static class MigrationRunner
 
     public static async Task ApplyAsync(
         DbConnection connection,
-        string provider,
         string migrationsRoot,
         CancellationToken cancellationToken = default)
     {
-        var providerRoot = provider.ToLowerInvariant() switch
-        {
-            "sqlite" => migrationsRoot,
-            "sqlserver" => Path.Combine(migrationsRoot, "sqlserver"),
-            _ => throw new InvalidOperationException($"Unsupported database script provider '{provider}'.")
-        };
-        var tablesDirectory = Path.Combine(providerRoot, "Tables");
-        var onceDirectory = Path.Combine(providerRoot, "once");
+        var tablesDirectory = Path.Combine(migrationsRoot, "Tables");
+        var onceDirectory = Path.Combine(migrationsRoot, "once");
         var logScript = Path.Combine(tablesDirectory, $"{LogTable}.sql");
 
         if (!Directory.Exists(tablesDirectory) || !Directory.Exists(onceDirectory) || !File.Exists(logScript))
-            throw new DirectoryNotFoundException($"Database migrations are missing from '{providerRoot}'.");
+            throw new DirectoryNotFoundException($"Database migrations are missing from '{migrationsRoot}'.");
 
         var closeConnection = connection.State != System.Data.ConnectionState.Open;
         if (closeConnection)
@@ -48,7 +41,7 @@ public static class MigrationRunner
 
             // Seeds run on every boot (like Tables) with no checksum lock, so each script
             // must be idempotent — typically "DELETE the rows it owns, then INSERT".
-            var seedsDirectory = Path.Combine(providerRoot, "Seeds");
+            var seedsDirectory = Path.Combine(migrationsRoot, "Seeds");
             var appliedSeeds = 0;
             if (Directory.Exists(seedsDirectory))
             {
@@ -235,16 +228,8 @@ public static class MigrationRunner
         CancellationToken cancellationToken)
     {
         await using var command = connection.CreateCommand();
-        if (connection.GetType().Name.Contains("Sqlite", StringComparison.OrdinalIgnoreCase))
-        {
-            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @Name;";
-            AddParameter(command, "@Name", tableName);
-        }
-        else
-        {
-            command.CommandText = "SELECT CASE WHEN OBJECT_ID(@Name, N'U') IS NULL THEN 0 ELSE 1 END;";
-            AddParameter(command, "@Name", $"[dbo].[{tableName}]");
-        }
+        command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @Name;";
+        AddParameter(command, "@Name", tableName);
 
         return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
     }

@@ -9,7 +9,7 @@ namespace QuantFold.Api.Controllers;
 /// <summary>
 /// Read-only view of the SQL migration/release execution log (__MigrationLogs).
 /// The table is created and written by MigrationRunner using plain ADO.NET, so it is
-/// read the same way here to stay provider-agnostic (SQLite / SQL Server).
+/// read the same way here.
 /// </summary>
 [ApiController]
 [Route("api/admin/releases")]

@@ -62,11 +62,10 @@ npm run dev
 
 每个脚本目录下用 `_Order.txt` 列出执行顺序（下划线前缀使其在按文件名排序时固定在端点，便于查找）；每行一个脚本名，`#` 开头为注释，未列出的 `*.sql` 会按文件名顺序追加并给出警告。
 
-- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表，`BaiduPanLinks.sql` 创建百度网盘分享链接表（含 SQLite 与 SQL Server 两版）。
+- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表，`BaiduPanLinks.sql` 创建百度网盘分享链接表。
 - `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `_Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
 - `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）；`BaiduPanLinks_add_visit_quota.sql` 为链接表补充 `VisitLimit` / `VisitCount` / `LastVisitedAtUtc` 访问配额列（旧版 `CopyCount` / `LastCopiedAtUtc` 列保留但不再使用）；`BaiduPanLinks_add_check_status.sql` 补充 `IsInvalid` / `CheckStatus` / `CheckMessage` / `CheckHttpStatus` / `LastCheckedAtUtc` 手动检测结果列。
 - `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
-- 默认 SQLite 使用上述目录；可选 SQL Server 使用 `backend/api/Migrations/sqlserver/Tables/` 和 `backend/api/Migrations/sqlserver/once/`，采用相同的目录和清单结构。
 - 旧版 `QdcDataScriptLog` 中的执行记录会导入新日志表，旧表保留。脚本失败会记录失败状态并使 API 启动失败。
 
 ## API 示例
@@ -199,7 +198,7 @@ DEPLOY_PASS='<ssh 密码>' bash ./deploy/deploy.sh
 
 `deploy.sh` 支持 `DEPLOY_SERVER`、`DEPLOY_USER`、`DEPLOY_SSH_PORT`、`DEPLOY_HTTP_PORT` 覆盖默认值。
 
-默认访问地址为 `http://122.51.32.81:8080`。请在腾讯云安全组中允许公网入站 TCP 8080。服务器上的 SQLite 数据文件为 `/var/lib/qdcdata/qdcdata.db`；JWT 密钥在首次部署时于服务器生成并保存在 `/etc/qdcdata/qdcdata.env`。该服务器当前内存不足以运行 SQL Server on Linux，因此这里仅使用 SQLite 进行轻量演示部署。
+默认访问地址为 `http://122.51.32.81:8080`。请在腾讯云安全组中允许公网入站 TCP 8080。服务器上的 SQLite 数据文件为 `/var/lib/qdcdata/qdcdata.db`；JWT 密钥在首次部署时于服务器生成并保存在 `/etc/qdcdata/qdcdata.env`。该服务器仅使用 SQLite 进行轻量演示部署。
 
 Swagger UI 地址为 `http://122.51.32.81:8080/swagger`，OpenAPI JSON 地址为 `http://122.51.32.81:8080/swagger/v1/swagger.json`。
 
