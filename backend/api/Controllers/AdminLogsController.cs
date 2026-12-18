@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -134,27 +133,18 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
 
     /// <summary>Whitelists the sort field and direction; unknown values fall back to newest first.</summary>
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
-    {
-        var field = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "duration" => "duration",
-            "status" => "status",
-            "method" => "method",
-            "path" => "path",
-            "user" => "user",
-            "ip" => "ip",
-            "id" or "time" or "" => "time",
-            _ => "time"
-        };
-        var descending = (sortDir ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "asc" => false,
-            "desc" => true,
-            // Numeric columns read best newest/heaviest first; text columns A→Z.
-            _ => field is "time" or "duration" or "status"
-        };
-        return (field, descending);
-    }
+        => SortSpec.Normalize(sortBy, sortDir,
+            field => field switch
+            {
+                "duration" => "duration",
+                "status" => "status",
+                "method" => "method",
+                "path" => "path",
+                "user" => "user",
+                "ip" => "ip",
+                _ => "time"
+            },
+            "time", "duration", "status");
 
     private static IOrderedQueryable<ApiLog> ApplyOrder(IQueryable<ApiLog> query, string field, bool descending)
     {
@@ -206,23 +196,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
                 (x.UserEmail != null && x.UserEmail.Contains(searchFilter)) ||
                 (x.ClientIp != null && x.ClientIp.Contains(searchFilter)));
 
-        var parseStyles = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal;
-        if (DateTimeOffset.TryParse(from, CultureInfo.InvariantCulture, parseStyles, out var fromUtc))
-        {
-            var fromMs = fromUtc.ToUnixTimeMilliseconds();
-            query = query.Where(x => x.RequestedAtUnixMs >= fromMs);
-        }
-
-        var toFilter = (to ?? string.Empty).Trim();
-        if (DateTimeOffset.TryParse(toFilter, CultureInfo.InvariantCulture, parseStyles, out var toUtc))
-        {
-            // A plain date means "through the end of that day".
-            var toMs = (toFilter.Length == 10 ? toUtc.AddDays(1) : toUtc).ToUnixTimeMilliseconds();
-            query = toFilter.Length == 10
-                ? query.Where(x => x.RequestedAtUnixMs < toMs)
-                : query.Where(x => x.RequestedAtUnixMs <= toMs);
-        }
-
+        query = TimeRangeFilter.Apply(query, from, to, x => x.RequestedAtUnixMs);
         return query;
     }
 }

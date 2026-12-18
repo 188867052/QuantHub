@@ -5,6 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { PAGE_SIZE_OPTIONS } from "../lib/format.js";
 import { useAdminList } from "../hooks/use-admin-list.js";
+import { AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
 
@@ -258,8 +259,7 @@ export default function AdminSyncPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问数据同步。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有数据同步管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="数据同步" deniedText="当前账户没有数据同步管理权限。如需开通，请联系管理员。" />
 
     {canManage && <>
       {displayError && <div className="inline-error admin-feedback">{displayError}</div>}

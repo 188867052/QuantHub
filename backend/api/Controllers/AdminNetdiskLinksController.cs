@@ -679,29 +679,21 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
     }
 
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
-    {
-        var field = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "title" => "title",
-            "category" => "category",
-            "offer" => "offer",
-            "status" => "status",
-            "order" => "order",
-            "visits" => "visits",
-            "expire" => "expire",
-            "check" => "check",
-            "created" => "created",
-            "time" or "" => "time",
-            _ => "time"
-        };
-        var descending = (sortDir ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "asc" => false,
-            "desc" => true,
-            _ => field is "time" or "created" or "visits" or "expire" or "check"
-        };
-        return (field, descending);
-    }
+        => SortSpec.Normalize(sortBy, sortDir,
+            field => field switch
+            {
+                "title" => "title",
+                "category" => "category",
+                "offer" => "offer",
+                "status" => "status",
+                "order" => "order",
+                "visits" => "visits",
+                "expire" => "expire",
+                "check" => "check",
+                "created" => "created",
+                _ => "time"
+            },
+            "time", "created", "visits", "expire", "check");
 
     private static List<BaiduPanLink> ApplyOrder(
         List<BaiduPanLink> rows, string field, bool descending, IReadOnlyDictionary<string, string> offerNames)

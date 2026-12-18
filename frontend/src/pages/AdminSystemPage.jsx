@@ -4,6 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatTime } from "../lib/format.js";
+import { AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 const REFRESH_OPTIONS = [[0, "暂停"], [3, "3 秒"], [5, "5 秒"], [10, "10 秒"], [30, "30 秒"]];
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
@@ -135,8 +136,7 @@ export default function AdminSystemPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问系统监控。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有系统监控权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="系统监控" />
 
     {canManage && <>
       <div className="system-toolbar">

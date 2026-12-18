@@ -1,86 +1,94 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./app-context.jsx";
 import { Layout } from "./site-layout.jsx";
+import { NAV_GROUPS, canOpenAdminConsole, filterNavGroups, isActivePath } from "./admin-nav-config.js";
+import { AdminNavIcon } from "./components/admin-nav-icon.jsx";
 
-const NAV_ICONS = {
-  overview: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
-  roles: <><circle cx="9" cy="8" r="3" /><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 15a5 5 0 0 1 3.5 4.8" /></>,
-  users: <><circle cx="9" cy="8" r="3" /><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 11a3 3 0 1 0 0-6" /></>,
-  tickets: <><path d="M6 3h12l2 3v15H4V6l2-3Z" /><path d="M8 10h8M8 14h8M8 18h5" /></>,
-  orders: <><path d="M6 3h9l4 4v14H5V3h1Z" /><path d="M14 3v5h5M8 12h8M8 16h8" /></>,
-  products: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="M3 8v9l9 5 9-5V8M12 13v9" /></>,
-  logs: <><path d="M6 3h9l4 4v14H5V3h1Z" /><path d="M14 3v5h5M8 12h8M8 16h8" /></>,
-  logins: <><path d="M13 4h6v16h-6M11 8l4 4-4 4M15 12H3" /></>,
-  sync: <><path d="M20 7v5h-5M4 17v-5h5" /><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3" /></>,
-  monitor: <><path d="M3 19V5M3 19h18" /><path d="m6 15 4-4 3 2 6-7" /></>,
-  tokens: <><circle cx="8" cy="15" r="4" /><path d="m11 12 9-9M16 7l2 2M18 5l2 2" /></>,
-  variables: <><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="9" cy="6" r="2" /><circle cx="15" cy="12" r="2" /><circle cx="7" cy="18" r="2" /></>,
-  system: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-1.6.9l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-1.6-.9l-1.5.6-1.5-2.6 1.2-1a8 8 0 0 1 0-1.8l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 1.6-.9l.3-1.6h3l.3 1.6a8 8 0 0 1 1.6.9l1.5-.6 1.5 2.6-1.2 1a8 8 0 0 1 0 1.7Z" /></>,
-  api: <><path d="M3 12h4l2-6 4 12 2-6h6" /><circle cx="12" cy="12" r="10" /></>,
-  releases: <><path d="m20 13-7 7-10-10V3h7l10 10Z" /><circle cx="7.5" cy="7.5" r="1" /></>,
-  netdisk: <><path d="M7 18h11a4 4 0 0 0 .4-8A6.5 6.5 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z" /></>,
-  home: <><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" /></>
-};
-
-function NavIcon({ name }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {NAV_ICONS[name]}
+function ChevronIcon() {
+  return <svg className="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m9 18 6-6-6-6" />
   </svg>;
 }
 
 function AdminSidebar() {
   const { hasPermission } = useAuth();
-  const canManageRoles = hasPermission("roles.manage");
-  const canManageUsers = hasPermission("users.manage");
-  const canManageTickets = hasPermission("tickets.manage");
-  const canManageOrders = hasPermission("orders.manage");
-  const canManageLogs = hasPermission("logs.manage");
-  const canMonitorSystem = hasPermission("system.monitor");
-  const canManageSync = hasPermission("sync.manage");
-  const canManageVariables = hasPermission("system.variables.manage");
-  const canViewReleases = hasPermission("releases.view");
-  const canManageNetdisk = hasPermission("netdisk.manage");
-  const canManageProducts = hasPermission("products.manage");
-  const canOpenAdmin = canManageRoles || canManageUsers || canManageTickets || canManageOrders || canManageLogs || canMonitorSystem || canManageSync || canManageVariables || canViewReleases || canManageNetdisk || canManageProducts;
-  if (!canOpenAdmin) return null;
+  const pathname = useLocation().pathname;
 
-  const items = [
-    ["/admin", "概览", "overview"],
-    ...(canManageRoles ? [["/admin/roles", "角色与权限", "roles"]] : []),
-    ...(canManageUsers ? [["/admin/users", "用户角色", "users"]] : []),
-    ...(canManageTickets ? [["/admin/tickets", "客户工单", "tickets"]] : []),
-    ...(canManageOrders ? [["/admin/orders", "订单管理", "orders"]] : []),
-    ...(canManageProducts ? [["/admin/products", "商品管理", "products"]] : []),
-    ...(canManageLogs ? [["/admin/logs", "API 日志", "logs"]] : []),
-    ...(canManageLogs ? [["/admin/data-api-usage", "客户 API 统计", "logs"]] : []),
-    ...(canManageLogs ? [["/admin/logins", "用户登录记录", "logins"]] : []),
-    ...(canManageSync ? [["/admin/sync", "数据同步", "sync"]] : []),
-    ...(canManageSync ? [["/admin/data-monitor", "数据监控", "monitor"]] : []),
-    ...(canManageVariables ? [["/admin/tokens", "Token 管理", "tokens"]] : []),
-    ...(canManageVariables ? [["/admin/variables", "系统变量", "variables"]] : []),
-    ...(canMonitorSystem ? [["/admin/system", "系统监控", "system"]] : []),
-    ...(canMonitorSystem ? [["/admin/api-tests", "API 一键测试", "api"]] : []),
-    ...(canViewReleases ? [["/admin/releases", "Release 记录", "releases"]] : []),
-    ...(canManageNetdisk ? [["/admin/netdisk", "网盘链接管理", "netdisk"]] : [])
-  ];
+  if (!canOpenAdminConsole(hasPermission)) return null;
+  const groups = filterNavGroups(hasPermission);
+
+  // 默认展开全部分组；用户可手动收起任意分组，切换路由时当前分组自动展开。
+  const [expanded, setExpanded] = useState(() => {
+    const initial = {};
+    NAV_GROUPS.forEach((group) => {
+      if (group.items) initial[group.key] = true;
+    });
+    return initial;
+  });
+
+  useEffect(() => {
+    setExpanded((prev) => {
+      const next = { ...prev };
+      NAV_GROUPS.forEach((group) => {
+        if (group.items && group.items.some((item) => isActivePath(pathname, item.to))) {
+          next[group.key] = true;
+        }
+      });
+      return next;
+    });
+  }, [pathname]);
 
   return (
     <aside className="admin-sidebar">
       <span className="sidebar-title">管理后台</span>
       <nav>
-        {items.map(([to, label, icon]) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === "/admin"}
-            className={({ isActive }) => (isActive ? "sidebar-link active" : "sidebar-link")}
-          >
-            <NavIcon name={icon} />
-            <span>{label}</span>
-          </NavLink>
-        ))}
+        {groups.map((group) => {
+          if (!group.items) {
+            return (
+              <NavLink
+                key={group.key}
+                to={group.to}
+                end
+                className={({ isActive }) => (isActive ? "sidebar-link admin-nav-single active" : "sidebar-link admin-nav-single")}
+              >
+                <AdminNavIcon name={group.icon} />
+                <span>{group.label}</span>
+              </NavLink>
+            );
+          }
+          const active = group.items.some((item) => isActivePath(pathname, item.to));
+          const open = expanded[group.key] ?? active;
+          return (
+            <div key={group.key} className={`admin-nav-group${active ? " is-active" : ""}${open ? " is-open" : ""}`}>
+              <button
+                type="button"
+                className="admin-nav-group-toggle"
+                aria-expanded={open}
+                onClick={() => setExpanded((prev) => ({ ...prev, [group.key]: !open }))}
+              >
+                <AdminNavIcon name={group.icon} />
+                <span>{group.label}</span>
+                <ChevronIcon />
+              </button>
+              {open && (
+                <div className="admin-nav-subitems">
+                  {group.items.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      className={({ isActive }) => (isActive ? "sidebar-link admin-nav-sub active" : "sidebar-link admin-nav-sub")}
+                    >
+                      <span>{item.label}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </nav>
-      <Link className="sidebar-link admin-sidebar-home" to="/"><NavIcon name="home" /><span>返回首页</span></Link>
+      <Link className="sidebar-link admin-sidebar-home" to="/"><AdminNavIcon name="home" /><span>返回首页</span></Link>
     </aside>
   );
 }

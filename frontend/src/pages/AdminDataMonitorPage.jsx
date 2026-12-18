@@ -5,6 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
 import { STATUS_BADGE, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
+import { AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 export default function AdminDataMonitorPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -40,8 +41,7 @@ export default function AdminDataMonitorPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问数据监控。</div>}
-    {isAuthenticated && !canView && <div className="admin-message">当前账户没有数据监控权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" />
 
     {canView && <>
       {error && <div className="inline-error admin-feedback">{error}</div>}

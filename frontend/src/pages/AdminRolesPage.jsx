@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 export default function AdminRolesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -112,8 +112,7 @@ export default function AdminRolesPage() {
         <h1>角色与权限</h1>
         <p>配置角色及其权限分配。</p>
       </div>
-      {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问。</div>}
-      {isAuthenticated && !canManageRoles && <div className="admin-message">当前账户没有角色与权限管理权限。</div>}
+      <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageRoles} deniedText="当前账户没有角色与权限管理权限。" />
       {canManageRoles && <>
         {error && <div className="inline-error admin-feedback">{error}</div>}
         {notice && <div className="success-message admin-feedback">{notice}</div>}

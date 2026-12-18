@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 const endpointKey = (endpoint) => `${endpoint.method} ${endpoint.route}`;
 const RESULT_LABELS = {
@@ -156,8 +157,7 @@ export default function AdminApiTestsPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问 API 测试。</div>}
-    {isAuthenticated && !canTest && <div className="admin-message">当前账户没有系统监控权限。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canTest} feature="API 测试" deniedText="当前账户没有系统监控权限。" />
 
     {canTest && <>
       {error && <div className="inline-error admin-feedback">{error}</div>}

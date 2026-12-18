@@ -5,7 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
 import { STATUS_BADGE, formatDuration, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
-import { StatCards } from "../components/admin-ui.jsx";
+import { StatCards, AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 function BarList({ items, emptyText }) {
   if (!items || items.length === 0) return <div className="empty-state">{emptyText}</div>;
@@ -50,8 +50,7 @@ export default function AdminDataMonitorDetailPage() {
       <p className="orders-admin-back"><Link to="/admin/data-monitor">← 返回数据监控</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问数据监控。</div>}
-    {isAuthenticated && !canView && <div className="admin-message">当前账户没有数据监控权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" deniedText="当前账户没有数据监控权限。如需开通，请联系管理员。" />
 
     {canView && <>
       {error && <div className="inline-error admin-feedback">{error}</div>}

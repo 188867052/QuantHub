@@ -92,25 +92,17 @@ public sealed class AdminReleasesController(AppDbContext db) : ControllerBase
     }
 
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
-    {
-        var field = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "duration" => "duration",
-            "status" => "status",
-            "name" => "name",
-            "type" => "type",
-            "batch" => "batch",
-            "id" or "time" or "" => "time",
-            _ => "time"
-        };
-        var descending = (sortDir ?? string.Empty).Trim().ToLowerInvariant() switch
-        {
-            "asc" => false,
-            "desc" => true,
-            _ => field is "time" or "duration"
-        };
-        return (field, descending);
-    }
+        => SortSpec.Normalize(sortBy, sortDir,
+            field => field switch
+            {
+                "duration" => "duration",
+                "status" => "status",
+                "name" => "name",
+                "type" => "type",
+                "batch" => "batch",
+                _ => "time"
+            },
+            "time", "duration");
 
     private static List<ReleaseLogRow> ApplyOrder(List<ReleaseLogRow> rows, string field, bool descending)
     {

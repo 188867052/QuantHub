@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -48,21 +47,7 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
                 (log.UserAgent != null && log.UserAgent.Contains(searchFilter)));
         }
 
-        var parseStyles = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal;
-        if (DateTimeOffset.TryParse(from, CultureInfo.InvariantCulture, parseStyles, out var fromUtc))
-        {
-            var fromMs = fromUtc.ToUnixTimeMilliseconds();
-            query = query.Where(log => log.RequestedAtUnixMs >= fromMs);
-        }
-
-        var toFilter = (to ?? string.Empty).Trim();
-        if (DateTimeOffset.TryParse(toFilter, CultureInfo.InvariantCulture, parseStyles, out var toUtc))
-        {
-            var toMs = (toFilter.Length == 10 ? toUtc.AddDays(1) : toUtc).ToUnixTimeMilliseconds();
-            query = toFilter.Length == 10
-                ? query.Where(log => log.RequestedAtUnixMs < toMs)
-                : query.Where(log => log.RequestedAtUnixMs <= toMs);
-        }
+        query = TimeRangeFilter.Apply(query, from, to, log => log.RequestedAtUnixMs);
 
         var (todayStartMs, tomorrowStartMs) = GetBeijingTodayRange();
         var todayLoginAttempts = await db.ApiLogs.AsNoTracking()

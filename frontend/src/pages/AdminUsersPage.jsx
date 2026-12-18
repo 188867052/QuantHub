@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { AdminFeedback, AdminPagination, PageSizeSelect } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminPagination, PageSizeSelect, AdminPermissionNotice } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 
 export default function AdminUsersPage() {
@@ -64,8 +64,7 @@ export default function AdminUsersPage() {
         <h1>用户角色</h1>
         <p>为用户分配或移除角色。</p>
       </div>
-      {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问。</div>}
-      {isAuthenticated && !canManageUsers && <div className="admin-message">当前账户没有用户角色管理权限。</div>}
+      <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageUsers} deniedText="当前账户没有用户角色管理权限。" />
       {canManageUsers && <>
         <AdminFeedback error={error} notice={notice} />
 

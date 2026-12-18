@@ -29,3 +29,6 @@ pnpm-debug.log*
 
 **/__pycache__/
 *.pyc
+
+# 本地临时验证产物（截图、浏览器 profile、测试脚本等）
+.verify-tmp/

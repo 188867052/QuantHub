@@ -63,8 +63,8 @@ export function AdminFeedback({ error, notice, children }) {
   </>;
 }
 
-export function AdminPermissionNotice({ signedIn, allowed, feature, deniedText }) {
-  if (!signedIn) return <div className="admin-message">请先<Link to="/account">登录</Link>后访问{feature}。</div>;
+export function AdminPermissionNotice({ signedIn, allowed, feature = "", deniedText, signInText }) {
+  if (!signedIn) return <div className="admin-message">{signInText ?? <>请先<Link to="/account">登录</Link>后访问{feature}。</>}</div>;
   if (!allowed) return <div className="admin-message">{deniedText ?? `当前账户没有${feature}权限。如需开通，请联系管理员。`}</div>;
   return null;
 }

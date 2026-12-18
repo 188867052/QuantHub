@@ -4,7 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount } from "../lib/format.js";
-import { AdminFeedback, AdminPagination } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 
 const ticketStatuses = [
@@ -46,8 +46,7 @@ export default function AdminTicketsPage() {
         <h1>客户工单</h1>
         <p>查看并处理客户工单。</p>
       </div>
-      {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问。</div>}
-      {isAuthenticated && !canManageTickets && <div className="admin-message">当前账户没有工单管理权限。</div>}
+      <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageTickets} deniedText="当前账户没有工单管理权限。" />
       {canManageTickets && <>
         <AdminFeedback error={error} notice={notice} />
 
