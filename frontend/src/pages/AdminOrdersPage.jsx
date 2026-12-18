@@ -144,7 +144,7 @@ export default function AdminOrdersPage() {
                   <span className="order-item-count">{order.items.length} 项</span>
                   <span className="order-item-names">{order.items.map((i) => i.name).join("、")}</span>
                 </td>
-                <td><OrderAmounts order={order} /></td>
+                <td className="order-amount-cell"><OrderAmounts order={order} /></td>
                 <td className="order-time-cell">{formatTime(order.createdAtUtc)}</td>
               </tr>)}
             </tbody>

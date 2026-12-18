@@ -5,11 +5,19 @@ public sealed class BaiduPanLink
 {
     public int Id { get; set; }
     public required string Title { get; set; }
+    /// <summary>关联商品（Offers.Id）；一个商品可对应多条链接。</summary>
+    public string? OfferId { get; set; }
     public required string Category { get; set; }
     public required string ShareUrl { get; set; }
     public string? ExtractCode { get; set; }
     public string? Description { get; set; }
     public string? FileSize { get; set; }
+    /// <summary>链接内数据的起始年份（必填）与月份（可空，留空表示该年年初）。</summary>
+    public int? CoverageStartYear { get; set; }
+    public int? CoverageStartMonth { get; set; }
+    /// <summary>链接内数据的结束年份（必填）与月份（可空，留空表示该年年末）。</summary>
+    public int? CoverageEndYear { get; set; }
+    public int? CoverageEndMonth { get; set; }
     public bool IsEnabled { get; set; }
     public int SortOrder { get; set; }
     public DateTimeOffset? ExpireAtUtc { get; set; }

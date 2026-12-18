@@ -61,7 +61,7 @@ function AdminSidebar() {
     ...(canMonitorSystem ? [["/admin/system", "系统监控", "system"]] : []),
     ...(canMonitorSystem ? [["/admin/api-tests", "API 一键测试", "api"]] : []),
     ...(canViewReleases ? [["/admin/releases", "Release 记录", "releases"]] : []),
-    ...(canManageNetdisk ? [["/admin/netdisk", "百度网盘链接", "netdisk"]] : [])
+    ...(canManageNetdisk ? [["/admin/netdisk", "网盘链接管理", "netdisk"]] : [])
   ];
 
   return (

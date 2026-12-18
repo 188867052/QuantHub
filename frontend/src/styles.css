@@ -472,7 +472,7 @@ h1, h2, h3, p { margin-top: 0; }
 .admin-sidebar .sidebar-link.active svg { opacity: 1; }
 .admin-sidebar-home { margin-top: 28px; }
 .admin-content { margin: 0; width: 100%; min-width: 0; padding-top: 62px; }
-.member-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; }
+.member-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; max-width: 1416px; margin: 0 auto; }
 .member-sidebar { position: sticky; top: 105px; }
 .member-sidebar nav { display: grid; gap: 2px; }
 .member-sidebar .sidebar-link { display: flex; align-items: center; gap: 9px; }
@@ -917,6 +917,8 @@ h1, h2, h3, p { margin-top: 0; }
 .order-status-cancelled, .order-status-refunded, .order-status-unknown { color: #c8a39a; background: rgba(200,163,154,.10); border-color: #5a3f38; }
 
 .order-amounts { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.order-amount-cell { text-align: center; }
+.order-amount-cell .order-amounts { align-items: center; }
 .order-amount-sub { color: var(--muted); font-size: 9px; }
 .order-amount-total { color: var(--lime); font-size: 13px; font-weight: 700; }
 
@@ -1370,6 +1372,12 @@ h1, h2, h3, p { margin-top: 0; }
 .netdisk-form-wide { grid-column: 1 / -1; }
 .netdisk-form .netdisk-form-wide.variable-form-actions { justify-content: flex-end; }
 .netdisk-title-cell { max-width: 230px; }
+.netdisk-offer-cell { max-width: 170px; }
+.netdisk-offer-cell small { display: block; margin-top: 4px; color: var(--muted); font: 9px "DM Mono", monospace; }
+.netdisk-coverage-cell { color: var(--text); font: 10px "DM Mono", monospace; white-space: nowrap; }
+.netdisk-range { display: flex; gap: 8px; }
+.netdisk-range input { flex: 1 1 0; min-width: 0; }
+.netdisk-range select { flex: 0 0 110px; }
 .netdisk-title-cell strong { display: block; color: var(--text); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .netdisk-title-cell small { display: block; margin-top: 4px; color: var(--muted); font-size: 9.5px; }
 .netdisk-link-cell { max-width: 280px; }
@@ -1450,7 +1458,20 @@ h1, h2, h3, p { margin-top: 0; }
 .product-checks { display: flex; flex-wrap: wrap; gap: 14px; padding: 6px 0; }
 .product-checks label { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); cursor: pointer; }
 .product-checks input { accent-color: var(--lime); }
-.product-modal { max-width: 640px; }
+/* 商品编辑弹窗：加宽、紧凑分栏，尽量避免内部滚动 */
+.product-modal { width: min(1080px, 96vw); max-width: none; max-height: calc(100vh - 40px); }
+.product-form { gap: 14px; }
+.product-form-grid { display: grid; gap: 12px 14px; }
+.product-form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.product-form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-form-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.product-form textarea { width: 100%; resize: vertical; }
+@media (max-width: 900px) {
+  .product-form-grid.cols-3, .product-form-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .product-form-grid.cols-2, .product-form-grid.cols-3, .product-form-grid.cols-4 { grid-template-columns: 1fr; }
+}
 .variable-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
 
 /* ---------- Sync jobs table: compact ---------- */

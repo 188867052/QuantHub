@@ -313,15 +313,17 @@ export default function AdminProductsPage() {
           <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
         </div>
         <div className="offer-modal-body">
-          <form className="variable-form" onSubmit={save}>
-            <label>商品编号（唯一，创建后不可改）
-              <input type="text" value={form.id} required disabled={!isNew} maxLength={64}
-                placeholder="如 of_new_data" onChange={(e) => setForm({ ...form, id: e.target.value })} />
-            </label>
-            <label>商品名称
-              <input type="text" value={form.name} required onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            </label>
-            <div className="variable-form-grid">
+          <form className="variable-form product-form" onSubmit={save}>
+            <div className="product-form-grid cols-2">
+              <label>商品编号（唯一，创建后不可改）
+                <input type="text" value={form.id} required disabled={!isNew} maxLength={64}
+                  placeholder="如 of_new_data" onChange={(e) => setForm({ ...form, id: e.target.value })} />
+              </label>
+              <label>商品名称
+                <input type="text" value={form.name} required onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              </label>
+            </div>
+            <div className="product-form-grid cols-4">
               <label>类型
                 <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
                   <option value="Item">单项数据</option>
@@ -341,13 +343,15 @@ export default function AdminProductsPage() {
                 <input type="number" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} />
               </label>
             </div>
-            <label>描述
-              <input type="text" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-            </label>
-            <label>覆盖区间
-              <input type="text" value={form.coverage} onChange={(e) => setForm({ ...form, coverage: e.target.value })} placeholder="如 2001~至今" />
-            </label>
-            <div className="variable-form-grid">
+            <div className="product-form-grid cols-2">
+              <label>描述
+                <input type="text" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              </label>
+              <label>覆盖区间
+                <input type="text" value={form.coverage} onChange={(e) => setForm({ ...form, coverage: e.target.value })} placeholder="如 2001~至今" />
+              </label>
+            </div>
+            <div className="product-form-grid cols-4">
               <label>售价（元）
                 <input type="number" min="0" step="0.01" value={form.price} required onChange={(e) => setForm({ ...form, price: e.target.value })} />
               </label>
@@ -362,16 +366,18 @@ export default function AdminProductsPage() {
                 <input type="text" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} placeholder="如 入门首选" />
               </label>
             </div>
-            <label>卖点（每行一条）
-              <textarea rows={3} value={form.featuresText} onChange={(e) => setForm({ ...form, featuresText: e.target.value })} />
-            </label>
-            <label>详情（每行一条）
-              <textarea rows={3} value={form.detailText} onChange={(e) => setForm({ ...form, detailText: e.target.value })} />
-            </label>
-            <label>抵扣分类（每行一条，套餐用）
-              <textarea rows={2} value={form.creditText} onChange={(e) => setForm({ ...form, creditText: e.target.value })} />
-            </label>
-            <div className="variable-form-grid">
+            <div className="product-form-grid cols-3">
+              <label>卖点（每行一条）
+                <textarea rows={5} value={form.featuresText} onChange={(e) => setForm({ ...form, featuresText: e.target.value })} />
+              </label>
+              <label>详情（每行一条）
+                <textarea rows={5} value={form.detailText} onChange={(e) => setForm({ ...form, detailText: e.target.value })} />
+              </label>
+              <label>抵扣分类（每行一条，套餐用）
+                <textarea rows={5} value={form.creditText} onChange={(e) => setForm({ ...form, creditText: e.target.value })} />
+              </label>
+            </div>
+            <div className="product-form-grid cols-2">
               <label>月度备注
                 <input type="text" value={form.monthlyNote} onChange={(e) => setForm({ ...form, monthlyNote: e.target.value })} />
               </label>

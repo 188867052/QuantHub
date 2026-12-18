@@ -25,6 +25,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         [FromQuery] int pageSize = 20,
         [FromQuery] string? search = null,
         [FromQuery] string? category = null,
+        [FromQuery] string? offerId = null,
         [FromQuery] string? status = null,
         [FromQuery] string? sortBy = null,
         [FromQuery] string? sortDir = null,
@@ -35,6 +36,9 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         var (sortField, descending) = NormalizeSort(sortBy, sortDir);
         var now = DateTimeOffset.UtcNow;
         var all = await db.BaiduPanLinks.AsNoTracking().ToListAsync(cancellationToken);
+        var offerNames = await LoadOfferNamesAsync(cancellationToken);
+        string NameOf(BaiduPanLink link)
+            => link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var offer) ? offer : "未关联商品";
 
         var query = all.AsEnumerable();
         var term = (search ?? string.Empty).Trim();
@@ -43,12 +47,18 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
                 x.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 x.Category.Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 x.ShareUrl.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                (x.OfferId ?? string.Empty).Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                NameOf(x).Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 (x.Description ?? string.Empty).Contains(term, StringComparison.OrdinalIgnoreCase) ||
                 (x.Remark ?? string.Empty).Contains(term, StringComparison.OrdinalIgnoreCase));
 
         var categoryFilter = (category ?? string.Empty).Trim();
         if (categoryFilter.Length > 0)
             query = query.Where(x => string.Equals(x.Category, categoryFilter, StringComparison.OrdinalIgnoreCase));
+
+        var offerFilter = (offerId ?? string.Empty).Trim();
+        if (offerFilter.Length > 0)
+            query = query.Where(x => string.Equals(x.OfferId ?? string.Empty, offerFilter, StringComparison.OrdinalIgnoreCase));
 
         switch ((status ?? string.Empty).Trim().ToLowerInvariant())
         {
@@ -69,17 +79,22 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
                 break;
         }
 
-        var filtered = ApplyOrder(query.ToList(), sortField, descending);
+        var filtered = ApplyOrder(query.ToList(), sortField, descending, offerNames);
         var items = filtered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(x => ToResponse(x, now))
+            .Select(x => ToResponse(x, now, NameOf(x)))
             .ToArray();
 
-        var categories = all.GroupBy(x => x.Category, StringComparer.OrdinalIgnoreCase)
-            .Select(group => new NetdiskCategoryStat(group.Key, group.Count()))
+        // 商品维度统计：供筛选下拉使用，一个商品可对应多条链接。
+        var offers = all
+            .GroupBy(x => x.OfferId ?? string.Empty, StringComparer.OrdinalIgnoreCase)
+            .Select(group => new NetdiskOfferStat(
+                group.Key.Length == 0 ? null : group.Key,
+                group.Key.Length == 0 ? "未关联商品" : NameOf(group.First()),
+                group.Count()))
             .OrderByDescending(x => x.Count)
-            .ThenBy(x => x.Category, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(x => x.OfferName, StringComparer.OrdinalIgnoreCase)
             .ToArray();
 
         var stats = new NetdiskStatsResponse(
@@ -90,17 +105,306 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             all.Sum(x => x.VisitCount),
             all.Count(IsFull),
             all.Count(x => x.IsInvalid),
-            categories.Length);
+            offers.Length);
 
         return Ok(new NetdiskLinkPageResponse(
-            items, filtered.Count, page, pageSize, sortField, descending ? "desc" : "asc", stats, categories));
+            items, filtered.Count, page, pageSize, sortField, descending ? "desc" : "asc", stats, offers));
+    }
+
+    /// <summary>商品下拉选项：网盘链接管理只需选择商品，不要求商品管理权限。</summary>
+    [HttpGet("offer-options")]
+    public async Task<ActionResult<NetdiskOfferOption[]>> GetOfferOptions(CancellationToken cancellationToken)
+    {
+        var offers = await db.Offers.AsNoTracking()
+            .OrderBy(x => x.Kind == "Package" ? 0 : 1)
+            .ThenBy(x => x.SortOrder)
+            .ThenBy(x => x.Id)
+            .Select(x => new NetdiskOfferOption(x.Id, x.Name, x.Category, x.Kind, x.IsActive))
+            .ToListAsync(cancellationToken);
+        return Ok(offers.ToArray());
+    }
+
+    private async Task<Dictionary<string, string>> LoadOfferNamesAsync(CancellationToken cancellationToken)
+    {
+        var rows = await db.Offers.AsNoTracking().Select(x => new { x.Id, x.Name }).ToListAsync(cancellationToken);
+        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var row in rows) result[row.Id] = row.Name;
+        return result;
+    }
+
+    private static readonly string[] CsvHeaders =
+    [
+        "链接ID", "商品编号", "商品名称", "标题", "分享链接", "提取码",
+        "数据起始年", "数据起始月", "数据结束年", "数据结束月",
+        "文件大小", "描述", "备注", "启用", "访问上限", "排序值", "过期时间"
+    ];
+
+    /// <summary>导出全部网盘链接为 CSV（UTF-8，可直接用 Excel 打开编辑后再导入）。</summary>
+    [HttpGet("export")]
+    public async Task<ActionResult<NetdiskExportResponse>> Export(CancellationToken cancellationToken)
+    {
+        var links = await db.BaiduPanLinks.AsNoTracking()
+            .OrderBy(x => x.SortOrder).ThenBy(x => x.Id)
+            .ToListAsync(cancellationToken);
+        var offerNames = await LoadOfferNamesAsync(cancellationToken);
+
+        var builder = new System.Text.StringBuilder();
+        builder.AppendLine(string.Join(",", CsvHeaders));
+        foreach (var link in links)
+        {
+            var offerName = link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "";
+            builder.AppendLine(string.Join(",", new[]
+            {
+                Csv(link.Id.ToString(CultureInfo.InvariantCulture)),
+                Csv(link.OfferId ?? ""),
+                Csv(offerName),
+                Csv(link.Title),
+                Csv(link.ShareUrl),
+                Csv(link.ExtractCode ?? ""),
+                Csv(link.CoverageStartYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                Csv(link.CoverageStartMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                Csv(link.CoverageEndYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                Csv(link.CoverageEndMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                Csv(link.FileSize ?? ""),
+                Csv(link.Description ?? ""),
+                Csv(link.Remark ?? ""),
+                Csv(link.IsEnabled ? "是" : "否"),
+                Csv(link.VisitLimit.ToString(CultureInfo.InvariantCulture)),
+                Csv(link.SortOrder.ToString(CultureInfo.InvariantCulture)),
+                Csv(FormatDate(link.ExpireAtUtc) ?? "")
+            }));
+        }
+
+        return Ok(new NetdiskExportResponse($"网盘链接-{DateTime.Now:yyyyMMdd-HHmm}.csv", builder.ToString()));
+    }
+
+    /// <summary>
+    /// 导入 CSV：链接ID 为空表示新增，填写已存在的 ID 表示更新该链接。
+    /// 校验规则与手工保存一致，单行失败不影响其它行。
+    /// </summary>
+    [HttpPost("import")]
+    public async Task<ActionResult<NetdiskImportResponse>> Import(
+        [FromBody] NetdiskImportRequest? request,
+        CancellationToken cancellationToken = default)
+    {
+        var csv = (request?.Csv ?? string.Empty).TrimStart('\uFEFF');
+        if (csv.Trim().Length == 0)
+            return BadRequest(new { message = "导入内容为空，请选择导出的 CSV 文件。" });
+
+        var rows = ParseCsv(csv);
+        if (rows.Count == 0)
+            return BadRequest(new { message = "没有可导入的数据行。" });
+        if (rows.Count > 5000)
+            return BadRequest(new { message = "单次最多导入 5000 行，请拆分后再试。" });
+
+        var offerIds = await db.Offers.AsNoTracking().Select(x => x.Id).ToListAsync(cancellationToken);
+        var knownOffers = new HashSet<string>(offerIds, StringComparer.OrdinalIgnoreCase);
+        var offersById = await db.Offers.AsNoTracking().ToListAsync(cancellationToken);
+        var offerCategory = offersById.ToDictionary(x => x.Id, x => x.Category, StringComparer.OrdinalIgnoreCase);
+        var existing = await db.BaiduPanLinks.ToListAsync(cancellationToken);
+        var existingById = existing.ToDictionary(x => x.Id);
+        var now = DateTimeOffset.UtcNow;
+        var email = User.FindFirstValue(ClaimTypes.Email);
+
+        var created = 0;
+        var updated = 0;
+        var errors = new List<NetdiskImportError>();
+
+        // 第一行是表头；按列名定位，避免列顺序被编辑后错位。
+        var header = rows[0].Select(x => x.Trim()).ToArray();
+        int ColumnIndex(params string[] names)
+        {
+            for (var i = 0; i < header.Length; i++)
+                if (names.Contains(header[i], StringComparer.OrdinalIgnoreCase)) return i;
+            return -1;
+        }
+        var idIndex = ColumnIndex("链接ID", "ID", "id");
+        var offerIndex = ColumnIndex("商品编号", "商品", "offerId");
+        var titleIndex = ColumnIndex("标题", "title");
+        var urlIndex = ColumnIndex("分享链接", "链接", "shareUrl");
+        if (titleIndex < 0 || urlIndex < 0)
+            return BadRequest(new { message = "表头缺少「标题」或「分享链接」列，请使用导出的文件作为模板。" });
+
+        string Cell(string[] row, int index)
+            => index >= 0 && index < row.Length ? row[index].Trim() : "";
+
+        for (var i = 1; i < rows.Count; i++)
+        {
+            var row = rows[i];
+            if (row.All(x => x.Trim().Length == 0)) continue;
+            var lineNo = i + 1;
+
+            var offerId = Cell(row, offerIndex);
+            if (offerId.Length > 0 && !knownOffers.Contains(offerId))
+            {
+                errors.Add(new NetdiskImportError(lineNo, $"商品编号「{offerId}」不存在。"));
+                continue;
+            }
+
+            var saveRequest = new SaveNetdiskLinkRequest(
+                Cell(row, titleIndex),
+                offerId,
+                Cell(row, urlIndex),
+                Cell(row, ColumnIndex("提取码", "extractCode")),
+                Cell(row, ColumnIndex("描述", "description")),
+                Cell(row, ColumnIndex("文件大小", "fileSize")),
+                ParseEnabled(Cell(row, ColumnIndex("启用", "isEnabled"))),
+                ParseInt(Cell(row, ColumnIndex("排序值", "sortOrder"))),
+                Cell(row, ColumnIndex("过期时间", "expireAtUtc")),
+                ParseInt(Cell(row, ColumnIndex("访问上限", "visitLimit"))),
+                Cell(row, ColumnIndex("备注", "remark")),
+                ParseNullableInt(Cell(row, ColumnIndex("数据起始年", "coverageStartYear"))),
+                ParseNullableInt(Cell(row, ColumnIndex("数据起始月", "coverageStartMonth"))),
+                ParseNullableInt(Cell(row, ColumnIndex("数据结束年", "coverageEndYear"))),
+                ParseNullableInt(Cell(row, ColumnIndex("数据结束月", "coverageEndMonth"))));
+
+            if (!TryBuild(saveRequest, out var fields, out var rowError))
+            {
+                errors.Add(new NetdiskImportError(lineNo, rowError));
+                continue;
+            }
+
+            var category = fields.OfferId.Length > 0 && offerCategory.TryGetValue(fields.OfferId, out var known)
+                ? known
+                : "未分类";
+            var rawId = Cell(row, idIndex);
+            BaiduPanLink link;
+            if (rawId.Length == 0)
+            {
+                link = new BaiduPanLink
+                {
+                    Title = fields.Title,
+                    Category = category,
+                    ShareUrl = fields.ShareUrl,
+                    CreatedAtUtc = now,
+                    CreatedByEmail = email,
+                    VisitCount = 0
+                };
+                db.BaiduPanLinks.Add(link);
+                created++;
+            }
+            else if (int.TryParse(rawId, out var linkId) && existingById.TryGetValue(linkId, out var found))
+            {
+                link = found;
+                var linkChanged = !string.Equals(link.ShareUrl, fields.ShareUrl, StringComparison.Ordinal)
+                    || !string.Equals(link.ExtractCode ?? string.Empty, fields.ExtractCode ?? string.Empty, StringComparison.Ordinal);
+                if (linkChanged)
+                {
+                    link.IsInvalid = false;
+                    link.CheckStatus = null;
+                    link.CheckMessage = null;
+                    link.CheckHttpStatus = null;
+                    link.LastCheckedAtUtc = null;
+                }
+                updated++;
+            }
+            else
+            {
+                errors.Add(new NetdiskImportError(lineNo, $"链接ID「{rawId}」不存在，留空表示新增。"));
+                continue;
+            }
+
+            link.Title = fields.Title;
+            link.OfferId = fields.OfferId;
+            link.Category = category;
+            link.ShareUrl = fields.ShareUrl;
+            link.ExtractCode = fields.ExtractCode;
+            link.Description = fields.Description;
+            link.FileSize = fields.FileSize;
+            link.CoverageStartYear = fields.CoverageStartYear;
+            link.CoverageStartMonth = fields.CoverageStartMonth;
+            link.CoverageEndYear = fields.CoverageEndYear;
+            link.CoverageEndMonth = fields.CoverageEndMonth;
+            link.IsEnabled = fields.IsEnabled;
+            link.SortOrder = fields.SortOrder;
+            link.ExpireAtUtc = fields.ExpireAtUtc;
+            link.Remark = fields.Remark;
+            link.VisitLimit = fields.VisitLimit;
+            link.UpdatedAtUtc = now;
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new NetdiskImportResponse(created, updated, errors.Count, errors));
+    }
+
+    private static string Csv(string value)
+    {
+        if (value.Length == 0) return "";
+        if (value.Contains(',') || value.Contains('"') || value.Contains('\n') || value.Contains('\r'))
+            return "\"" + value.Replace("\"", "\"\"") + "\"";
+        return value;
+    }
+
+    private static bool ParseEnabled(string value)
+        => value.Trim().ToLowerInvariant() switch
+        {
+            "否" or "n" or "no" or "0" or "false" or "停用" => false,
+            _ => true
+        };
+
+    private static int ParseInt(string value)
+        => int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) ? parsed : 0;
+
+    private static int? ParseNullableInt(string value)
+        => int.TryParse(value.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) ? parsed : null;
+
+    private static List<string[]> ParseCsv(string text)
+    {
+        var rows = new List<string[]>();
+        var row = new List<string>();
+        var field = new System.Text.StringBuilder();
+        var inQuotes = false;
+        for (var i = 0; i < text.Length; i++)
+        {
+            var c = text[i];
+            if (inQuotes)
+            {
+                if (c == '"')
+                {
+                    if (i + 1 < text.Length && text[i + 1] == '"') { field.Append('"'); i++; }
+                    else inQuotes = false;
+                }
+                else field.Append(c);
+                continue;
+            }
+            switch (c)
+            {
+                case '"':
+                    inQuotes = true;
+                    break;
+                case ',':
+                    row.Add(field.ToString());
+                    field.Clear();
+                    break;
+                case '\r':
+                    break;
+                case '\n':
+                    row.Add(field.ToString());
+                    field.Clear();
+                    rows.Add([.. row]);
+                    row.Clear();
+                    break;
+                default:
+                    field.Append(c);
+                    break;
+            }
+        }
+        if (field.Length > 0 || row.Count > 0)
+        {
+            row.Add(field.ToString());
+            rows.Add([.. row]);
+        }
+        return rows;
     }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<NetdiskLinkResponse>> GetLink(int id, CancellationToken cancellationToken)
     {
         var link = await db.BaiduPanLinks.AsNoTracking().SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
-        return link is null ? NotFound(new { message = "链接不存在。" }) : Ok(ToResponse(link, DateTimeOffset.UtcNow));
+        if (link is null) return NotFound(new { message = "链接不存在。" });
+        var offerNames = await LoadOfferNamesAsync(cancellationToken);
+        var offerName = link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "未关联商品";
+        return Ok(ToResponse(link, DateTimeOffset.UtcNow, offerName));
     }
 
     [HttpPost]
@@ -111,15 +415,24 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         if (!TryBuild(request, out var fields, out var error))
             return BadRequest(new { message = error });
 
+        var offer = await db.Offers.AsNoTracking().SingleOrDefaultAsync(x => x.Id == fields.OfferId, cancellationToken);
+        if (offer is null)
+            return BadRequest(new { message = "请选择有效商品。" });
+
         var now = DateTimeOffset.UtcNow;
         var link = new BaiduPanLink
         {
             Title = fields.Title,
-            Category = fields.Category,
+            OfferId = fields.OfferId,
+            Category = offer.Category,
             ShareUrl = fields.ShareUrl,
             ExtractCode = fields.ExtractCode,
             Description = fields.Description,
             FileSize = fields.FileSize,
+            CoverageStartYear = fields.CoverageStartYear,
+            CoverageStartMonth = fields.CoverageStartMonth,
+            CoverageEndYear = fields.CoverageEndYear,
+            CoverageEndMonth = fields.CoverageEndMonth,
             IsEnabled = fields.IsEnabled,
             SortOrder = fields.SortOrder,
             ExpireAtUtc = fields.ExpireAtUtc,
@@ -132,7 +445,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         };
         db.BaiduPanLinks.Add(link);
         await db.SaveChangesAsync(cancellationToken);
-        return Ok(ToResponse(link, now));
+        return Ok(ToResponse(link, now, offer.Name));
     }
 
     [HttpPut("{id:int}")]
@@ -143,6 +456,10 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
     {
         if (!TryBuild(request, out var fields, out var error))
             return BadRequest(new { message = error });
+
+        var offer = await db.Offers.AsNoTracking().SingleOrDefaultAsync(x => x.Id == fields.OfferId, cancellationToken);
+        if (offer is null)
+            return BadRequest(new { message = "请选择有效商品。" });
 
         var link = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (link is null)
@@ -161,11 +478,16 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         }
 
         link.Title = fields.Title;
-        link.Category = fields.Category;
+        link.OfferId = fields.OfferId;
+        link.Category = offer.Category;
         link.ShareUrl = fields.ShareUrl;
         link.ExtractCode = fields.ExtractCode;
         link.Description = fields.Description;
         link.FileSize = fields.FileSize;
+        link.CoverageStartYear = fields.CoverageStartYear;
+        link.CoverageStartMonth = fields.CoverageStartMonth;
+        link.CoverageEndYear = fields.CoverageEndYear;
+        link.CoverageEndMonth = fields.CoverageEndMonth;
         link.IsEnabled = fields.IsEnabled;
         link.SortOrder = fields.SortOrder;
         link.ExpireAtUtc = fields.ExpireAtUtc;
@@ -173,7 +495,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         link.VisitLimit = fields.VisitLimit;
         link.UpdatedAtUtc = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync(cancellationToken);
-        return Ok(ToResponse(link, DateTimeOffset.UtcNow));
+        return Ok(ToResponse(link, DateTimeOffset.UtcNow, offer.Name));
     }
 
     [HttpDelete("{id:int}")]
@@ -362,6 +684,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         {
             "title" => "title",
             "category" => "category",
+            "offer" => "offer",
             "status" => "status",
             "order" => "order",
             "visits" => "visits",
@@ -380,12 +703,17 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         return (field, descending);
     }
 
-    private static List<BaiduPanLink> ApplyOrder(List<BaiduPanLink> rows, string field, bool descending)
+    private static List<BaiduPanLink> ApplyOrder(
+        List<BaiduPanLink> rows, string field, bool descending, IReadOnlyDictionary<string, string> offerNames)
     {
+        string OfferNameOf(BaiduPanLink link)
+            => link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "未关联商品";
+
         IOrderedEnumerable<BaiduPanLink> ordered = field switch
         {
             "title" => descending ? rows.OrderByDescending(x => x.Title, StringComparer.OrdinalIgnoreCase) : rows.OrderBy(x => x.Title, StringComparer.OrdinalIgnoreCase),
             "category" => descending ? rows.OrderByDescending(x => x.Category, StringComparer.OrdinalIgnoreCase) : rows.OrderBy(x => x.Category, StringComparer.OrdinalIgnoreCase),
+            "offer" => descending ? rows.OrderByDescending(OfferNameOf, StringComparer.OrdinalIgnoreCase) : rows.OrderBy(OfferNameOf, StringComparer.OrdinalIgnoreCase),
             "status" => descending ? rows.OrderByDescending(x => x.IsEnabled) : rows.OrderBy(x => x.IsEnabled),
             "order" => descending ? rows.OrderByDescending(x => x.SortOrder) : rows.OrderBy(x => x.SortOrder),
             "visits" => descending ? rows.OrderByDescending(x => x.VisitCount) : rows.OrderBy(x => x.VisitCount),
@@ -423,6 +751,32 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             return false;
         }
 
+        var offerId = (request.OfferId ?? string.Empty).Trim();
+        if (offerId.Length is < 1 or > 64)
+        {
+            error = "请选择该链接对应的商品。";
+            return false;
+        }
+
+        if (request.CoverageStartYear is not (>= 1980 and <= 2100) || request.CoverageEndYear is not (>= 1980 and <= 2100))
+        {
+            error = "数据时间范围的年份必填，且须在 1980–2100 之间。";
+            return false;
+        }
+        if (request.CoverageStartMonth is not null and not (>= 1 and <= 12)
+            || request.CoverageEndMonth is not null and not (>= 1 and <= 12))
+        {
+            error = "数据时间范围的月份须在 1–12 之间，或留空。";
+            return false;
+        }
+        var startIndex = request.CoverageStartYear!.Value * 12 + (request.CoverageStartMonth ?? 1);
+        var endIndex = request.CoverageEndYear!.Value * 12 + (request.CoverageEndMonth ?? 12);
+        if (startIndex > endIndex)
+        {
+            error = "数据起始时间不能晚于结束时间。";
+            return false;
+        }
+
         if (!BaiduPanLinkFormatter.TryNormalize(request.ShareUrl, out var url, out var embeddedCode, out error))
             return false;
 
@@ -431,14 +785,6 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         if (code.Length > 16 || (code.Length > 0 && !code.All(char.IsAsciiLetterOrDigit)))
         {
             error = "提取码只能是 16 位以内的字母或数字。";
-            return false;
-        }
-
-        var category = (request.Category ?? string.Empty).Trim();
-        if (category.Length == 0) category = "未分类";
-        if (category.Length > 64)
-        {
-            error = "分类最长 64 个字符。";
             return false;
         }
 
@@ -469,9 +815,11 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         }
 
         fields = new LinkFields(
-            title, category, url, code.Length == 0 ? null : code.ToLowerInvariant(),
+            title, offerId, url, code.Length == 0 ? null : code.ToLowerInvariant(),
             description, fileSize, request.IsEnabled, Math.Clamp(request.SortOrder, -100000, 100000),
-            expireAt, request.VisitLimit, remark);
+            expireAt, request.VisitLimit, remark,
+            request.CoverageStartYear, request.CoverageStartMonth,
+            request.CoverageEndYear, request.CoverageEndMonth);
         return true;
     }
 
@@ -487,15 +835,21 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         return text.Length == 0 ? null : text;
     }
 
-    private static NetdiskLinkResponse ToResponse(BaiduPanLink link, DateTimeOffset now) => new(
+    private static NetdiskLinkResponse ToResponse(BaiduPanLink link, DateTimeOffset now, string? offerName = null) => new(
         link.Id,
         link.Title,
+        link.OfferId,
+        offerName,
         link.Category,
         link.ShareUrl,
         BaiduPanLinkFormatter.BuildShareLink(link.ShareUrl, link.ExtractCode),
         link.ExtractCode,
         link.Description,
         link.FileSize,
+        link.CoverageStartYear,
+        link.CoverageStartMonth,
+        link.CoverageEndYear,
+        link.CoverageEndMonth,
         link.IsEnabled,
         IsExpired(link, now),
         IsFull(link),
@@ -519,9 +873,10 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         => value?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ", CultureInfo.InvariantCulture);
 
     private readonly record struct LinkFields(
-        string Title, string Category, string ShareUrl, string? ExtractCode,
+        string Title, string OfferId, string ShareUrl, string? ExtractCode,
         string? Description, string? FileSize, bool IsEnabled, int SortOrder,
-        DateTimeOffset? ExpireAtUtc, int VisitLimit, string? Remark);
+        DateTimeOffset? ExpireAtUtc, int VisitLimit, string? Remark,
+        int? CoverageStartYear, int? CoverageStartMonth, int? CoverageEndYear, int? CoverageEndMonth);
 }
 
 /// <summary>Parses and normalizes pan.baidu.com share links and appends the extraction code.</summary>
@@ -607,7 +962,7 @@ internal static class BaiduPanLinkFormatter
 
 public sealed record SaveNetdiskLinkRequest(
     string? Title,
-    string? Category,
+    string? OfferId,
     string? ShareUrl,
     string? ExtractCode,
     string? Description,
@@ -616,13 +971,20 @@ public sealed record SaveNetdiskLinkRequest(
     int SortOrder,
     string? ExpireAtUtc,
     int VisitLimit,
-    string? Remark);
+    string? Remark,
+    int? CoverageStartYear = null,
+    int? CoverageStartMonth = null,
+    int? CoverageEndYear = null,
+    int? CoverageEndMonth = null);
 
 public sealed record ToggleNetdiskLinkRequest(bool? IsEnabled);
 
 public sealed record NetdiskLinkResponse(
-    int Id, string Title, string Category, string ShareUrl, string ShareLink,
-    string? ExtractCode, string? Description, string? FileSize, bool IsEnabled,
+    int Id, string Title, string? OfferId, string? OfferName, string Category,
+    string ShareUrl, string ShareLink,
+    string? ExtractCode, string? Description, string? FileSize,
+    int? CoverageStartYear, int? CoverageStartMonth, int? CoverageEndYear, int? CoverageEndMonth,
+    bool IsEnabled,
     bool IsExpired, bool IsFull, bool IsAvailable, int SortOrder, string? ExpireAtUtc,
     int VisitLimit, int VisitCount, string? LastVisitedAtUtc,
     bool IsInvalid, string? CheckStatus, string? CheckMessage, int? CheckHttpStatus,
@@ -646,11 +1008,24 @@ public sealed record NetdiskCheckAllResponse(
     int Total, int Valid, int Invalid, int Unknown, int Disabled,
     IReadOnlyList<NetdiskCheckItemResult> Results);
 
-public sealed record NetdiskCategoryStat(string Category, int Count);
+/// <summary>商品维度的链接数量统计，供后台筛选下拉使用。</summary>
+public sealed record NetdiskOfferStat(string? OfferId, string OfferName, int Count);
+
+/// <summary>可选商品（下拉选项）。</summary>
+public sealed record NetdiskOfferOption(string Id, string Name, string Category, string Kind, bool IsActive);
+
+public sealed record NetdiskExportResponse(string FileName, string Csv);
+
+public sealed record NetdiskImportRequest(string? Csv);
+
+public sealed record NetdiskImportError(int Row, string Message);
+
+public sealed record NetdiskImportResponse(
+    int Created, int Updated, int Failed, IReadOnlyList<NetdiskImportError> Errors);
 
 public sealed record NetdiskStatsResponse(
     int Total, int Enabled, int Disabled, int Expired, int TotalVisits, int FullCount,
-    int InvalidCount, int CategoryCount);
+    int InvalidCount, int OfferCount);
 
 public sealed record NetdiskLinkPageResponse(
     IReadOnlyList<NetdiskLinkResponse> Items,
@@ -660,4 +1035,4 @@ public sealed record NetdiskLinkPageResponse(
     string SortBy,
     string SortDir,
     NetdiskStatsResponse Stats,
-    IReadOnlyList<NetdiskCategoryStat> Categories);
+    IReadOnlyList<NetdiskOfferStat> Offers);

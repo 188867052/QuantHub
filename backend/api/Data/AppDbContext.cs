@@ -429,6 +429,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         {
             entity.HasKey(x => x.Id);
             entity.Property(x => x.Title).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.OfferId).HasMaxLength(64);
             entity.Property(x => x.Category).HasMaxLength(64).IsRequired();
             entity.Property(x => x.ShareUrl).HasMaxLength(1000).IsRequired();
             entity.Property(x => x.ExtractCode).HasMaxLength(16);
