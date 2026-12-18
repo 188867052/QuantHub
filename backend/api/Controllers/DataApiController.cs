@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 using QuantFold.Api.Services.Sync;
 
 namespace QuantFold.Api.Controllers;
@@ -16,7 +18,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Route("api")]
 [AllowAnonymous]
-public sealed class DataApiController(AppDbContext db) : ControllerBase
+public sealed class DataApiController(AppDbContext db, ILogger<DataApiController> logger) : ControllerBase
 {
     private const int MaxLimit = 200;
 
@@ -74,6 +76,26 @@ public sealed class DataApiController(AppDbContext db) : ControllerBase
         string key,
         [FromQuery] string? limit = null,
         CancellationToken cancellationToken = default)
+    {
+        // Only this endpoint is metered: it is the "try it out" call from the /docs page.
+        var callerEmail = User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLowerInvariant();
+        var clientIp = ResolveClientIp();
+        var quota = await CheckDailyQuotaAsync(callerEmail, cancellationToken);
+        if (!quota.Allowed)
+        {
+            await RecordCallAsync(key, callerEmail, clientIp, StatusCodes.Status429TooManyRequests, 0);
+            return StatusCode(StatusCodes.Status429TooManyRequests, new { message = quota.Message });
+        }
+
+        var result = await GetRecordsCoreAsync(key, limit, cancellationToken);
+        await RecordCallAsync(key, callerEmail, clientIp, StatusOf(result), RowsOf(result));
+        return result;
+    }
+
+    private async Task<ActionResult<DataApiResult>> GetRecordsCoreAsync(
+        string key,
+        string? limit,
+        CancellationToken cancellationToken)
     {
         var doc = TushareDatasetCatalog.Get(key);
         if (doc is null)
@@ -268,6 +290,86 @@ public sealed class DataApiController(AppDbContext db) : ControllerBase
     }
 
     private static string Quote(string identifier) => $"[{identifier.Replace("]", "]]", StringComparison.Ordinal)}]";
+
+    private static int StatusOf(ActionResult<DataApiResult> result)
+        => result.Result is ObjectResult objectResult
+            ? objectResult.StatusCode ?? StatusCodes.Status200OK
+            : StatusCodes.Status200OK;
+
+    private static int RowsOf(ActionResult<DataApiResult> result) => result.Value?.Data.Items.Count ?? 0;
+
+    private string? ResolveClientIp()
+    {
+        var forwarded = Request.Headers["X-Forwarded-For"].ToString();
+        if (!string.IsNullOrWhiteSpace(forwarded))
+        {
+            var first = forwarded.Split(
+                    ',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                .FirstOrDefault();
+            if (!string.IsNullOrWhiteSpace(first))
+                return Truncate(first, 64);
+        }
+        return Truncate(HttpContext.Connection.RemoteIpAddress?.ToString(), 64);
+    }
+
+    /// <summary>Daily quota lookup; customers without a row (or with 0) are unlimited.</summary>
+    private async Task<(bool Allowed, string Message)> CheckDailyQuotaAsync(string? email, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+            return (true, string.Empty);
+
+        var quota = await db.DataApiQuotas.AsNoTracking()
+            .FirstOrDefaultAsync(item => item.UserEmail == email, ct);
+        if (quota is null || quota.DailyLimit <= 0)
+            return (true, string.Empty);
+
+        var todayStartMs = BeijingTodayStartMs();
+        var used = await db.DataApiCallLogs.AsNoTracking().CountAsync(
+            item => item.UserEmail == email
+                && item.CalledAtUnixMs >= todayStartMs
+                && item.StatusCode != StatusCodes.Status429TooManyRequests,
+            ct);
+
+        return used >= quota.DailyLimit
+            ? (false, $"今日 API 调用次数已达上限（{quota.DailyLimit} 次），请明天再试或联系管理员提升额度。")
+            : (true, string.Empty);
+    }
+
+    /// <summary>Quota windows reset at 00:00 Beijing time, like the data sync schedule.</summary>
+    private static long BeijingTodayStartMs()
+    {
+        var now = DateTimeOffset.UtcNow.AddHours(8);
+        return new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, TimeSpan.FromHours(8))
+            .ToUniversalTime()
+            .ToUnixTimeMilliseconds();
+    }
+
+    private async Task RecordCallAsync(string apiKey, string? email, string? clientIp, int statusCode, int rows)
+    {
+        try
+        {
+            var now = DateTimeOffset.UtcNow;
+            db.DataApiCallLogs.Add(new DataApiCallLog
+            {
+                ApiKey = Truncate(apiKey, 120) ?? string.Empty,
+                UserEmail = Truncate(email, 320),
+                ClientIp = clientIp,
+                StatusCode = statusCode,
+                Rows = rows,
+                CalledAtUtc = now,
+                CalledAtUnixMs = now.ToUnixTimeMilliseconds()
+            });
+            await db.SaveChangesAsync();
+        }
+        catch (Exception exception)
+        {
+            // Usage accounting must never change the API response.
+            logger.LogWarning(exception, "无法记录数据接口调用（{Api}）。", apiKey);
+        }
+    }
+
+    private static string? Truncate(string? value, int maxLength)
+        => string.IsNullOrEmpty(value) ? null : (value.Length <= maxLength ? value : value[..maxLength]);
 
     private sealed record SelectedColumn(string Column, string ApiName);
 }

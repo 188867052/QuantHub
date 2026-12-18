@@ -22,5 +22,7 @@ public static class SystemVariableKeys
     public const string TushareTokenExpiresAtUtc = "Tushare.TokenExpiresAtUtc";
     public const string TushareTimeoutSeconds = "Tushare.TimeoutSeconds";
     public const string TusharePageLimit = "Tushare.PageLimit";
+    public const string TushareDailyCallLimit = "Tushare.DailyCallLimit";
+    public const string TushareMinuteCallLimit = "Tushare.MinuteCallLimit";
     public const string DemoAccountOneClickLoginEnabled = "DemoAccount.OneClickLoginEnabled";
 }

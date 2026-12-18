@@ -52,6 +52,7 @@ function AdminSidebar() {
     ...(canManageOrders ? [["/admin/orders", "订单管理", "orders"]] : []),
     ...(canManageProducts ? [["/admin/products", "商品管理", "products"]] : []),
     ...(canManageLogs ? [["/admin/logs", "API 日志", "logs"]] : []),
+    ...(canManageLogs ? [["/admin/data-api-usage", "客户 API 统计", "logs"]] : []),
     ...(canManageLogs ? [["/admin/logins", "用户登录记录", "logins"]] : []),
     ...(canManageSync ? [["/admin/sync", "数据同步", "sync"]] : []),
     ...(canManageSync ? [["/admin/data-monitor", "数据监控", "monitor"]] : []),

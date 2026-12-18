@@ -123,6 +123,8 @@ export default function AdminSystemPage() {
   const memory = data?.memory ?? { totalBytes: 0, usedBytes: 0, availableBytes: 0, usagePercent: 0, processWorkingSetBytes: 0 };
   const network = data?.network ?? { receiveBytesPerSecond: 0, sendBytesPerSecond: 0, totalReceivedBytes: 0, totalSentBytes: 0, interfaces: [] };
   const database = data?.database ?? { provider: "—", path: "—", fileSizeBytes: 0, walSizeBytes: 0, shmSizeBytes: 0, totalSizeBytes: 0, lastModifiedUtc: null, diskTotalBytes: 0, diskFreeBytes: 0 };
+  const selfProcess = data?.selfProcess ?? { pid: 0, name: "—", workingSetBytes: 0, privateBytes: 0, threads: 0, managedHeapBytes: 0 };
+  const topProcesses = data?.topProcesses ?? [];
   const cpuHistory = history.map((sample) => sample.cpuPercent);
   const memoryHistory = history.map((sample) => sample.memoryPercent);
   const rxHistory = history.map((sample) => sample.receiveBytesPerSecond);
@@ -201,6 +203,36 @@ export default function AdminSystemPage() {
             sub={formatBytes(networkPeak) + "/s"}
           />
         </div>
+
+        <section className="admin-panel system-detail-panel">
+          <div className="admin-panel-heading">
+            <h2>内存占用 Top 10 进程</h2>
+            <span className="admin-count">API 进程 {selfProcess.pid} · {selfProcess.threads} 线程</span>
+          </div>
+          <ul className="system-detail-list">
+            {[
+              ["API 工作集", formatBytes(selfProcess.workingSetBytes)],
+              ["API 私有内存", formatBytes(selfProcess.privateBytes)],
+              ["托管堆", formatBytes(selfProcess.managedHeapBytes)],
+              ["线程数", String(selfProcess.threads)]
+            ].map(([label, value]) => <li key={label}><span>{label}</span><em title={String(value)}>{value}</em></li>)}
+          </ul>
+          {topProcesses.length === 0 && <p className="admin-empty">暂未采集到进程数据。</p>}
+          {topProcesses.length > 0 && <div className="table-scroll">
+            <table className="data-table">
+              <thead><tr><th>进程</th><th>PID</th><th>工作集</th><th>私有内存</th><th>线程</th></tr></thead>
+              <tbody>
+                {topProcesses.map((item) => <tr key={item.pid} style={item.pid === selfProcess.pid ? { fontWeight: 600 } : undefined}>
+                  <td><code>{item.name}</code>{item.pid === selfProcess.pid && <span className="admin-count"> · 本服务</span>}</td>
+                  <td>{item.pid}</td>
+                  <td className="order-time-cell">{formatBytes(item.workingSetBytes)}</td>
+                  <td className="order-time-cell">{formatBytes(item.privateBytes)}</td>
+                  <td>{item.threads}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>}
+        </section>
 
         <div className="system-detail-grid">
           <section className="admin-panel system-detail-panel">

@@ -288,8 +288,8 @@ export default function AdminSyncPage() {
         <div className="admin-panel-head sync-stats-head">
           <h2>数据统计</h2>
           <span className="sync-stats-hint">
-            {stats?.datasetCount ?? 0} 个数据集 · 最近运行 {formatTime(stats?.lastRunAtUtc)}
-            {stats?.lastRunJob ? `（${stats.lastRunJob} · ${statusLabel(stats.lastRunStatus)}）` : ""}
+            最近运行 {formatTime(stats?.lastRunAtUtc)}
+            {stats?.lastRunStatus ? ` · ${statusLabel(stats.lastRunStatus)}` : ""}
           </span>
         </div>
         <div className="orders-admin-stats sync-stats-cards">
@@ -311,17 +311,8 @@ export default function AdminSyncPage() {
           <div className="stat-card">
             <span>累计数据行数</span>
             <strong>{num(stats?.datasetTotalRows)}</strong>
-            <small>各数据集已同步行数总和</small>
+            <small>所有已同步数据行数总和</small>
           </div>
-        </div>
-        <div className="sync-dataset-grid">
-          {(stats?.datasets ?? []).map((d) => <div className="sync-dataset-chip" key={d.key}
-            title={`${d.displayName} · ${d.tableName} · ${num(d.rows)} 行`}>
-            <span className="sync-dataset-name">{d.displayName}</span>
-            <strong>{num(d.rows)}</strong>
-            <small>{d.tableName} · {d.lastStatus ? statusLabel(d.lastStatus) : "未运行"}{!d.isEnabled ? " · 停用" : ""}
-              {d.lastRowsAffected != null ? ` · 上次 ${num(d.lastRowsAffected)} 行` : ""}</small>
-          </div>)}
         </div>
       </section>
 

@@ -11,6 +11,7 @@ import AdminUsersPage from "./pages/AdminUsersPage.jsx";
 import AdminTicketsPage from "./pages/AdminTicketsPage.jsx";
 import AdminOrdersPage from "./pages/AdminOrdersPage.jsx";
 import AdminLogsPage from "./pages/AdminLogsPage.jsx";
+import AdminDataApiUsagePage from "./pages/AdminDataApiUsagePage.jsx";
 import AdminLoginRecordsPage from "./pages/AdminLoginRecordsPage.jsx";
 import AdminSystemPage from "./pages/AdminSystemPage.jsx";
 import AdminSyncPage from "./pages/AdminSyncPage.jsx";
@@ -140,6 +141,7 @@ export default function App() {
           <Route path="tickets" element={<AdminTicketsPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="logs" element={<AdminLogsPage />} />
+          <Route path="data-api-usage" element={<AdminDataApiUsagePage />} />
           <Route path="logins" element={<AdminLoginRecordsPage />} />
           <Route path="system" element={<AdminSystemPage />} />
           <Route path="sync" element={<AdminSyncPage />} />

@@ -1,7 +1,10 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuantFold.Api.Data;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
+using QuantFold.Api.Services;
 using QuantFold.Api.Services.Sync;
 
 namespace QuantFold.Api.Controllers;
@@ -10,9 +13,13 @@ namespace QuantFold.Api.Controllers;
 [Route("api/admin/tokens")]
 [RequirePermission("system.variables.manage")]
 public sealed class AdminTokensController(
+    AppDbContext db,
     SystemVariableService variables,
     TushareClient tushareClient) : ControllerBase
 {
+    /// <summary>Calls shown per page in the usage table.</summary>
+    private const int MaxPageSize = 100;
+
     [HttpGet]
     public async Task<ActionResult<TokenManagementStatusDto>> Get(CancellationToken ct)
         => Ok(await GetStatusAsync(ct));
@@ -80,7 +87,8 @@ public sealed class AdminTokensController(
                     ["end_date"] = beijingToday
                 },
                 connection,
-                ct);
+                ct,
+                source: "token-check");
 
             return Ok(new TokenCheckResultDto(
                 "valid",
@@ -96,6 +104,49 @@ public sealed class AdminTokensController(
         }
     }
 
+    /// <summary>Paged call log so the quota consumption can be audited per request.</summary>
+    [HttpGet("calls")]
+    public async Task<ActionResult<TokenCallPageDto>> GetCalls(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        [FromQuery] string? apiName = null,
+        [FromQuery] bool onlyFailed = false,
+        CancellationToken ct = default)
+    {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+        var query = db.TushareApiCalls.AsNoTracking();
+        if (!string.IsNullOrWhiteSpace(apiName))
+        {
+            var filter = apiName.Trim();
+            query = query.Where(call => call.ApiName == filter);
+        }
+        if (onlyFailed)
+            query = query.Where(call => !call.Success);
+
+        var total = await query.LongCountAsync(ct);
+        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+        page = Math.Min(page, totalPages);
+
+        var items = await query
+            .OrderByDescending(call => call.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(call => new TokenCallDto(
+                call.Id,
+                call.ApiName,
+                call.Source,
+                call.Success,
+                call.Rows,
+                call.DurationMs,
+                call.CalledAtUtc,
+                call.ErrorMessage))
+            .ToListAsync(ct);
+
+        return Ok(new TokenCallPageDto(items, total, page, pageSize));
+    }
+
     private async Task<TokenManagementStatusDto> GetStatusAsync(CancellationToken ct)
     {
         var connection = await variables.GetTushareConnectionAsync(ct);
@@ -104,7 +155,84 @@ public sealed class AdminTokensController(
             connection.BaseUrl,
             SystemVariableService.Mask(connection.Token),
             !string.IsNullOrWhiteSpace(connection.Token),
-            expiry?.VariableValue);
+            expiry?.VariableValue,
+            await BuildUsageAsync(ct));
+    }
+
+    /// <summary>
+    /// Quota snapshot: Tushare resets its free-tier counters on the Beijing calendar day,
+    /// so "today" starts at 00:00 UTC+8. Limits come from the system variables
+    /// Tushare.DailyCallLimit / Tushare.MinuteCallLimit (0 or missing means unlimited).
+    /// </summary>
+    private async Task<TokenUsageDto> BuildUsageAsync(CancellationToken ct)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var nowMs = now.ToUnixTimeMilliseconds();
+        var beijingNow = now.AddHours(8);
+        var todayStart = new DateTimeOffset(
+            beijingNow.Year, beijingNow.Month, beijingNow.Day, 0, 0, 0, TimeSpan.FromHours(8)).ToUniversalTime();
+        var todayStartMs = todayStart.ToUnixTimeMilliseconds();
+        var minuteStartMs = nowMs - 60_000;
+        var hourStartMs = nowMs - 3_600_000;
+
+        var calls = db.TushareApiCalls.AsNoTracking();
+        var totalCalls = await calls.LongCountAsync(ct);
+        var callsToday = await calls.LongCountAsync(call => call.CalledAtUnixMs >= todayStartMs, ct);
+        var callsLastMinute = await calls.LongCountAsync(call => call.CalledAtUnixMs >= minuteStartMs, ct);
+        var callsLastHour = await calls.LongCountAsync(call => call.CalledAtUnixMs >= hourStartMs, ct);
+        var failedToday = await calls.LongCountAsync(
+            call => call.CalledAtUnixMs >= todayStartMs && !call.Success, ct);
+        var lastCalledAt = await calls
+            .OrderByDescending(call => call.Id)
+            .Select(call => (DateTimeOffset?)call.CalledAtUtc)
+            .FirstOrDefaultAsync(ct);
+
+        var breakdown = (await calls
+                .Where(call => call.CalledAtUnixMs >= todayStartMs)
+                .GroupBy(call => call.ApiName)
+                .Select(group => new
+                {
+                    ApiName = group.Key,
+                    Calls = group.LongCount(),
+                    Failed = group.LongCount(call => !call.Success),
+                    LastCalledAtMs = group.Max(call => call.CalledAtUnixMs)
+                })
+                .ToListAsync(ct))
+            .OrderByDescending(item => item.Calls)
+            .ThenBy(item => item.ApiName, StringComparer.Ordinal)
+            .Take(10)
+            .Select(item => new TokenApiUsageDto(
+                item.ApiName,
+                item.Calls,
+                item.Failed,
+                DateTimeOffset.FromUnixTimeMilliseconds(item.LastCalledAtMs)))
+            .ToList();
+
+        var dailyLimit = await ReadLimitAsync(SystemVariableKeys.TushareDailyCallLimit, ct);
+        var minuteLimit = await ReadLimitAsync(SystemVariableKeys.TushareMinuteCallLimit, ct);
+
+        return new TokenUsageDto(
+            totalCalls,
+            callsToday,
+            callsLastMinute,
+            callsLastHour,
+            failedToday,
+            lastCalledAt,
+            dailyLimit,
+            minuteLimit,
+            dailyLimit > 0 ? (int)Math.Max(0, dailyLimit - callsToday) : null,
+            minuteLimit > 0 ? (int)Math.Max(0, minuteLimit - callsLastMinute) : null,
+            breakdown);
+    }
+
+    private async Task<int> ReadLimitAsync(string name, CancellationToken ct)
+    {
+        var variable = await variables.GetAsync(name, ct);
+        return variable != null
+            && int.TryParse(variable.VariableValue, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
+            && value > 0
+                ? Math.Min(value, 10_000_000)
+                : 0;
     }
 }
 
@@ -114,6 +242,43 @@ public sealed record TokenManagementStatusDto(
     string BaseUrl,
     string MaskedToken,
     bool TokenConfigured,
-    string? ExpiresAtUtc);
+    string? ExpiresAtUtc,
+    TokenUsageDto Usage);
+
+/// <summary>Quota snapshot for the Tushare token (limits are 0 when not configured).</summary>
+public sealed record TokenUsageDto(
+    long TotalCalls,
+    long CallsToday,
+    long CallsLastMinute,
+    long CallsLastHour,
+    long FailedToday,
+    DateTimeOffset? LastCalledAtUtc,
+    int DailyLimit,
+    int MinuteLimit,
+    int? RemainingToday,
+    int? RemainingLastMinute,
+    IReadOnlyList<TokenApiUsageDto> ApiBreakdown);
+
+public sealed record TokenApiUsageDto(
+    string ApiName,
+    long TodayCalls,
+    long FailedCalls,
+    DateTimeOffset LastCalledAtUtc);
+
+public sealed record TokenCallDto(
+    long Id,
+    string ApiName,
+    string? Source,
+    bool Success,
+    int Rows,
+    long DurationMs,
+    DateTimeOffset CalledAtUtc,
+    string? ErrorMessage);
+
+public sealed record TokenCallPageDto(
+    IReadOnlyList<TokenCallDto> Items,
+    long Total,
+    int Page,
+    int PageSize);
 
 public sealed record TokenCheckResultDto(string Status, string Message, DateTimeOffset CheckedAtUtc);

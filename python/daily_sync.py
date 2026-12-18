@@ -162,6 +162,42 @@ def trading_days(conn, cfg):
     return days
 
 
+# Requests are buffered and flushed into [TushareApiCalls] when the process exits:
+# writing during the run would contend with the .NET process for the same SQLite file.
+API_CALLS = []
+
+
+def record_api_call(success, rows, duration_ms, error):
+    API_CALLS.append({
+        "success": 1 if success else 0,
+        "rows": rows,
+        "duration_ms": duration_ms,
+        "called_at": utc_now_text() + "+00:00",
+        "called_at_ms": int(time.time() * 1000),
+        "error": error,
+    })
+
+
+def flush_api_calls(db_path):
+    """Persist the call counter so the Token 管理 page includes Python sync calls."""
+    if not API_CALLS:
+        return
+    try:
+        writer = sqlite3.connect(db_path, timeout=30)
+        try:
+            writer.executemany(
+                "INSERT INTO [TushareApiCalls] ([ApiName], [Source], [Success], [Rows], [DurationMs],"
+                " [CalledAtUtc], [CalledAtUnixMs], [ErrorMessage]) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                [(API_NAME, "python-daily-sync", call["success"], call["rows"], call["duration_ms"],
+                  call["called_at"], call["called_at_ms"], call["error"]) for call in API_CALLS],
+            )
+            writer.commit()
+        finally:
+            writer.close()
+    except Exception as exc:  # noqa: BLE001 - call accounting must never fail the sync itself
+        warn(f"写入 Tushare 调用统计失败：{exc}")
+
+
 def post_json(cfg, params):
     payload = {"api_name": API_NAME, "token": cfg["token"], "params": params}
     data = json.dumps(payload, separators=(",", ":")).encode("utf-8")
@@ -175,12 +211,20 @@ def post_json(cfg, params):
                           "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         }, method="POST",
     )
-    with urllib.request.urlopen(req, timeout=cfg["timeout"]) as resp:
-        body = resp.read().decode("utf-8", errors="replace")
+    started = time.monotonic()
     try:
-        return json.loads(body)
+        with urllib.request.urlopen(req, timeout=cfg["timeout"]) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+    except Exception as exc:  # noqa: BLE001 - record the failed attempt, then re-raise
+        record_api_call(False, 0, int((time.monotonic() - started) * 1000), str(exc)[:2000])
+        raise
+    try:
+        envelope = json.loads(body)
     except ValueError as exc:
+        record_api_call(False, 0, int((time.monotonic() - started) * 1000), f"返回非法 JSON：{body[:160]}")
         raise RuntimeError(f"Tushare 返回不是合法 JSON：{body[:160]}") from exc
+    record_api_call(True, 0, int((time.monotonic() - started) * 1000), None)
+    return envelope
 
 
 def fetch_day(cfg, day):
@@ -195,12 +239,17 @@ def fetch_day(cfg, day):
 
         code = envelope.get("code")
         if code not in (0, None):
+            if API_CALLS:
+                API_CALLS[-1]["success"] = 0
+                API_CALLS[-1]["error"] = f"code={code}"
             raise RuntimeError(
                 f"Tushare daily({day}) 返回错误（code={code}）：{envelope.get('msg') or envelope.get('message') or ''}"
             )
         payload = envelope.get("data") or {}
         fields = payload.get("fields") or fields
         page = payload.get("items") or []
+        if API_CALLS:
+            API_CALLS[-1]["rows"] = len(page)
         items.extend(page)
         pages += 1
 
@@ -322,6 +371,8 @@ def main():
         print(json.dumps({"event": "result", "rows": total, "days": len(days), "requests": requests}), flush=True)
     except Exception as exc:  # noqa: BLE001 - surface every failure to the .NET runner
         die(f"Python 同步任务失败：{type(exc).__name__}: {exc}")
+    finally:
+        flush_api_calls(cfg["db_path"])
 
 
 if __name__ == "__main__":

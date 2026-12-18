@@ -56,6 +56,19 @@ public sealed class SyncRunService
     /// <summary>Execute an already-started run to completion (with retries).</summary>
     public async Task ExecuteRunAsync(long runId, CancellationToken ct = default)
     {
+        var previousSource = TushareCallRecorder.CurrentSource;
+        try
+        {
+            await ExecuteCoreAsync(runId, ct);
+        }
+        finally
+        {
+            TushareCallRecorder.CurrentSource = previousSource;
+        }
+    }
+
+    private async Task ExecuteCoreAsync(long runId, CancellationToken ct = default)
+    {
         var run = await _db.SyncRuns.Include(r => r.Job).FirstOrDefaultAsync(r => r.Id == runId, ct);
         if (run == null)
         {
@@ -66,6 +79,8 @@ public sealed class SyncRunService
         var impl = _registry.Get(job.JobKey);
         var started = run.StartedAtUtc;
 
+        // Attribute every Tushare request made by this run to its job key.
+        TushareCallRecorder.CurrentSource = job.JobKey;
         var ctx = new SyncRunContext
         {
             Db = _db,

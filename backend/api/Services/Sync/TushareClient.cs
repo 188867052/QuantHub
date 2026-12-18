@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -28,6 +29,8 @@ public sealed record TushareResult(string[] Fields, List<object?[]> Items, int T
 /// <summary>
 /// Thin client over the Tushare HTTP API. Posts {api_name, token, params}, follows
 /// the has_more / offset pagination contract, and aggregates all pages into one result.
+/// Every HTTP request is reported to <see cref="TushareCallRecorder"/> because Tushare
+/// meters per-minute / per-day call quotas.
 /// </summary>
 public sealed class TushareClient
 {
@@ -39,11 +42,13 @@ public sealed class TushareClient
     };
 
     private readonly HttpClient _http;
+    private readonly TushareCallRecorder _recorder;
     private readonly ILogger<TushareClient> _logger;
 
-    public TushareClient(HttpClient http, ILogger<TushareClient> logger)
+    public TushareClient(HttpClient http, TushareCallRecorder recorder, ILogger<TushareClient> logger)
     {
         _http = http;
+        _recorder = recorder;
         _logger = logger;
     }
 
@@ -52,7 +57,8 @@ public sealed class TushareClient
         string apiName,
         IDictionary<string, object?>? extraParams,
         TushareConnection connection,
-        CancellationToken ct = default)
+        CancellationToken ct = default,
+        string? source = null)
     {
         if (string.IsNullOrWhiteSpace(connection.Token))
             throw new InvalidOperationException("Tushare token 未配置。请在管理后台「系统变量」页面设置 Tushare.Token（或配置服务器环境变量 Tushare__Token）后重试。");
@@ -80,6 +86,16 @@ public sealed class TushareClient
             page++;
             var body = new { api_name = apiName, token = connection.Token, @params };
             TushareResponse parsed;
+            var watch = Stopwatch.StartNew();
+
+            // Records a failed request and returns the exception to throw.
+            async Task<InvalidOperationException> FailAsync(string message)
+            {
+                watch.Stop();
+                await _recorder.RecordAsync(apiName, false, 0, watch.ElapsedMilliseconds, message, source, CancellationToken.None);
+                return new InvalidOperationException(message);
+            }
+
             try
             {
                 using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -91,25 +107,28 @@ public sealed class TushareClient
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
-                throw new InvalidOperationException($"Tushare 请求超时（{timeoutSeconds}s），接口地址：{endpoint}");
+                throw await FailAsync($"Tushare 请求超时（{timeoutSeconds}s），接口地址：{endpoint}");
             }
             catch (HttpRequestException ex)
             {
-                throw new InvalidOperationException($"无法连接 Tushare 接口 {endpoint}：{ex.Message}");
+                throw await FailAsync($"无法连接 Tushare 接口 {endpoint}：{ex.Message}");
             }
 
             if (parsed.Code != 0)
             {
                 var msg = parsed.Message ?? parsed.Msg ?? $"code={parsed.Code}";
-                throw new InvalidOperationException($"Tushare 接口 {apiName} 返回错误（code={parsed.Code}）：{msg}");
+                throw await FailAsync($"Tushare 接口 {apiName} 返回错误（code={parsed.Code}）：{msg}");
             }
             if (parsed.Data == null)
-                throw new InvalidOperationException("Tushare 返回 data 为空。");
+                throw await FailAsync("Tushare 返回 data 为空。");
 
             fields = parsed.Data.Fields ?? Array.Empty<string>();
             var items = parsed.Data.Items ?? Array.Empty<object?[]>();
             total = parsed.Data.Count;
             allItems.AddRange(items);
+
+            watch.Stop();
+            await _recorder.RecordAsync(apiName, true, items.Length, watch.ElapsedMilliseconds, null, source, CancellationToken.None);
 
             _logger.LogInformation(
                 "Tushare {Api} page {Page}: {Rows} rows (has_more={More}, reported_total={Total})",

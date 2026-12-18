@@ -33,6 +33,8 @@ public sealed class AdminSystemController(
             snapshot.Memory,
             snapshot.Network,
             database,
+            metrics.GetSelfProcessMetrics(),
+            snapshot.TopProcesses,
             snapshot.History));
     }
 }

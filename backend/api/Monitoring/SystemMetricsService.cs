@@ -41,6 +41,7 @@ public sealed class SystemMetricsService : BackgroundService
             new CpuMetrics(0, 0, Environment.ProcessorCount, ResolveCpuSource()),
             new MemoryMetrics(0, 0, 0, 0, 0),
             new NetworkMetrics(0, 0, 0, 0, []),
+            [],
             []);
     }
 
@@ -229,7 +230,61 @@ public sealed class SystemMetricsService : BackgroundService
             _history.Add(sample);
             if (_history.Count > MaxSamples)
                 _history.RemoveRange(0, _history.Count - MaxSamples);
-            _snapshot = new MetricsSnapshot(now, cpu, memoryMetrics, networkMetrics, _history.ToArray());
+            _snapshot = new MetricsSnapshot(
+                now, cpu, memoryMetrics, networkMetrics, SampleTopProcesses(), _history.ToArray());
+        }
+    }
+
+    /// <summary>Top 10 processes by working set so a memory spike can be traced to its owner.</summary>
+    private IReadOnlyList<ProcessMemoryStat> SampleTopProcesses()
+    {
+        var results = new List<ProcessMemoryStat>();
+        foreach (var process in Process.GetProcesses())
+        {
+            try
+            {
+                results.Add(new ProcessMemoryStat(
+                    process.Id,
+                    process.ProcessName,
+                    process.WorkingSet64,
+                    process.PrivateMemorySize64,
+                    process.Threads.Count));
+            }
+            catch (Exception)
+            {
+                // The process exited meanwhile or is protected; skip it for this sample.
+            }
+            finally
+            {
+                process.Dispose();
+            }
+        }
+
+        return results
+            .OrderByDescending(item => item.WorkingSetBytes)
+            .ThenBy(item => item.Pid)
+            .Take(10)
+            .ToArray();
+    }
+
+    /// <summary>Live thread / heap counters for this API process.</summary>
+    public SelfProcessMetrics GetSelfProcessMetrics()
+    {
+        try
+        {
+            _process.Refresh();
+            return new SelfProcessMetrics(
+                _process.Id,
+                _process.ProcessName,
+                _process.WorkingSet64,
+                _process.PrivateMemorySize64,
+                _process.Threads.Count,
+                GC.GetTotalMemory(forceFullCollection: false));
+        }
+        catch (Exception exception)
+        {
+            _logger.LogDebug(exception, "无法读取 API 进程指标。");
+            return new SelfProcessMetrics(_process.Id, "quant", 0, 0, 0, 0);
         }
     }
 
@@ -491,4 +546,5 @@ public sealed record MetricsSnapshot(
     CpuMetrics Cpu,
     MemoryMetrics Memory,
     NetworkMetrics Network,
+    IReadOnlyList<ProcessMemoryStat> TopProcesses,
     IReadOnlyList<MetricSample> History);

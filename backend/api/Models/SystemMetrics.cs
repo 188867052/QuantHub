@@ -46,6 +46,23 @@ public sealed record DatabaseMetrics(
     long DiskTotalBytes,
     long DiskFreeBytes);
 
+/// <summary>Memory footprint of one OS process, used to spot the top consumers.</summary>
+public sealed record ProcessMemoryStat(
+    int Pid,
+    string Name,
+    long WorkingSetBytes,
+    long PrivateBytes,
+    int Threads);
+
+/// <summary>Thread and heap counters of the API process itself.</summary>
+public sealed record SelfProcessMetrics(
+    int Pid,
+    string Name,
+    long WorkingSetBytes,
+    long PrivateBytes,
+    int Threads,
+    long ManagedHeapBytes);
+
 /// <summary>Full system status returned to the admin monitoring page.</summary>
 public sealed record SystemStatusResponse(
     DateTimeOffset CollectedAtUtc,
@@ -57,4 +74,6 @@ public sealed record SystemStatusResponse(
     MemoryMetrics Memory,
     NetworkMetrics Network,
     DatabaseMetrics Database,
+    SelfProcessMetrics SelfProcess,
+    IReadOnlyList<ProcessMemoryStat> TopProcesses,
     IReadOnlyList<MetricSample> History);

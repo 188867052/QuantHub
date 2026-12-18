@@ -40,6 +40,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<OfferConfig> OfferConfigs => Set<OfferConfig>();
     public DbSet<Offer> Offers => Set<Offer>();
     public DbSet<OfferCategory> OfferCategories => Set<OfferCategory>();
+    public DbSet<TushareApiCall> TushareApiCalls => Set<TushareApiCall>();
+    public DbSet<DataApiCallLog> DataApiCallLogs => Set<DataApiCallLog>();
+    public DbSet<DataApiQuota> DataApiQuotas => Set<DataApiQuota>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -393,6 +396,33 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.TsCode).HasMaxLength(32);
             entity.Property(x => x.TradeDate).HasMaxLength(8);
             entity.HasIndex(x => x.TradeDate);
+        });
+
+        modelBuilder.Entity<TushareApiCall>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ApiName).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.Source).HasMaxLength(120);
+            entity.Property(x => x.ErrorMessage).HasMaxLength(2000);
+            entity.HasIndex(x => x.CalledAtUnixMs);
+            entity.HasIndex(x => x.ApiName);
+        });
+
+        modelBuilder.Entity<DataApiCallLog>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ApiKey).HasMaxLength(120).IsRequired();
+            entity.Property(x => x.UserEmail).HasMaxLength(320);
+            entity.Property(x => x.ClientIp).HasMaxLength(64);
+            entity.HasIndex(x => x.CalledAtUnixMs);
+            entity.HasIndex(x => x.UserEmail);
+            entity.HasIndex(x => x.ApiKey);
+        });
+
+        modelBuilder.Entity<DataApiQuota>(entity =>
+        {
+            entity.HasKey(x => x.UserEmail);
+            entity.Property(x => x.UserEmail).HasMaxLength(320);
         });
 
         modelBuilder.Entity<BaiduPanLink>(entity =>

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS [DataApiQuotas] (
+    [UserEmail] TEXT NOT NULL CONSTRAINT [PK_DataApiQuotas] PRIMARY KEY,
+    [DailyLimit] INTEGER NOT NULL DEFAULT 0,
+    [UpdatedAtUtc] TEXT NOT NULL
+);

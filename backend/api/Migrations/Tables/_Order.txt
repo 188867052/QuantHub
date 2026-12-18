@@ -36,3 +36,6 @@ DailyQuotes.sql
 OfferConfigs.sql
 Offers.sql
 OfferCategories.sql
+TushareApiCalls.sql
+DataApiCallLogs.sql
+DataApiQuotas.sql
