@@ -906,6 +906,7 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .plan-promo b,
 :root[data-theme="light"] .buy-btn:hover,
 :root[data-theme="light"] .checkout-success > span { color: #fff; }
+:root[data-theme="light"] .offer-mark.bundle { color: var(--lime); border-color: #92ae78; background: #eff5e9; }
 :root[data-theme="light"] .checkout-warning { border-color: #e8c5bb; color: #923e2f; background: #fff4f0; }
 :root[data-theme="light"] .pricing-notice.error, :root[data-theme="light"] .inline-error { color: #923e2f; }
 

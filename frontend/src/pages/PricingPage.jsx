@@ -6,6 +6,9 @@ import { Layout, SectionLabel } from "../site-layout.jsx";
 
 const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
 
+// 打包类商品名里常带「（打包）」，与右侧的「打包」角标重复，展示时去掉后缀只留角标
+const offerName = (offer) => (offer.bundle ? offer.name.replace(/（打包）/g, "").trim() : offer.name);
+
 const badges = [
   ["数据库免维护", "每日增量同步"],
   ["多种格式", "Parquet / DuckDB / CSV"],
@@ -174,7 +177,7 @@ export default function PricingPage() {
             <tbody>{rows.map((offer) => <tr key={offer.id} className={cart.includes(offer.id) ? "picked" : ""}>
               <td className="offer-title">
                 <label className="pick" title="勾选可以一次买多个"><input type="checkbox" checked={cart.includes(offer.id)} onChange={() => toggle(offer.id)} aria-label={`选择 ${offer.name}`} /></label>
-                <span className="offer-name">{offer.name}</span>
+                <span className="offer-name">{offerName(offer)}</span>
                 {offer.exclusive && <span className="offer-mark">独家</span>}
                 {offer.bundle && <span className="offer-mark bundle">打包</span>}
                 {(offer.detail?.length ?? 0) > 0 && <button type="button" className="detail-link" onClick={() => setDetail(offer)}>明细 ▾</button>}
