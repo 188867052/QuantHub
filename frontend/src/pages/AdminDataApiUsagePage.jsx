@@ -1,56 +1,31 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-
-const formatTime = (value) => {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
-
-const formatCount = (value) => Number(value ?? 0).toLocaleString("zh-CN");
+import { formatCount, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
 export default function AdminDataApiUsagePage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("logs.manage");
-  const [data, setData] = useState(null);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [onlyLimited, setOnlyLimited] = useState(false);
   const [draftLimits, setDraftLimits] = useState({});
-  const [busy, setBusy] = useState(false);
   const [savingEmail, setSavingEmail] = useState("");
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
-
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    setBusy(true);
-    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
-    if (appliedSearch) params.set("search", appliedSearch);
-    if (onlyLimited) params.set("onlyLimited", "true");
-    apiRequest(`/admin/data-api-usage?${params.toString()}`)
-      .then((result) => {
-        if (!active) return;
-        setData(result);
-        setError("");
-      })
-      .catch((requestError) => { if (active) setError(requestError.message); })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canManage, page, pageSize, appliedSearch, onlyLimited, reloadKey]);
-
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setPage(1);
-    setAppliedSearch(search.trim());
-  };
+  // 该接口把客户分页数据包在 customers 里，用 select 统一成 items/total/page。
+  const list = useAdminList({
+    path: "/admin/data-api-usage",
+    enabled: canManage,
+    filters: { onlyLimited: onlyLimited ? "true" : "" },
+    select: (response) => ({
+      items: response?.customers?.items ?? [],
+      total: response?.customers?.total ?? 0,
+      page: response?.customers?.page
+    })
+  });
+  const { data, page, pageSize, setPage, setPageSize, search, setSearch, submitSearch, totalPages, busy, error, setError, reload } = list;
 
   const saveQuota = useCallback(async (email, currentLimit) => {
     const raw = draftLimits[email];
@@ -73,18 +48,17 @@ export default function AdminDataApiUsagePage() {
         delete next[email];
         return next;
       });
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) {
       setError(requestError.message);
     } finally {
       setSavingEmail("");
     }
-  }, [draftLimits]);
+  }, [draftLimits, reload]);
 
   const overview = data?.overview;
   const customers = data?.customers;
   const apis = data?.apis ?? [];
-  const totalPages = Math.max(1, Math.ceil((customers?.total ?? 0) / (customers?.pageSize ?? pageSize)));
 
   return <div className="admin-shell logs-admin-shell">
     <div className="admin-heading">
@@ -94,25 +68,22 @@ export default function AdminDataApiUsagePage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问客户 API 统计。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有 API 日志管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="客户 API 统计"
+      deniedText="当前账户没有 API 日志管理权限。如需开通，请联系管理员。" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      <AdminFeedback error={error} notice={notice} />
 
-      <div className="orders-admin-stats">
-        <div className="stat-card"><span>今日调用</span><strong>{formatCount(overview?.todayCalls)}</strong></div>
-        <div className="stat-card"><span>累计调用</span><strong>{formatCount(overview?.totalCalls)}</strong></div>
-        <div className="stat-card"><span>今日客户数</span><strong>{formatCount(overview?.todayCustomers)}</strong></div>
-        <div className="stat-card"><span>今日超限拒绝</span><strong>{formatCount(overview?.rejectedToday)}</strong></div>
-      </div>
+      <StatCards items={[
+        { label: "今日调用", value: formatCount(overview?.todayCalls) },
+        { label: "累计调用", value: formatCount(overview?.totalCalls) },
+        { label: "今日客户数", value: formatCount(overview?.todayCustomers) },
+        { label: "今日超限拒绝", value: formatCount(overview?.rejectedToday) }
+      ]} />
 
       <div className="logs-admin-toolbar">
-        <form className="orders-admin-search" onSubmit={submitSearch}>
-          <input value={search} placeholder="搜索客户邮箱" onChange={(event) => setSearch(event.target.value)} />
-          <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-        </form>
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索客户邮箱" busy={busy} />
         <div className="logs-admin-filters">
           <label className="logs-filter">范围
             <select value={onlyLimited ? "limited" : "all"} onChange={(event) => { setOnlyLimited(event.target.value === "limited"); setPage(1); }}>
@@ -121,11 +92,11 @@ export default function AdminDataApiUsagePage() {
             </select>
           </label>
           <label className="admin-page-size">每页
-            <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }}>
+            <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>
               {[20, 50, 100].map((size) => <option key={size} value={size}>{size}</option>)}
             </select>
           </label>
-          <button type="button" className="button button-outline" disabled={busy} onClick={() => setReloadKey((key) => key + 1)}>刷新</button>
+          <button type="button" className="button button-outline" disabled={busy} onClick={reload}>刷新</button>
         </div>
       </div>
 
@@ -165,13 +136,8 @@ export default function AdminDataApiUsagePage() {
             </tbody>
           </table>
         </div>
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {customers.page} / {totalPages} 页 · 共 {formatCount(customers.total)} 个客户</span>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination info={`第 ${customers.page} / ${totalPages} 页 · 共 ${formatCount(customers.total)} 个客户`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
       </>}
 
       <section className="admin-panel">

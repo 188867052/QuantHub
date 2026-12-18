@@ -46,6 +46,31 @@ function getEmailFromToken(token) {
   }
 }
 
+// 权限来自异步的 /auth/me。刷新管理后台时若等接口返回再渲染侧边栏，
+// 首屏会短暂只剩一行“无权限”文字，看起来像样式没加载。
+// 把上次的权限缓存下来，刷新时用缓存立即渲染，接口返回后再校准。
+function readCachedProfile() {
+  try {
+    const roles = JSON.parse(localStorage.getItem("qf_roles") || "[]");
+    const permissions = JSON.parse(localStorage.getItem("qf_permissions") || "[]");
+    return {
+      roles: Array.isArray(roles) ? roles : [],
+      permissions: Array.isArray(permissions) ? permissions : []
+    };
+  } catch {
+    return { roles: [], permissions: [] };
+  }
+}
+
+function clearCachedProfile() {
+  try {
+    localStorage.removeItem("qf_roles");
+    localStorage.removeItem("qf_permissions");
+  } catch {
+    // 存储不可用时忽略，权限仍只保留在内存中。
+  }
+}
+
 function NotFoundPage() {
   return <Layout><main className="page-shell not-found"><SectionLabel>404 · 页面不存在</SectionLabel><h1>这条路径没有数据。</h1><Link className="button button-lime" to="/">返回首页</Link></main></Layout>;
 }
@@ -54,11 +79,13 @@ export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === "light" ? "light" : "dark");
   const [auth, setAuth] = useState(() => {
     const token = localStorage.getItem("qf_token");
+    const cached = readCachedProfile();
     return {
       isAuthenticated: Boolean(token),
       accountEmail: localStorage.getItem("qf_email") || getEmailFromToken(token),
-      roles: [],
-      permissions: []
+      roles: cached.roles,
+      permissions: cached.permissions,
+      profileLoaded: false
     };
   });
   const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
@@ -66,12 +93,14 @@ export default function App() {
   const signIn = (token, email) => {
     localStorage.setItem("qf_token", token);
     localStorage.setItem("qf_email", email);
-    setAuth({ isAuthenticated: true, accountEmail: email, roles: [], permissions: [] });
+    clearCachedProfile();
+    setAuth({ isAuthenticated: true, accountEmail: email, roles: [], permissions: [], profileLoaded: false });
   };
   const signOut = () => {
     localStorage.removeItem("qf_token");
     localStorage.removeItem("qf_email");
-    setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [] });
+    clearCachedProfile();
+    setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [], profileLoaded: true });
   };
 
   useEffect(() => {
@@ -84,19 +113,31 @@ export default function App() {
     if (!auth.isAuthenticated) return undefined;
     let active = true;
     apiRequest("/auth/me").then((profile) => {
-      if (active) {
-        setAuth((current) => ({
-          ...current,
-          accountEmail: profile.email,
-          roles: profile.roles,
-          permissions: profile.permissions
-        }));
+      if (!active) return;
+      try {
+        localStorage.setItem("qf_roles", JSON.stringify(profile.roles));
+        localStorage.setItem("qf_permissions", JSON.stringify(profile.permissions));
+      } catch {
+        // 存储不可用时忽略，权限仍保留在内存中。
       }
+      setAuth((current) => ({
+        ...current,
+        accountEmail: profile.email,
+        roles: profile.roles,
+        permissions: profile.permissions,
+        profileLoaded: true
+      }));
     }).catch((error) => {
-      if (!active || error.status !== 401) return;
-      localStorage.removeItem("qf_token");
-      localStorage.removeItem("qf_email");
-      setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [] });
+      if (!active) return;
+      if (error.status === 401) {
+        localStorage.removeItem("qf_token");
+        localStorage.removeItem("qf_email");
+        clearCachedProfile();
+        setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [], profileLoaded: true });
+      } else {
+        // 接口异常时也要结束加载态，避免管理后台一直停在缓存权限上。
+        setAuth((current) => ({ ...current, profileLoaded: true }));
+      }
     });
     return () => { active = false; };
   }, [auth.isAuthenticated]);
@@ -115,7 +156,15 @@ export default function App() {
     ...auth,
     signIn,
     signOut,
-    hasPermission: (permission) => auth.permissions.includes(permission)
+    // 刷新时用缓存权限先渲染完整布局；若缓存为空且仍在加载，
+    // 乐观放行已登录用户，避免侧边栏和卡片在接口返回前集体消失。
+    hasPermission: (permission) => {
+      if (!auth.isAuthenticated) return false;
+      if (auth.profileLoaded || auth.permissions.length > 0) {
+        return auth.permissions.includes(permission);
+      }
+      return true;
+    }
   }), [auth]);
   const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme]);
 

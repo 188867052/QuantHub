@@ -3,32 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-
-const STATUS_BADGE = {
-  Running: "sync-badge sync-badge-running",
-  Success: "sync-badge sync-badge-success",
-  Failed: "sync-badge sync-badge-failed"
-};
-const statusLabel = (s) => s === "Running" ? "运行中" : s === "Success" ? "成功" : s === "Failed" ? "失败" : s;
-
-const formatTime = (value) => {
-  if (!value) return "—";
-  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
-  const date = new Date(raw);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
-
-const formatDate = (value) => {
-  if (!value) return "—";
-  return value.length === 8 ? `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}` : value;
-};
-
-const formatDuration = (ms) => {
-  const value = Number(ms ?? 0);
-  return value < 1000 ? `${value} ms` : `${(value / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 2 })} s`;
-};
-
-const num = (value) => Number(value ?? 0).toLocaleString("zh-CN");
+import { formatCount, formatTime } from "../lib/format.js";
+import { STATUS_BADGE, formatDuration, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
+import { StatCards } from "../components/admin-ui.jsx";
 
 function BarList({ items, emptyText }) {
   if (!items || items.length === 0) return <div className="empty-state">{emptyText}</div>;
@@ -39,7 +16,7 @@ function BarList({ items, emptyText }) {
       <span className="monitor-bar-track">
         <span className="monitor-bar-fill" style={{ width: `${Math.max(2, Math.round((item.count / max) * 100))}%` }} />
       </span>
-      <span className="monitor-bar-count">{num(item.count)}</span>
+      <span className="monitor-bar-count">{formatCount(item.count)}</span>
     </li>)}
   </ul>;
 }
@@ -94,27 +71,15 @@ export default function AdminDataMonitorDetailPage() {
       {loading && !data && <div className="admin-loading">正在加载监控数据…</div>}
 
       {data && <>
-        <div className="orders-admin-stats monitor-stats">
-          <div className="stat-card">
-            <span>总条数</span>
-            <strong>{num(data.totalCount)}</strong>
-          </div>
-          <div className="stat-card">
-            <span>{data.latestDateLabel && data.latestDateLabel !== "—" ? data.latestDateLabel : "最新数据日期"}</span>
-            <strong className="monitor-time">{formatDate(data.latestDate)}</strong>
-          </div>
-          <div className="stat-card">
-            <span>最近同步</span>
-            <strong className="monitor-time">{formatTime(data.lastSyncedAtUtc)}</strong>
-          </div>
-          <div className="stat-card">
-            <span>最近运行</span>
-            <strong className="monitor-time">{formatTime(data.lastRunAtUtc)}</strong>
-          </div>
-        </div>
+        <StatCards className="monitor-stats" items={[
+          { label: "总条数", value: formatCount(data.totalCount) },
+          { label: data.latestDateLabel && data.latestDateLabel !== "—" ? data.latestDateLabel : "最新数据日期", value: formatTradeDate(data.latestDate), valueClassName: "monitor-time" },
+          { label: "最近同步", value: formatTime(data.lastSyncedAtUtc), valueClassName: "monitor-time" },
+          { label: "最近运行", value: formatTime(data.lastRunAtUtc), valueClassName: "monitor-time" }
+        ]} />
 
         <div className="monitor-meta">
-          <span>最近写入：<b>{num(data.lastRowsAffected)}</b> 行</span>
+          <span>最近写入：<b>{formatCount(data.lastRowsAffected)}</b> 行</span>
           <span>任务状态：<b>{data.isEnabled ? "已启用" : "已停用"}</b></span>
           <span>数据集标识：<b>{data.key}</b></span>
         </div>
@@ -197,7 +162,7 @@ export default function AdminDataMonitorDetailPage() {
                   <td><span className={STATUS_BADGE[run.status] ?? "sync-badge"}>{statusLabel(run.status)}</span></td>
                   <td>{run.attempt}</td>
                   <td className="order-time-cell">{formatDuration(run.durationMs)}</td>
-                  <td>{num(run.rowsAffected)}</td>
+                  <td>{formatCount(run.rowsAffected)}</td>
                   <td className="order-time-cell">{formatTime(run.finishedAtUtc)}</td>
                 </tr>)}
               </tbody>

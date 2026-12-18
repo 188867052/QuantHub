@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { apiRequest } from "../api.js";
+import { apiRequest, toQuery } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { PAGE_SIZE_OPTIONS, formatMoney, formatTime } from "../lib/format.js";
 
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
-
-const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
-const formatTime = (value) => new Date(value).toLocaleString("zh-CN", { hour12: false });
 const statusLabel = (status) => ({ Confirmed: "已确认（演示）", Submitted: "待确认", Cancelled: "已取消" }[status] ?? status);
 const kindLabel = (kind) => ({ Package: "套餐", Item: "单品", Dataset: "数据" }[kind] ?? kind);
 
@@ -38,9 +35,7 @@ export default function OrderHistory({ showHeading = true }) {
     let active = true;
     setLoading(true);
     setError("");
-    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
-    if (appliedSearch) params.set("search", appliedSearch);
-    apiRequest(`/orders?${params.toString()}`)
+    apiRequest(`/orders?${toQuery({ page, pageSize, search: appliedSearch })}`)
       .then((result) => {
         if (!active) return;
         setOrders(result.items ?? []);
@@ -81,7 +76,7 @@ export default function OrderHistory({ showHeading = true }) {
 
     {total > 0 && <div className="order-history-summary">
       <span>{appliedSearch ? `匹配到 ${total} 笔订单` : `共 ${total} 笔订单`}</span>
-      <span>累计实付 <strong>{money(totalAmount)}</strong></span>
+      <span>累计实付 <strong>{formatMoney(totalAmount)}</strong></span>
     </div>}
 
     <div className="order-history-toolbar">
@@ -122,14 +117,14 @@ export default function OrderHistory({ showHeading = true }) {
         {order.items.map((item) => <li key={item.offerId}>
           <span className="order-line-kind">{kindLabel(item.kind)}</span>
           <span className="order-line-name">{item.name}</span>
-          <span className="order-line-price">{money(item.price)}</span>
+          <span className="order-line-price">{formatMoney(item.price)}</span>
         </li>)}
       </ul>
       <div className="order-item-foot">
         <span>{order.items.length} 项</span>
         <div className="order-amounts">
-          {order.creditAmount > 0 && <span className="order-amount-sub">原价 {money(order.listAmount)} · 抵扣 {money(order.creditAmount)}</span>}
-          <strong className="order-amount-total">{money(order.totalAmount)}</strong>
+          {order.creditAmount > 0 && <span className="order-amount-sub">原价 {formatMoney(order.listAmount)} · 抵扣 {formatMoney(order.creditAmount)}</span>}
+          <strong className="order-amount-total">{formatMoney(order.totalAmount)}</strong>
         </div>
       </div>
     </article>)}

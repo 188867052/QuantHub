@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { PAGE_SIZE_OPTIONS, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 const TYPE_OPTIONS = [["", "全部类型"], ["Init", "表定义"], ["Seed", "数据种子"], ["Once", "一次性脚本"], ["Legacy", "历史导入"]];
 const STATUS_OPTIONS = [["", "全部状态"], ["Applied", "成功"], ["Failed", "失败"], ["Legacy", "历史"]];
 const SORT_FIELDS = [["time", "执行时间"], ["duration", "耗时"], ["status", "状态"], ["name", "脚本名"], ["type", "类型"], ["batch", "批次"]];
@@ -12,7 +14,6 @@ const SORT_DIRECTIONS = [["desc", "降序 ↓"], ["asc", "升序 ↑"]];
 const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "asc", name: "asc", type: "asc", batch: "asc" };
 const SORT_COLUMNS = [["time", "时间"], ["batch", "批次"], ["type", "类型"], ["name", "脚本"], ["status", "状态"], ["duration", "耗时"]];
 
-const formatTime = (value) => value ? new Date(value).toLocaleString("zh-CN", { hour12: false }) : "—";
 const formatDuration = (value) => `${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 1 })} ms`;
 const typeLabel = (value) => TYPE_OPTIONS.find(([key]) => key === value)?.[1] ?? value;
 const statusClass = (status) => status === "Failed"
@@ -22,44 +23,19 @@ const statusClass = (status) => status === "Failed"
 export default function AdminReleasesPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canView = isAuthenticated && hasPermission("releases.view");
-  const [data, setData] = useState(null);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
   const [batchId, setBatchId] = useState("");
   const [scriptType, setScriptType] = useState("");
   const [status, setStatus] = useState("");
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [sortBy, setSortBy] = useState("time");
   const [sortDir, setSortDir] = useState("desc");
   const [detail, setDetail] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
-
-  useEffect(() => {
-    if (!canView) return undefined;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(page));
-    params.set("pageSize", String(pageSize));
-    if (batchId) params.set("batchId", batchId);
-    if (scriptType) params.set("scriptType", scriptType);
-    if (status) params.set("status", status);
-    if (appliedSearch) params.set("search", appliedSearch);
-    params.set("sortBy", sortBy);
-    params.set("sortDir", sortDir);
-    setBusy(true);
-    apiRequest(`/admin/releases?${params.toString()}`)
-      .then((response) => { if (active) { setData(response); setError(""); } })
-      .catch((requestError) => {
-        if (!active) return;
-        if (requestError.status === 401) signOut();
-        else setError(requestError.message);
-      })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canView, page, pageSize, batchId, scriptType, status, appliedSearch, sortBy, sortDir, reloadKey, signOut]);
+  const list = useAdminList({
+    path: "/admin/releases",
+    enabled: canView,
+    filters: { batchId, scriptType, status, sortBy, sortDir },
+    onUnauthorized: signOut
+  });
+  const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
 
   useEffect(() => {
     if (!detail) return undefined;
@@ -68,21 +44,12 @@ export default function AdminReleasesPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [detail]);
 
-  const stats = data?.stats ?? { totalRuns: 0, appliedRuns: 0, failedRuns: 0, batchCount: 0, averageDurationMs: 0, totalDurationMs: 0, lastAppliedAt: null, typeCounts: [] };
-  const items = data?.items ?? [];
-  const batches = data?.batches ?? [];
-  const total = data?.total ?? 0;
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const stats = list.data?.stats ?? { totalRuns: 0, appliedRuns: 0, failedRuns: 0, batchCount: 0, averageDurationMs: 0, totalDurationMs: 0, lastAppliedAt: null, typeCounts: [] };
+  const batches = list.data?.batches ?? [];
   const sortLabel = `${SORT_FIELDS.find(([value]) => value === sortBy)?.[1] ?? "执行时间"}${sortDir === "asc" ? "升序" : "降序"}`;
 
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setAppliedSearch(search.trim());
-    setPage(1);
-  };
-
   const resetFilters = () => {
-    setBatchId(""); setScriptType(""); setStatus(""); setSearch(""); setAppliedSearch("");
+    setBatchId(""); setScriptType(""); setStatus(""); setSearch(""); submitSearch("");
     setPage(1);
   };
 
@@ -122,18 +89,17 @@ export default function AdminReleasesPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问 Release 执行记录。</div>}
-    {isAuthenticated && !canView && <div className="admin-message">当前账户没有 Release 执行记录查看权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="Release 执行记录" />
 
     {canView && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <AdminFeedback error={error} />
 
-      <div className="orders-admin-stats">
-        <div className="stat-card"><span>执行总次数</span><strong>{stats.totalRuns.toLocaleString("zh-CN")}</strong></div>
-        <div className="stat-card"><span>Release 批次</span><strong>{stats.batchCount.toLocaleString("zh-CN")}</strong></div>
-        <div className="stat-card"><span>失败脚本</span><strong>{stats.failedRuns.toLocaleString("zh-CN")}</strong></div>
-        <div className="stat-card"><span>平均耗时</span><strong>{formatDuration(stats.averageDurationMs)}</strong></div>
-      </div>
+      <StatCards items={[
+        { label: "执行总次数", value: stats.totalRuns.toLocaleString("zh-CN") },
+        { label: "Release 批次", value: stats.batchCount.toLocaleString("zh-CN") },
+        { label: "失败脚本", value: stats.failedRuns.toLocaleString("zh-CN") },
+        { label: "平均耗时", value: formatDuration(stats.averageDurationMs) }
+      ]} />
 
       <div className="releases-batches">
         <div className="releases-batches-head">
@@ -158,16 +124,8 @@ export default function AdminReleasesPage() {
       </div>
 
       <div className="logs-admin-toolbar">
-        <form className="orders-admin-search" onSubmit={submitSearch}>
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="搜索脚本名、批次或错误信息…"
-            aria-label="搜索 SQL 执行记录"
-          />
-          <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-        </form>
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索脚本名、批次或错误信息…" inputLabel="搜索 SQL 执行记录" busy={busy} />
         <div className="logs-admin-filters">
           <label className="logs-filter">类型
             <select className="releases-type" value={scriptType} onChange={(event) => { setScriptType(event.target.value); setPage(1); }} aria-label="脚本类型">
@@ -190,13 +148,13 @@ export default function AdminReleasesPage() {
             </select>
           </label>
           <button type="button" className="button button-outline" onClick={resetFilters}>重置</button>
-          <button type="button" className="button button-outline" disabled={busy} onClick={() => setReloadKey((key) => key + 1)}>刷新</button>
+          <button type="button" className="button button-outline" disabled={busy} onClick={reload}>刷新</button>
         </div>
       </div>
 
       <div className="logs-admin-actions">
         <label className="admin-page-size">每页
-          <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }}>
+          <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>
             {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
           </select>
         </label>
@@ -245,37 +203,24 @@ export default function AdminReleasesPage() {
           </article>)}
         </div>
 
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条记录 · 按{sortLabel}</span>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination info={`第 ${page} / ${totalPages} 页 · 共 ${total} 条记录 · 按${sortLabel}`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
       </>}
     </>}
 
-    {detail && <div className="modal-backdrop" onClick={() => setDetail(null)}>
-      <div className="offer-modal log-detail-modal" onClick={(event) => event.stopPropagation()}>
-        <div className="offer-modal-head">
-          <strong>执行记录 #{detail.id}</strong>
-          <button type="button" className="modal-close" onClick={() => setDetail(null)} aria-label="关闭">×</button>
-        </div>
-        <div className="offer-modal-body">
-          <ul className="log-detail-list">
-            {[
-              ["执行时间", formatTime(detail.appliedAt)],
-              ["Release 批次", detail.batchId || "—"],
-              ["脚本类型", typeLabel(detail.scriptType)],
-              ["脚本文件", detail.name],
-              ["状态", detail.status],
-              ["耗时", formatDuration(detail.durationMs)],
-              ["SHA-256 校验和", detail.checksum || "—"],
-              ["错误信息", detail.message || "—"]
-            ].map(([label, value]) => <li key={label}><span>{label}</span><em>{value}</em></li>)}
-          </ul>
-        </div>
-      </div>
-    </div>}
+    {detail && <AdminModal className="log-detail-modal" title={`执行记录 #${detail.id}`} onClose={() => setDetail(null)}>
+      <ul className="log-detail-list">
+        {[
+          ["执行时间", formatTime(detail.appliedAt)],
+          ["Release 批次", detail.batchId || "—"],
+          ["脚本类型", typeLabel(detail.scriptType)],
+          ["脚本文件", detail.name],
+          ["状态", detail.status],
+          ["耗时", formatDuration(detail.durationMs)],
+          ["SHA-256 校验和", detail.checksum || "—"],
+          ["错误信息", detail.message || "—"]
+        ].map(([label, value]) => <li key={label}><span>{label}</span><em>{value}</em></li>)}
+      </ul>
+    </AdminModal>}
   </div>;
 }

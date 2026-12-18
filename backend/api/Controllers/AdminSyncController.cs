@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 using QuantFold.Api.Services.Sync;
@@ -110,8 +111,7 @@ public sealed class AdminSyncController : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken ct = default)
     {
-        page = page < 1 ? 1 : page;
-        pageSize = pageSize < 1 ? 20 : Math.Min(pageSize, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize, 100);
 
         var query = _db.SyncRuns.AsNoTracking().AsQueryable();
         if (!string.IsNullOrWhiteSpace(jobKey))
@@ -181,8 +181,7 @@ public sealed class AdminSyncController : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken ct = default)
     {
-        page = page < 1 ? 1 : page;
-        pageSize = pageSize < 1 ? 20 : Math.Min(pageSize, 200);
+        (page, pageSize) = Paging.Normalize(page, pageSize, 200);
         var filter = (search ?? string.Empty).Trim();
 
         var query = _db.StockBasics.AsNoTracking().AsQueryable();

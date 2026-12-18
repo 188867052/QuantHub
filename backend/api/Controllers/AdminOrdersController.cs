@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -19,8 +20,7 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var statusFilter = (status ?? string.Empty).Trim();
         var searchFilter = (search ?? string.Empty).Trim();
 
@@ -38,8 +38,7 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
                 x.Email.Contains(searchFilter));
 
         var total = await query.CountAsync(cancellationToken);
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(page, totalPages);
+        page = Paging.ClampPage(page, total, pageSize);
         var stats = new ManagedOrderStats(
             total,
             total == 0 ? 0 : await query.Select(x => x.Order.UserId).Distinct().CountAsync(cancellationToken),

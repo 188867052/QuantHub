@@ -3,56 +3,25 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatCount, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
-// 后端时间字段为 UTC 但未带时区标记，按 UTC 解析后再转本地时区显示。
-const formatTime = (value) => {
-  if (!value) return "—";
-  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
-  const date = new Date(raw);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
 const EMPTY_FORM = { variableName: "", variableValue: "", valueType: "string", description: "", isSecret: false };
 const DEMO_LOGIN_VARIABLE = "DemoAccount.OneClickLoginEnabled";
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 export default function AdminVariablesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("system.variables.manage");
 
-  const [items, setItems] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
+  const list = useAdminList({ path: "/admin/system-variables", enabled: canManage });
+  const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
   const [demoLoginEnabled, setDemoLoginEnabled] = useState(true);
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [form, setForm] = useState(null);
   const [editingName, setEditingName] = useState(null);
-  const [busy, setBusy] = useState(false);
   const [savingDemoLogin, setSavingDemoLogin] = useState(false);
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [reloadTick, setReloadTick] = useState(0);
-
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    setBusy(true);
-    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
-    if (appliedSearch) params.set("search", appliedSearch);
-    apiRequest(`/admin/system-variables?${params.toString()}`)
-      .then((data) => {
-        if (active) {
-          setItems(data.items ?? []);
-          setTotal(data.total ?? 0);
-          setPage(data.page ?? page);
-          setError("");
-        }
-      })
-      .catch((e) => { if (active) setError(e.message); })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canManage, appliedSearch, page, pageSize, reloadTick]);
+  const [configTick, setConfigTick] = useState(0);
 
   useEffect(() => {
     if (!canManage) return undefined;
@@ -61,10 +30,9 @@ export default function AdminVariablesPage() {
       .then((enabled) => { if (active) setDemoLoginEnabled(Boolean(enabled)); })
       .catch((e) => { if (active) setError(e.message); });
     return () => { active = false; };
-  }, [canManage, reloadTick]);
+  }, [canManage, configTick, setError]);
 
   const flash = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const saveDemoLoginEnabled = async (enabled) => {
     setError("");
@@ -82,7 +50,7 @@ export default function AdminVariablesPage() {
       });
       setDemoLoginEnabled(enabled);
       flash(enabled ? "演示账户一键登录已启用。" : "演示账户一键登录已关闭。");
-      setReloadTick((t) => t + 1);
+      setConfigTick((t) => t + 1);
     } catch (e) { setError(e.message); }
     finally { setSavingDemoLogin(false); }
   };
@@ -119,7 +87,7 @@ export default function AdminVariablesPage() {
       });
       flash(editingName ? "变量已更新。" : "变量已保存。");
       setForm(null);
-      setReloadTick((t) => t + 1);
+      reload();
     } catch (e) { setError(e.message); }
   };
 
@@ -129,7 +97,7 @@ export default function AdminVariablesPage() {
     try {
       await apiRequest(`/admin/system-variables?name=${encodeURIComponent(item.variableName)}`, { method: "DELETE" });
       flash("变量已删除。");
-      setReloadTick((t) => t + 1);
+      reload();
     } catch (e) { setError(e.message); }
   };
 
@@ -141,12 +109,10 @@ export default function AdminVariablesPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问系统变量。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有系统变量管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="系统变量" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      <AdminFeedback error={error} notice={notice} />
 
       <div className="admin-panel">
         <div className="admin-panel-head"><h2>演示账户登录</h2></div>
@@ -167,11 +133,14 @@ export default function AdminVariablesPage() {
         <div className="admin-panel-head">
           <h2>变量列表</h2>
           <div className="variable-toolbar">
-            <form className="orders-admin-search" onSubmit={(e) => { e.preventDefault(); setAppliedSearch(search.trim()); setPage(1); }}>
-              <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索变量名或说明…" />
-              <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-            </form>
-            <button type="button" className="button button-outline" onClick={() => setReloadTick((t) => t + 1)}>刷新</button>
+            <AdminSearchForm
+              value={search}
+              onChange={setSearch}
+              onSubmit={submitSearch}
+              placeholder="搜索变量名或说明…"
+              busy={busy}
+            />
+            <button type="button" className="button button-outline" onClick={reload}>刷新</button>
             <button type="button" className="button button-lime" onClick={() => openCreate()}>新增变量</button>
           </div>
         </div>
@@ -202,28 +171,23 @@ export default function AdminVariablesPage() {
             </tbody>
           </table>
         </div>
-        {total > 0 && <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 个变量</span>
-          <label className="admin-page-size">每页
-            <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
-              {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
-            </select>
-          </label>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>}
+        {total > 0 && <AdminPagination
+          info={`第 ${page} / ${totalPages} 页 · 共 ${formatCount(total)} 个变量`}
+          page={page}
+          totalPages={totalPages}
+          busy={busy}
+          onPageChange={setPage}
+          pageSize={pageSize}
+          onPageSizeChange={setPageSize}
+        />}
       </div>
     </>}
 
-    {form && <div className="modal-backdrop" onClick={() => setForm(null)}>
-      <div className="offer-modal variable-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="offer-modal-head">
-          <strong>{editingName ? `编辑变量 · ${editingName}` : "新增变量"}</strong>
-          <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
-        </div>
-        <div className="offer-modal-body">
+    {form && <AdminModal
+      title={editingName ? `编辑变量 · ${editingName}` : "新增变量"}
+      onClose={() => setForm(null)}
+      className="variable-modal"
+    >
           <form className="variable-form" onSubmit={submitForm}>
             <label>变量名
               <input value={form.variableName} readOnly={Boolean(editingName)} required maxLength={120}
@@ -262,8 +226,6 @@ export default function AdminVariablesPage() {
               <button type="submit" className="button button-lime">保存</button>
             </div>
           </form>
-        </div>
-      </div>
-    </div>}
+    </AdminModal>}
   </div>;
 }

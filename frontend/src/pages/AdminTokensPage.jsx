@@ -3,12 +3,9 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-
-const formatTime = (value) => {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
+import { formatCount, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
 const toLocalInput = (value) => {
   if (!value) return "";
@@ -17,8 +14,6 @@ const toLocalInput = (value) => {
   const pad = (part) => String(part).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 };
-
-const formatCount = (value) => Number(value ?? 0).toLocaleString("zh-CN");
 
 const formatDuration = (value) => (value == null ? "—" : `${Number(value).toLocaleString("zh-CN")} ms`);
 
@@ -39,12 +34,16 @@ export default function AdminTokensPage() {
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [callPage, setCallPage] = useState(1);
-  const [callPageSize, setCallPageSize] = useState(10);
   const [onlyFailed, setOnlyFailed] = useState(false);
-  const [calls, setCalls] = useState({ items: [], total: 0, page: 1, pageSize: 10 });
-  const [callsBusy, setCallsBusy] = useState(false);
-  const [reloadKey, setReloadKey] = useState(0);
+
+  // 调用记录是独立分页列表；上面的 usage 统计来自 /admin/tokens，仍由自己的状态管理。
+  const calls = useAdminList({
+    path: "/admin/tokens/calls",
+    enabled: canManage,
+    initialPageSize: 10,
+    filters: { onlyFailed: onlyFailed ? "true" : "" }
+  });
+  const { items: callItems, total: callsTotal, totalPages: callsTotalPages, page: callPage, pageSize: callPageSize, setPage: setCallPage, setPageSize: setCallPageSize, busy: callsBusy, error: callsError, reload: reloadCalls } = calls;
 
   const loadStatus = useCallback(async () => {
     const data = await apiRequest("/admin/tokens");
@@ -69,19 +68,6 @@ export default function AdminTokensPage() {
       .finally(() => { if (active) setBusy(false); });
     return () => { active = false; };
   }, [canManage]);
-
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    setCallsBusy(true);
-    const params = new URLSearchParams({ page: String(callPage), pageSize: String(callPageSize) });
-    if (onlyFailed) params.set("onlyFailed", "true");
-    apiRequest(`/admin/tokens/calls?${params.toString()}`)
-      .then((data) => { if (active) setCalls(data); })
-      .catch((requestError) => { if (active) setError(requestError.message); })
-      .finally(() => { if (active) setCallsBusy(false); });
-    return () => { active = false; };
-  }, [canManage, callPage, callPageSize, onlyFailed, reloadKey]);
 
   const save = async (event) => {
     event.preventDefault();
@@ -115,7 +101,7 @@ export default function AdminTokensPage() {
       setCheckResult(await apiRequest("/admin/tokens/check", { method: "POST" }));
       // A manual check consumes one call quota slot, so refresh the counters.
       await loadStatus();
-      setReloadKey((key) => key + 1);
+      reloadCalls();
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -127,7 +113,7 @@ export default function AdminTokensPage() {
     setError("");
     try {
       await loadStatus();
-      setReloadKey((key) => key + 1);
+      reloadCalls();
     } catch (requestError) {
       setError(requestError.message);
     }
@@ -135,7 +121,6 @@ export default function AdminTokensPage() {
 
   const isExpired = status?.expiresAtUtc && new Date(status.expiresAtUtc).getTime() <= Date.now();
   const usage = status?.usage;
-  const totalPages = Math.max(1, Math.ceil((calls.total ?? 0) / (calls.pageSize || callPageSize)));
 
   return <div className="admin-shell sync-admin-shell">
     <div className="admin-heading">
@@ -145,12 +130,11 @@ export default function AdminTokensPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问 Token 管理。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有 Token 管理权限。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="Token 管理"
+      deniedText="当前账户没有 Token 管理权限。" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      <AdminFeedback error={error || callsError} notice={notice} />
 
       <section className="admin-panel">
         <div className="admin-panel-head"><h2>当前配置</h2></div>
@@ -182,12 +166,12 @@ export default function AdminTokensPage() {
             刷新
           </button>
         </div>
-        <div className="orders-admin-stats">
-          <div className="stat-card"><span>今日调用</span><strong>{formatCount(usage?.callsToday)}</strong></div>
-          <div className="stat-card"><span>近 1 分钟</span><strong>{formatCount(usage?.callsLastMinute)}</strong></div>
-          <div className="stat-card"><span>累计调用</span><strong>{formatCount(usage?.totalCalls)}</strong></div>
-          <div className="stat-card"><span>今日失败</span><strong>{formatCount(usage?.failedToday)}</strong></div>
-        </div>
+        <StatCards items={[
+          { label: "今日调用", value: formatCount(usage?.callsToday) },
+          { label: "近 1 分钟", value: formatCount(usage?.callsLastMinute) },
+          { label: "累计调用", value: formatCount(usage?.totalCalls) },
+          { label: "今日失败", value: formatCount(usage?.failedToday) }
+        ]} />
         <div className="variable-status-grid">
           <div className="variable-status-item">
             <span>今日配额（北京时间 0 点重置）</span>
@@ -224,7 +208,7 @@ export default function AdminTokensPage() {
         <div className="admin-panel-head"><h2>最近调用记录</h2></div>
         <div className="logs-admin-actions">
           <label className="admin-page-size">每页
-            <select value={callPageSize} onChange={(event) => { setCallPageSize(Number(event.target.value)); setCallPage(1); }}>
+            <select value={callPageSize} onChange={(event) => setCallPageSize(Number(event.target.value))}>
               {[10, 20, 50].map((size) => <option key={size} value={size}>{size}</option>)}
             </select>
           </label>
@@ -238,16 +222,16 @@ export default function AdminTokensPage() {
         </div>
 
         {callsBusy && <div className="admin-loading">正在加载调用记录…</div>}
-        {!callsBusy && calls.items.length === 0 && <div className="empty-state">暂无调用记录。</div>}
+        {!callsBusy && callItems.length === 0 && <div className="empty-state">暂无调用记录。</div>}
 
-        {calls.items.length > 0 && <>
+        {callItems.length > 0 && <>
           <div className="table-scroll">
             <table className="data-table">
               <thead>
                 <tr><th>调用时间</th><th>接口</th><th>来源</th><th>结果</th><th>行数</th><th>耗时</th><th>错误</th></tr>
               </thead>
               <tbody>
-                {calls.items.map((call) => <tr key={call.id}>
+                {callItems.map((call) => <tr key={call.id}>
                   <td className="order-time-cell">{formatTime(call.calledAtUtc)}</td>
                   <td><code>{call.apiName}</code></td>
                   <td>{call.source || "—"}</td>
@@ -259,13 +243,8 @@ export default function AdminTokensPage() {
               </tbody>
             </table>
           </div>
-          <div className="admin-pagination">
-            <span className="admin-pagination-info">第 {calls.page} / {totalPages} 页 · 共 {formatCount(calls.total)} 次调用</span>
-            <div className="admin-pagination-controls">
-              <button type="button" className="button button-outline" onClick={() => setCallPage((value) => Math.max(1, value - 1))} disabled={callPage <= 1 || callsBusy}>上一页</button>
-              <button type="button" className="button button-outline" onClick={() => setCallPage((value) => Math.min(totalPages, value + 1))} disabled={callPage >= totalPages || callsBusy}>下一页</button>
-            </div>
-          </div>
+          <AdminPagination info={`第 ${callPage} / ${callsTotalPages} 页 · 共 ${formatCount(callsTotal)} 次调用`}
+            page={callPage} totalPages={callsTotalPages} busy={callsBusy} onPageChange={setCallPage} />
         </>}
       </section>
 

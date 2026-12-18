@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
@@ -15,7 +16,6 @@ namespace QuantFold.Api.Controllers;
 [RequirePermission("logs.manage")]
 public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBase
 {
-    private const int MaxPageSize = 100;
     private const int MaxDailyLimit = 1_000_000;
 
     [HttpGet]
@@ -26,8 +26,7 @@ public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBas
         [FromQuery] bool onlyLimited = false,
         CancellationToken ct = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var todayStartMs = BeijingTodayStartMs();
         var logs = db.DataApiCallLogs.AsNoTracking();
 
@@ -66,8 +65,7 @@ public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBas
             .ToList();
 
         var total = customers.Count;
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(page, totalPages);
+        page = Paging.ClampPage(page, total, pageSize);
         var items = customers
             .Skip((page - 1) * pageSize)
             .Take(pageSize)

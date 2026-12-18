@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 using QuantFold.Api.Services;
@@ -17,9 +18,6 @@ public sealed class AdminTokensController(
     SystemVariableService variables,
     TushareClient tushareClient) : ControllerBase
 {
-    /// <summary>Calls shown per page in the usage table.</summary>
-    private const int MaxPageSize = 100;
-
     [HttpGet]
     public async Task<ActionResult<TokenManagementStatusDto>> Get(CancellationToken ct)
         => Ok(await GetStatusAsync(ct));
@@ -113,8 +111,7 @@ public sealed class AdminTokensController(
         [FromQuery] bool onlyFailed = false,
         CancellationToken ct = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
 
         var query = db.TushareApiCalls.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(apiName))
@@ -126,8 +123,7 @@ public sealed class AdminTokensController(
             query = query.Where(call => !call.Success);
 
         var total = await query.LongCountAsync(ct);
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(page, totalPages);
+        page = Paging.ClampPage(page, (int)total, pageSize);
 
         var items = await query
             .OrderByDescending(call => call.Id)

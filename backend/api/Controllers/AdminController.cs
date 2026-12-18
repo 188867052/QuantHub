@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
@@ -115,8 +116,7 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken cancellationToken = default)
     {
-        page = page < 1 ? 1 : page;
-        pageSize = pageSize < 1 ? 20 : Math.Min(pageSize, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var searchFilter = (search ?? string.Empty).Trim();
 
         var query = db.Users.AsNoTracking();

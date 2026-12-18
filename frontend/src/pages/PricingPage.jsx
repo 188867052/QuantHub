@@ -3,8 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
-
-const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
+import { formatMoney } from "../lib/format.js";
 
 // 打包类商品名里常带「（打包）」，与右侧的「打包」角标重复，展示时去掉后缀只留角标
 const offerName = (offer) => (offer.bundle ? offer.name.replace(/（打包）/g, "").trim() : offer.name);
@@ -59,7 +58,7 @@ function DetailModal({ offer, onClose }) {
       <div className="offer-modal-body">
         <p className="modal-lead">{offer.description}</p>
         {lines.length > 0 ? <ul>{lines.map((line) => <li key={line}><span>✓</span>{line}</li>)}</ul> : <p className="modal-lead">该数据集的详细字段可在数据目录页查看。</p>}
-        <div className="modal-foot"><span>{offer.coverage}</span><strong>{money(offer.price)} <small>{offer.billing}</small></strong></div>
+        <div className="modal-foot"><span>{offer.coverage}</span><strong>{formatMoney(offer.price)} <small>{offer.billing}</small></strong></div>
       </div>
     </div>
   </div>;
@@ -72,8 +71,8 @@ function PlanCard({ plan, onBuy, onDetail }) {
     <span className="plan-label">{plan.kind === "Package" ? "年度方案" : "单项数据"}</span>
     <h2 className="plan-name">{plan.name}</h2>
     <p className="plan-description">{plan.description}</p>
-    <div className="plan-promo">{plan.originalPrice ? <><s>原价 {money(plan.originalPrice)}</s><b>限时特惠</b></> : <span>&nbsp;</span>}</div>
-    <div className="plan-price"><strong>{money(plan.price)}</strong><span>{plan.billing}</span></div>
+    <div className="plan-promo">{plan.originalPrice ? <><s>原价 {formatMoney(plan.originalPrice)}</s><b>限时特惠</b></> : <span>&nbsp;</span>}</div>
+    <div className="plan-price"><strong>{formatMoney(plan.price)}</strong><span>{plan.billing}</span></div>
     {plan.monthlyNote && <div className="plan-per">{plan.monthlyNote}</div>}
     {plan.historyNote && <div className="plan-history">{plan.historyNote}</div>}
     <button className={plan.featured ? "button button-lime" : "button button-outline"} type="button" onClick={() => onBuy(plan.id)}>
@@ -184,7 +183,7 @@ export default function PricingPage() {
               </td>
               <td className="offer-desc">{offer.description}</td>
               <td className="offer-year">{offer.coverage}</td>
-              <td className="offer-buy"><button type="button" className="buy-btn" onClick={() => goCheckout([offer.id])}>{money(offer.price)} 购买</button></td>
+              <td className="offer-buy"><button type="button" className="buy-btn" onClick={() => goCheckout([offer.id])}>{formatMoney(offer.price)} 购买</button></td>
             </tr>)}</tbody>
           </table></div>
         </div>)}
@@ -196,8 +195,8 @@ export default function PricingPage() {
       </footer>
 
       <div className={cart.length ? "cart-bar on" : "cart-bar"}>
-        <div className="cart-info"><span>已选 <b>{cart.length}</b> 项 · 实付 <b>{quoteState === "loading" ? "核算中…" : quoteState === "error" ? "核价失败" : quote?.alreadyOwned?.length ? "包含已购商品" : !quote?.signedIn ? "请先登录" : money(quote?.totalAmount)}</b></span>
-          {quoteState === "ready" && quote?.creditAmount > 0 && <small>原价 {money(quote.listPrice)} · 已购抵扣 {money(quote.creditAmount)}</small>}
+        <div className="cart-info"><span>已选 <b>{cart.length}</b> 项 · 实付 <b>{quoteState === "loading" ? "核算中…" : quoteState === "error" ? "核价失败" : quote?.alreadyOwned?.length ? "包含已购商品" : !quote?.signedIn ? "请先登录" : formatMoney(quote?.totalAmount)}</b></span>
+          {quoteState === "ready" && quote?.creditAmount > 0 && <small>原价 {formatMoney(quote.listPrice)} · 已购抵扣 {formatMoney(quote.creditAmount)}</small>}
           {(quote?.alreadyOwned?.length ?? 0) > 0 && <small>{quote.alreadyOwned.join("、")} 已拥有，请取消勾选</small>}
           {quoteState === "error" && <small>{quote?.error}</small>}
         </div>

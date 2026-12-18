@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { PAGE_SIZE_OPTIONS, formatTime, shorten } from "../lib/format.js";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"], ["invalid", "已失效"]];
 const SORT_FIELDS = [
   ["time", "更新时间"], ["created", "创建时间"], ["title", "标题"], ["offer", "商品"],
@@ -29,12 +31,6 @@ const EXPIRY_OPTIONS = [
   ["never", "永久有效"]
 ];
 
-const formatTime = (value) => {
-  if (!value) return "—";
-  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
-  const date = new Date(raw);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
 const toLocalInput = (value) => {
   if (!value) return "";
   const date = new Date(value);
@@ -64,7 +60,6 @@ const getExpiryForPreset = (preset) => {
   else date.setUTCDate(date.getUTCDate() + Number.parseInt(preset, 10));
   return toLocalInput(date.toISOString());
 };
-const shorten = (value, max = 42) => value.length > max ? `${value.slice(0, max)}…` : value;
 // 年必填、月可空：月留空时起始按年初、结束按年末显示。
 const formatCoverage = (item) => {
   if (!item.coverageStartYear || !item.coverageEndYear) return "—";
@@ -76,11 +71,6 @@ export default function AdminNetdiskPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canManage = isAuthenticated && hasPermission("netdisk.manage");
 
-  const [data, setData] = useState(null);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [offerFilter, setOfferFilter] = useState("");
   const [offerOptions, setOfferOptions] = useState([]);
   const [status, setStatus] = useState("");
@@ -89,38 +79,20 @@ export default function AdminNetdiskPage() {
   const [form, setForm] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [checkingId, setCheckingId] = useState(null);
   const [checkingAll, setCheckingAll] = useState(false);
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [importing, setImporting] = useState(false);
   const [importErrors, setImportErrors] = useState([]);
-  const [reloadKey, setReloadKey] = useState(0);
   const fileInputRef = useRef(null);
 
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(page));
-    params.set("pageSize", String(pageSize));
-    if (appliedSearch) params.set("search", appliedSearch);
-    if (offerFilter) params.set("offerId", offerFilter);
-    if (status) params.set("status", status);
-    params.set("sortBy", sortBy);
-    params.set("sortDir", sortDir);
-    setBusy(true);
-    apiRequest(`/admin/netdisk-links?${params.toString()}`)
-      .then((response) => { if (active) { setData(response); setError(""); } })
-      .catch((requestError) => {
-        if (!active) return;
-        if (requestError.status === 401) signOut();
-        else setError(requestError.message);
-      })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canManage, page, pageSize, appliedSearch, offerFilter, status, sortBy, sortDir, reloadKey, signOut]);
+  const list = useAdminList({
+    path: "/admin/netdisk-links",
+    enabled: canManage,
+    filters: { offerId: offerFilter, status, sortBy, sortDir },
+    onUnauthorized: signOut
+  });
+  const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
 
   useEffect(() => {
     if (!canManage) return undefined;
@@ -139,11 +111,8 @@ export default function AdminNetdiskPage() {
   }, [form]);
 
   const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 4000); };
-  const stats = data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, invalidCount: 0, offerCount: 0 };
-  const offerStats = data?.offers ?? [];
-  const items = data?.items ?? [];
-  const total = data?.total ?? 0;
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const stats = list.data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, invalidCount: 0, offerCount: 0 };
+  const offerStats = list.data?.offers ?? [];
   const sortLabel = `${SORT_FIELDS.find(([value]) => value === sortBy)?.[1] ?? "更新时间"}${sortDir === "asc" ? "升序" : "降序"}`;
 
   const changeSort = (field) => {
@@ -214,7 +183,7 @@ export default function AdminNetdiskPage() {
       });
       flash(editingId ? "链接已更新。" : "链接已新增。");
       setForm(null);
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
     finally { setSaving(false); }
   };
@@ -225,7 +194,7 @@ export default function AdminNetdiskPage() {
     try {
       await apiRequest(`/admin/netdisk-links/${item.id}`, { method: "DELETE" });
       flash("链接已删除。");
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
   };
 
@@ -236,7 +205,7 @@ export default function AdminNetdiskPage() {
         method: "POST", body: JSON.stringify({ isEnabled: !item.isEnabled })
       });
       flash(item.isEnabled ? "链接已停用。" : "链接已启用。");
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
   };
 
@@ -261,7 +230,7 @@ export default function AdminNetdiskPage() {
       const result = await apiRequest(`/admin/netdisk-links/${item.id}/copy`, { method: "POST" });
       const ok = await copyText(result.text);
       flash(ok ? `已复制「${item.title}」的链接与提取码。` : `复制失败，请手动复制：${result.shareLink}${result.extractCode ? ` 提取码 ${result.extractCode}` : ""}`);
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
   };
 
@@ -271,7 +240,7 @@ export default function AdminNetdiskPage() {
     try {
       const result = await apiRequest(`/admin/netdisk-links/${item.id}/visit`, { method: "POST" });
       window.open(result.shareLink, "_blank", "noopener,noreferrer");
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
   };
 
@@ -281,7 +250,7 @@ export default function AdminNetdiskPage() {
     try {
       const result = await apiRequest(`/admin/netdisk-links/${item.id}/check`, { method: "POST" });
       flash(`${item.title}：${result.checkStatus === "invalid" ? "❌ " : result.checkStatus === "valid" ? "✅ " : "⚠️ "}${result.checkMessage}`);
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
     finally { setCheckingId(null); }
   };
@@ -292,7 +261,7 @@ export default function AdminNetdiskPage() {
     setCheckingAll(true);
     try {
       const result = await apiRequest("/admin/netdisk-links/check-all", { method: "POST" });
-      setReloadKey((key) => key + 1);
+      reload();
       flash(`一键检测完成：共 ${result.total} 个 · 可打开 ${result.valid} · 已失效 ${result.invalid} · 无法确定 ${result.unknown}${result.disabled > 0 ? ` · 已自动停用 ${result.disabled} 个失效链接` : ""}`);
     } catch (requestError) { setError(requestError.message); }
     finally { setCheckingAll(false); }
@@ -327,7 +296,7 @@ export default function AdminNetdiskPage() {
       const result = await apiRequest("/admin/netdisk-links/import", { method: "POST", body: JSON.stringify({ csv }) });
       setImportErrors(result.errors ?? []);
       flash(`导入完成：新增 ${result.created} 条 · 更新 ${result.updated} 条 · 未通过 ${result.failed} 条`);
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) { setError(requestError.message); }
     finally { setImporting(false); }
   };
@@ -367,28 +336,27 @@ export default function AdminNetdiskPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问网盘链接管理。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有网盘链接管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="网盘链接管理" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
-      {importErrors.length > 0 && <div className="inline-error admin-feedback">
-        导入有 {importErrors.length} 行未通过：{importErrors.slice(0, 5).map((entry) => `第 ${entry.row} 行 ${entry.message}`).join("；")}{importErrors.length > 5 ? " …" : ""}
-      </div>}
+      <AdminFeedback error={error} notice={notice}>
+        {importErrors.length > 0 && <div className="inline-error admin-feedback">
+          导入有 {importErrors.length} 行未通过：{importErrors.slice(0, 5).map((entry) => `第 ${entry.row} 行 ${entry.message}`).join("；")}{importErrors.length > 5 ? " …" : ""}
+        </div>}
+      </AdminFeedback>
 
-      <div className="orders-admin-stats">
-        <div className="stat-card"><span>链接总数</span><strong>{stats.total}</strong></div>
-        <div className="stat-card"><span>已启用 · 涉及商品</span><strong>{stats.enabled} · {stats.offerCount}</strong></div>
-        <div className="stat-card"><span>已停用 / 已过期 / 已失效</span><strong>{stats.disabled} / {stats.expired} / {stats.invalidCount}</strong></div>
-        <div className="stat-card"><span>累计访问人数 · 已达上限</span><strong>{stats.totalVisits} · {stats.fullCount}</strong></div>
-      </div>
+      <StatCards items={[
+        { label: "链接总数", value: stats.total },
+        { label: "已启用 · 涉及商品", value: `${stats.enabled} · ${stats.offerCount}` },
+        { label: "已停用 / 已过期 / 已失效", value: `${stats.disabled} / ${stats.expired} / ${stats.invalidCount}` },
+        { label: "累计访问人数 · 已达上限", value: `${stats.totalVisits} · ${stats.fullCount}` }
+      ]} />
 
       <div className="admin-panel">
         <div className="admin-panel-head">
           <h2>链接列表</h2>
           <div className="variable-toolbar">
-            <button type="button" className="button button-outline" onClick={() => setReloadKey((key) => key + 1)} disabled={busy || checkingAll}>刷新</button>
+            <button type="button" className="button button-outline" onClick={reload} disabled={busy || checkingAll}>刷新</button>
             <button type="button" className="button button-outline" onClick={checkAll} disabled={busy || checkingAll || checkingId !== null} title="检测全部链接是否可打开，并自动停用检测为失效的链接">
               {checkingAll ? "检测中…" : "一键检测"}
             </button>
@@ -404,10 +372,8 @@ export default function AdminNetdiskPage() {
         </div>
 
         <div className="orders-admin-toolbar">
-          <form className="orders-admin-search" onSubmit={(event) => { event.preventDefault(); setAppliedSearch(search.trim()); setPage(1); }}>
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索标题、商品、链接、描述…" />
-            <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-          </form>
+          <AdminSearchForm value={search} onChange={setSearch} placeholder="搜索标题、商品、链接、描述…" busy={busy}
+            onSubmit={submitSearch} />
           <div className="logs-admin-filters">
             <label className="logs-filter">商品
               <select value={offerFilter} onChange={(event) => { setOfferFilter(event.target.value); setPage(1); }}>
@@ -426,7 +392,7 @@ export default function AdminNetdiskPage() {
               </select>
             </label>
             <label className="logs-filter">每页
-              <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }}>
+              <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>
                 {PAGE_SIZE_OPTIONS.map((value) => <option key={value} value={value}>{value} 条</option>)}
               </select>
             </label>
@@ -497,24 +463,13 @@ export default function AdminNetdiskPage() {
           </article>)}
         </div>
 
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条链接 · 按{sortLabel}</span>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination info={`第 ${page} / ${totalPages} 页 · 共 ${total} 条链接 · 按${sortLabel}`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
       </div>
     </>}
 
-    {form && <div className="modal-backdrop" onClick={() => setForm(null)}>
-      <div className="offer-modal netdisk-modal" onClick={(event) => event.stopPropagation()}>
-        <div className="offer-modal-head">
-          <strong>{editingId ? `编辑链接 · #${editingId}` : "新增网盘链接"}</strong>
-          <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
-        </div>
-        <div className="offer-modal-body">
-          <form className="variable-form netdisk-form" onSubmit={submitForm}>
+    {form && <AdminModal className="netdisk-modal" title={editingId ? `编辑链接 · #${editingId}` : "新增网盘链接"} onClose={() => setForm(null)}>
+      <form className="variable-form netdisk-form" onSubmit={submitForm}>
             <label>标题 *
               <input value={form.title} required maxLength={200} placeholder="例如：2026 年 A 股日线数据包"
                 onChange={(event) => setForm({ ...form, title: event.target.value })} />
@@ -616,9 +571,7 @@ export default function AdminNetdiskPage() {
               <button type="button" className="button button-outline" onClick={() => setForm(null)}>取消</button>
               <button type="submit" className="button button-lime" disabled={saving}>{saving ? "保存中…" : "保存"}</button>
             </div>
-          </form>
-        </div>
-      </div>
-    </div>}
+      </form>
+    </AdminModal>}
   </div>;
 }

@@ -30,3 +30,14 @@ export async function apiRequest(path, options = {}) {
 export function apiUrl(path) {
   return `${API_BASE}${path}`;
 }
+
+// 把查询参数对象转成 querystring，自动跳过空值，避免各页面重复拼 URLSearchParams。
+export function toQuery(params = {}) {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === "") return;
+    search.set(key, String(value));
+  });
+  return search.toString();
+}
+

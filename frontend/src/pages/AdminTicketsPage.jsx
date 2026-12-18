@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatCount } from "../lib/format.js";
+import { AdminFeedback, AdminPagination } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
 const ticketStatuses = [
   ["Submitted", "待处理"],
@@ -10,36 +13,13 @@ const ticketStatuses = [
   ["Resolved", "已解决"],
   ["Closed", "已关闭"]
 ];
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 export default function AdminTicketsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManageTickets = isAuthenticated && hasPermission("tickets.manage");
-  const [tickets, setTickets] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    if (!canManageTickets) return undefined;
-    let active = true;
-    const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
-    setBusy(true);
-    apiRequest(`/admin/tickets?${params.toString()}`)
-      .then((result) => {
-        if (active) {
-          setTickets(result.items);
-          setTotal(result.total);
-          setError("");
-        }
-      })
-      .catch((requestError) => { if (active) setError(requestError.message); })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canManageTickets, page, pageSize]);
+  const list = useAdminList({ path: "/admin/tickets", enabled: canManageTickets });
+  const { items: tickets, total, page, pageSize, totalPages, setPage, setPageSize, busy, error, setError, mutate } = list;
 
   const updateTicketStatus = async (ticketId, status) => {
     setError("");
@@ -49,14 +29,15 @@ export default function AdminTicketsPage() {
         method: "PATCH",
         body: JSON.stringify({ status })
       });
-      setTickets((current) => current.map((ticket) => ticket.id === ticketId ? { ...ticket, status } : ticket));
+      mutate((previous) => ({
+        ...previous,
+        items: previous.items.map((ticket) => ticket.id === ticketId ? { ...ticket, status } : ticket)
+      }));
       setNotice("工单状态已更新。");
     } catch (requestError) {
       setError(requestError.message);
     }
   };
-
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
     <div className="admin-shell">
@@ -68,8 +49,7 @@ export default function AdminTicketsPage() {
       {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问。</div>}
       {isAuthenticated && !canManageTickets && <div className="admin-message">当前账户没有工单管理权限。</div>}
       {canManageTickets && <>
-        {error && <div className="inline-error admin-feedback">{error}</div>}
-        {notice && <div className="success-message admin-feedback">{notice}</div>}
+        <AdminFeedback error={error} notice={notice} />
 
         <section className="admin-panel">
           <div className="admin-panel-heading"><div /><span className="admin-count">共 {total.toLocaleString("zh-CN")} 条</span></div>
@@ -94,18 +74,15 @@ export default function AdminTicketsPage() {
               </label>
             </article>)}
           </div>
-          {total > 0 && <div className="admin-pagination">
-            <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 条工单</span>
-            <label className="admin-page-size">每页
-              <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
-                {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
-              </select>
-            </label>
-            <div className="admin-pagination-controls">
-              <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-              <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-            </div>
-          </div>}
+          {total > 0 && <AdminPagination
+            info={`第 ${page} / ${totalPages} 页 · 共 ${formatCount(total)} 条工单`}
+            page={page}
+            totalPages={totalPages}
+            busy={busy}
+            onPageChange={setPage}
+            pageSize={pageSize}
+            onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+          />}
         </section>
       </>}
     </div>

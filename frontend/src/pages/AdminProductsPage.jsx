@@ -1,17 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-
-const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
-const formatTime = (value) => {
-  if (!value) return "—";
-  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
-  const date = new Date(raw);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
+import { formatCount, formatMoney, formatTime, splitLines } from "../lib/format.js";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
 const emptyForm = () => ({
   id: "",
@@ -85,57 +79,23 @@ const toPayload = (form) => ({
   sortOrder: Number(form.sortOrder) || 0
 });
 
-const splitLines = (text) => (text || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-
 export default function AdminProductsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("products.manage");
 
-  const [rows, setRows] = useState([]);
-  const [query, setQuery] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
-  const [total, setTotal] = useState(0);
-  const [packageCount, setPackageCount] = useState(0);
-  const [itemCount, setItemCount] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [reloadTick, setReloadTick] = useState(0);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [form, setForm] = useState(null);
   const [isNew, setIsNew] = useState(false);
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState("");
 
-  const load = useCallback(() => {
-    const params = new URLSearchParams({
-      page: String(page),
-      pageSize: String(pageSize)
-    });
-    if (appliedSearch) params.set("search", appliedSearch);
-    setBusy(true);
-    apiRequest(`/admin/products?${params.toString()}`)
-      .then((data) => {
-        setRows(data.items ?? []);
-        setTotal(data.total ?? 0);
-        setPackageCount(data.packageCount ?? 0);
-        setItemCount(data.itemCount ?? 0);
-        setPage(data.page ?? page);
-        setError("");
-      })
-      .catch((e) => setError(e.message))
-      .finally(() => setBusy(false));
-  }, [page, pageSize, appliedSearch]);
-
-  useEffect(() => {
-    if (!canManage) return;
-    load();
-  }, [canManage, load, reloadTick]);
+  const list = useAdminList({ path: "/admin/products", enabled: canManage });
+  const { items: rows, total, page, pageSize, totalPages, search, setSearch, appliedSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
+  const packageCount = list.data?.packageCount ?? 0;
+  const itemCount = list.data?.itemCount ?? 0;
 
   const packages = rows.filter((x) => x.kind === "Package");
   const items = rows.filter((x) => x.kind === "Item");
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   const openCreate = () => {
     setNotice("");
@@ -169,18 +129,16 @@ export default function AdminProductsPage() {
           method: "POST",
           body: JSON.stringify(payload)
         });
-        setRows((current) => [...current, created]);
         setNotice(`商品「${created.name}」已新增，前台立即生效。`);
       } else {
-        const updated = await apiRequest(`/admin/products/${encodeURIComponent(form.id)}`, {
+        await apiRequest(`/admin/products/${encodeURIComponent(form.id)}`, {
           method: "PUT",
           body: JSON.stringify(payload)
         });
-        setRows((current) => current.map((r) => r.id === form.id ? updated : r));
         setNotice("商品已保存，前台立即生效。");
       }
       setForm(null);
-      setReloadTick((tick) => tick + 1);
+      reload();
     } catch (e) {
       setError(e.message);
     } finally {
@@ -196,7 +154,7 @@ export default function AdminProductsPage() {
         method: "PATCH",
         body: JSON.stringify({ isActive: !row.isActive })
       });
-      setReloadTick((tick) => tick + 1);
+      reload();
       setNotice(`${row.name} 已${updated.isActive ? "上架" : "下架"}。`);
     } catch (e) {
       setError(e.message);
@@ -211,7 +169,7 @@ export default function AdminProductsPage() {
     setError("");
     try {
       await apiRequest(`/admin/products/${encodeURIComponent(row.id)}`, { method: "DELETE" });
-      setReloadTick((tick) => tick + 1);
+      reload();
       setNotice(`商品「${row.name}」已删除。`);
     } catch (e) {
       setError(e.message);
@@ -220,15 +178,15 @@ export default function AdminProductsPage() {
     }
   };
 
-  const renderRows = (list) => list.map((row) => <tr key={row.id} className={row.isActive ? "" : "price-row-off"}>
+  const renderRows = (rowsToRender) => rowsToRender.map((row) => <tr key={row.id} className={row.isActive ? "" : "price-row-off"}>
     <td>
       <strong>{row.name}</strong>
       <div className="price-id">{row.id}</div>
     </td>
     <td>{row.category || "—"}</td>
     <td>{row.kind === "Package" ? "套餐" : "单项"}</td>
-    <td className="price-num">{money(row.price)}</td>
-    <td className="price-num">{row.originalPrice == null ? "—" : money(row.originalPrice)}</td>
+    <td className="price-num">{formatMoney(row.price)}</td>
+    <td className="price-num">{row.originalPrice == null ? "—" : formatMoney(row.originalPrice)}</td>
     <td>
       <label className="price-switch">
         <input
@@ -256,22 +214,23 @@ export default function AdminProductsPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问商品管理。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有商品管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="商品管理" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      <AdminFeedback error={error} notice={notice} />
 
       <div className="admin-panel">
         <div className="admin-panel-head">
           <h2>商品目录</h2>
           <div className="variable-toolbar">
-            <form className="orders-admin-search" onSubmit={(event) => { event.preventDefault(); setAppliedSearch(query.trim()); setPage(1); }}>
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="名称 / 编号 / 分类 / 描述 / 适用范围…" />
-              <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-            </form>
-            <button type="button" className="button button-outline" onClick={() => setReloadTick((tick) => tick + 1)} disabled={busy}>刷新</button>
+            <AdminSearchForm
+              value={search}
+              onChange={setSearch}
+              onSubmit={submitSearch}
+              placeholder="名称 / 编号 / 分类 / 描述 / 适用范围…"
+              busy={busy}
+            />
+            <button type="button" className="button button-outline" onClick={reload} disabled={busy}>刷新</button>
             <button type="button" className="button button-lime" onClick={openCreate}>+ 新增商品</button>
           </div>
         </div>
@@ -291,28 +250,23 @@ export default function AdminProductsPage() {
             </tbody>
           </table>
         </div>
-        {total > 0 && <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 件商品</span>
-          <label className="admin-page-size">每页
-            <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
-              {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
-            </select>
-          </label>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>}
+        {total > 0 && <AdminPagination
+          info={`第 ${page} / ${totalPages} 页 · 共 ${formatCount(total)} 件商品`}
+          page={page}
+          totalPages={totalPages}
+          busy={busy}
+          onPageChange={setPage}
+          pageSize={pageSize}
+          onPageSizeChange={setPageSize}
+        />}
       </div>
     </>}
 
-    {form && <div className="modal-backdrop" onClick={() => setForm(null)}>
-      <div className="offer-modal variable-modal product-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="offer-modal-head">
-          <strong>{isNew ? "新增商品" : `编辑商品 · ${form.name}`}</strong>
-          <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
-        </div>
-        <div className="offer-modal-body">
+    {form && <AdminModal
+      title={isNew ? "新增商品" : `编辑商品 · ${form.name}`}
+      onClose={() => setForm(null)}
+      className="variable-modal product-modal"
+    >
           <form className="variable-form product-form" onSubmit={save}>
             <div className="product-form-grid cols-2">
               <label>商品编号（唯一，创建后不可改）
@@ -396,8 +350,6 @@ export default function AdminProductsPage() {
               <button type="submit" className="button button-lime" disabled={saving}>{saving ? "保存中…" : "保存"}</button>
             </div>
           </form>
-        </div>
-      </div>
-    </div>}
+    </AdminModal>}
   </div>;
 }

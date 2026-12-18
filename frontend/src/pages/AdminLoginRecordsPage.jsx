@@ -1,74 +1,34 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { apiRequest } from "../api.js";
+import { useState } from "react";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
 const PAGE_SIZE_OPTIONS = [20, 50, 100];
-const formatTime = (value) => new Date(value).toLocaleString("zh-CN", { hour12: false });
 
 export default function AdminLoginRecordsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("logs.manage");
-  const [records, setRecords] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [todayLoginUsers, setTodayLoginUsers] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [result, setResult] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(page));
-    params.set("pageSize", String(pageSize));
-    if (appliedSearch) params.set("search", appliedSearch);
-    if (result) params.set("result", result);
-    if (from) params.set("from", from);
-    if (to) params.set("to", to);
-
-    setBusy(true);
-    apiRequest(`/admin/login-records?${params.toString()}`)
-      .then((response) => {
-        if (!active) return;
-        setRecords(response.items);
-        setTotal(response.total);
-        setTodayLoginUsers(response.todayLoginUsers ?? 0);
-        setError("");
-      })
-      .catch((requestError) => {
-        if (active) setError(requestError.message);
-      })
-      .finally(() => {
-        if (active) setBusy(false);
-      });
-
-    return () => { active = false; };
-  }, [canManage, page, pageSize, appliedSearch, result, from, to]);
-
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setAppliedSearch(search.trim());
-    setPage(1);
-  };
+  const list = useAdminList({
+    path: "/admin/login-records",
+    enabled: canManage,
+    filters: { result, from, to }
+  });
+  const { items: records, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error } = list;
+  const todayLoginUsers = list.data?.todayLoginUsers ?? 0;
 
   const resetFilters = () => {
     setSearch("");
-    setAppliedSearch("");
+    submitSearch("");
     setResult("");
     setFrom("");
     setTo("");
     setPage(1);
   };
-
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return <div className="admin-shell login-records-shell">
     <div className="admin-heading">
@@ -77,28 +37,15 @@ export default function AdminLoginRecordsPage() {
       <p>查看成功和失败的登录尝试，可按邮箱、IP、客户端或时间筛选。</p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问登录记录。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有日志管理权限。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="登录记录"
+      deniedText="当前账户没有日志管理权限。" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      <div className="orders-admin-stats">
-        <div className="stat-card">
-          <span>今日成功登录用户（北京时间去重）</span>
-          <strong>{todayLoginUsers.toLocaleString("zh-CN")}</strong>
-        </div>
-      </div>
+      <AdminFeedback error={error} />
+      <StatCards items={[{ label: "今日成功登录用户（北京时间去重）", value: todayLoginUsers.toLocaleString("zh-CN") }]} />
       <div className="login-records-toolbar">
-        <form className="orders-admin-search" onSubmit={submitSearch}>
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="搜索邮箱、IP 或客户端…"
-            aria-label="搜索登录记录"
-          />
-          <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-        </form>
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索邮箱、IP 或客户端…" inputLabel="搜索登录记录" busy={busy} />
         <div className="login-records-filters">
           <label>结果
             <select value={result} onChange={(event) => { setResult(event.target.value); setPage(1); }}>
@@ -116,7 +63,7 @@ export default function AdminLoginRecordsPage() {
       <div className="login-records-summary">
         <span>匹配 <strong>{total.toLocaleString("zh-CN")}</strong> 条登录记录</span>
         <label>每页
-          <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
+          <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))} disabled={busy}>
             {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
           </select>
         </label>
@@ -153,13 +100,8 @@ export default function AdminLoginRecordsPage() {
             <small>{record.userAgent || "未知客户端"}</small>
           </article>)}
         </div>
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条记录</span>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination info={`第 ${page} / ${totalPages} 页 · 共 ${total} 条记录`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
       </>}
     </>}
   </div>;

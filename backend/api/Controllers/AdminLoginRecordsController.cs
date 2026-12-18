@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
@@ -23,8 +24,7 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
         [FromQuery] string? to = null,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var query = db.ApiLogs.AsNoTracking()
             .Where(log => log.Method == "POST" && log.Path == "/api/auth/login");
 

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Services;
 
@@ -116,8 +117,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         if (!TryGetUserId(out var userId))
             return Unauthorized(new { message = "请先登录。" });
 
-        page = page < 1 ? 1 : page;
-        pageSize = pageSize < 1 ? 10 : Math.Min(pageSize, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
 
         var baseQuery = db.Orders.AsNoTracking().Where(x => x.UserId == userId);
 
@@ -138,15 +138,10 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
                     item.OfferId.Contains(searchFilter)));
         }
 
-        var total = await query.CountAsync(cancellationToken);
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(page, totalPages);
-
-        var orders = await query
+        var paged = await query
             .OrderByDescending(x => x.Id)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync(cancellationToken);
+            .ToPagedResultAsync(page, pageSize, cancellationToken);
+        var orders = paged.Items;
         var orderIds = orders.Select(x => x.Id).ToArray();
         var items = orderIds.Length == 0
             ? Array.Empty<OrderItem>()
@@ -161,7 +156,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
             (grouped.TryGetValue(x.Id, out var lines) ? lines : [])
                 .Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray())).ToArray();
 
-        return Ok(new OrderHistoryPage(pageItems, total, page, pageSize, totalAmount));
+        return Ok(new OrderHistoryPage(pageItems, paged.Total, paged.Page, paged.PageSize, totalAmount));
     }
 
     /// <summary>Confirmed data products owned by the signed-in account.</summary>

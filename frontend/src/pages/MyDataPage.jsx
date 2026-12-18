@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatMoney, formatTime } from "../lib/format.js";
 
-const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
-const formatTime = (value) => new Date(value).toLocaleString("zh-CN", { hour12: false });
 const kindLabel = (kind) => ({ Package: "套餐", Item: "单品", Dataset: "数据" }[kind] ?? kind);
 
 export default function MyDataPage() {
@@ -66,7 +65,7 @@ export default function MyDataPage() {
           <div className="member-data-coverage"><span>覆盖范围</span><strong>{item.coverage || "—"}</strong></div>
           <div className="member-data-card-foot">
             <span>订单 {item.orderNo}</span>
-            <strong>{money(item.price)}</strong>
+            <strong>{formatMoney(item.price)}</strong>
           </div>
           <div className="member-data-card-bottom">
             <time dateTime={item.purchasedAtUtc}>购买于 {formatTime(item.purchasedAtUtc)}</time>

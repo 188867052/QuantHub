@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatTime } from "../lib/format.js";
 
 const REFRESH_OPTIONS = [[0, "暂停"], [3, "3 秒"], [5, "5 秒"], [10, "10 秒"], [30, "30 秒"]];
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
@@ -17,11 +18,6 @@ function formatBytes(value, digits = 1) {
     unit += 1;
   }
   return `${scaled.toFixed(unit === 0 ? 0 : digits)} ${BYTE_UNITS[unit]}`;
-}
-
-function formatTime(value) {
-  if (!value) return "—";
-  return new Date(value).toLocaleString("zh-CN", { hour12: false });
 }
 
 function formatUptime(seconds) {

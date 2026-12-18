@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 using QuantFold.Api.Services.Sync;
@@ -21,8 +22,7 @@ public sealed class AdminSystemVariablesController : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken ct = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var result = await _variables.ListPageAsync(search, page, pageSize, ct);
         return Ok(new SystemVariablePageDto(
             result.Items.Select(ToDto).ToList(),

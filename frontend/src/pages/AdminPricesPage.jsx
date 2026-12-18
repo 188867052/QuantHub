@@ -3,14 +3,9 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatMoney, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminModal, AdminPermissionNotice } from "../components/admin-ui.jsx";
 
-const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
-const formatTime = (value) => {
-  if (!value) return "—";
-  const raw = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value) ? `${value}Z` : value;
-  const date = new Date(raw);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("zh-CN", { hour12: false });
-};
 const effective = (row) => row.configPrice ?? row.defaultPrice;
 const effectiveOriginal = (row) => row.configOriginalPrice ?? row.defaultOriginalPrice;
 
@@ -124,8 +119,8 @@ export default function AdminPricesPage() {
       <div className="price-id">{row.id}</div>
     </td>
     <td>{row.category}</td>
-    <td className="price-num">{money(effective(row))}</td>
-    <td className="price-num">{row.defaultOriginalPrice != null || row.configOriginalPrice != null ? money(effectiveOriginal(row)) : "—"}</td>
+    <td className="price-num">{formatMoney(effective(row))}</td>
+    <td className="price-num">{row.defaultOriginalPrice != null || row.configOriginalPrice != null ? formatMoney(effectiveOriginal(row)) : "—"}</td>
     <td>
       <label className="price-switch">
         <input
@@ -154,12 +149,10 @@ export default function AdminPricesPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问价格管理。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有价格管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="价格管理" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      <AdminFeedback error={error} notice={notice} />
 
       <div className="admin-panel">
         <div className="admin-panel-head">
@@ -190,13 +183,11 @@ export default function AdminPricesPage() {
       </div>
     </>}
 
-    {form && <div className="modal-backdrop" onClick={() => setForm(null)}>
-      <div className="offer-modal variable-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="offer-modal-head">
-          <strong>修改价格 · {form.name}</strong>
-          <button type="button" className="modal-close" onClick={() => setForm(null)} aria-label="关闭">×</button>
-        </div>
-        <div className="offer-modal-body">
+    {form && <AdminModal
+      title={`修改价格 · ${form.name}`}
+      onClose={() => setForm(null)}
+      className="variable-modal"
+    >
           <form className="variable-form" onSubmit={save}>
             <label>售价（元）
               <input type="number" min="0" step="0.01" value={form.price} required
@@ -212,8 +203,6 @@ export default function AdminPricesPage() {
               <button type="submit" className="button button-lime" disabled={savingId === form.id}>保存</button>
             </div>
           </form>
-        </div>
-      </div>
-    </div>}
+    </AdminModal>}
   </div>;
 }

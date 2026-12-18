@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -17,16 +18,14 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var query =
             from ticket in db.SupportTickets.AsNoTracking()
             join user in db.Users.AsNoTracking() on ticket.UserId equals user.Id
             select new { Ticket = ticket, UserEmail = user.Email };
 
         var total = await query.CountAsync(cancellationToken);
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(page, totalPages);
+        page = Paging.ClampPage(page, total, pageSize);
         var tickets = await query
             .OrderByDescending(row => row.Ticket.Id)
             .Skip((page - 1) * pageSize)

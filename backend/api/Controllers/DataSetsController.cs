@@ -4,6 +4,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 
 namespace QuantFold.Api.Controllers;
 
@@ -19,8 +20,7 @@ public sealed class DataSetsController(AppDbContext db) : ControllerBase
         [FromQuery] int pageSize = 12,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var query = db.DataSets.AsNoTracking();
         if (!string.IsNullOrWhiteSpace(q))
             query = query.Where(x => x.Name.Contains(q) || x.Description.Contains(q) || x.Slug.Contains(q));

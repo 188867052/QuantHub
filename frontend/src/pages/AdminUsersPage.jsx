@@ -3,22 +3,19 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
+import { AdminFeedback, AdminPagination, PageSizeSelect } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
 export default function AdminUsersPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManageUsers = isAuthenticated && hasPermission("users.manage");
   const [roles, setRoles] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [saving, setSaving] = useState(false);
+  const list = useAdminList({ path: "/admin/users", enabled: canManageUsers });
+  const { items: users, total, page, pageSize, totalPages, search, setSearch, appliedSearch, submitSearch, setPage, setPageSize, busy: listBusy, error, setError, mutate } = list;
+  // 保存角色期间与原实现一样禁用搜索、每页条数与分页按钮。
+  const busy = listBusy || saving;
 
   useEffect(() => {
     if (!canManageUsers) return undefined;
@@ -29,44 +26,22 @@ export default function AdminUsersPage() {
     return () => { active = false; };
   }, [canManageUsers]);
 
-  useEffect(() => {
-    if (!canManageUsers) return undefined;
-    let active = true;
-    const load = async () => {
-      setBusy(true);
-      setError("");
-      try {
-        const params = new URLSearchParams();
-        params.set("page", String(page));
-        params.set("pageSize", String(pageSize));
-        if (appliedSearch) params.set("search", appliedSearch);
-        const result = await apiRequest(`/admin/users?${params.toString()}`);
-        if (!active) return;
-        setUsers(Array.isArray(result.items) ? result.items : []);
-        setTotal(typeof result.total === "number" ? result.total : 0);
-      } catch (requestError) {
-        if (active) setError(requestError.message);
-      } finally {
-        if (active) setBusy(false);
-      }
-    };
-    load();
-    return () => { active = false; };
-  }, [canManageUsers, appliedSearch, page, pageSize]);
-
   const setUserRole = (userId, roleKey, checked) => {
-    setUsers((current) => current.map((user) => user.id !== userId
-      ? user
-      : {
-          ...user,
-          roleKeys: checked
-            ? [...user.roleKeys, roleKey]
-            : user.roleKeys.filter((key) => key !== roleKey)
-        }));
+    mutate((previous) => ({
+      ...previous,
+      items: previous.items.map((user) => user.id !== userId
+        ? user
+        : {
+            ...user,
+            roleKeys: checked
+              ? [...user.roleKeys, roleKey]
+              : user.roleKeys.filter((key) => key !== roleKey)
+          })
+    }));
   };
 
   const saveUserRoles = async (user) => {
-    setBusy(true);
+    setSaving(true);
     setError("");
     setNotice("");
     try {
@@ -78,24 +53,9 @@ export default function AdminUsersPage() {
     } catch (requestError) {
       setError(requestError.message);
     } finally {
-      setBusy(false);
+      setSaving(false);
     }
   };
-
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setAppliedSearch(search.trim());
-    setPage(1);
-  };
-
-  const changePageSize = (event) => {
-    setPageSize(Number(event.target.value));
-    setPage(1);
-  };
-
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const goPrev = () => setPage((current) => Math.max(1, current - 1));
-  const goNext = () => setPage((current) => Math.min(totalPages, current + 1));
 
   return (
     <div className="admin-shell">
@@ -107,11 +67,10 @@ export default function AdminUsersPage() {
       {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问。</div>}
       {isAuthenticated && !canManageUsers && <div className="admin-message">当前账户没有用户角色管理权限。</div>}
       {canManageUsers && <>
-        {error && <div className="inline-error admin-feedback">{error}</div>}
-        {notice && <div className="success-message admin-feedback">{notice}</div>}
+        <AdminFeedback error={error} notice={notice} />
 
         <div className="admin-users-toolbar">
-          <form className="admin-users-search" onSubmit={submitSearch}>
+          <form className="admin-users-search" onSubmit={(event) => { event.preventDefault(); submitSearch(search); }}>
             <input
               type="search"
               value={search}
@@ -121,11 +80,7 @@ export default function AdminUsersPage() {
             />
             <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
           </form>
-          <label className="admin-page-size">每页
-            <select value={pageSize} onChange={changePageSize} disabled={busy}>
-              {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
-            </select>
-          </label>
+          <PageSizeSelect value={pageSize} onChange={setPageSize} disabled={busy} />
         </div>
 
         <section className="admin-panel">
@@ -147,13 +102,13 @@ export default function AdminUsersPage() {
             </article>)}
           </div>
 
-          {total > 0 && <div className="admin-pagination">
-            <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 个用户</span>
-            <div className="admin-pagination-controls">
-              <button type="button" className="button button-outline" onClick={goPrev} disabled={page <= 1 || busy}>上一页</button>
-              <button type="button" className="button button-outline" onClick={goNext} disabled={page >= totalPages || busy}>下一页</button>
-            </div>
-          </div>}
+          {total > 0 && <AdminPagination
+            info={`第 ${page} / ${totalPages} 页 · 共 ${total} 个用户`}
+            page={page}
+            totalPages={totalPages}
+            busy={busy}
+            onPageChange={setPage}
+          />}
         </section>
       </>}
     </div>

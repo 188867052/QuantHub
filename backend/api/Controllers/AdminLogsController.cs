@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
@@ -26,8 +27,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
         [FromQuery] string? sortDir = null,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var query = BuildQuery(method, result, search, from, to);
         var (sortField, descending) = NormalizeSort(sortBy, sortDir);
         var ordered = ApplyOrder(query, sortField, descending);

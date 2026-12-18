@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Services.Sync;
@@ -34,14 +35,9 @@ public sealed class SystemVariableService
             query = query.Where(v => v.VariableName.Contains(filter)
                 || (v.Description != null && v.Description.Contains(filter)));
 
-        var total = await query.CountAsync(ct);
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(Math.Max(1, page), totalPages);
-        var items = await query.OrderBy(v => v.VariableName)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync(ct);
-        return new SystemVariablePage(items, total, page, pageSize);
+        var paged = await query.OrderBy(v => v.VariableName)
+            .ToPagedResultAsync(page, pageSize, ct);
+        return new SystemVariablePage(paged.Items.ToList(), paged.Total, paged.Page, paged.PageSize);
     }
 
     public sealed record SystemVariablePage(List<SystemVariable> Items, int Total, int Page, int PageSize);

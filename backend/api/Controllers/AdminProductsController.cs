@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
@@ -20,8 +21,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken ct = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var term = (search ?? string.Empty).Trim().ToLower();
         var query = db.Offers.AsNoTracking().AsQueryable();
         if (term.Length > 0)
@@ -40,8 +40,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         var total = await query.CountAsync(ct);
         var packageCount = await query.CountAsync(offer => offer.Kind == "Package", ct);
         var itemCount = total - packageCount;
-        var totalPages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
-        page = Math.Min(page, totalPages);
+        page = Paging.ClampPage(page, total, pageSize);
         var offers = await query
             .OrderBy(offer => offer.Kind == "Package" ? 0 : 1)
             .ThenBy(offer => offer.SortOrder)

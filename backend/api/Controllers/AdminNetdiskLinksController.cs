@@ -3,6 +3,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 using QuantFold.Api.Services;
@@ -31,8 +32,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         [FromQuery] string? sortDir = null,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var (sortField, descending) = NormalizeSort(sortBy, sortDir);
         var now = DateTimeOffset.UtcNow;
         var all = await db.BaiduPanLinks.AsNoTracking().ToListAsync(cancellationToken);

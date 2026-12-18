@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { PAGE_SIZE_OPTIONS, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 const METHOD_OPTIONS = [["", "全部方法"], ["GET", "GET"], ["POST", "POST"], ["PUT", "PUT"], ["DELETE", "DELETE"], ["PATCH", "PATCH"]];
 const RESULT_OPTIONS = [["", "全部结果"], ["success", "成功"], ["failed", "失败"]];
 const CLEAR_OPTIONS = [[30, "清理 30 天前"], [7, "清理 7 天前"], [90, "清理 90 天前"], [0, "清空全部"]];
@@ -13,7 +15,6 @@ const SORT_DIRECTIONS = [["desc", "降序 ↓"], ["asc", "升序 ↑"]];
 const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "desc", method: "asc", path: "asc", user: "asc", ip: "asc" };
 const SORT_COLUMNS = [["time", "时间"], ["method", "方法"], ["path", "路径"], ["status", "状态"], ["duration", "耗时"], ["user", "用户"], ["ip", "来源 IP"]];
 
-const formatTime = (value) => new Date(value).toLocaleString("zh-CN", { hour12: false });
 const formatDuration = (value) => `${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 1 })} ms`;
 const statusClass = (statusCode) => statusCode >= 500
   ? "log-status log-status-error"
@@ -22,13 +23,8 @@ const statusClass = (statusCode) => statusCode >= 500
 export default function AdminLogsPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canManage = isAuthenticated && hasPermission("logs.manage");
-  const [data, setData] = useState(null);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
   const [method, setMethod] = useState("");
   const [result, setResult] = useState("");
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [sortBy, setSortBy] = useState("time");
@@ -37,36 +33,15 @@ export default function AdminLogsPage() {
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const [clearError, setClearError] = useState("");
   const [detail, setDetail] = useState(null);
-  const [busy, setBusy] = useState(false);
   const [clearing, setClearing] = useState(false);
-  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [reloadKey, setReloadKey] = useState(0);
-
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(page));
-    params.set("pageSize", String(pageSize));
-    if (method) params.set("method", method);
-    if (result) params.set("result", result);
-    if (appliedSearch) params.set("search", appliedSearch);
-    if (from) params.set("from", from);
-    if (to) params.set("to", to);
-    params.set("sortBy", sortBy);
-    params.set("sortDir", sortDir);
-    setBusy(true);
-    apiRequest(`/admin/logs?${params.toString()}`)
-      .then((response) => { if (active) { setData(response); setError(""); } })
-      .catch((requestError) => {
-        if (!active) return;
-        if (requestError.status === 401) signOut();
-        else setError(requestError.message);
-      })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canManage, page, pageSize, method, result, appliedSearch, from, to, sortBy, sortDir, reloadKey, signOut]);
+  const list = useAdminList({
+    path: "/admin/logs",
+    enabled: canManage,
+    filters: { method, result, from, to, sortBy, sortDir },
+    onUnauthorized: signOut
+  });
+  const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
 
   useEffect(() => {
     if (!detail && !clearConfirmOpen) return undefined;
@@ -79,20 +54,11 @@ export default function AdminLogsPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [detail, clearConfirmOpen]);
 
-  const stats = data?.stats ?? { totalCalls: 0, failedCalls: 0, averageDurationMs: 0, callsToday: 0, topEndpoints: [] };
-  const items = data?.items ?? [];
-  const total = data?.total ?? 0;
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const stats = list.data?.stats ?? { totalCalls: 0, failedCalls: 0, averageDurationMs: 0, callsToday: 0, topEndpoints: [] };
   const sortLabel = `${SORT_FIELDS.find(([value]) => value === sortBy)?.[1] ?? "请求时间"}${sortDir === "asc" ? "升序" : "降序"}`;
 
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setAppliedSearch(search.trim());
-    setPage(1);
-  };
-
   const resetFilters = () => {
-    setMethod(""); setResult(""); setSearch(""); setAppliedSearch(""); setFrom(""); setTo("");
+    setMethod(""); setResult(""); setSearch(""); submitSearch(""); setFrom(""); setTo("");
     setPage(1);
   };
 
@@ -135,7 +101,7 @@ export default function AdminLogsPage() {
       setClearConfirmOpen(false);
       setDetail(null);
       setPage(1);
-      setReloadKey((key) => key + 1);
+      reload();
     } catch (requestError) {
       setClearError(requestError.message);
     } finally {
@@ -151,19 +117,17 @@ export default function AdminLogsPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问 API 日志。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有 API 日志管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="API 日志管理" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
-      {notice && <div className="success-message admin-feedback">{notice}</div>}
+      <AdminFeedback error={error} notice={notice} />
 
-      <div className="orders-admin-stats">
-        <div className="stat-card"><span>调用总数</span><strong>{stats.totalCalls.toLocaleString("zh-CN")}</strong></div>
-        <div className="stat-card"><span>失败请求</span><strong>{stats.failedCalls.toLocaleString("zh-CN")}</strong></div>
-        <div className="stat-card"><span>平均耗时</span><strong>{formatDuration(stats.averageDurationMs)}</strong></div>
-        <div className="stat-card"><span>今日调用</span><strong>{stats.callsToday.toLocaleString("zh-CN")}</strong></div>
-      </div>
+      <StatCards items={[
+        { label: "调用总数", value: stats.totalCalls.toLocaleString("zh-CN") },
+        { label: "失败请求", value: stats.failedCalls.toLocaleString("zh-CN") },
+        { label: "平均耗时", value: formatDuration(stats.averageDurationMs) },
+        { label: "今日调用", value: stats.callsToday.toLocaleString("zh-CN") }
+      ]} />
 
       {stats.topEndpoints.length > 0 && <div className="logs-top-endpoints">
         <span className="logs-top-title">热门接口</span>
@@ -173,16 +137,8 @@ export default function AdminLogsPage() {
       </div>}
 
       <div className="logs-admin-toolbar">
-        <form className="orders-admin-search" onSubmit={submitSearch}>
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="搜索路径、邮箱或 IP…"
-            aria-label="搜索 API 日志"
-          />
-          <button type="submit" className="button button-outline" disabled={busy}>搜索</button>
-        </form>
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索路径、邮箱或 IP…" inputLabel="搜索 API 日志" busy={busy} />
         <div className="logs-admin-filters">
           <label className="logs-filter">方法
             <select value={method} onChange={(event) => { setMethod(event.target.value); setPage(1); }}>
@@ -221,13 +177,13 @@ export default function AdminLogsPage() {
             </select>
           </label>
           <button type="button" className="button button-outline" onClick={resetFilters}>重置</button>
-          <button type="button" className="button button-outline" disabled={busy} onClick={() => setReloadKey((key) => key + 1)}>刷新</button>
+          <button type="button" className="button button-outline" disabled={busy} onClick={reload}>刷新</button>
         </div>
       </div>
 
       <div className="logs-admin-actions">
         <label className="admin-page-size">每页
-          <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }}>
+          <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>
             {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
           </select>
         </label>
@@ -283,13 +239,8 @@ export default function AdminLogsPage() {
           </article>)}
         </div>
 
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total} 条日志 · 按{sortLabel}</span>
-          <div className="admin-pagination-controls">
-            <button type="button" className="button button-outline" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1 || busy}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages || busy}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination info={`第 ${page} / ${totalPages} 页 · 共 ${total} 条日志 · 按${sortLabel}`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
       </>}
     </>}
 
@@ -318,30 +269,22 @@ export default function AdminLogsPage() {
       </section>
     </div>}
 
-    {detail && <div className="modal-backdrop" onClick={() => setDetail(null)}>
-      <div className="offer-modal log-detail-modal" onClick={(event) => event.stopPropagation()}>
-        <div className="offer-modal-head">
-          <strong>日志详情 #{detail.id}</strong>
-          <button type="button" className="modal-close" onClick={() => setDetail(null)} aria-label="关闭">×</button>
-        </div>
-        <div className="offer-modal-body">
-          <ul className="log-detail-list">
-            {[
-              ["请求时间", formatTime(detail.requestedAtUtc)],
-              ["方法与路径", `${detail.method} ${detail.path}`],
-              ["路由模板", detail.routeTemplate ?? "—"],
-              ["查询串", detail.queryString || "—"],
-              ["状态码", `${detail.statusCode} · ${detail.succeeded ? "成功" : "失败"}`],
-              ["耗时", formatDuration(detail.durationMs)],
-              ["用户", detail.userEmail ?? (detail.userId ? `用户 #${detail.userId}` : "匿名")],
-              ["来源 IP", detail.clientIp ?? "—"],
-              ["User-Agent", detail.userAgent ?? "—"],
-              ["请求体", detail.requestBody || "—"],
-              ["错误信息", detail.errorMessage || "—"]
-            ].map(([label, value]) => <li key={label}><span>{label}</span><em>{value}</em></li>)}
-          </ul>
-        </div>
-      </div>
-    </div>}
+    {detail && <AdminModal className="log-detail-modal" title={`日志详情 #${detail.id}`} onClose={() => setDetail(null)}>
+      <ul className="log-detail-list">
+        {[
+          ["请求时间", formatTime(detail.requestedAtUtc)],
+          ["方法与路径", `${detail.method} ${detail.path}`],
+          ["路由模板", detail.routeTemplate ?? "—"],
+          ["查询串", detail.queryString || "—"],
+          ["状态码", `${detail.statusCode} · ${detail.succeeded ? "成功" : "失败"}`],
+          ["耗时", formatDuration(detail.durationMs)],
+          ["用户", detail.userEmail ?? (detail.userId ? `用户 #${detail.userId}` : "匿名")],
+          ["来源 IP", detail.clientIp ?? "—"],
+          ["User-Agent", detail.userAgent ?? "—"],
+          ["请求体", detail.requestBody || "—"],
+          ["错误信息", detail.errorMessage || "—"]
+        ].map(([label, value]) => <li key={label}><span>{label}</span><em>{value}</em></li>)}
+      </ul>
+    </AdminModal>}
   </div>;
 }

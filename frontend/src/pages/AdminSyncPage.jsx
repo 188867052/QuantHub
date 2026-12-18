@@ -3,8 +3,9 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { PAGE_SIZE_OPTIONS } from "../lib/format.js";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
 
 // 后端时间字段为 UTC 但未带时区标记，直接 new Date() 会被当成本地时间；
@@ -100,10 +101,7 @@ export default function AdminSyncPage() {
 
   const [jobs, setJobs] = useState([]);
   const [stats, setStats] = useState(null);
-  const [runs, setRuns] = useState({ items: [], total: 0 });
   const [runJobFilter, setRunJobFilter] = useState("");
-  const [runsPage, setRunsPage] = useState(1);
-  const [runsPageSize, setRunsPageSize] = useState(20);
 
   const [selectedRunId, setSelectedRunId] = useState(null);
   const [logs, setLogs] = useState([]);
@@ -112,9 +110,6 @@ export default function AdminSyncPage() {
   const [dataJob, setDataJob] = useState(null);
   const [dataSearch, setDataSearch] = useState("");
   const [dataAppliedSearch, setDataAppliedSearch] = useState("");
-  const [dataPage, setDataPage] = useState(1);
-  const [dataPageSize, setDataPageSize] = useState(20);
-  const [stockData, setStockData] = useState({ items: [], total: 0 });
 
   const [editingSchedule, setEditingSchedule] = useState(null);
   const [scheduleDraft, setScheduleDraft] = useState("");
@@ -123,6 +118,21 @@ export default function AdminSyncPage() {
   const [reloadTick, setReloadTick] = useState(0);
   const [acting, setActing] = useState("");
   const [copiedKey, setCopiedKey] = useState("");
+
+  // 运行记录与已同步数据是分页列表，分页/搜索/刷新状态交给公共 Hook；
+  // 任务列表与统计来自另外两个接口，仍用自己的 reloadTick 触发刷新。
+  const { data: runsData, items: runs, total: runsTotal, totalPages: runsTotalPages, page: runsPage, pageSize: runsPageSize, setPage: setRunsPage, setPageSize: setRunsPageSize, error: runsError, reload: reloadRuns } = useAdminList({
+    path: "/admin/sync/runs",
+    enabled: canManage,
+    filters: { jobKey: runJobFilter }
+  });
+  const { items: stockDataItems, total: stockDataTotal, totalPages: dataTotalPages, page: dataPage, setPage: setDataPage, error: dataError } = useAdminList({
+    path: "/admin/sync/stock-basic",
+    enabled: canManage && !!dataJob,
+    filters: { search: dataAppliedSearch }
+  });
+
+  const refreshAll = () => { setReloadTick((tick) => tick + 1); reloadRuns(); };
 
   const logEndRef = useRef(null);
 
@@ -146,26 +156,15 @@ export default function AdminSyncPage() {
     return () => { active = false; };
   }, [canManage, reloadTick]);
 
-  // load runs
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(runsPage));
-    params.set("pageSize", String(runsPageSize));
-    if (runJobFilter) params.set("jobKey", runJobFilter);
-    apiRequest(`/admin/sync/runs?${params.toString()}`)
-      .then((data) => { if (active) setRuns({ items: data?.items ?? [], total: data?.total ?? 0 }); })
-      .catch((e) => { if (active) setError(e.message); });
-    return () => { active = false; };
-  }, [canManage, runJobFilter, runsPage, runsPageSize, reloadTick]);
-
   // auto refresh every 12s while on page
   useEffect(() => {
     if (!canManage) return undefined;
-    const id = setInterval(() => setReloadTick((t) => t + 1), 12000);
+    const id = setInterval(() => refreshAll(), 12000);
     return () => clearInterval(id);
   }, [canManage]);
+
+  const currentRun = selectedRunId ? runs.find((r) => r.id === selectedRunId) ?? null : null;
+  const currentRunStatus = currentRun?.status;
 
   // log modal: load + refresh while running
   useEffect(() => {
@@ -180,35 +179,19 @@ export default function AdminSyncPage() {
         .finally(() => { if (active) setLogLoading(false); });
     };
     load();
-    const run = runs.items.find((r) => r.id === selectedRunId);
+    const run = runsData?.items?.find((r) => r.id === selectedRunId);
     if (run?.status === "Running") {
-      timer = setInterval(() => { load(); setReloadTick((t) => t + 1); }, 3000);
+      timer = setInterval(() => { load(); refreshAll(); }, 3000);
     }
     return () => { active = false; if (timer) clearInterval(timer); };
-  }, [selectedRunId, runs.items]);
+  }, [selectedRunId, runsData]);
 
   useEffect(() => {
     if (logEndRef.current) logEndRef.current.scrollTop = logEndRef.current.scrollHeight;
   }, [logs]);
 
-  // data modal
-  useEffect(() => {
-    if (!dataJob) { setStockData({ items: [], total: 0 }); return undefined; }
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(dataPage));
-    params.set("pageSize", String(dataPageSize));
-    if (dataAppliedSearch) params.set("search", dataAppliedSearch);
-    apiRequest(`/admin/sync/stock-basic?${params.toString()}`)
-      .then((data) => { if (active) setStockData({ items: data?.items ?? [], total: data?.total ?? 0 }); })
-      .catch((e) => { if (active) setError(e.message); });
-    return () => { active = false; };
-  }, [dataJob, dataAppliedSearch, dataPage, dataPageSize]);
-
-  const anyRunning = jobs.some((j) => j.isRunning) || runs.items.some((r) => r.status === "Running");
-  const runsTotalPages = Math.max(1, Math.ceil(runs.total / runsPageSize));
-  const dataTotalPages = Math.max(1, Math.ceil(stockData.total / dataPageSize));
-  const currentRun = selectedRunId ? runs.items.find((r) => r.id === selectedRunId) ?? null : null;
+  const anyRunning = jobs.some((j) => j.isRunning) || runs.some((r) => r.status === "Running");
+  const displayError = error || runsError || dataError;
   const flashNotice = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
 
   const copyWithFeedback = async (text, key) => {
@@ -223,7 +206,7 @@ export default function AdminSyncPage() {
     try {
       await apiRequest(`/admin/sync/jobs/${encodeURIComponent(jobKey)}/run`, { method: "POST" });
       flashNotice(`已触发「${displayName}」同步，后台运行中…`);
-      setReloadTick((t) => t + 1);
+      refreshAll();
     } catch (e) { setError(e.message); }
     finally { setActing(""); }
   };
@@ -234,7 +217,7 @@ export default function AdminSyncPage() {
       await apiRequest(`/admin/sync/runs/${runId}/retry`, { method: "POST" });
       flashNotice("已发起重试，后台运行中…");
       setSelectedRunId(null);
-      setReloadTick((t) => t + 1);
+      refreshAll();
     } catch (e) { setError(e.message); }
     finally { setActing(""); }
   };
@@ -243,7 +226,7 @@ export default function AdminSyncPage() {
     setActing(`toggle-${job.jobKey}`);
     try {
       await apiRequest(`/admin/sync/jobs/${encodeURIComponent(job.jobKey)}/toggle`, { method: "POST" });
-      setReloadTick((t) => t + 1);
+      refreshAll();
     } catch (e) { setError(e.message); }
     finally { setActing(""); }
   };
@@ -258,7 +241,7 @@ export default function AdminSyncPage() {
       });
       setEditingSchedule(null);
       flashNotice("北京时间调度时间已更新。");
-      setReloadTick((t) => t + 1);
+      refreshAll();
     } catch (e) { setError(e.message); }
   };
 
@@ -279,9 +262,9 @@ export default function AdminSyncPage() {
     {isAuthenticated && !canManage && <div className="admin-message">当前账户没有数据同步管理权限。如需开通，请联系管理员。</div>}
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      {displayError && <div className="inline-error admin-feedback">{displayError}</div>}
       {notice && <div className="success-message admin-feedback">{notice}</div>}
-      {anyRunning && <div className="sync-running-banner">有同步任务正在运行，页面每 12 秒自动刷新。<button type="button" className="detail-link" onClick={() => setReloadTick((t) => t + 1)}>立即刷新</button></div>}
+      {anyRunning && <div className="sync-running-banner">有同步任务正在运行，页面每 12 秒自动刷新。<button type="button" className="detail-link" onClick={refreshAll}>立即刷新</button></div>}
 
       {/* ---- Data statistics (above the tables) ---- */}
       <section className="sync-stats-section">
@@ -320,7 +303,7 @@ export default function AdminSyncPage() {
       <div className="admin-panel">
         <div className="admin-panel-head">
           <h2>同步任务</h2>
-          <button type="button" className="button button-outline" onClick={() => setReloadTick((t) => t + 1)}>刷新</button>
+          <button type="button" className="button button-outline" onClick={refreshAll}>刷新</button>
         </div>
         <div className="table-scroll">
           <table className="data-table sync-jobs-table">
@@ -399,8 +382,8 @@ export default function AdminSyncPage() {
               </tr>
             </thead>
             <tbody>
-              {runs.items.length === 0 && <tr><td colSpan={9} className="empty-state">暂无运行记录。</td></tr>}
-              {runs.items.map((run) => <tr key={run.id}>
+              {runs.length === 0 && <tr><td colSpan={9} className="empty-state">暂无运行记录。</td></tr>}
+              {runs.map((run) => <tr key={run.id}>
                 <td className="order-time-cell">{formatTime(run.startedAtUtc)}</td>
                 <td>{run.jobDisplayName ?? run.jobKey ?? "—"}</td>
                 <td>{run.triggeredBy === "Manual" ? "手动" : "定时"}</td>
@@ -423,10 +406,10 @@ export default function AdminSyncPage() {
           </table>
         </div>
         <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {runsPage} / {runsTotalPages} 页 · 共 {runs.total} 条记录</span>
+          <span className="admin-pagination-info">第 {runsPage} / {runsTotalPages} 页 · 共 {runsTotal} 条记录</span>
           <div className="admin-pagination-controls">
             <label className="admin-page-size">每页
-              <select value={runsPageSize} onChange={(e) => { setRunsPageSize(Number(e.target.value)); setRunsPage(1); }}>
+              <select value={runsPageSize} onChange={(e) => setRunsPageSize(Number(e.target.value))}>
                 {PAGE_SIZE_OPTIONS.map((s) => <option value={s} key={s}>{s}</option>)}
               </select>
             </label>
@@ -462,8 +445,7 @@ export default function AdminSyncPage() {
             ))}
           </div>
           {(() => {
-            const run = runs.items.find((r) => r.id === selectedRunId);
-            return run?.status === "Failed"
+            return currentRunStatus === "Failed"
               ? <div className="sync-log-actions"><button type="button" className="button button-outline" disabled={acting === `retry-${selectedRunId}`} onClick={() => retryRun(selectedRunId)}>重试本次</button></div>
               : null;
           })()}
@@ -489,8 +471,8 @@ export default function AdminSyncPage() {
                 <tr><th>代码</th><th>名称</th><th>市场</th><th>交易所</th><th>状态</th><th>上市日期</th><th>行业</th><th>同步时间</th></tr>
               </thead>
               <tbody>
-                {stockData.items.length === 0 && <tr><td colSpan={8} className="empty-state">暂无数据。</td></tr>}
-                {stockData.items.map((s) => <tr key={s.tsCode}>
+                {stockDataItems.length === 0 && <tr><td colSpan={8} className="empty-state">暂无数据。</td></tr>}
+                {stockDataItems.map((s) => <tr key={s.tsCode}>
                   <td><code>{s.tsCode}</code></td>
                   <td>{s.name ?? "—"}</td>
                   <td>{s.market ?? "—"}</td>
@@ -504,7 +486,7 @@ export default function AdminSyncPage() {
             </table>
           </div>
           <div className="admin-pagination">
-            <span className="admin-pagination-info">第 {dataPage} / {dataTotalPages} 页 · 共 {stockData.total} 行</span>
+            <span className="admin-pagination-info">第 {dataPage} / {dataTotalPages} 页 · 共 {stockDataTotal} 行</span>
             <div className="admin-pagination-controls">
               <button type="button" className="button button-outline" onClick={() => setDataPage((p) => Math.max(1, p - 1))} disabled={dataPage <= 1}>上一页</button>
               <button type="button" className="button button-outline" onClick={() => setDataPage((p) => Math.min(dataTotalPages, p + 1))} disabled={dataPage >= dataTotalPages}>下一页</button>

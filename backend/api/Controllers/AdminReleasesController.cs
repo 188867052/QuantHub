@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -30,8 +31,7 @@ public sealed class AdminReleasesController(AppDbContext db) : ControllerBase
         [FromQuery] string? sortDir = null,
         CancellationToken cancellationToken = default)
     {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
+        (page, pageSize) = Paging.Normalize(page, pageSize);
         var (sortField, descending) = NormalizeSort(sortBy, sortDir);
         var all = await LoadAllAsync(cancellationToken);
 

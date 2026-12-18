@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
+import { formatCount, formatMoney, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminList } from "../hooks/use-admin-list.js";
 
-const money = (value) => `¥${Number(value ?? 0).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}`;
-const formatTime = (value) => new Date(value).toLocaleString("zh-CN");
 const statusLabel = (status) => ({ Confirmed: "已确认", Submitted: "待确认", Cancelled: "已取消", Refunded: "已退款" }[status] ?? status);
 
 const STATUS_OPTIONS = [
@@ -14,7 +14,6 @@ const STATUS_OPTIONS = [
   ["Submitted", "待确认"],
   ["Cancelled", "已取消"]
 ];
-const PAGE_SIZE_OPTIONS = [10, 20, 50];
 
 function statusClass(status) {
   return `order-status order-status-${(status || "unknown").toLowerCase()}`;
@@ -22,60 +21,23 @@ function statusClass(status) {
 
 function OrderAmounts({ order }) {
   return <div className="order-amounts">
-    {order.creditAmount > 0 && <span className="order-amount-sub">原价 {money(order.listAmount)} · 抵扣 {money(order.creditAmount)}</span>}
-    <strong className="order-amount-total">{money(order.totalAmount)}</strong>
+    {order.creditAmount > 0 && <span className="order-amount-sub">原价 {formatMoney(order.listAmount)} · 抵扣 {formatMoney(order.creditAmount)}</span>}
+    <strong className="order-amount-total">{formatMoney(order.totalAmount)}</strong>
   </div>;
 }
 
 export default function AdminOrdersPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canManage = isAuthenticated && hasPermission("orders.manage");
-  const [orders, setOrders] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
-  const [stats, setStats] = useState({ count: 0, customers: 0, revenue: 0, credit: 0 });
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
   const [status, setStatus] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    if (!canManage) return undefined;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set("page", String(page));
-    params.set("pageSize", String(pageSize));
-    if (status) params.set("status", status);
-    if (appliedSearch) params.set("search", appliedSearch);
-    setBusy(true);
-    apiRequest(`/admin/orders?${params.toString()}`)
-      .then((result) => {
-        if (active) {
-          setOrders(result.items ?? []);
-          setTotal(result.total ?? 0);
-          setStats(result.stats ?? { count: 0, customers: 0, revenue: 0, credit: 0 });
-          setPage(result.page ?? page);
-          setError("");
-        }
-      })
-      .catch((requestError) => {
-        if (!active) return;
-        if (requestError.status === 401) signOut();
-        else setError(requestError.message);
-      })
-      .finally(() => { if (active) setBusy(false); });
-    return () => { active = false; };
-  }, [canManage, status, appliedSearch, page, pageSize, signOut]);
-
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
-
-  const submitSearch = (event) => {
-    event.preventDefault();
-    setAppliedSearch(search.trim());
-    setPage(1);
-  };
+  const list = useAdminList({
+    path: "/admin/orders",
+    enabled: canManage,
+    filters: { status },
+    onUnauthorized: signOut
+  });
+  const { items: orders, total, page, pageSize, totalPages, search, setSearch, appliedSearch, submitSearch, setPage, setPageSize, busy, error } = list;
+  const stats = list.data?.stats ?? { count: 0, customers: 0, revenue: 0, credit: 0 };
 
   return <div className="admin-shell orders-admin-shell">
     <div className="admin-heading">
@@ -85,31 +47,27 @@ export default function AdminOrdersPage() {
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
-    {!isAuthenticated && <div className="admin-message">请先<Link to="/account">登录</Link>后访问订单管理。</div>}
-    {isAuthenticated && !canManage && <div className="admin-message">当前账户没有订单管理权限。如需开通，请联系管理员。</div>}
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="订单管理" />
 
     {canManage && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <AdminFeedback error={error} />
       {busy && <div className="admin-loading">正在加载订单…</div>}
 
-      <div className="orders-admin-stats">
-        <div className="stat-card"><span>订单数</span><strong>{stats.count}</strong></div>
-        <div className="stat-card"><span>客户数</span><strong>{stats.customers}</strong></div>
-        <div className="stat-card"><span>总收入</span><strong>{money(stats.revenue)}</strong></div>
-        <div className="stat-card"><span>抵扣总额</span><strong>{money(stats.credit)}</strong></div>
-      </div>
+      <StatCards items={[
+        { label: "订单数", value: stats.count },
+        { label: "客户数", value: stats.customers },
+        { label: "总收入", value: formatMoney(stats.revenue) },
+        { label: "抵扣总额", value: formatMoney(stats.credit) }
+      ]} />
 
       <div className="orders-admin-toolbar">
-        <form className="orders-admin-search" onSubmit={submitSearch}>
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="搜索订单号或客户邮箱…"
-            aria-label="搜索订单"
-          />
-          <button type="submit" className="button button-outline">搜索</button>
-        </form>
+        <AdminSearchForm
+          value={search}
+          onChange={setSearch}
+          onSubmit={submitSearch}
+          placeholder="搜索订单号或客户邮箱…"
+          inputLabel="搜索订单"
+        />
         <div className="orders-admin-filters">
           {STATUS_OPTIONS.map(([value, label]) => <button
             type="button"
@@ -163,18 +121,15 @@ export default function AdminOrdersPage() {
           </article>)}
         </div>
       </>}
-      {total > 0 && <div className="admin-pagination">
-        <span className="admin-pagination-info">第 {page} / {totalPages} 页 · 共 {total.toLocaleString("zh-CN")} 条订单</span>
-        <label className="admin-page-size">每页
-          <select value={pageSize} onChange={(event) => { setPageSize(Number(event.target.value)); setPage(1); }} disabled={busy}>
-            {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
-          </select>
-        </label>
-        <div className="admin-pagination-controls">
-          <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page <= 1 || busy}>上一页</button>
-          <button type="button" className="button button-outline" onClick={() => setPage((value) => Math.min(totalPages, value + 1))} disabled={page >= totalPages || busy}>下一页</button>
-        </div>
-      </div>}
+      {total > 0 && <AdminPagination
+        info={`第 ${page} / ${totalPages} 页 · 共 ${formatCount(total)} 条订单`}
+        page={page}
+        totalPages={totalPages}
+        busy={busy}
+        onPageChange={setPage}
+        pageSize={pageSize}
+        onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+      />}
     </>}
   </div>;
 }
