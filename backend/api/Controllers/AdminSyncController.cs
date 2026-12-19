@@ -114,11 +114,13 @@ public sealed class AdminSyncController : ControllerBase
         [FromQuery] string? search = null,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDir = null,
         CancellationToken ct = default)
     {
         (page, pageSize) = Paging.Normalize(page, pageSize, 100);
 
-        var query = _db.SyncRuns.AsNoTracking().AsQueryable();
+        var query = _db.SyncRuns.AsNoTracking().Include(r => r.Job).AsQueryable();
         if (!string.IsNullOrWhiteSpace(jobKey))
         {
             var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == jobKey, ct);
@@ -133,12 +135,36 @@ public sealed class AdminSyncController : ControllerBase
                 (r.Job != null && (r.Job.DisplayName.Contains(keyword) || r.Job.JobKey.Contains(keyword)))
                 || (r.ErrorMessage != null && r.ErrorMessage.Contains(keyword)));
 
+        // 列排序：白名单归一化，默认按开始时间倒序；空值由数据库按默认规则排序。
+        var (sortField, sortDescending) = SortSpec.Normalize(sortBy, sortDir, value => value switch
+        {
+            "job" => "job",
+            "trigger" => "trigger",
+            "status" => "status",
+            "attempt" => "attempt",
+            "duration" => "duration",
+            "rows" => "rows",
+            _ => "time"
+        }, "time", "duration", "rows");
+        if (sortField == "job")
+            query = sortDescending ? query.OrderByDescending(r => r.Job!.DisplayName) : query.OrderBy(r => r.Job!.DisplayName);
+        else if (sortField == "trigger")
+            query = sortDescending ? query.OrderByDescending(r => r.TriggeredBy) : query.OrderBy(r => r.TriggeredBy);
+        else if (sortField == "status")
+            query = sortDescending ? query.OrderByDescending(r => r.Status) : query.OrderBy(r => r.Status);
+        else if (sortField == "attempt")
+            query = sortDescending ? query.OrderByDescending(r => r.Attempt) : query.OrderBy(r => r.Attempt);
+        else if (sortField == "duration")
+            query = sortDescending ? query.OrderByDescending(r => r.DurationMs) : query.OrderBy(r => r.DurationMs);
+        else if (sortField == "rows")
+            query = sortDescending ? query.OrderByDescending(r => r.RowsAffected) : query.OrderBy(r => r.RowsAffected);
+        else
+            query = sortDescending ? query.OrderByDescending(r => r.StartedAtUtc) : query.OrderBy(r => r.StartedAtUtc);
+
         var total = await query.CountAsync(ct);
         var runs = await query
-            .OrderByDescending(r => r.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Include(r => r.Job)
             .ToListAsync(ct);
 
         var items = runs.Select(r => _mapper.Map<SyncRunDto>(r)).ToList();
@@ -188,6 +214,8 @@ public sealed class AdminSyncController : ControllerBase
         [FromQuery] string? search = null,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDir = null,
         CancellationToken ct = default)
     {
         (page, pageSize) = Paging.Normalize(page, pageSize, 200);
@@ -198,8 +226,37 @@ public sealed class AdminSyncController : ControllerBase
             query = query.Where(s => s.TsCode.Contains(filter) || (s.Name != null && s.Name.Contains(filter))
                 || (s.Symbol != null && s.Symbol.Contains(filter)) || (s.Cnspell != null && s.Cnspell.Contains(filter)));
 
+        // 列排序：白名单归一化，默认按代码升序，与未传排序参数时的行为一致。
+        var (sortField, sortDescending) = SortSpec.Normalize(sortBy, sortDir, value => value switch
+        {
+            "name" => "name",
+            "market" => "market",
+            "exchange" => "exchange",
+            "status" => "status",
+            "listdate" => "listdate",
+            "industry" => "industry",
+            "synced" => "synced",
+            _ => "code"
+        }, "listdate", "synced");
+        if (sortField == "name")
+            query = sortDescending ? query.OrderByDescending(s => s.Name) : query.OrderBy(s => s.Name);
+        else if (sortField == "market")
+            query = sortDescending ? query.OrderByDescending(s => s.Market) : query.OrderBy(s => s.Market);
+        else if (sortField == "exchange")
+            query = sortDescending ? query.OrderByDescending(s => s.Exchange) : query.OrderBy(s => s.Exchange);
+        else if (sortField == "status")
+            query = sortDescending ? query.OrderByDescending(s => s.ListStatus) : query.OrderBy(s => s.ListStatus);
+        else if (sortField == "listdate")
+            query = sortDescending ? query.OrderByDescending(s => s.ListDate) : query.OrderBy(s => s.ListDate);
+        else if (sortField == "industry")
+            query = sortDescending ? query.OrderByDescending(s => s.Industry) : query.OrderBy(s => s.Industry);
+        else if (sortField == "synced")
+            query = sortDescending ? query.OrderByDescending(s => s.SyncedAtUtc) : query.OrderBy(s => s.SyncedAtUtc);
+        else
+            query = sortDescending ? query.OrderByDescending(s => s.TsCode) : query.OrderBy(s => s.TsCode);
+
         var total = await query.CountAsync(ct);
-        var rows = await query.OrderBy(s => s.TsCode)
+        var rows = await query
             .Skip((page - 1) * pageSize).Take(pageSize)
             .ProjectTo<StockBasicDto>(_mapper.ConfigurationProvider)
             .ToListAsync(ct);

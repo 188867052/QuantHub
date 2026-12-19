@@ -11,8 +11,58 @@ import { copyText } from "../lib/clipboard.js";
 import { useAdminList } from "../hooks/use-admin-list.js";
 import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice.js";
 import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect } from "../components/admin-ui.jsx";
+import { useAdminSort } from "../components/admin-sort.jsx";
 
 const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
+
+// 三张表的列白名单：任务列表本地排序，运行记录与数据预览把排序参数传给后端。
+const JOB_SORT_FIELDS = [
+  ["job", "任务"], ["runtime", "运行时"], ["schedule", "调度"],
+  ["next", "下次运行"], ["last", "上次运行"], ["status", "状态"], ["rows", "行数"]
+];
+const RUN_SORT_FIELDS = [
+  ["time", "开始时间"], ["job", "任务"], ["trigger", "触发"], ["status", "状态"],
+  ["attempt", "尝试"], ["duration", "耗时"], ["rows", "行数"]
+];
+const DATA_SORT_FIELDS = [
+  ["code", "代码"], ["name", "名称"], ["market", "市场"], ["exchange", "交易所"],
+  ["status", "状态"], ["listDate", "上市日期"], ["industry", "行业"], ["synced", "同步时间"]
+];
+const DEFAULT_RUN_SORT_DIR = { time: "desc", duration: "desc", rows: "desc", attempt: "desc" };
+
+const toTime = (value) => {
+  if (!value) return null;
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? null : time;
+};
+
+const jobSortValue = (job, field) => {
+  switch (field) {
+    case "job": return job.displayName ?? job.jobKey ?? "";
+    case "runtime": return job.runtime ?? "";
+    case "schedule": return job.dailyRunAt ?? "";
+    case "next": return toTime(job.nextRunAtUtc);
+    case "last": return toTime(job.lastStartedAtUtc);
+    case "status": return job.isRunning ? "Running" : job.lastStatus ?? "";
+    case "rows": return job.lastRowsAffected == null ? null : Number(job.lastRowsAffected);
+    default: return null;
+  }
+};
+
+// 任务列表在前端全量持有，按点击的列本地排序；空值统一排在最后。
+const sortJobRows = (rows, field, direction) => {
+  if (!field) return rows;
+  const factor = direction === "asc" ? 1 : -1;
+  return [...rows].sort((left, right) => {
+    const a = jobSortValue(left, field);
+    const b = jobSortValue(right, field);
+    if (a == null && b == null) return 0;
+    if (a == null) return 1;
+    if (b == null) return -1;
+    if (typeof a === "number" && typeof b === "number") return (a - b) * factor;
+    return String(a).localeCompare(String(b), "zh-CN") * factor;
+  });
+};
 
 const shiftDailyRunTime = (value, offsetMinutes) => {
   const match = /^(\d{1,2}):(\d{2})/.exec(value ?? "");
@@ -77,18 +127,25 @@ export default function AdminSyncPage() {
   const [acting, setActing] = useState("");
   const [copiedKey, markCopied] = useCopiedKey(2000);
 
+  // 任务列表用本地排序，点击表头后回到第 1 页。
+  const jobSort = useAdminSort({ fields: JOB_SORT_FIELDS, initialField: "", resetPage: () => setJobsPage(1) });
+  const runSort = useAdminSort({ fields: RUN_SORT_FIELDS, defaultDirections: DEFAULT_RUN_SORT_DIR });
+  const dataSort = useAdminSort({ fields: DATA_SORT_FIELDS, initialField: "code", initialDirection: "asc" });
+
   // 运行记录与已同步数据是分页列表，分页/搜索/刷新状态交给公共 Hook；
   // 任务列表与统计来自另外两个接口，仍用自己的 reloadTick 触发刷新。
   const { data: runsData, items: runs, total: runsTotal, totalPages: runsTotalPages, page: runsPage, pageSize: runsPageSize, setPage: setRunsPage, setPageSize: setRunsPageSize, search: runsSearch, setSearch: setRunsSearch, submitSearch: submitRunsSearch, busy: runsBusy, error: runsError, reload: reloadRuns } = useAdminList({
     path: "/admin/sync/runs",
     enabled: canManage,
-    filters: { jobKey: runJobFilter }
+    filters: { jobKey: runJobFilter, sortBy: runSort.sortBy, sortDir: runSort.sortDir }
   });
   const { items: stockDataItems, total: stockDataTotal, totalPages: dataTotalPages, page: dataPage, setPage: setDataPage, error: dataError } = useAdminList({
     path: "/admin/sync/stock-basic",
     enabled: canManage && !!dataJob,
-    filters: { search: dataAppliedSearch }
+    filters: { search: dataAppliedSearch, sortBy: dataSort.sortBy, sortDir: dataSort.sortDir }
   });
+  runSort.bindPageReset(() => setRunsPage(1));
+  dataSort.bindPageReset(() => setDataPage(1));
 
   const refreshAll = () => { setReloadTick((tick) => tick + 1); reloadRuns(); };
 
@@ -171,12 +228,16 @@ export default function AdminSyncPage() {
         .toLowerCase().includes(term));
   }, [jobs, jobSearch]);
 
-  // 任务列表在前端全量持有，分页/每页条数均为本地计算；搜索或每页条数变化时回到第 1 页。
+  // 任务列表在前端全量持有，分页/每页条数均为本地计算；搜索、排序或每页条数变化时回到第 1 页。
   const jobsTotalPages = Math.max(1, Math.ceil(filteredJobs.length / jobsPageSize));
   const jobsSafePage = Math.min(jobsPage, jobsTotalPages);
+  const sortedJobs = useMemo(
+    () => sortJobRows(filteredJobs, jobSort.sortBy, jobSort.sortDir),
+    [filteredJobs, jobSort.sortBy, jobSort.sortDir]
+  );
   const pagedJobs = useMemo(
-    () => filteredJobs.slice((jobsSafePage - 1) * jobsPageSize, jobsSafePage * jobsPageSize),
-    [filteredJobs, jobsSafePage, jobsPageSize]
+    () => sortedJobs.slice((jobsSafePage - 1) * jobsPageSize, jobsSafePage * jobsPageSize),
+    [sortedJobs, jobsSafePage, jobsPageSize]
   );
   const changeJobSearch = (value) => { setJobSearch(value); setJobsPage(1); };
 
@@ -310,7 +371,14 @@ export default function AdminSyncPage() {
           <table className="data-table sync-jobs-table">
             <thead>
               <tr>
-                <th>任务</th><th>运行时</th><th>调度</th><th>下次运行</th><th>上次运行</th><th>状态</th><th>行数</th><th>操作</th>
+                {jobSort.sortHeader("job", "任务")}
+                {jobSort.sortHeader("runtime", "运行时")}
+                {jobSort.sortHeader("schedule", "调度")}
+                {jobSort.sortHeader("next", "下次运行")}
+                {jobSort.sortHeader("last", "上次运行")}
+                {jobSort.sortHeader("status", "状态")}
+                {jobSort.sortHeader("rows", "行数")}
+                <th>操作</th>
               </tr>
             </thead>
             <tbody>
@@ -398,7 +466,14 @@ export default function AdminSyncPage() {
           <table className="data-table">
             <thead>
               <tr>
-                <th>开始时间</th><th>任务</th><th>触发</th><th>状态</th><th>尝试</th><th>耗时</th><th>行数</th><th>错误</th><th>操作</th>
+                {runSort.sortHeader("time", "开始时间")}
+                {runSort.sortHeader("job", "任务")}
+                {runSort.sortHeader("trigger", "触发")}
+                {runSort.sortHeader("status", "状态")}
+                {runSort.sortHeader("attempt", "尝试")}
+                {runSort.sortHeader("duration", "耗时")}
+                {runSort.sortHeader("rows", "行数")}
+                <th>错误</th><th>操作</th>
               </tr>
             </thead>
             <tbody>
@@ -507,7 +582,16 @@ export default function AdminSyncPage() {
       <div className="table-scroll">
         <table className="data-table">
           <thead>
-            <tr><th>代码</th><th>名称</th><th>市场</th><th>交易所</th><th>状态</th><th>上市日期</th><th>行业</th><th>同步时间</th></tr>
+            <tr>
+              {dataSort.sortHeader("code", "代码")}
+              {dataSort.sortHeader("name", "名称")}
+              {dataSort.sortHeader("market", "市场")}
+              {dataSort.sortHeader("exchange", "交易所")}
+              {dataSort.sortHeader("status", "状态")}
+              {dataSort.sortHeader("listDate", "上市日期")}
+              {dataSort.sortHeader("industry", "行业")}
+              {dataSort.sortHeader("synced", "同步时间")}
+            </tr>
           </thead>
           <tbody>
             {stockDataItems.length === 0 && <tr><td colSpan={8} className="empty-state">暂无数据。</td></tr>}
