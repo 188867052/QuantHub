@@ -10,3 +10,4 @@ BaiduPanLinks_add_visit_quota.sql
 BaiduPanLinks_add_check_status.sql
 Offers_init.sql
 BaiduPanLinks_add_offer_coverage.sql
+SyncJobs_stagger_daily_run_at.sql

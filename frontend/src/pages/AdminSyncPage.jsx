@@ -5,7 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { PAGE_SIZE_OPTIONS } from "../lib/format.js";
 import { useAdminList } from "../hooks/use-admin-list.js";
-import { AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui.jsx";
 
 const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
 
@@ -108,6 +108,11 @@ export default function AdminSyncPage() {
   const [logs, setLogs] = useState([]);
   const [logLoading, setLogLoading] = useState(false);
 
+  // 错误日志弹窗：只看 WARN / ERROR 级别的日志，配合运行记录里的错误信息。
+  const [errorRun, setErrorRun] = useState(null);
+  const [errorRunLogs, setErrorRunLogs] = useState([]);
+  const [errorLogsLoading, setErrorLogsLoading] = useState(false);
+
   const [dataJob, setDataJob] = useState(null);
   const [dataSearch, setDataSearch] = useState("");
   const [dataAppliedSearch, setDataAppliedSearch] = useState("");
@@ -122,7 +127,7 @@ export default function AdminSyncPage() {
 
   // 运行记录与已同步数据是分页列表，分页/搜索/刷新状态交给公共 Hook；
   // 任务列表与统计来自另外两个接口，仍用自己的 reloadTick 触发刷新。
-  const { data: runsData, items: runs, total: runsTotal, totalPages: runsTotalPages, page: runsPage, pageSize: runsPageSize, setPage: setRunsPage, setPageSize: setRunsPageSize, error: runsError, reload: reloadRuns } = useAdminList({
+  const { data: runsData, items: runs, total: runsTotal, totalPages: runsTotalPages, page: runsPage, pageSize: runsPageSize, setPage: setRunsPage, setPageSize: setRunsPageSize, search: runsSearch, setSearch: setRunsSearch, submitSearch: submitRunsSearch, busy: runsBusy, error: runsError, reload: reloadRuns } = useAdminList({
     path: "/admin/sync/runs",
     enabled: canManage,
     filters: { jobKey: runJobFilter }
@@ -190,6 +195,21 @@ export default function AdminSyncPage() {
   useEffect(() => {
     if (logEndRef.current) logEndRef.current.scrollTop = logEndRef.current.scrollHeight;
   }, [logs]);
+
+  // 错误日志弹窗打开时拉取该次运行的日志，只展示 WARN / ERROR。
+  const errorRunId = errorRun?.id ?? null;
+  useEffect(() => {
+    if (!errorRunId) { setErrorRunLogs([]); return undefined; }
+    let active = true;
+    setErrorLogsLoading(true);
+    apiRequest(`/admin/sync/runs/${errorRunId}/logs`)
+      .then((data) => { if (active) { setErrorRunLogs(data ?? []); setError(""); } })
+      .catch((e) => { if (active) setError(e.message); })
+      .finally(() => { if (active) setErrorLogsLoading(false); });
+    return () => { active = false; };
+  }, [errorRunId]);
+
+  const errorLogs = errorRunLogs.filter((log) => log.level !== "INFO");
 
   const anyRunning = jobs.some((j) => j.isRunning) || runs.some((r) => r.status === "Running");
   const displayError = error || runsError || dataError;
@@ -367,12 +387,21 @@ export default function AdminSyncPage() {
       <div className="admin-panel">
         <div className="admin-panel-head">
           <h2>运行历史</h2>
-          <label className="admin-page-size">任务
-            <select value={runJobFilter} onChange={(e) => { setRunJobFilter(e.target.value); setRunsPage(1); }}>
-              <option value="">全部任务</option>
-              {jobs.map((j) => <option value={j.jobKey} key={j.jobKey}>{j.displayName}</option>)}
-            </select>
-          </label>
+          <div className="sync-runs-tools">
+            <AdminSearchForm
+              value={runsSearch}
+              onChange={setRunsSearch}
+              onSubmit={submitRunsSearch}
+              placeholder="搜索任务名或错误信息…"
+              busy={runsBusy}
+            />
+            <label className="admin-page-size">任务
+              <select value={runJobFilter} onChange={(e) => { setRunJobFilter(e.target.value); setRunsPage(1); }}>
+                <option value="">全部任务</option>
+                {jobs.map((j) => <option value={j.jobKey} key={j.jobKey}>{j.displayName}</option>)}
+              </select>
+            </label>
+          </div>
         </div>
         <div className="table-scroll">
           <table className="data-table">
@@ -395,7 +424,7 @@ export default function AdminSyncPage() {
                 <td>
                   <button type="button" className="detail-link" onClick={() => setSelectedRunId(run.id)}>日志</button>
                   {run.errorMessage && (
-                    <button type="button" className="detail-link" onClick={() => copyWithFeedback(buildRunErrorText(run), `run-${run.id}`)}>{copiedKey === `run-${run.id}` ? "已复制" : "复制错误"}</button>
+                    <button type="button" className="detail-link" onClick={() => setErrorRun(run)}>错误日志</button>
                   )}
                   {run.status === "Failed" && (
                     <button type="button" className="detail-link" disabled={acting === `retry-${run.id}`} onClick={() => retryRun(run.id)}>重试</button>
@@ -419,6 +448,45 @@ export default function AdminSyncPage() {
         </div>
       </div>
     </>}
+
+    {/* ---- Error logs modal ---- */}
+    {errorRun && <div className="modal-backdrop" onClick={() => setErrorRun(null)}>
+      <div className="offer-modal sync-error-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="offer-modal-head">
+          <strong>错误日志 · {errorRun.jobDisplayName ?? errorRun.jobKey} #{errorRun.id}</strong>
+          <div className="modal-head-actions">
+            <button type="button" className="button button-outline"
+              onClick={() => copyWithFeedback(buildRunErrorText(errorRun, errorRunLogs), `error-${errorRun.id}`)}>
+              {copiedKey === `error-${errorRun.id}` ? "已复制" : "复制"}
+            </button>
+            <button type="button" className="modal-close" onClick={() => setErrorRun(null)} aria-label="关闭">×</button>
+          </div>
+        </div>
+        <div className="offer-modal-body">
+          <div className="sync-error-meta">
+            <span>状态：{statusLabel(errorRun.status)}</span>
+            <span>触发：{errorRun.triggeredBy === "Manual" ? "手动" : "定时"}</span>
+            <span>开始：{formatTime(errorRun.startedAtUtc)}</span>
+            <span>耗时：{formatDuration(errorRun.durationMs)}</span>
+            <span>尝试：{errorRun.attempt}</span>
+          </div>
+          <div className="sync-error-title">错误信息</div>
+          <pre className="sync-error-text">{errorRun.errorMessage || "（无错误信息）"}</pre>
+          <div className="sync-error-title">错误日志（{errorLogs.length} 条）</div>
+          <div className="sync-log-list sync-error-log-list">
+            {errorLogsLoading && <div className="empty-state">加载中…</div>}
+            {!errorLogsLoading && errorLogs.length === 0 && <div className="empty-state">暂无错误日志，请查看上方错误信息。</div>}
+            {errorLogs.map((log) => (
+              <div className={`sync-log-line sync-log-${log.level.toLowerCase()}`} key={log.id}>
+                <span className="sync-log-time">{formatTime(log.createdAtUtc)}</span>
+                <span className="sync-log-level">{log.level}</span>
+                <span className="sync-log-msg">{log.message}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>}
 
     {/* ---- Logs modal ---- */}
     {selectedRunId && <div className="modal-backdrop" onClick={() => setSelectedRunId(null)}>

@@ -11,13 +11,23 @@ namespace QuantFold.Api.Services.Sync;
 /// </summary>
 public static class SyncJobSeeder
 {
+    // 新任务默认从 02:00 UTC（北京 10:00）开始，按注册顺序每 10 分钟错开一个，
+    // 避免所有任务在同一分钟触发、集中占用外部接口与 CPU。
+    private const int DefaultStartMinuteUtc = 2 * 60;
+    private const int DefaultStepMinutes = 10;
+
     public static async Task SeedAsync(AppDbContext db, SyncJobRegistry registry, CancellationToken ct = default)
     {
         var now = DateTime.UtcNow;
         var changed = false;
+        var ordinal = 0;
 
         foreach (var impl in registry.All)
         {
+            var defaultDailyRunAt = TimeSpan.FromMinutes(DefaultStartMinuteUtc + ordinal * DefaultStepMinutes)
+                .ToString(@"hh\:mm");
+            ordinal++;
+
             var row = await db.SyncJobs.FirstOrDefaultAsync(j => j.JobKey == impl.JobKey, ct);
             if (row == null)
             {
@@ -27,8 +37,8 @@ public static class SyncJobSeeder
                     DisplayName = impl.DisplayName,
                     ApiName = impl.ApiName,
                     IsEnabled = true,
-                    DailyRunAt = "02:00",
-                    NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc("02:00", now),
+                    DailyRunAt = defaultDailyRunAt,
+                    NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(defaultDailyRunAt, now),
                     CreatedAtUtc = now,
                     UpdatedAtUtc = now
                 });

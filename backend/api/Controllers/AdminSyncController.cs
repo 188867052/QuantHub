@@ -107,6 +107,7 @@ public sealed class AdminSyncController : ControllerBase
     [HttpGet("runs")]
     public async Task<ActionResult<PagedResponse<SyncRunDto>>> GetRuns(
         [FromQuery] string? jobKey = null,
+        [FromQuery] string? search = null,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
         CancellationToken ct = default)
@@ -120,6 +121,13 @@ public sealed class AdminSyncController : ControllerBase
             if (job == null) return Ok(new PagedResponse<SyncRunDto>(Array.Empty<SyncRunDto>(), 0, page, pageSize));
             query = query.Where(r => r.JobId == job.Id);
         }
+
+        // 搜索匹配任务名称 / 任务标识 / 错误信息，方便定位失败记录。
+        var keyword = (search ?? string.Empty).Trim();
+        if (keyword.Length > 0)
+            query = query.Where(r =>
+                (r.Job != null && (r.Job.DisplayName.Contains(keyword) || r.Job.JobKey.Contains(keyword)))
+                || (r.ErrorMessage != null && r.ErrorMessage.Contains(keyword)));
 
         var total = await query.CountAsync(ct);
         var runs = await query
