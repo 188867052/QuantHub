@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
 using QuantFold.Api.Infrastructure;
-using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -37,7 +36,7 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
                 break;
         }
 
-        var searchFilter = (search ?? string.Empty).Trim();
+        var searchFilter = search.SearchTerm();
         if (searchFilter.Length > 0)
         {
             query = query.Where(log =>
@@ -49,7 +48,7 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
 
         query = TimeRangeFilter.Apply(query, from, to, log => log.RequestedAtUnixMs);
 
-        var (todayStartMs, tomorrowStartMs) = GetBeijingTodayRange();
+        var (todayStartMs, tomorrowStartMs) = BeijingTime.TodayRange;
         var todayLoginAttempts = await db.ApiLogs.AsNoTracking()
             .Where(log => log.Method == "POST"
                 && log.Path == "/api/auth/login"
@@ -95,14 +94,6 @@ public sealed class AdminLoginRecordsController(AppDbContext db) : ControllerBas
             log.UserAgent)).ToArray();
 
         return Ok(new LoginRecordPageResponse(items, total, page, pageSize, todayLoginUsers));
-    }
-
-    private static (long StartMs, long EndMs) GetBeijingTodayRange()
-    {
-        var offset = TimeSpan.FromHours(8);
-        var now = DateTimeOffset.UtcNow.ToOffset(offset);
-        var start = new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, offset);
-        return (start.ToUnixTimeMilliseconds(), start.AddDays(1).ToUnixTimeMilliseconds());
     }
 
     private static string? ExtractEmail(string? requestBody)

@@ -128,7 +128,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         var totalAmount = amounts.Sum();
 
         var query = baseQuery;
-        var searchFilter = (search ?? string.Empty).Trim();
+        var searchFilter = search.SearchTerm();
         if (searchFilter.Length > 0)
         {
             query = query.Where(x =>

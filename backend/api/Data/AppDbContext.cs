@@ -35,6 +35,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<BseMapping> BseMappings => Set<BseMapping>();
     public DbSet<NewShare> NewShares => Set<NewShare>();
     public DbSet<BakBasic> BakBasics => Set<BakBasic>();
+    public DbSet<LixingerCompany> LixingerCompanies => Set<LixingerCompany>();
+    public DbSet<LixingerUsIndex> LixingerUsIndexes => Set<LixingerUsIndex>();
+    public DbSet<LixingerUsIndexTrackingFund> LixingerUsIndexTrackingFunds => Set<LixingerUsIndexTrackingFund>();
     public DbSet<BaiduPanLink> BaiduPanLinks => Set<BaiduPanLink>();
     public DbSet<DailyQuote> DailyQuotes => Set<DailyQuote>();
     public DbSet<OfferConfig> OfferConfigs => Set<OfferConfig>();
@@ -257,6 +260,34 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Email).HasMaxLength(200);
             entity.Property(x => x.Office).HasMaxLength(200);
             entity.HasIndex(x => x.Exchange);
+        });
+
+        modelBuilder.Entity<LixingerCompany>(entity =>
+        {
+            entity.HasKey(x => x.StockCode);
+            entity.Property(x => x.StockCode).HasMaxLength(16);
+            entity.Property(x => x.Name).HasMaxLength(100);
+            entity.Property(x => x.Exchange).HasMaxLength(16);
+            entity.HasIndex(x => x.Exchange);
+            entity.HasIndex(x => x.Name);
+        });
+
+        modelBuilder.Entity<LixingerUsIndex>(entity =>
+        {
+            entity.HasKey(x => x.StockCode);
+            entity.Property(x => x.StockCode).HasMaxLength(16);
+            entity.Property(x => x.Name).HasMaxLength(100);
+            entity.HasIndex(x => x.Name);
+        });
+
+        modelBuilder.Entity<LixingerUsIndexTrackingFund>(entity =>
+        {
+            entity.HasKey(x => new { x.IndexCode, x.StockCode });
+            entity.Property(x => x.IndexCode).HasMaxLength(16);
+            entity.Property(x => x.StockCode).HasMaxLength(16);
+            entity.Property(x => x.Name).HasMaxLength(200);
+            entity.Property(x => x.ShortName).HasMaxLength(100);
+            entity.HasIndex(x => x.StockCode);
         });
 
         modelBuilder.Entity<StockPremarket>(entity =>

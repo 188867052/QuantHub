@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +11,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/notifications")]
-public sealed class NotificationsController(AppDbContext db) : ControllerBase
+public sealed class NotificationsController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     private const int MaxItems = 50;
 
@@ -28,15 +30,7 @@ public sealed class NotificationsController(AppDbContext db) : ControllerBase
             .Where(item => item.UserId == userId)
             .OrderByDescending(item => item.Id)
             .Take(limit)
-            .Select(item => new NotificationResponse(
-                item.Id,
-                item.Kind,
-                item.Title,
-                item.Message,
-                item.LinkUrl,
-                item.IsRead,
-                item.CreatedAtUtc,
-                item.ReadAtUtc))
+            .ProjectTo<NotificationResponse>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
         var unreadCount = await db.Notifications
             .CountAsync(item => item.UserId == userId && !item.IsRead, cancellationToken);

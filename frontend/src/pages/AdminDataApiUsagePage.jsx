@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { formatCount, formatTime } from "../lib/format.js";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { LARGE_PAGE_SIZE_OPTIONS, formatCount, formatTime } from "../lib/format.js";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 
 export default function AdminDataApiUsagePage() {
@@ -91,11 +91,7 @@ export default function AdminDataApiUsagePage() {
               <option value="limited">仅已设上限</option>
             </select>
           </label>
-          <label className="admin-page-size">每页
-            <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>
-              {[20, 50, 100].map((size) => <option key={size} value={size}>{size}</option>)}
-            </select>
-          </label>
+          <PageSizeSelect value={pageSize} onChange={setPageSize} options={LARGE_PAGE_SIZE_OPTIONS} />
           <button type="button" className="button button-outline" disabled={busy} onClick={reload}>刷新</button>
         </div>
       </div>

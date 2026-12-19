@@ -24,12 +24,8 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
             join user in db.Users.AsNoTracking() on ticket.UserId equals user.Id
             select new { Ticket = ticket, UserEmail = user.Email };
 
-        var total = await query.CountAsync(cancellationToken);
-        page = Paging.ClampPage(page, total, pageSize);
-        var tickets = await query
+        var paged = await query
             .OrderByDescending(row => row.Ticket.Id)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
             .Select(row => new ManagedTicketResponse(
                 row.Ticket.Id,
                 row.Ticket.UserId,
@@ -45,8 +41,8 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
                 row.Ticket.RequestedFields,
                 row.Ticket.Status,
                 row.Ticket.CreatedAtUtc))
-            .ToListAsync(cancellationToken);
-        return Ok(new ManagedTicketPageResponse(tickets, total, page, pageSize));
+            .ToPagedResultAsync(page, pageSize, cancellationToken);
+        return Ok(new ManagedTicketPageResponse(paged.Items, paged.Total, paged.Page, paged.PageSize));
     }
 
     [HttpPatch("{id:int}/status")]

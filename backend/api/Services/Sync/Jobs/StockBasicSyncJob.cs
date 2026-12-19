@@ -75,23 +75,15 @@ public sealed class StockBasicSyncJob : ISyncJob
 
         await ctx.InfoAsync($"开始写入：本地现存 {await ctx.Db.StockBasics.CountAsync(ct)} 行，本次处理 {rows.Count} 行（upsert）...");
 
-        var existing = await ctx.Db.StockBasics.ToDictionaryAsync(x => x.TsCode, ct);
-        var inserted = 0;
-        var updated = 0;
-        foreach (var sb in rows)
-        {
-            if (existing.TryGetValue(sb.TsCode, out var cur))
-            {
-                Apply(cur, sb);
-                updated++;
-            }
-            else
-            {
-                ctx.Db.StockBasics.Add(sb);
-                inserted++;
-            }
-        }
-        await ctx.Db.SaveChangesAsync(ct);
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.StockBasics,
+            rows,
+            row => TushareSyncHelpers.Key(row.TsCode),
+            entity => TushareSyncHelpers.Key(entity.TsCode),
+            row => row,
+            Apply,
+            ct);
 
         await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
         return inserted + updated;

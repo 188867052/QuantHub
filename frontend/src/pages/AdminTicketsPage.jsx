@@ -3,16 +3,10 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { formatCount } from "../lib/format.js";
+import { formatCount, formatTime } from "../lib/format.js";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
-
-const ticketStatuses = [
-  ["Submitted", "待处理"],
-  ["InProgress", "处理中"],
-  ["Resolved", "已解决"],
-  ["Closed", "已关闭"]
-];
+import { TICKET_STATUSES, TICKET_TYPE_LABELS } from "../lib/tickets.js";
 
 export default function AdminTicketsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -51,12 +45,12 @@ export default function AdminTicketsPage() {
         <AdminFeedback error={error} notice={notice} />
 
         <section className="admin-panel">
-          <div className="admin-panel-heading"><div /><span className="admin-count">共 {total.toLocaleString("zh-CN")} 条</span></div>
+          <div className="admin-panel-heading"><div /><span className="admin-count">共 {formatCount(total)} 条</span></div>
           {busy && tickets.length === 0 && <div className="admin-loading">正在加载工单…</div>}
           {!busy && tickets.length === 0 && <p className="admin-empty">目前没有客户工单。</p>}
           <div className="admin-ticket-list">
             {tickets.map((ticket) => <article className="admin-ticket-card" key={ticket.id}>
-              <div className="admin-ticket-top"><div><span className="admin-ticket-type">{ticket.type === "CustomData" ? "定制数据" : "客服咨询"}</span><h3>{ticket.subject}</h3></div><time>{new Date(ticket.createdAtUtc).toLocaleString("zh-CN")}</time></div>
+              <div className="admin-ticket-top"><div><span className="admin-ticket-type">{TICKET_TYPE_LABELS[ticket.type] ?? "客服咨询"}</span><h3>{ticket.subject}</h3></div><time>{formatTime(ticket.createdAtUtc)}</time></div>
               <p className="admin-ticket-owner">{ticket.userEmail}</p>
               <p className="admin-ticket-message">{ticket.message}</p>
               {(ticket.market || ticket.symbols || ticket.frequency) && <div className="admin-ticket-meta">
@@ -68,7 +62,7 @@ export default function AdminTicketsPage() {
               </div>}
               <label className="admin-status">工单状态
                 <select value={ticket.status} onChange={(event) => updateTicketStatus(ticket.id, event.target.value)}>
-                  {ticketStatuses.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+                  {TICKET_STATUSES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
                 </select>
               </label>
             </article>)}

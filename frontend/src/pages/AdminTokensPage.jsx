@@ -3,19 +3,9 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { formatCount, formatTime } from "../lib/format.js";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, StatCards } from "../components/admin-ui.jsx";
+import { formatCount, formatMilliseconds, formatTime, toLocalInput } from "../lib/format.js";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, PageSizeSelect, StatCards } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
-
-const toLocalInput = (value) => {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const pad = (part) => String(part).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-};
-
-const formatDuration = (value) => (value == null ? "—" : `${Number(value).toLocaleString("zh-CN")} ms`);
 
 /** Quota line: shows the configured limit and what is left, or how to configure it. */
 function LimitText({ limit, remaining, variableName }) {
@@ -35,6 +25,15 @@ export default function AdminTokensPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [onlyFailed, setOnlyFailed] = useState(false);
+
+  // 理杏仁凭据
+  const [lxStatus, setLxStatus] = useState(null);
+  const [lxToken, setLxToken] = useState("");
+  const [lxAccount, setLxAccount] = useState("");
+  const [lxPassword, setLxPassword] = useState("");
+  const [lxBusy, setLxBusy] = useState(false);
+  const [lxChecking, setLxChecking] = useState(false);
+  const [lxCheckResult, setLxCheckResult] = useState(null);
 
   // 调用记录是独立分页列表；上面的 usage 统计来自 /admin/tokens，仍由自己的状态管理。
   const calls = useAdminList({
@@ -119,6 +118,63 @@ export default function AdminTokensPage() {
     }
   };
 
+  const loadLixinger = useCallback(async () => {
+    const data = await apiRequest("/admin/tokens/lixinger");
+    setLxStatus(data);
+    return data;
+  }, []);
+
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    apiRequest("/admin/tokens/lixinger")
+      .then((data) => { if (active) setLxStatus(data); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [canManage]);
+
+  const saveLixinger = async (event) => {
+    event.preventDefault();
+    setLxBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const data = await apiRequest("/admin/tokens/lixinger", {
+        method: "PUT",
+        body: JSON.stringify({
+          token: lxToken.trim() || null,
+          account: lxAccount.trim() || null,
+          password: lxPassword || null,
+          clearToken: false,
+          clearAccount: false,
+          clearPassword: false
+        })
+      });
+      setLxStatus(data);
+      setLxToken("");
+      setLxAccount("");
+      setLxPassword("");
+      setNotice("理杏仁凭据已保存。");
+      setLxCheckResult(null);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLxBusy(false);
+    }
+  };
+
+  const checkLixinger = async () => {
+    setLxChecking(true);
+    setError("");
+    try {
+      setLxCheckResult(await apiRequest("/admin/tokens/lixinger/check", { method: "POST" }));
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLxChecking(false);
+    }
+  };
+
   const isExpired = status?.expiresAtUtc && new Date(status.expiresAtUtc).getTime() <= Date.now();
   const usage = status?.usage;
 
@@ -126,7 +182,7 @@ export default function AdminTokensPage() {
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · TOKEN MANAGEMENT</SectionLabel>
       <h1>Token 管理</h1>
-      <p>管理 Tushare 访问凭据、预计失效时间，并查看接口调用次数与配额消耗。</p>
+      <p>管理 Tushare 与理杏仁开放平台凭据，查看 Tushare 接口调用次数与配额消耗。</p>
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
@@ -157,6 +213,34 @@ export default function AdminTokensPage() {
             {checkResult.status === "valid" ? "检测成功" : "未能验证"}：{checkResult.message}（{formatTime(checkResult.checkedAtUtc)}）
           </span>}
         </div>
+      </section>
+
+      <section className="admin-panel">
+        <div className="admin-panel-head"><h2>理杏仁开放平台</h2></div>
+        <div className="variable-status-grid">
+          <div className="variable-status-item"><span>接口地址</span><code>{lxStatus?.baseUrl || "https://open.lixinger.com/api"}</code></div>
+          <div className="variable-status-item">
+            <span>Token</span>
+            {lxStatus?.tokenConfigured ? <code>{lxStatus.maskedToken}</code> : <strong className="variable-status-warn">未配置</strong>}
+          </div>
+          <div className="variable-status-item">
+            <span>登录账号</span>
+            {lxStatus?.accountConfigured ? <code>{lxStatus.maskedAccount}</code> : <strong className="variable-status-warn">未配置</strong>}
+          </div>
+          <div className="variable-status-item">
+            <span>登录密码</span>
+            {lxStatus?.passwordConfigured ? <code>{lxStatus.maskedPassword}</code> : <strong className="variable-status-warn">未配置</strong>}
+          </div>
+        </div>
+        <div className="variable-form-actions">
+          <button type="button" className="button button-outline" onClick={checkLixinger} disabled={!lxStatus?.tokenConfigured || lxChecking || lxBusy}>
+            {lxChecking ? "检测中…" : "检测 Token"}
+          </button>
+          {lxCheckResult && <span className={lxCheckResult.status === "valid" ? "success-message" : "inline-error"}>
+            {lxCheckResult.status === "valid" ? "检测成功" : "未能验证"}：{lxCheckResult.message}（{formatTime(lxCheckResult.checkedAtUtc)}）
+          </span>}
+        </div>
+        <p className="variable-hint">cn/company 等数据接口只需 Token；登录账号与密码仅作凭据留存，当前同步任务不使用。</p>
       </section>
 
       <section className="admin-panel">
@@ -207,11 +291,7 @@ export default function AdminTokensPage() {
       <section className="admin-panel">
         <div className="admin-panel-head"><h2>最近调用记录</h2></div>
         <div className="logs-admin-actions">
-          <label className="admin-page-size">每页
-            <select value={callPageSize} onChange={(event) => setCallPageSize(Number(event.target.value))}>
-              {[10, 20, 50].map((size) => <option key={size} value={size}>{size}</option>)}
-            </select>
-          </label>
+          <PageSizeSelect value={callPageSize} onChange={setCallPageSize} />
           <label className="logs-filter">结果
             <select value={onlyFailed ? "failed" : "all"} onChange={(event) => { setOnlyFailed(event.target.value === "failed"); setCallPage(1); }}>
               <option value="all">全部</option>
@@ -237,7 +317,7 @@ export default function AdminTokensPage() {
                   <td>{call.source || "—"}</td>
                   <td>{call.success ? "成功" : <strong className="variable-status-warn">失败</strong>}</td>
                   <td>{formatCount(call.rows)}</td>
-                  <td className="order-time-cell">{formatDuration(call.durationMs)}</td>
+                  <td className="order-time-cell">{formatMilliseconds(call.durationMs)}</td>
                   <td className="logs-path-cell" title={call.errorMessage || ""}>{call.errorMessage || "—"}</td>
                 </tr>)}
               </tbody>
@@ -249,7 +329,7 @@ export default function AdminTokensPage() {
       </section>
 
       <section className="admin-panel">
-        <div className="admin-panel-head"><h2>更新配置</h2></div>
+        <div className="admin-panel-head"><h2>更新 Tushare 配置</h2></div>
         <form className="variable-form" onSubmit={save}>
           <label>新 Token
             <input type="password" value={token} autoComplete="new-password" maxLength={4096}
@@ -262,6 +342,31 @@ export default function AdminTokensPage() {
           <p className="variable-hint">Tushare 测试接口不提供 Token 的准确失效日期；此时间由管理员维护，仅作提醒。留空并保存会清除失效时间。</p>
           <div className="variable-form-actions">
             <button type="submit" className="button button-lime" disabled={busy}>{busy ? "保存中…" : "保存配置"}</button>
+          </div>
+        </form>
+      </section>
+
+      <section className="admin-panel">
+        <div className="admin-panel-head"><h2>更新理杏仁凭据</h2></div>
+        <form className="variable-form" onSubmit={saveLixinger}>
+          <label>Token
+            <input type="password" value={lxToken} autoComplete="new-password" maxLength={4096}
+              placeholder={lxStatus?.tokenConfigured ? "留空表示保留当前 Token" : "请输入理杏仁 Token"}
+              onChange={(event) => setLxToken(event.target.value)} />
+          </label>
+          <label>登录账号
+            <input type="text" value={lxAccount} autoComplete="off" maxLength={256}
+              placeholder={lxStatus?.accountConfigured ? "留空表示保留当前账号" : "请输入理杏仁登录账号"}
+              onChange={(event) => setLxAccount(event.target.value)} />
+          </label>
+          <label>登录密码
+            <input type="password" value={lxPassword} autoComplete="new-password" maxLength={1024}
+              placeholder={lxStatus?.passwordConfigured ? "留空表示保留当前密码" : "请输入理杏仁登录密码"}
+              onChange={(event) => setLxPassword(event.target.value)} />
+          </label>
+          <p className="variable-hint">凭据以密文形式保存、页面脱敏展示；留空的字段保留原值。如需清除，请到「系统变量」处理。</p>
+          <div className="variable-form-actions">
+            <button type="submit" className="button button-lime" disabled={lxBusy}>{lxBusy ? "保存中…" : "保存凭据"}</button>
           </div>
         </form>
       </section>

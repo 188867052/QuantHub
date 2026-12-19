@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 export default function AdminRolesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -114,8 +114,7 @@ export default function AdminRolesPage() {
       </div>
       <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageRoles} deniedText="当前账户没有角色与权限管理权限。" />
       {canManageRoles && <>
-        {error && <div className="inline-error admin-feedback">{error}</div>}
-        {notice && <div className="success-message admin-feedback">{notice}</div>}
+        <AdminFeedback error={error} notice={notice} />
         {busy && <div className="admin-loading">正在处理…</div>}
 
         <section className="admin-panel">

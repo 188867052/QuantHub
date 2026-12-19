@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -11,7 +12,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Route("api/admin/products")]
 [RequirePermission("products.manage")]
-public sealed class AdminProductsController(AppDbContext db) : ControllerBase
+public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     /// <summary>全部商品（含下架），供后台商品管理页展示。</summary>
     [HttpGet]
@@ -22,7 +23,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         CancellationToken ct = default)
     {
         (page, pageSize) = Paging.Normalize(page, pageSize);
-        var term = (search ?? string.Empty).Trim().ToLower();
+        var term = search.SearchTerm().ToLower();
         var query = db.Offers.AsNoTracking().AsQueryable();
         if (term.Length > 0)
         {
@@ -48,7 +49,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(ct);
-        return Ok(new ProductPageResponse(offers.Select(ToDto).ToArray(), total, page, pageSize, packageCount, itemCount));
+        return Ok(new ProductPageResponse(offers.Select(mapper.Map<ProductDto>).ToArray(), total, page, pageSize, packageCount, itemCount));
     }
 
     /// <summary>新增商品。Id 全局唯一，重复返回 409。</summary>
@@ -65,7 +66,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         Apply(offer, request);
         db.Offers.Add(offer);
         await db.SaveChangesAsync(ct);
-        return Ok(ToDto(offer));
+        return Ok(mapper.Map<ProductDto>(offer));
     }
 
     /// <summary>更新商品全部字段（含价格、上下架）。不存在返回 404。</summary>
@@ -85,7 +86,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         Apply(offer, request);
         offer.UpdatedAtUtc = DateTime.UtcNow;
         await db.SaveChangesAsync(ct);
-        return Ok(ToDto(offer));
+        return Ok(mapper.Map<ProductDto>(offer));
     }
 
     /// <summary>仅切换上架状态，便于列表页快速上下架。</summary>
@@ -101,7 +102,7 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         offer.IsActive = request.IsActive;
         offer.UpdatedAtUtc = DateTime.UtcNow;
         await db.SaveChangesAsync(ct);
-        return Ok(ToDto(offer));
+        return Ok(mapper.Map<ProductDto>(offer));
     }
 
     /// <summary>删除商品。历史订单已保存商品快照，不受影响。</summary>
@@ -156,12 +157,6 @@ public sealed class AdminProductsController(AppDbContext db) : ControllerBase
         offer.SetCreditCategories(request.CreditCategories);
     }
 
-    private static ProductDto ToDto(Offer offer) => new(
-        offer.Id, offer.Name, offer.Kind, offer.Channel, offer.Category, offer.Description,
-        offer.Coverage, offer.Price, offer.OriginalPrice, offer.Billing, offer.Tag,
-        offer.Featured, offer.Exclusive, offer.Bundle, offer.MonthlyNote, offer.HistoryNote,
-        offer.Features, offer.Detail, offer.CreditCategories, offer.IsActive, offer.SortOrder,
-        offer.UpdatedAtUtc);
 }
 
 public sealed record ProductDto(

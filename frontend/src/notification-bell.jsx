@@ -127,7 +127,7 @@ export default function NotificationBell() {
         <span>通知{unreadCount > 0 ? ` · ${unreadCount} 条未读` : ""}</span>
         {isAuthenticated && unreadCount > 0 && <button type="button" onClick={markAllRead}>全部已读</button>}
       </div>
-      {!isAuthenticated ? <p className="notification-empty">登录后可以在这里收到工单与订单通知。<Link to="/account" onClick={() => setOpen(false)}>去登录 ↗</Link></p> :
+      {!isAuthenticated ? <p className="notification-empty">登录后可以在这里收到工单与订单通知。<Link to="/login" onClick={() => setOpen(false)}>去登录 ↗</Link></p> :
         error ? <p className="notification-empty">{error}</p> :
           loading && items.length === 0 ? <p className="notification-empty">正在加载…</p> :
             items.length === 0 ? <p className="notification-empty">暂时没有通知。</p> :

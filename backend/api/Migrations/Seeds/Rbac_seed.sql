@@ -72,6 +72,10 @@ INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT 'products.manage', '商品管理', '维护商品目录：新增、编辑、删除商品及上架下架。'
 WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'products.manage');
 
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'database.view', '数据库浏览', '只读查看数据库各数据表的内容（分页、搜索，敏感字段脱敏）。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'database.view');
+
 -- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
 SELECT 'admin', [PermissionKey] FROM [Permissions]

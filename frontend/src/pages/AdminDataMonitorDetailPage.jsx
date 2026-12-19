@@ -5,7 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
 import { STATUS_BADGE, formatDuration, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
-import { StatCards, AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { AdminFeedback, StatCards, AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 function BarList({ items, emptyText }) {
   if (!items || items.length === 0) return <div className="empty-state">{emptyText}</div>;
@@ -53,7 +53,7 @@ export default function AdminDataMonitorDetailPage() {
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" deniedText="当前账户没有数据监控权限。如需开通，请联系管理员。" />
 
     {canView && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <AdminFeedback error={error} />
 
       <div className="admin-panel-head monitor-toolbar">
         <h2>同步概况</h2>

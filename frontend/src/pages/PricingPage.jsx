@@ -129,7 +129,7 @@ export default function PricingPage() {
   const toggle = (id) => setCart((current) => current.includes(id) ? current.filter((x) => x !== id) : [...current, id]);
   const goCheckout = (ids) => navigate(`/checkout?offer=${encodeURIComponent(ids.join(","))}`);
   const onCartGo = () => {
-    if (!isAuthenticated) navigate(`/account?next=${encodeURIComponent(`/checkout?offer=${cart.join(",")}`)}`);
+    if (!isAuthenticated) navigate(`/login?next=${encodeURIComponent(`/checkout?offer=${cart.join(",")}`)}`);
     else goCheckout(cart);
   };
   const checkoutEnabled = quoteState === "ready" && !quote?.alreadyOwned?.length && !quote?.error;

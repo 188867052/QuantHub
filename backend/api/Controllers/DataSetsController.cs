@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -10,7 +11,7 @@ namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/datasets")]
-public sealed class DataSetsController(AppDbContext db) : ControllerBase
+public sealed class DataSetsController(AppDbContext db, AutoMapper.IMapper mapper) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> List(
@@ -76,7 +77,7 @@ public sealed class DataSetsController(AppDbContext db) : ControllerBase
 
         var rows = await query.OrderBy(x => x.TradeDate)
             .Take(Math.Clamp(limit, 1, 5000))
-            .Select(x => new MarketRecordDto(x.TradeDate, x.Symbol, x.Open, x.High, x.Low, x.Close, x.Volume, x.Amount))
+            .ProjectTo<MarketRecordDto>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
         if (!format.Equals("csv", StringComparison.OrdinalIgnoreCase))
             return Ok(rows);

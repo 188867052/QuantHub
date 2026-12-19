@@ -1,3 +1,5 @@
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -10,7 +12,7 @@ namespace QuantFold.Api.Controllers;
 /// <summary>API call log management for authorized operators.</summary>
 [ApiController]
 [Route("api/admin/logs")]
-public sealed class AdminLogsController(AppDbContext db) : ControllerBase
+public sealed class AdminLogsController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     [HttpGet]
     [RequirePermission("logs.manage")]
@@ -36,7 +38,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
         var averageDuration = total == 0
             ? 0
             : await query.Select(x => (double?)x.DurationMs).AverageAsync(cancellationToken) ?? 0;
-        var todayStartMs = new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero).ToUnixTimeMilliseconds();
+        var todayStartMs = BeijingTime.TodayStartMs;
         var callsToday = await query.LongCountAsync(x => x.RequestedAtUnixMs >= todayStartMs, cancellationToken);
         // Grouping is done in memory over the most recent rows: SQLite cannot translate
         // a GroupBy key built from COALESCE(RouteTemplate, Path).
@@ -55,22 +57,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
         var items = await ordered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(x => new ApiLogResponse(
-                x.Id,
-                x.RequestedAtUtc,
-                x.Method,
-                x.Path,
-                x.QueryString,
-                x.RouteTemplate,
-                x.StatusCode,
-                x.DurationMs,
-                x.Succeeded,
-                x.UserId,
-                x.UserEmail,
-                x.ClientIp,
-                x.UserAgent,
-                x.RequestBody,
-                x.ErrorMessage))
+            .ProjectTo<ApiLogResponse>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
 
         return Ok(new ApiLogPageResponse(
@@ -92,22 +79,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
         if (log is null)
             return NotFound();
 
-        return Ok(new ApiLogResponse(
-            log.Id,
-            log.RequestedAtUtc,
-            log.Method,
-            log.Path,
-            log.QueryString,
-            log.RouteTemplate,
-            log.StatusCode,
-            log.DurationMs,
-            log.Succeeded,
-            log.UserId,
-            log.UserEmail,
-            log.ClientIp,
-            log.UserAgent,
-            log.RequestBody,
-            log.ErrorMessage));
+        return Ok(mapper.Map<ApiLogResponse>(log));
     }
 
     /// <summary>Deletes logs older than N days; 0 removes the whole log table.</summary>
@@ -188,7 +160,7 @@ public sealed class AdminLogsController(AppDbContext db) : ControllerBase
                 break;
         }
 
-        var searchFilter = (search ?? string.Empty).Trim();
+        var searchFilter = search.SearchTerm();
         if (searchFilter.Length > 0)
             query = query.Where(x =>
                 x.Path.Contains(searchFilter) ||

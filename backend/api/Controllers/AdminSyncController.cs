@@ -1,3 +1,5 @@
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -18,15 +20,17 @@ public sealed class AdminSyncController : ControllerBase
     private readonly SyncJobRegistry _registry;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<AdminSyncController> _logger;
+    private readonly IMapper _mapper;
 
     public AdminSyncController(AppDbContext db, SyncRunService sync, SyncJobRegistry registry,
-        IServiceScopeFactory scopeFactory, ILogger<AdminSyncController> logger)
+        IServiceScopeFactory scopeFactory, ILogger<AdminSyncController> logger, IMapper mapper)
     {
         _db = db;
         _sync = sync;
         _registry = registry;
         _scopeFactory = scopeFactory;
         _logger = logger;
+        _mapper = mapper;
     }
 
     // ---------- Jobs ----------
@@ -123,7 +127,7 @@ public sealed class AdminSyncController : ControllerBase
         }
 
         // 搜索匹配任务名称 / 任务标识 / 错误信息，方便定位失败记录。
-        var keyword = (search ?? string.Empty).Trim();
+        var keyword = search.SearchTerm();
         if (keyword.Length > 0)
             query = query.Where(r =>
                 (r.Job != null && (r.Job.DisplayName.Contains(keyword) || r.Job.JobKey.Contains(keyword)))
@@ -137,10 +141,7 @@ public sealed class AdminSyncController : ControllerBase
             .Include(r => r.Job)
             .ToListAsync(ct);
 
-        var items = runs.Select(r => new SyncRunDto(
-            r.Id, r.Job?.JobKey, r.Job?.DisplayName, r.StartedAtUtc, r.FinishedAtUtc,
-            r.Status.ToString(), r.TriggeredBy.ToString(), r.RowsAffected, r.Attempt,
-            r.DurationMs, r.ErrorMessage)).ToList();
+        var items = runs.Select(r => _mapper.Map<SyncRunDto>(r)).ToList();
 
         return Ok(new PagedResponse<SyncRunDto>(items, total, page, pageSize));
     }
@@ -154,7 +155,7 @@ public sealed class AdminSyncController : ControllerBase
         var logs = await _db.SyncRunLogs.AsNoTracking()
             .Where(l => l.RunId == runId)
             .OrderBy(l => l.Id)
-            .Select(l => new SyncRunLogDto(l.Id, l.Level, l.Message, l.CreatedAtUtc))
+            .ProjectTo<SyncRunLogDto>(_mapper.ConfigurationProvider)
             .ToListAsync(ct);
 
         return Ok(logs);
@@ -190,7 +191,7 @@ public sealed class AdminSyncController : ControllerBase
         CancellationToken ct = default)
     {
         (page, pageSize) = Paging.Normalize(page, pageSize, 200);
-        var filter = (search ?? string.Empty).Trim();
+        var filter = search.SearchTerm();
 
         var query = _db.StockBasics.AsNoTracking().AsQueryable();
         if (filter.Length > 0)
@@ -200,9 +201,7 @@ public sealed class AdminSyncController : ControllerBase
         var total = await query.CountAsync(ct);
         var rows = await query.OrderBy(s => s.TsCode)
             .Skip((page - 1) * pageSize).Take(pageSize)
-            .Select(s => new StockBasicDto(
-                s.TsCode, s.Symbol, s.Name, s.Area, s.Industry, s.Market, s.Exchange,
-                s.ListStatus, s.ListDate, s.DelistDate, s.IsHs, s.SyncedAtUtc))
+            .ProjectTo<StockBasicDto>(_mapper.ConfigurationProvider)
             .ToListAsync(ct);
 
         return Ok(new PagedResponse<StockBasicDto>(rows, total, page, pageSize));

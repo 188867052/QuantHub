@@ -3,7 +3,7 @@ namespace QuantFold.Api.Services.Sync;
 /// <summary>接口参数/字段说明。</summary>
 public sealed record ApiField(string Name, string Type, string Required, string Description);
 
-/// <summary>一个数据集对应的 Tushare 接口文档（页面展示用）。</summary>
+/// <summary>一个数据集对应的上游接口文档（页面展示用）。</summary>
 public sealed record TushareApiDoc(
     string DatasetKey,
     string ApiName,
@@ -14,9 +14,13 @@ public sealed record TushareApiDoc(
     string Table,
     string PrimaryKey,
     IReadOnlyList<ApiField> Inputs,
-    IReadOnlyList<ApiField> Outputs)
+    IReadOnlyList<ApiField> Outputs,
+    string Provider = "Tushare",
+    string DocRef = "",
+    string? CustomDocUrl = null)
 {
-    public string DocUrl => $"https://tushare.pro/document/2?doc_id={DocId}";
+    public string DocUrl => CustomDocUrl ?? $"https://tushare.pro/document/2?doc_id={DocId}";
+    public string DocReference => string.IsNullOrWhiteSpace(DocRef) ? DocId.ToString() : DocRef;
 }
 
 /// <summary>
@@ -387,7 +391,221 @@ public static class TushareDatasetCatalog
                 new ApiField("amount", "float", "Y", "成交额（千元，不含盘后成交额）"),
                 new ApiField("ah_vol", "float", "N", "盘后成交量（手，2026-07-06 起有数据）"),
                 new ApiField("ah_amount", "float", "N", "盘后成交额（千元，2026-07-06 起有数据）")
-            })
+            }),
+
+        ["lixinger_cn_company"] = new(
+            "lixinger_cn_company", "cn/company", 0,
+            "理杏仁 A 股公司基础信息：股票代码、名称、市场板块、交易所、上市日期，以及陆股通与融资融券标的标记。",
+            "需在「Token 管理」配置理杏仁 Token；上游接口每页 500 行，按 pageIndex 分页。",
+            "分页拉取全量（pageIndex 从 0 开始），按 StockCode 幂等 upsert。",
+            "LixingerCompanies", "StockCode",
+            new[]
+            {
+                new ApiField("stockCode", "str", "N", "股票代码，如 000001（不含交易所后缀）"),
+                new ApiField("name", "str", "N", "公司简称"),
+                new ApiField("exchange", "str", "N", "交易所：sh 上交所 / sz 深交所 / bj 北交所"),
+                new ApiField("ipoDate", "str", "N", "上市日期（接口原值，如 1991-04-03T00:00:00+08:00）")
+            },
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "股票代码"),
+                new ApiField("name", "str", "N", "公司简称"),
+                new ApiField("market", "str", "N", "市场板块：a / b"),
+                new ApiField("exchange", "str", "N", "交易所：sh / sz / bj"),
+                new ApiField("areaCode", "str", "N", "地区代码，如 cn"),
+                new ApiField("fsTableType", "str", "N", "财务报表类型，如 bank / non_financial"),
+                new ApiField("ipoDate", "str", "N", "上市日期"),
+                new ApiField("mutualMarketFlag", "bool", "N", "是否陆股通标的"),
+                new ApiField("marginTradingFlag", "bool", "N", "是否融资融券标的"),
+                new ApiField("mutualMarkets", "str", "N", "陆股通标的类型（JSON 数组）"),
+                new ApiField("syncedAtUtc", "datetime", "N", "本地最近同步时间")
+            },
+            "理杏仁", "cn/company", "https://www.lixinger.com/open/api/doc?api-key=cn/company"),
+
+        // ===== 理杏仁「美股指数接口」(美国 → 指数接口) =====
+        ["lixinger_us_index"] = new(
+            "lixinger_us_index", "us/index", 0,
+            "获取美股指数基础信息（如标普500），含指数代码、名称、市场、货币、上市日期与计算方法。",
+            "需在「Token 管理」配置理杏仁 Token。",
+            "全量拉取，按 StockCode 幂等 upsert；已建同步任务。",
+            "LixingerUsIndexes", "StockCode",
+            new[] { new ApiField("pageIndex", "int", "N", "分页页码，从 0 开始") },
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码，如 .INX"),
+                new ApiField("name", "str", "N", "指数名称，如 标普500"),
+                new ApiField("areaCode", "str", "N", "地区代码，如 us"),
+                new ApiField("market", "str", "N", "市场代码，如 us"),
+                new ApiField("currency", "str", "N", "计价货币，如 USD"),
+                new ApiField("fsTableType", "str", "N", "财务报表类型，如 non_financial"),
+                new ApiField("source", "str", "N", "数据来源标识，如 usi"),
+                new ApiField("launchDate", "str", "N", "指数发布日期"),
+                new ApiField("calculationMethod", "str", "N", "计算方法，如 free_float_cap")
+            },
+            "理杏仁", "us/index", "https://www.lixinger.com/open/api/doc?api-key=us/index"),
+
+        ["lixinger_us_index_candlestick"] = new(
+            "lixinger_us_index_candlestick", "us/index/candlestick", 0,
+            "获取美股指数 K 线数据（开盘、收盘、最高、最低、成交量），按日期倒序返回。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码与起始日期。",
+            "按需拉取（依赖 stockCode/startDate/type），暂未建全量同步任务。",
+            "LixingerUsIndexCandlesticks", "StockCode+Date",
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码，如 .INX"),
+                new ApiField("startDate", "str", "Y", "起始日期，如 2025-01-01"),
+                new ApiField("type", "str", "Y", "价格类型：normal 价格指数 / total_return 全收益指数"),
+                new ApiField("endDate", "str", "N", "结束日期，缺省返回至最新")
+            },
+            new[]
+            {
+                new ApiField("date", "date", "Y", "交易日期"),
+                new ApiField("open", "float", "N", "开盘点位"),
+                new ApiField("close", "float", "N", "收盘点位"),
+                new ApiField("high", "float", "N", "最高点位"),
+                new ApiField("low", "float", "N", "最低点位"),
+                new ApiField("volume", "float", "N", "成交量")
+            },
+            "理杏仁", "us/index/candlestick", "https://www.lixinger.com/open/api/doc?api-key=us/index/candlestick"),
+
+        ["lixinger_us_index_constituents"] = new(
+            "lixinger_us_index_constituents", "us/index/constituents", 0,
+            "获取美股指数的样本股（成分股）列表，含成分股代码与中英文名称。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码，可按日期取历史样本。",
+            "按需拉取（依赖 stockCode/date），暂未建全量同步任务。",
+            "LixingerUsIndexConstituents", "IndexCode+StockCode",
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码，如 .INX"),
+                new ApiField("date", "str", "N", "查询日期，缺省返回最新样本"),
+                new ApiField("pageIndex", "int", "N", "分页页码，从 0 开始")
+            },
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码"),
+                new ApiField("constituents", "json", "N", "成分股数组，含 stockCode / areaCode / market / stockName")
+            },
+            "理杏仁", "us/index/constituents", "https://www.lixinger.com/open/api/doc?api-key=us/index/constituents"),
+
+        ["lixinger_us_index_drawdown"] = new(
+            "lixinger_us_index_drawdown", "us/index/drawdown", 0,
+            "获取美股指数回撤序列，反映相对历史高点的回撤幅度。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码、起始日期与统计粒度。",
+            "按需拉取（依赖 stockCode/startDate/granularity），暂未建全量同步任务。",
+            "LixingerUsIndexDrawdowns", "StockCode+Date",
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码，如 .INX"),
+                new ApiField("startDate", "str", "Y", "起始日期，如 2024-01-01"),
+                new ApiField("granularity", "str", "Y", "统计粒度：m 月 / q 季 / hy 半年 / y1 / y3 / y5 / y10 / fs 财报"),
+                new ApiField("endDate", "str", "N", "结束日期，缺省返回至最新")
+            },
+            new[]
+            {
+                new ApiField("date", "date", "Y", "日期"),
+                new ApiField("value", "float", "N", "回撤幅度")
+            },
+            "理杏仁", "us/index/drawdown", "https://www.lixinger.com/open/api/doc?api-key=us/index/drawdown"),
+
+        ["lixinger_us_index_volatility"] = new(
+            "lixinger_us_index_volatility", "us/index/volatility", 0,
+            "获取美股指数波动率序列（按指定天数窗口计算）。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码、起始日期与波动率天数。",
+            "按需拉取（依赖 stockCode/startDate/volatilityDays），暂未建全量同步任务。",
+            "LixingerUsIndexVolatility", "StockCode+Date",
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码，如 .INX"),
+                new ApiField("startDate", "str", "Y", "起始日期，如 2024-01-01"),
+                new ApiField("volatilityDays", "int", "Y", "波动率计算天数窗口，如 20"),
+                new ApiField("endDate", "str", "N", "结束日期，缺省返回至最新")
+            },
+            new[]
+            {
+                new ApiField("date", "date", "Y", "日期"),
+                new ApiField("value", "float", "N", "波动率数值")
+            },
+            "理杏仁", "us/index/volatility", "https://www.lixinger.com/open/api/doc?api-key=us/index/volatility"),
+
+        ["lixinger_us_index_tracking_fund"] = new(
+            "lixinger_us_index_tracking_fund", "us/index/tracking-fund", 0,
+            "获取跟踪指定美股指数的基金列表，含基金代码、简称、类型与资产规模。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码。",
+            "遍历本地已同步指数逐个拉取，按 (指数, 基金) 复合主键幂等 upsert；已建同步任务。",
+            "LixingerUsIndexTrackingFunds", "IndexCode+StockCode",
+            new[] { new ApiField("stockCode", "str", "Y", "指数代码，如 .INX") },
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "基金代码，如 006075"),
+                new ApiField("name", "str", "N", "基金全称"),
+                new ApiField("shortName", "str", "N", "基金简称"),
+                new ApiField("areaCode", "str", "N", "地区代码，如 cn"),
+                new ApiField("market", "str", "N", "市场代码，如 a"),
+                new ApiField("exchange", "str", "N", "交易所，如 sh / jj"),
+                new ApiField("exchangeType", "str", "N", "基金类型，如 exchange_traded / otc"),
+                new ApiField("assetScale", "float", "N", "资产规模")
+            },
+            "理杏仁", "us/index/tracking-fund", "https://www.lixinger.com/open/api/doc?api-key=us/index/tracking-fund"),
+
+        ["lixinger_us_index_fundamental"] = new(
+            "lixinger_us_index_fundamental", "us/index/fundamental", 0,
+            "获取美股指数基本面/行情指标数据，按指标列表返回时间序列。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码集、指标列表与日期。",
+            "按需拉取（依赖 stockCodes/metricsList/date），暂未建全量同步任务。",
+            "LixingerUsIndexFundamentals", "StockCode+Date",
+            new[]
+            {
+                new ApiField("stockCodes", "str", "Y", "指数代码数组，如 [\".INX\"]"),
+                new ApiField("metricsList", "str", "Y", "指标列表（JSON 数组），具体可用指标以官方文档为准"),
+                new ApiField("date", "str", "N", "查询日期，与 startDate 至少填一个"),
+                new ApiField("startDate", "str", "N", "起始日期，与 date 至少填一个"),
+                new ApiField("endDate", "str", "N", "结束日期")
+            },
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码"),
+                new ApiField("date", "date", "Y", "日期"),
+                new ApiField("metrics", "json", "N", "按 metricsList 返回的各指标数值")
+            },
+            "理杏仁", "us/index/fundamental", "https://www.lixinger.com/open/api/doc?api-key=us/index/fundamental"),
+
+        ["lixinger_us_index_fs"] = new(
+            "lixinger_us_index_fs", "us/index/fs", 0,
+            "获取美股指数财务报表数据，含资产负债表（balance）、利润表（income）、现金流量表（cashflow）三个子接口。",
+            "需在「Token 管理」配置理杏仁 Token；需指定指数代码、报表类型(fsTableType)与报告期。",
+            "按需拉取（依赖子接口与报告期参数），暂未建全量同步任务。",
+            "LixingerUsIndexFinancials", "StockCode+ReportDate",
+            new[]
+            {
+                new ApiField("stockCode", "str", "Y", "指数代码，如 .INX"),
+                new ApiField("fsTableType", "str", "Y", "报表类型：non_financial / bank / security / insurance / reit 等"),
+                new ApiField("reportDate", "str", "N", "报告期，如 2024-12-31"),
+                new ApiField("subApi", "str", "N", "子接口：balance 资产负债表 / income 利润表 / cashflow 现金流量表")
+            },
+            new[]
+            {
+                new ApiField("reportDate", "str", "Y", "报告期"),
+                new ApiField("items", "json", "N", "报表科目及数值，随 fsTableType 与子接口变化")
+            },
+            "理杏仁", "us/index/fs", "https://www.lixinger.com/open/api/doc?api-key=us/index/fs"),
+
+        ["lixinger_us_index_hot"] = new(
+            "lixinger_us_index_hot", "us/index/hot", 0,
+            "获取美股指数热度数据（关注度/热度排名等），具体口径以理杏仁官方文档为准。",
+            "需在「Token 管理」配置理杏仁 Token；参数以官方文档为准。",
+            "按需拉取，暂未建全量同步任务。",
+            "LixingerUsIndexHot", "StockCode+Date",
+            new[]
+            {
+                new ApiField("stockCode", "str", "N", "指数代码，如 .INX"),
+                new ApiField("date", "str", "N", "查询日期")
+            },
+            new[]
+            {
+                new ApiField("date", "date", "N", "日期"),
+                new ApiField("value", "float", "N", "热度数值")
+            },
+            "理杏仁", "us/index/hot", "https://www.lixinger.com/open/api/doc?api-key=us/index/hot")
     };
 
     public static TushareApiDoc? Get(string datasetKey)

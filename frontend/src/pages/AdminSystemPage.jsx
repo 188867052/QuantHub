@@ -4,7 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatTime } from "../lib/format.js";
-import { AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 const REFRESH_OPTIONS = [[0, "暂停"], [3, "3 秒"], [5, "5 秒"], [10, "10 秒"], [30, "30 秒"]];
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
@@ -153,7 +153,7 @@ export default function AdminSystemPage() {
         <button type="button" className="button button-outline" onClick={load} disabled={busy}>立即刷新</button>
       </div>
 
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <AdminFeedback error={error} />
       {!data && busy && <div className="admin-loading">正在读取系统指标…</div>}
 
       {data && <>

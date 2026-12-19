@@ -3,8 +3,9 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc.Controllers;
-using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
+using QuantFold.Api.Monitoring;
 
 namespace QuantFold.Api.Middleware;
 
@@ -14,8 +15,7 @@ namespace QuantFold.Api.Middleware;
 /// </summary>
 public sealed class ApiLoggingMiddleware(
     RequestDelegate next,
-    IServiceScopeFactory scopeFactory,
-    ILogger<ApiLoggingMiddleware> logger)
+    ApiLogWriter logWriter)
 {
     private const int MaxBodyLength = 2000;
     private const long MaxBodyBytes = 64 * 1024;
@@ -51,7 +51,8 @@ public sealed class ApiLoggingMiddleware(
         finally
         {
             stopwatch.Stop();
-            await PersistAsync(BuildLog(
+            // 日志是 best-effort：入队即返回，SQLite 写入由后台批量完成，不增加接口延迟。
+            logWriter.TryEnqueue(BuildLog(
                 context, startedAt, statusCode, stopwatch.ElapsedMilliseconds, requestBody, errorMessage));
         }
     }
@@ -79,21 +80,21 @@ public sealed class ApiLoggingMiddleware(
         {
             RequestedAtUtc = DateTimeOffset.FromUnixTimeMilliseconds(requestedAtMs),
             RequestedAtUnixMs = requestedAtMs,
-            Method = Truncate(request.Method, 12) ?? string.Empty,
-            Path = Truncate(request.Path.Value, 500) ?? string.Empty,
-            QueryString = Truncate(request.QueryString.Value, 1000),
+            Method = request.Method.Truncate(12) ?? string.Empty,
+            Path = request.Path.Value.Truncate(500) ?? string.Empty,
+            QueryString = request.QueryString.Value.Truncate(1000),
             RouteTemplate = descriptor?.AttributeRouteInfo?.Template is { } template
-                ? Truncate(template.StartsWith('/') ? template : "/" + template, 500)
+                ? (template.StartsWith('/') ? template : "/" + template).Truncate(500)
                 : null,
             StatusCode = statusCode,
             DurationMs = durationMs,
             Succeeded = statusCode is >= 200 and < 400,
             UserId = int.TryParse(userIdValue, out var userId) ? userId : null,
-            UserEmail = user.FindFirstValue(ClaimTypes.Email) is { } email ? Truncate(email, 320) : null,
-            ClientIp = Truncate(clientIp, 64),
-            UserAgent = Truncate(request.Headers.UserAgent.ToString(), 500),
+            UserEmail = user.FindFirstValue(ClaimTypes.Email) is { } email ? email.Truncate(320) : null,
+            ClientIp = clientIp.Truncate(64),
+            UserAgent = request.Headers.UserAgent.ToString().Truncate(500),
             RequestBody = requestBody,
-            ErrorMessage = Truncate(errorMessage, 2000)
+            ErrorMessage = errorMessage.Truncate(2000)
         };
     }
 
@@ -127,24 +128,6 @@ public sealed class ApiLoggingMiddleware(
             try { request.Body.Position = 0; } catch { /* body already consumed */ }
         }
     }
-
-    private async Task PersistAsync(ApiLog log)
-    {
-        try
-        {
-            await using var scope = scopeFactory.CreateAsyncScope();
-            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            db.ApiLogs.Add(log);
-            await db.SaveChangesAsync(CancellationToken.None);
-        }
-        catch (Exception exception)
-        {
-            logger.LogWarning(exception, "Could not record API log for {Method} {Path}.", log.Method, log.Path);
-        }
-    }
-
-    private static string? Truncate(string? value, int maxLength)
-        => string.IsNullOrEmpty(value) ? null : value.Length <= maxLength ? value : value[..maxLength];
 }
 
 public static class ApiLoggingMiddlewareExtensions

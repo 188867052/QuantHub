@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
+import { formatTime } from "../lib/format.js";
+import { TICKET_STATUS_LABELS, TICKET_TYPE_LABELS } from "../lib/tickets.js";
 
 const emptyForm = {
   subject: "",
@@ -13,18 +15,6 @@ const emptyForm = {
   dateFrom: "",
   dateTo: "",
   requestedFields: ""
-};
-
-const ticketTypeLabels = {
-  CustomData: "定制数据",
-  Support: "客服咨询"
-};
-
-const ticketStatusLabels = {
-  Submitted: "待处理",
-  InProgress: "处理中",
-  Resolved: "已解决",
-  Closed: "已关闭"
 };
 
 export default function SupportPage({ type }) {
@@ -112,7 +102,7 @@ export default function SupportPage({ type }) {
 
         {!isAuthenticated ? <div className="support-login">
           <p>登录后即可提交工单，并在此查看处理状态。</p>
-          <Link className="button button-lime" to="/account">登录或注册 <span>↗</span></Link>
+          <Link className="button button-lime" to="/login">登录或注册 <span>↗</span></Link>
         </div> : <form className="support-form" onSubmit={submit}>
           <label>工单主题
             <input name="subject" required minLength="3" maxLength="120" value={form.subject} onChange={updateForm} placeholder={isCustomData ? "例如：申请港股分钟行情数据" : "简要描述你遇到的问题"} />
@@ -167,10 +157,10 @@ export default function SupportPage({ type }) {
               loadError ? <div className="inline-error" role="alert">{loadError}</div> :
                 tickets.length === 0 ? <p className="ticket-empty">还没有工单，提交需求后会显示在这里。</p> :
                   <div className="ticket-list">{tickets.map((ticket) => <article className="ticket-item" key={ticket.id}>
-                    <div className="ticket-item-top"><span className="market-chip">{ticketTypeLabels[ticket.type] ?? ticket.type}</span><span className="ticket-status">{ticketStatusLabels[ticket.status] ?? ticket.status}</span></div>
+                    <div className="ticket-item-top"><span className="market-chip">{TICKET_TYPE_LABELS[ticket.type] ?? ticket.type}</span><span className="ticket-status">{TICKET_STATUS_LABELS[ticket.status] ?? ticket.status}</span></div>
                     <h3>#{ticket.id} · {ticket.subject}</h3>
                     <p>{ticket.message}</p>
-                    <time dateTime={ticket.createdAtUtc}>{new Date(ticket.createdAtUtc).toLocaleString("zh-CN")}</time>
+                    <time dateTime={ticket.createdAtUtc}>{formatTime(ticket.createdAtUtc)}</time>
                   </article>)}</div>}
         </section>
       </aside>

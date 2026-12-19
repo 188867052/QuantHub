@@ -46,7 +46,7 @@ export default function MyDataPage() {
       <p>这里汇总当前账户已确认订单中的数据产品和套餐。</p>
     </div>
     <div className="my-data-notice">当前订单为演示订单；本模块展示已购记录，不代表已开通实际下载或 API 权限。</div>
-    {!isAuthenticated && <div className="empty-state">登录后可查看已购数据。<Link to={`/account?next=${encodeURIComponent("/my-data")}`}>去登录 ↗</Link></div>}
+    {!isAuthenticated && <div className="empty-state">登录后可查看已购数据。<Link to={`/login?next=${encodeURIComponent("/my-data")}`}>去登录 ↗</Link></div>}
     {error && <div className="inline-error">{error}</div>}
     {loading && <div className="loading-row">正在加载已购数据…</div>}
     {isAuthenticated && !loading && !error && items.length === 0 && (

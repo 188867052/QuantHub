@@ -55,6 +55,14 @@ export function StatCards({ items, className = "" }) {
   </div>;
 }
 
+/** 上下架开关：商品管理与价格管理共用同一套标记与文案。 */
+export function PriceSwitch({ checked, onChange, disabled = false }) {
+  return <label className="price-switch">
+    <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={onChange} />
+    <span>{checked ? "上架" : "下架"}</span>
+  </label>;
+}
+
 export function AdminFeedback({ error, notice, children }) {
   return <>
     {error && <div className="inline-error admin-feedback">{error}</div>}
@@ -64,7 +72,7 @@ export function AdminFeedback({ error, notice, children }) {
 }
 
 export function AdminPermissionNotice({ signedIn, allowed, feature = "", deniedText, signInText }) {
-  if (!signedIn) return <div className="admin-message">{signInText ?? <>请先<Link to="/account">登录</Link>后访问{feature}。</>}</div>;
+  if (!signedIn) return <div className="admin-message">{signInText ?? <>请先<Link to="/login">登录</Link>后访问{feature}。</>}</div>;
   if (!allowed) return <div className="admin-message">{deniedText ?? `当前账户没有${feature}权限。如需开通，请联系管理员。`}</div>;
   return null;
 }

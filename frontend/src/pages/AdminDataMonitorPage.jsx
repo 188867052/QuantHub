@@ -5,7 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
 import { STATUS_BADGE, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
-import { AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminPermissionNotice } from "../components/admin-ui.jsx";
 
 export default function AdminDataMonitorPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -44,7 +44,7 @@ export default function AdminDataMonitorPage() {
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" />
 
     {canView && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <AdminFeedback error={error} />
 
       <div className="admin-panel-head monitor-toolbar">
         <h2>基础数据集总览</h2>

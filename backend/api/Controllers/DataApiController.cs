@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Services.Sync;
 
@@ -38,7 +39,17 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
         ["bse_mapping"] = "北交所新旧代码对照",
         ["new_share"] = "IPO 新股上市",
         ["bak_basic"] = "股票历史列表",
-        ["daily"] = "A股日线行情"
+        ["daily"] = "A股日线行情",
+        ["lixinger_cn_company"] = "A股公司基础信息",
+        ["lixinger_us_index"] = "美股指数基础信息",
+        ["lixinger_us_index_candlestick"] = "美股指数K线数据",
+        ["lixinger_us_index_constituents"] = "美股指数样本信息",
+        ["lixinger_us_index_drawdown"] = "美股指数回撤",
+        ["lixinger_us_index_volatility"] = "美股指数波动率",
+        ["lixinger_us_index_tracking_fund"] = "美股指数跟踪基金",
+        ["lixinger_us_index_fundamental"] = "美股指数基本面数据",
+        ["lixinger_us_index_fs"] = "美股指数财务报表",
+        ["lixinger_us_index_hot"] = "美股指数热度数据"
     };
 
     /// <summary>Date column used by start_date / end_date range filters (PascalCase table columns).</summary>
@@ -203,6 +214,8 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
         "GET",
         doc.DocId,
         doc.DocUrl,
+        doc.Provider,
+        doc.DocReference,
         doc.Description,
         doc.Permission,
         doc.Strategy,
@@ -307,9 +320,9 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
                     ',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
                 .FirstOrDefault();
             if (!string.IsNullOrWhiteSpace(first))
-                return Truncate(first, 64);
+                return first.Truncate(64);
         }
-        return Truncate(HttpContext.Connection.RemoteIpAddress?.ToString(), 64);
+        return HttpContext.Connection.RemoteIpAddress?.ToString().Truncate(64);
     }
 
     /// <summary>Daily quota lookup; customers without a row (or with 0) are unlimited.</summary>
@@ -323,7 +336,7 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
         if (quota is null || quota.DailyLimit <= 0)
             return (true, string.Empty);
 
-        var todayStartMs = BeijingTodayStartMs();
+        var todayStartMs = BeijingTime.TodayStartMs;
         var used = await db.DataApiCallLogs.AsNoTracking().CountAsync(
             item => item.UserEmail == email
                 && item.CalledAtUnixMs >= todayStartMs
@@ -335,15 +348,6 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
             : (true, string.Empty);
     }
 
-    /// <summary>Quota windows reset at 00:00 Beijing time, like the data sync schedule.</summary>
-    private static long BeijingTodayStartMs()
-    {
-        var now = DateTimeOffset.UtcNow.AddHours(8);
-        return new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, TimeSpan.FromHours(8))
-            .ToUniversalTime()
-            .ToUnixTimeMilliseconds();
-    }
-
     private async Task RecordCallAsync(string apiKey, string? email, string? clientIp, int statusCode, int rows)
     {
         try
@@ -351,8 +355,8 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
             var now = DateTimeOffset.UtcNow;
             db.DataApiCallLogs.Add(new DataApiCallLog
             {
-                ApiKey = Truncate(apiKey, 120) ?? string.Empty,
-                UserEmail = Truncate(email, 320),
+                ApiKey = apiKey.Truncate(120) ?? string.Empty,
+                UserEmail = email.Truncate(320),
                 ClientIp = clientIp,
                 StatusCode = statusCode,
                 Rows = rows,
@@ -368,9 +372,6 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
         }
     }
 
-    private static string? Truncate(string? value, int maxLength)
-        => string.IsNullOrEmpty(value) ? null : (value.Length <= maxLength ? value : value[..maxLength]);
-
     private sealed record SelectedColumn(string Column, string ApiName);
 }
 
@@ -382,6 +383,8 @@ public sealed record DataApiDocResponse(
     string Method,
     int DocId,
     string DocUrl,
+    string Provider,
+    string DocRef,
     string Description,
     string Permission,
     string Strategy,

@@ -27,10 +27,13 @@ public sealed class SystemVariableService
         int pageSize,
         CancellationToken ct = default)
     {
-        var filter = (search ?? string.Empty).Trim();
+        var filter = search.SearchTerm();
         var query = _db.SystemVariables.AsNoTracking().AsQueryable();
         query = query.Where(v => v.VariableName != SystemVariableKeys.TushareToken
-            && v.VariableName != SystemVariableKeys.TushareTokenExpiresAtUtc);
+            && v.VariableName != SystemVariableKeys.TushareTokenExpiresAtUtc
+            && v.VariableName != SystemVariableKeys.LixingerToken
+            && v.VariableName != SystemVariableKeys.LixingerAccount
+            && v.VariableName != SystemVariableKeys.LixingerPassword);
         if (filter.Length > 0)
             query = query.Where(v => v.VariableName.Contains(filter)
                 || (v.Description != null && v.Description.Contains(filter)));
@@ -137,6 +140,32 @@ public sealed class SystemVariableService
         var limit = ParsePositiveInt(Resolve(SystemVariableKeys.TusharePageLimit, _fallback.PageLimit.ToString()), _fallback.PageLimit, 10000);
 
         return new TushareConnection(baseUrl, token, timeout, limit);
+    }
+
+    /// <summary>解析当前生效的理杏仁连接参数（系统变量优先，缺省用内置默认值）。</summary>
+    public async Task<LixingerConnection> GetLixingerConnectionAsync(CancellationToken ct = default)
+    {
+        var values = await GetValuesAsync(new[]
+        {
+            SystemVariableKeys.LixingerBaseUrl,
+            SystemVariableKeys.LixingerToken,
+            SystemVariableKeys.LixingerAccount,
+            SystemVariableKeys.LixingerPassword,
+            SystemVariableKeys.LixingerTimeoutSeconds
+        }, ct);
+
+        string Resolve(string key, string fallback)
+            => values.TryGetValue(key, out var v) && !string.IsNullOrWhiteSpace(v) ? v.Trim() : fallback;
+
+        var baseUrl = Resolve(SystemVariableKeys.LixingerBaseUrl, LixingerClient.DefaultBaseUrl);
+        var token = Resolve(SystemVariableKeys.LixingerToken, string.Empty);
+        var account = Resolve(SystemVariableKeys.LixingerAccount, string.Empty);
+        var password = Resolve(SystemVariableKeys.LixingerPassword, string.Empty);
+        var timeout = ParsePositiveInt(
+            Resolve(SystemVariableKeys.LixingerTimeoutSeconds, LixingerClient.DefaultTimeoutSeconds.ToString()),
+            LixingerClient.DefaultTimeoutSeconds, 300);
+
+        return new LixingerConnection(baseUrl, token, account, password, timeout);
     }
 
     private static int ParsePositiveInt(string raw, int fallback, int max)

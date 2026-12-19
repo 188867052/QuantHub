@@ -24,5 +24,13 @@ public static class SystemVariableKeys
     public const string TusharePageLimit = "Tushare.PageLimit";
     public const string TushareDailyCallLimit = "Tushare.DailyCallLimit";
     public const string TushareMinuteCallLimit = "Tushare.MinuteCallLimit";
+
+    // 理杏仁开放平台凭据（cn/company 等接口）
+    public const string LixingerBaseUrl = "Lixinger.BaseUrl";
+    public const string LixingerToken = "Lixinger.Token";
+    public const string LixingerAccount = "Lixinger.Account";
+    public const string LixingerPassword = "Lixinger.Password";
+    public const string LixingerTimeoutSeconds = "Lixinger.TimeoutSeconds";
+
     public const string DemoAccountOneClickLoginEnabled = "DemoAccount.OneClickLoginEnabled";
 }

@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Services.Sync;
@@ -48,14 +48,14 @@ public sealed class TushareCallRecorder
             var now = DateTimeOffset.UtcNow;
             db.TushareApiCalls.Add(new TushareApiCall
             {
-                ApiName = Truncate(apiName, 120) ?? string.Empty,
-                Source = Truncate(source ?? CurrentSource, 120),
+                ApiName = apiName.Truncate(120) ?? string.Empty,
+                Source = (source ?? CurrentSource).Truncate(120),
                 Success = success,
                 Rows = rows,
                 DurationMs = durationMs,
                 CalledAtUtc = now,
                 CalledAtUnixMs = now.ToUnixTimeMilliseconds(),
-                ErrorMessage = Truncate(errorMessage, 2000)
+                ErrorMessage = errorMessage.Truncate(2000)
             });
             await db.SaveChangesAsync(cancellationToken);
         }
@@ -64,7 +64,4 @@ public sealed class TushareCallRecorder
             _logger.LogWarning(exception, "无法记录 Tushare 调用（{Api}）。", apiName);
         }
     }
-
-    private static string? Truncate(string? value, int maxLength)
-        => string.IsNullOrEmpty(value) ? null : (value.Length <= maxLength ? value : value[..maxLength]);
 }

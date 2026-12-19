@@ -57,7 +57,7 @@ export default function CheckoutPage() {
         <p>原价 {formatMoney(quote.listPrice)}，抵扣 {formatMoney(quote.creditAmount)}，实付 {formatMoney(quote.totalAmount)}。</p>
       </div>}
       {(quote.alreadyOwned?.length ?? 0) > 0 && <div className="checkout-warning">已拥有：{quote.alreadyOwned.join("、")}，请返回购买页取消勾选。</div>}
-      {!quote.signedIn && <div className="checkout-warning">请先登录后再提交订单。<Link to={`/account?next=${encodeURIComponent(`/checkout?offer=${key}`)}`}>去登录 ↗</Link></div>}
+      {!quote.signedIn && <div className="checkout-warning">请先登录后再提交订单。<Link to={`/login?next=${encodeURIComponent(`/checkout?offer=${key}`)}`}>去登录 ↗</Link></div>}
       {quote.signedIn && <div className="checkout-email"><span>发货到</span><strong>{accountEmail || "当前账号"}</strong></div>}
       {error && <div className="checkout-warning">{error}</div>}
       <button className="button button-lime full-width" type="button" disabled={!quote.signedIn || (quote.alreadyOwned?.length ?? 0) > 0 || submitting} onClick={submit}>

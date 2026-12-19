@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Services.Sync;
@@ -121,7 +122,7 @@ public sealed class SyncRunService
             {
                 await ctx.ErrorAsync($"第 {attempt} 次尝试失败：{ex.Message}");
                 _logger.LogError(ex, "Sync run {RunId} attempt {Attempt} failed", runId, attempt);
-                run.ErrorMessage = Truncate(ex.ToString(), 2000);
+                run.ErrorMessage = ex.ToString().TruncateOrEmpty(2000);
                 await _db.SaveChangesAsync(ct);
 
                 if (attempt < MaxAttempts)
@@ -154,7 +155,7 @@ public sealed class SyncRunService
         run.Status = success ? SyncRunStatus.Success : SyncRunStatus.Failed;
         if (success) run.RowsAffected = rows;
         run.DurationMs = (long)Math.Max(0, (now - started).TotalMilliseconds);
-        if (!success && error != null) run.ErrorMessage = Truncate(error, 2000);
+        if (!success && error != null) run.ErrorMessage = error.TruncateOrEmpty(2000);
 
         job.LastStatus = run.Status.ToString();
         job.LastFinishedAtUtc = now;
@@ -172,12 +173,9 @@ public sealed class SyncRunService
         {
             RunId = runId,
             Level = level,
-            Message = Truncate(message, 4000),
+            Message = message.TruncateOrEmpty(4000),
             CreatedAtUtc = DateTime.UtcNow
         });
         await _db.SaveChangesAsync();
     }
-
-    private static string Truncate(string? s, int max)
-        => string.IsNullOrEmpty(s) ? string.Empty : (s.Length <= max ? s : s[..max]);
 }

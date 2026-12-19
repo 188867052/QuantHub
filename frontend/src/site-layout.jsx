@@ -98,7 +98,7 @@ function Header() {
               ? <button className="nav-login account-menu-trigger" onClick={() => setAccountOpen((value) => !value)} aria-expanded={accountOpen} title={accountEmail} aria-label={`账户 ${accountEmail}`}>
                   <AccountMenuIcon name="user" />{accountEmail} <span aria-hidden="true">{accountOpen ? "▲" : "▼"}</span>
                 </button>
-              : <Link className="nav-login" to="/account" aria-label="登录">登录 <span aria-hidden="true">↗</span></Link>}
+              : <Link className="nav-login" to="/login" aria-label="登录">登录 <span aria-hidden="true">↗</span></Link>}
             {isAuthenticated && accountOpen && <AccountMenu onClose={() => setAccountOpen(false)} />}
           </div>
         </nav>

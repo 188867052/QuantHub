@@ -5,7 +5,7 @@
 export const ADMIN_PERMISSIONS = [
   "roles.manage", "users.manage", "tickets.manage", "orders.manage",
   "products.manage", "logs.manage", "system.monitor", "sync.manage",
-  "system.variables.manage", "releases.view", "netdisk.manage"
+  "system.variables.manage", "releases.view", "netdisk.manage", "database.view"
 ];
 
 export const NAV_GROUPS = [
@@ -33,6 +33,7 @@ export const NAV_GROUPS = [
       { to: "/admin/sync", label: "数据同步", icon: "sync", perm: "sync.manage", desc: "查看数据同步任务与执行记录。" },
       { to: "/admin/data-monitor", label: "数据监控", icon: "monitor", perm: "sync.manage", desc: "按数据集查看同步数据样本。" },
       { to: "/admin/system", label: "系统监控", icon: "system", perm: "system.monitor", desc: "查看 CPU、内存、网络占用与数据库大小。" },
+      { to: "/admin/database", label: "数据库浏览", icon: "database", perm: "database.view", desc: "只读查看各数据表内容，支持分页与搜索。" },
       { to: "/admin/api-tests", label: "API 一键测试", icon: "api", perm: "system.monitor", desc: "一键检测已注册 API 的可用性。" }
     ]
   },

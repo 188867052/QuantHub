@@ -5,7 +5,6 @@ using QuantFold.Api.Data;
 using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Security;
-using QuantFold.Api.Services;
 using QuantFold.Api.Services.Sync;
 
 namespace QuantFold.Api.Controllers;
@@ -16,11 +15,84 @@ namespace QuantFold.Api.Controllers;
 public sealed class AdminTokensController(
     AppDbContext db,
     SystemVariableService variables,
-    TushareClient tushareClient) : ControllerBase
+    TushareClient tushareClient,
+    LixingerClient lixingerClient) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<TokenManagementStatusDto>> Get(CancellationToken ct)
         => Ok(await GetStatusAsync(ct));
+
+    /// <summary>理杏仁凭据状态（令牌/账号/密码均脱敏）。</summary>
+    [HttpGet("lixinger")]
+    public async Task<ActionResult<LixingerStatusDto>> GetLixinger(CancellationToken ct)
+    {
+        var connection = await variables.GetLixingerConnectionAsync(ct);
+        return Ok(new LixingerStatusDto(
+            connection.BaseUrl,
+            SystemVariableService.Mask(connection.Token),
+            SystemVariableService.Mask(connection.Account),
+            SystemVariableService.Mask(connection.Password),
+            !string.IsNullOrWhiteSpace(connection.Token),
+            !string.IsNullOrWhiteSpace(connection.Account),
+            !string.IsNullOrWhiteSpace(connection.Password)));
+    }
+
+    /// <summary>保存理杏仁凭据。留空的字段表示保留原值；clear* 为真表示清除。</summary>
+    [HttpPut("lixinger")]
+    public async Task<ActionResult<LixingerStatusDto>> SaveLixinger(
+        [FromBody] SaveLixingerCredentialsRequest request,
+        CancellationToken ct)
+    {
+        if (request.Token?.Length > 4096 || request.Account?.Length > 256 || request.Password?.Length > 1024)
+            return BadRequest(new { message = "凭据字段长度超出限制。" });
+
+        async Task SaveOrClear(string key, string? value, bool clear, string type, string description)
+        {
+            if (clear)
+                await variables.DeleteAsync(key, ct);
+            else if (!string.IsNullOrWhiteSpace(value))
+                await variables.SetAsync(key, value.Trim(), type, description, isSecret: true, ct);
+        }
+
+        await SaveOrClear(SystemVariableKeys.LixingerToken, request.Token, request.ClearToken,
+            "string", "理杏仁开放平台 Token");
+        await SaveOrClear(SystemVariableKeys.LixingerAccount, request.Account, request.ClearAccount,
+            "string", "理杏仁开放平台登录账号");
+        await SaveOrClear(SystemVariableKeys.LixingerPassword, request.Password, request.ClearPassword,
+            "string", "理杏仁开放平台登录密码");
+
+        var connection = await variables.GetLixingerConnectionAsync(ct);
+        return Ok(new LixingerStatusDto(
+            connection.BaseUrl,
+            SystemVariableService.Mask(connection.Token),
+            SystemVariableService.Mask(connection.Account),
+            SystemVariableService.Mask(connection.Password),
+            !string.IsNullOrWhiteSpace(connection.Token),
+            !string.IsNullOrWhiteSpace(connection.Account),
+            !string.IsNullOrWhiteSpace(connection.Password)));
+    }
+
+    /// <summary>用理杏仁 Token 调用 cn/company 首页验证连通性。</summary>
+    [HttpPost("lixinger/check")]
+    public async Task<ActionResult<TokenCheckResultDto>> CheckLixinger(CancellationToken ct)
+    {
+        var connection = await variables.GetLixingerConnectionAsync(ct);
+        if (string.IsNullOrWhiteSpace(connection.Token))
+            return BadRequest(new { message = "尚未配置理杏仁 Token。" });
+
+        try
+        {
+            var result = await lixingerClient.QueryCompanyPageAsync(connection, 0, ct);
+            return Ok(new TokenCheckResultDto(
+                "valid",
+                $"理杏仁 cn/company 调用成功，共 {result.Total} 家公司，首页返回 {result.Rows.Count} 行。",
+                DateTimeOffset.UtcNow));
+        }
+        catch (InvalidOperationException error)
+        {
+            return Ok(new TokenCheckResultDto("unverified", error.Message, DateTimeOffset.UtcNow));
+        }
+    }
 
     [HttpPut]
     public async Task<ActionResult<TokenManagementStatusDto>> Save(
@@ -75,7 +147,7 @@ public sealed class AdminTokensController(
 
         try
         {
-            var beijingToday = DateTimeOffset.UtcNow.AddHours(8).ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+            var beijingToday = BeijingTime.TodayStamp;
             await tushareClient.QueryAllAsync(
                 "trade_cal",
                 new Dictionary<string, object?>
@@ -162,12 +234,8 @@ public sealed class AdminTokensController(
     /// </summary>
     private async Task<TokenUsageDto> BuildUsageAsync(CancellationToken ct)
     {
-        var now = DateTimeOffset.UtcNow;
-        var nowMs = now.ToUnixTimeMilliseconds();
-        var beijingNow = now.AddHours(8);
-        var todayStart = new DateTimeOffset(
-            beijingNow.Year, beijingNow.Month, beijingNow.Day, 0, 0, 0, TimeSpan.FromHours(8)).ToUniversalTime();
-        var todayStartMs = todayStart.ToUnixTimeMilliseconds();
+        var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var todayStartMs = BeijingTime.TodayStartMs;
         var minuteStartMs = nowMs - 60_000;
         var hourStartMs = nowMs - 3_600_000;
 
@@ -233,6 +301,23 @@ public sealed class AdminTokensController(
 }
 
 public sealed record SaveTushareTokenRequest(string? Token, string? ExpiresAtUtc, bool ClearExpiry);
+
+public sealed record SaveLixingerCredentialsRequest(
+    string? Token,
+    string? Account,
+    string? Password,
+    bool ClearToken,
+    bool ClearAccount,
+    bool ClearPassword);
+
+public sealed record LixingerStatusDto(
+    string BaseUrl,
+    string MaskedToken,
+    string MaskedAccount,
+    string MaskedPassword,
+    bool TokenConfigured,
+    bool AccountConfigured,
+    bool PasswordConfigured);
 
 public sealed record TokenManagementStatusDto(
     string BaseUrl,

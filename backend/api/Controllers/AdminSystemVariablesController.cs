@@ -1,3 +1,4 @@
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
@@ -12,8 +13,13 @@ namespace QuantFold.Api.Controllers;
 public sealed class AdminSystemVariablesController : ControllerBase
 {
     private readonly SystemVariableService _variables;
+    private readonly IMapper _mapper;
 
-    public AdminSystemVariablesController(SystemVariableService variables) => _variables = variables;
+    public AdminSystemVariablesController(SystemVariableService variables, IMapper mapper)
+    {
+        _variables = variables;
+        _mapper = mapper;
+    }
 
     [HttpGet]
     public async Task<ActionResult<SystemVariablePageDto>> List(
@@ -25,7 +31,7 @@ public sealed class AdminSystemVariablesController : ControllerBase
         (page, pageSize) = Paging.Normalize(page, pageSize);
         var result = await _variables.ListPageAsync(search, page, pageSize, ct);
         return Ok(new SystemVariablePageDto(
-            result.Items.Select(ToDto).ToList(),
+            result.Items.Select(_mapper.Map<SystemVariableDto>).ToList(),
             result.Total,
             result.Page,
             result.PageSize));
@@ -64,7 +70,7 @@ public sealed class AdminSystemVariablesController : ControllerBase
             ? "bool"
             : request.ValueType;
         var saved = await _variables.SetAsync(name, value, valueType, request.Description, request.IsSecret, ct);
-        return Ok(ToDto(saved));
+        return Ok(_mapper.Map<SystemVariableDto>(saved));
     }
 
     [HttpDelete]
@@ -79,15 +85,6 @@ public sealed class AdminSystemVariablesController : ControllerBase
             ? NoContent()
             : NotFound(new { message = "变量不存在。" });
     }
-
-    private static SystemVariableDto ToDto(SystemVariable variable) => new(
-        variable.VariableName,
-        variable.IsSecret ? SystemVariableService.Mask(variable.VariableValue) : variable.VariableValue,
-        variable.ValueType,
-        variable.Description,
-        variable.IsSecret,
-        variable.UpdatedAtUtc,
-        !string.IsNullOrWhiteSpace(variable.VariableValue));
 
     private static bool IsTokenVariable(string name)
         => name is SystemVariableKeys.TushareToken or SystemVariableKeys.TushareTokenExpiresAtUtc;

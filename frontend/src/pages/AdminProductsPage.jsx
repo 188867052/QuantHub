@@ -4,7 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMoney, formatTime, splitLines } from "../lib/format.js";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PriceSwitch } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 
 const emptyForm = () => ({
@@ -188,16 +188,7 @@ export default function AdminProductsPage() {
     <td className="price-num">{formatMoney(row.price)}</td>
     <td className="price-num">{row.originalPrice == null ? "—" : formatMoney(row.originalPrice)}</td>
     <td>
-      <label className="price-switch">
-        <input
-          type="checkbox"
-          role="switch"
-          checked={row.isActive}
-          disabled={busyId === row.id}
-          onChange={() => toggle(row)}
-        />
-        <span>{row.isActive ? "上架" : "下架"}</span>
-      </label>
+      <PriceSwitch checked={row.isActive} disabled={busyId === row.id} onChange={() => toggle(row)} />
     </td>
     <td className="order-time-cell">{formatTime(row.updatedAtUtc)}</td>
     <td className="price-actions">

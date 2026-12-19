@@ -31,6 +31,9 @@ StockRewards.sql
 BseMappings.sql
 NewShares.sql
 BakBasics.sql
+LixingerCompanies.sql
+LixingerUsIndexes.sql
+LixingerUsIndexTrackingFunds.sql
 BaiduPanLinks.sql
 DailyQuotes.sql
 OfferConfigs.sql

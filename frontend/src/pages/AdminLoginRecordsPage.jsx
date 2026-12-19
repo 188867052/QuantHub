@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { formatTime } from "../lib/format.js";
+import { LARGE_PAGE_SIZE_OPTIONS, formatCount, formatTime } from "../lib/format.js";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
-
-const PAGE_SIZE_OPTIONS = [20, 50, 100];
 
 export default function AdminLoginRecordsPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -42,7 +40,7 @@ export default function AdminLoginRecordsPage() {
 
     {canManage && <>
       <AdminFeedback error={error} />
-      <StatCards items={[{ label: "今日成功登录用户（北京时间去重）", value: todayLoginUsers.toLocaleString("zh-CN") }]} />
+      <StatCards items={[{ label: "今日成功登录用户（北京时间去重）", value: formatCount(todayLoginUsers) }]} />
       <div className="login-records-toolbar">
         <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
           placeholder="搜索邮箱、IP 或客户端…" inputLabel="搜索登录记录" busy={busy} />
@@ -61,10 +59,10 @@ export default function AdminLoginRecordsPage() {
       </div>
 
       <div className="login-records-summary">
-        <span>匹配 <strong>{total.toLocaleString("zh-CN")}</strong> 条登录记录</span>
+        <span>匹配 <strong>{formatCount(total)}</strong> 条登录记录</span>
         <label>每页
           <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))} disabled={busy}>
-            {PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
+            {LARGE_PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
           </select>
         </label>
       </div>

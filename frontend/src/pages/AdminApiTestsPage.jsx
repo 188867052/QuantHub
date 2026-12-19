@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminPermissionNotice, AdminPagination, StatCards } from "../components/admin-ui.jsx";
 
 const endpointKey = (endpoint) => `${endpoint.method} ${endpoint.route}`;
 const RESULT_LABELS = {
@@ -30,6 +30,8 @@ export default function AdminApiTestsPage() {
   const [results, setResults] = useState({});
   const [search, setSearch] = useState("");
   const [selectedStatuses, setSelectedStatuses] = useState([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
   const [loading, setLoading] = useState(false);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
@@ -60,48 +62,53 @@ export default function AdminApiTestsPage() {
         : { state: "registered", message: endpoint.skipReason, durationMs: null }
     ])));
 
-    try {
-      for (let index = 0; index < probeTargets.length; index++) {
+    // 接口数量较多时逐个 await 会把耗时累加；限流并发既提速又避免打满后端。
+    const setResult = (key, value) => setResults((current) => ({ ...current, [key]: value }));
+    let cursor = 0;
+    let stopped = false;
+    const worker = async () => {
+      while (!stopped) {
+        const index = cursor++;
+        if (index >= probeTargets.length) return;
         const endpoint = probeTargets[index];
+        const key = endpointKey(endpoint);
         const startedAt = performance.now();
         try {
           await apiRequest(endpoint.requestPath);
-          setResults((current) => ({
-            ...current,
-            [endpointKey(endpoint)]: {
-              state: "success",
-              message: "GET 请求成功",
-              durationMs: Math.round(performance.now() - startedAt)
-            }
-          }));
+          if (!stopped) setResult(key, {
+            state: "success",
+            message: "GET 请求成功",
+            durationMs: Math.round(performance.now() - startedAt)
+          });
         } catch (requestError) {
-          const state = requestError.status === 401 || requestError.status === 403
-            ? "restricted"
-            : requestError.status >= 400 && requestError.status < 500
-              ? "clientError"
-              : "failed";
-          setResults((current) => ({
-            ...current,
-            [endpointKey(endpoint)]: {
+          if (!stopped) {
+            const state = requestError.status === 401 || requestError.status === 403
+              ? "restricted"
+              : requestError.status >= 400 && requestError.status < 500
+                ? "clientError"
+                : "failed";
+            setResult(key, {
               state,
               message: requestError.message,
               statusCode: requestError.status ?? null,
               durationMs: Math.round(performance.now() - startedAt)
-            }
-          }));
+            });
+          }
           if (requestError.status === 401) {
+            stopped = true;
             for (const remaining of probeTargets.slice(index + 1)) {
-              setResults((current) => ({
-                ...current,
-                [endpointKey(remaining)]: { state: "pending", message: "登录失效，检测已停止", durationMs: null }
-              }));
+              setResult(endpointKey(remaining), { state: "pending", message: "登录失效，检测已停止", durationMs: null });
             }
-            break;
           }
         } finally {
-          setProgress({ done: index + 1, total: probeTargets.length });
+          setProgress((current) => ({ done: current.done + 1, total: probeTargets.length }));
         }
       }
+    };
+
+    try {
+      const concurrency = Math.min(6, probeTargets.length);
+      await Promise.all(Array.from({ length: concurrency }, () => worker()));
       setLastRunAt(new Date().toISOString());
     } finally {
       setRunning(false);
@@ -146,8 +153,17 @@ export default function AdminApiTestsPage() {
     setSelectedStatuses((current) => current.includes(status)
       ? current.filter((value) => value !== status)
       : [...current, status]);
+    setPage(1);
   };
   const showAllStatuses = selectedStatuses.length === 0 || selectedStatuses.length === STATUS_FILTERS.length;
+
+  // 接口清单与测试结果都在前端，分页按筛选后的结果本地计算；筛选条件变化时回到第 1 页。
+  const totalPages = Math.max(1, Math.ceil(visibleEndpoints.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const pagedEndpoints = useMemo(
+    () => visibleEndpoints.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [visibleEndpoints, safePage, pageSize]
+  );
 
   return <div className="admin-shell api-tests-shell">
     <div className="admin-heading">
@@ -160,7 +176,7 @@ export default function AdminApiTestsPage() {
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canTest} feature="API 测试" deniedText="当前账户没有系统监控权限。" />
 
     {canTest && <>
-      {error && <div className="inline-error admin-feedback">{error}</div>}
+      <AdminFeedback error={error} />
       <section className="admin-panel">
         <div className="admin-panel-head">
           <div>
@@ -173,23 +189,23 @@ export default function AdminApiTestsPage() {
           </button>
         </div>
 
-        <div className="orders-admin-stats api-tests-stats">
-          <div className="stat-card"><span>已发现 API</span><strong>{endpoints.length}</strong></div>
-          <div className="stat-card"><span>可安全调用</span><strong>{canProbeCount}</strong></div>
-          <div className="stat-card"><span>检测正常</span><strong>{summary.passed}</strong></div>
-          <div className="stat-card"><span>需关注</span><strong>{summary.attention}</strong></div>
-        </div>
+        <StatCards className="api-tests-stats" items={[
+          { label: "已发现 API", value: endpoints.length },
+          { label: "可安全调用", value: canProbeCount },
+          { label: "检测正常", value: summary.passed },
+          { label: "需关注", value: summary.attention }
+        ]} />
         {lastRunAt && <p className="api-tests-last-run">最近检测：{new Date(lastRunAt).toLocaleString("zh-CN", { hour12: false })} · 仅检测当前登录用户可访问的接口</p>}
 
         <div className="api-tests-toolbar">
           <label className="search-field api-tests-search">
             <span aria-hidden="true">⌕</span>
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)}
+            <input type="search" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }}
               placeholder="搜索方法、路由、状态或说明…" aria-label="搜索 API 接口" />
           </label>
           <div className="api-tests-status-filters" role="group" aria-label="按检测状态筛选">
             <button type="button" className={showAllStatuses ? "filter-pill on" : "filter-pill"}
-              aria-pressed={showAllStatuses} onClick={() => setSelectedStatuses([])}>
+              aria-pressed={showAllStatuses} onClick={() => { setSelectedStatuses([]); setPage(1); }}>
               全部 <span>{endpoints.length}</span>
             </button>
             {STATUS_FILTERS.map(([status, label]) => {
@@ -209,7 +225,7 @@ export default function AdminApiTestsPage() {
               {loading && endpoints.length === 0 && <tr><td colSpan={5} className="empty-state">正在读取 API 清单…</td></tr>}
               {!loading && endpoints.length === 0 && <tr><td colSpan={5} className="empty-state">没有发现可检测的 API。</td></tr>}
               {!loading && endpoints.length > 0 && visibleEndpoints.length === 0 && <tr><td colSpan={5} className="empty-state">没有匹配的接口，请调整搜索内容或状态筛选。</td></tr>}
-              {visibleEndpoints.map((endpoint) => {
+              {pagedEndpoints.map((endpoint) => {
                 const result = results[endpointKey(endpoint)];
                 const state = result?.state ?? (endpoint.canProbe ? "pending" : "registered");
                 return <tr key={endpointKey(endpoint)}>
@@ -223,6 +239,14 @@ export default function AdminApiTestsPage() {
             </tbody>
           </table>
         </div>
+        {endpoints.length > 0 && <AdminPagination
+          info={`第 ${safePage} / ${totalPages} 页 · 共 ${visibleEndpoints.length} 个接口`}
+          page={safePage}
+          totalPages={totalPages}
+          onPageChange={setPage}
+          pageSize={pageSize}
+          onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+        />}
         {summary.registeredOnly > 0 && <p className="api-tests-note">另有 {summary.registeredOnly} 个接口只确认了路由注册，未发送业务请求。</p>}
       </section>
     </>}

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { apiDownload, saveBlob, toQuery } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMoney, formatTime } from "../lib/format.js";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
+import { useFlashNotice } from "../hooks/use-flash-notice.js";
 
 const statusLabel = (status) => ({ Confirmed: "已确认", Submitted: "待确认", Cancelled: "已取消", Refunded: "已退款" }[status] ?? status);
 
@@ -30,14 +32,34 @@ export default function AdminOrdersPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canManage = isAuthenticated && hasPermission("orders.manage");
   const [status, setStatus] = useState("");
+  const [exporting, setExporting] = useState(false);
+  const [notice, flash] = useFlashNotice();
   const list = useAdminList({
     path: "/admin/orders",
     enabled: canManage,
     filters: { status },
     onUnauthorized: signOut
   });
-  const { items: orders, total, page, pageSize, totalPages, search, setSearch, appliedSearch, submitSearch, setPage, setPageSize, busy, error } = list;
+  const { items: orders, total, page, pageSize, totalPages, search, setSearch, appliedSearch, submitSearch, setPage, setPageSize, busy, error, setError } = list;
   const stats = list.data?.stats ?? { count: 0, customers: 0, revenue: 0, credit: 0 };
+
+  // 导出全部符合当前搜索与状态筛选的订单（不只当前页），与列表筛选口径保持一致。
+  const exportExcel = async () => {
+    if (exporting) return;
+    setError("");
+    setExporting(true);
+    try {
+      const query = toQuery({ status, search: appliedSearch });
+      const { blob, fileName } = await apiDownload(`/admin/orders/export${query ? `?${query}` : ""}`);
+      saveBlob(blob, fileName || "订单.xlsx");
+      flash(`已导出 ${formatCount(total)} 条订单。`);
+    } catch (requestError) {
+      if (requestError.status === 401) signOut();
+      else setError(requestError.message);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   return <div className="admin-shell orders-admin-shell">
     <div className="admin-heading">
@@ -50,7 +72,7 @@ export default function AdminOrdersPage() {
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="订单管理" />
 
     {canManage && <>
-      <AdminFeedback error={error} />
+      <AdminFeedback error={error} notice={notice} />
       {busy && <div className="admin-loading">正在加载订单…</div>}
 
       <StatCards items={[
@@ -68,13 +90,22 @@ export default function AdminOrdersPage() {
           placeholder="搜索订单号或客户邮箱…"
           inputLabel="搜索订单"
         />
-        <div className="orders-admin-filters">
-          {STATUS_OPTIONS.map(([value, label]) => <button
+        <div className="orders-admin-actions">
+          <div className="orders-admin-filters">
+            {STATUS_OPTIONS.map(([value, label]) => <button
+              type="button"
+              key={value || "all"}
+              className={status === value ? "filter-pill on" : "filter-pill"}
+              onClick={() => { setStatus(value); setPage(1); }}
+            >{label}</button>)}
+          </div>
+          <button
             type="button"
-            key={value || "all"}
-            className={status === value ? "filter-pill on" : "filter-pill"}
-            onClick={() => { setStatus(value); setPage(1); }}
-          >{label}</button>)}
+            className="button button-outline orders-admin-export"
+            onClick={exportExcel}
+            disabled={busy || exporting || total === 0}
+            title="按当前搜索与状态筛选导出全部订单（不限于当前页）为 Excel"
+          >{exporting ? "导出中…" : "导出 Excel"}</button>
         </div>
       </div>
 

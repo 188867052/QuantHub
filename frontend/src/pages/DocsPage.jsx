@@ -2,26 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest, apiUrl } from "../api.js";
 import { Layout, SectionLabel } from "../site-layout.jsx";
-
-async function copyText(text) {
-  try { await navigator.clipboard.writeText(text); return true; }
-  catch {
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.top = "-1000px";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(area);
-      return ok;
-    } catch { return false; }
-  }
-}
+import { copyText } from "../lib/clipboard.js";
+import { useCopiedKey } from "../hooks/use-flash-notice.js";
 
 export default function DocsPage() {
-  const [copiedKey, setCopiedKey] = useState("");
+  const [copiedKey, markCopied] = useCopiedKey(1800);
 
   const [apis, setApis] = useState([]);
   const [apiError, setApiError] = useState("");
@@ -98,8 +83,7 @@ export default function DocsPage() {
   const copy = async (text, key) => {
     const ok = await copyText(text);
     if (!ok) return;
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(""), 1800);
+    markCopied(key);
   };
 
   const responseJson = call.body ? JSON.stringify(call.body, null, 2) : "";
@@ -122,7 +106,7 @@ export default function DocsPage() {
             className={`docs-api-item${api.key === selectedKey ? " is-active" : ""}`}
             onClick={() => selectApi(api.key)}>
             <span className="docs-api-item-name">{api.displayName}</span>
-            <code>{api.apiName}</code>
+            <code>{api.apiName} <em className="docs-api-provider">{api.provider}</em></code>
             <small>{api.table}</small>
           </button>)}
         </div>
@@ -130,7 +114,7 @@ export default function DocsPage() {
     </aside>
     <article className="docs-content">
       <div className="breadcrumbs"><Link to="/">首页</Link><span>/</span><span>API 文档</span></div>
-      <SectionLabel>API 参考 · v1</SectionLabel><h1>基础数据 API。</h1><p className="docs-lead">参数与字段说明与 Tushare 官方文档保持一致，无需 API Key 即可在页面直接发起真实请求测试。</p>
+      <SectionLabel>API 参考 · v1</SectionLabel><h1>基础数据 API。</h1><p className="docs-lead">参数与字段说明与各数据源官方文档保持一致，无需 API Key 即可在页面直接发起真实请求测试。</p>
 
       <div className="docs-api-detail">
           {!selected && <div className="empty-state">请选择一个接口。</div>}
@@ -140,13 +124,13 @@ export default function DocsPage() {
                 <span className="method get">GET</span>
                 <code className="docs-api-path">{selected.endpoint}</code>
               </div>
-              <a className="detail-link" href={selected.docUrl} target="_blank" rel="noreferrer">Tushare 官方文档 →</a>
+              <a className="detail-link" href={selected.docUrl} target="_blank" rel="noreferrer">{selected.provider} 官方文档 →</a>
             </div>
             <p className="docs-api-description">{selected.description}</p>
             <div className="docs-api-meta">
               <span>落表：<b>{selected.table}</b></span>
               <span>主键：<b>{selected.primaryKey}</b></span>
-              <span>doc_id：<b>{selected.docId}</b></span>
+              <span>{selected.provider} 标识：<b>{selected.docRef}</b></span>
             </div>
             <div className="docs-api-meta">
               <span>权限/限量：<b>{selected.permission}</b></span>

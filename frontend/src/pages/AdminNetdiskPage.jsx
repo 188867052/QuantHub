@@ -3,9 +3,12 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
-import { PAGE_SIZE_OPTIONS, formatTime, shorten } from "../lib/format.js";
+import { PAGE_SIZE_OPTIONS, formatTime, shorten, toLocalInput } from "../lib/format.js";
+import { copyText } from "../lib/clipboard.js";
 import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { useAdminSort } from "../components/admin-sort.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
+import { useFlashNotice } from "../hooks/use-flash-notice.js";
 
 const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"], ["invalid", "已失效"]];
 const SORT_FIELDS = [
@@ -31,13 +34,6 @@ const EXPIRY_OPTIONS = [
   ["never", "永久有效"]
 ];
 
-const toLocalInput = (value) => {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-};
 const getExpiryPreset = (expireAtUtc, createdAtUtc) => {
   if (!expireAtUtc) return "never";
   const created = new Date(createdAtUtc);
@@ -74,18 +70,20 @@ export default function AdminNetdiskPage() {
   const [offerFilter, setOfferFilter] = useState("");
   const [offerOptions, setOfferOptions] = useState([]);
   const [status, setStatus] = useState("");
-  const [sortBy, setSortBy] = useState("time");
-  const [sortDir, setSortDir] = useState("desc");
   const [form, setForm] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
   const [checkingId, setCheckingId] = useState(null);
   const [checkingAll, setCheckingAll] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [notice, flash, setNotice] = useFlashNotice();
   const [importing, setImporting] = useState(false);
   const [importErrors, setImportErrors] = useState([]);
   const fileInputRef = useRef(null);
 
+  const { sortBy, sortDir, sortLabel, sortHeader, changeField, toggleDirection, bindPageReset } = useAdminSort({
+    fields: SORT_FIELDS,
+    defaultDirections: DEFAULT_SORT_DIR
+  });
   const list = useAdminList({
     path: "/admin/netdisk-links",
     enabled: canManage,
@@ -93,6 +91,7 @@ export default function AdminNetdiskPage() {
     onUnauthorized: signOut
   });
   const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
+  bindPageReset(() => setPage(1));
 
   useEffect(() => {
     if (!canManage) return undefined;
@@ -110,26 +109,8 @@ export default function AdminNetdiskPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [form]);
 
-  const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 4000); };
   const stats = list.data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, invalidCount: 0, offerCount: 0 };
   const offerStats = list.data?.offers ?? [];
-  const sortLabel = `${SORT_FIELDS.find(([value]) => value === sortBy)?.[1] ?? "更新时间"}${sortDir === "asc" ? "升序" : "降序"}`;
-
-  const changeSort = (field) => {
-    if (field === sortBy) setSortDir((direction) => direction === "asc" ? "desc" : "asc");
-    else { setSortBy(field); setSortDir(DEFAULT_SORT_DIR[field] ?? "asc"); }
-    setPage(1);
-  };
-
-  const sortHeader = (field, label, sortTitle = label) => {
-    const active = sortBy === field;
-    return <th key={field} className="log-sort-head" aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
-      <button type="button" className={`log-sort${active ? " log-sort-active" : ""}`}
-        onClick={() => changeSort(field)} title={`按${sortTitle}排序`}>
-        {label}<span className="log-sort-arrow" aria-hidden="true">{active ? (sortDir === "asc" ? "↑" : "↓") : "↕"}</span>
-      </button>
-    </th>;
-  };
 
   const openCreate = () => { setEditingId(null); setForm({ ...EMPTY_FORM, offerId: offerFilter }); };
   const openEdit = (item) => {
@@ -207,21 +188,6 @@ export default function AdminNetdiskPage() {
       flash(item.isEnabled ? "链接已停用。" : "链接已启用。");
       reload();
     } catch (requestError) { setError(requestError.message); }
-  };
-
-  const copyText = async (text) => {
-    try {
-      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return ok;
-    } catch { return false; }
   };
 
   const copyItem = async (item) => {
@@ -387,7 +353,7 @@ export default function AdminNetdiskPage() {
               </select>
             </label>
             <label className="logs-filter">排序
-              <select value={sortBy} onChange={(event) => changeSort(event.target.value)}>
+              <select value={sortBy} onChange={(event) => changeField(event.target.value)}>
                 {SORT_FIELDS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
@@ -396,7 +362,7 @@ export default function AdminNetdiskPage() {
                 {PAGE_SIZE_OPTIONS.map((value) => <option key={value} value={value}>{value} 条</option>)}
               </select>
             </label>
-            <button type="button" className="button button-outline" onClick={() => setSortDir((direction) => direction === "asc" ? "desc" : "asc")}>
+            <button type="button" className="button button-outline" onClick={toggleDirection}>
               {sortDir === "asc" ? "升序 ↑" : "降序 ↓"}
             </button>
           </div>

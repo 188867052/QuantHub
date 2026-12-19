@@ -1,0 +1,177 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+using QuantFold.Api.Mapping;
+using QuantFold.Api.Middleware;
+using QuantFold.Api.Monitoring;
+using QuantFold.Api.Security;
+using QuantFold.Api.Services;
+using QuantFold.Api.Services.Sync;
+using QuantFold.Api.Services.Sync.Jobs;
+using System.Security.Claims;
+using System.Text;
+using System.Text.Json.Serialization;
+
+public partial class Program
+{
+    /// <summary>集中注册所有服务，按职责分组，便于维护。</summary>
+    private static void ConfigureServices(WebApplicationBuilder builder)
+    {
+        AddCoreServices(builder);
+        AddAuthentication(builder);
+        AddAuthorizationPolicies(builder);
+        AddHttpClients(builder);
+        AddSyncJobs(builder);
+    }
+
+    private static void AddCoreServices(WebApplicationBuilder builder)
+    {
+        builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+        builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
+        builder.Services.AddScoped<TokenService>();
+
+        builder.Services.AddControllers().AddJsonOptions(options =>
+                options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+            .ConfigureApiBehaviorOptions(options =>
+                options.InvalidModelStateResponseFactory = _ =>
+                    new BadRequestObjectResult(new { message = "请求参数有误，请检查后重试。" }));
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
+        // 实体到 DTO 的映射集中配置在 ApiMappingProfile。
+        builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ApiMappingProfile>());
+
+        // 压缩静态资源与接口响应，CSS/JS 体积约降到原来的 1/5。
+        builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
+        builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+            policy.WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
+                .AllowAnyHeader()
+                .AllowAnyMethod()));
+    }
+
+    private static void AddAuthentication(WebApplicationBuilder builder)
+    {
+        var jwtKey = builder.Configuration["Jwt:Key"]!;
+
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                    ValidateAudience = true,
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.FromSeconds(30)
+                };
+                options.Events = new JwtBearerEvents
+                {
+                    // A password change alters the hash, so tokens issued with the old stamp stop working immediately.
+                    OnTokenValidated = async context =>
+                    {
+                        var principal = context.Principal;
+                        var idValue = principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+                        var stamp = principal?.FindFirstValue(TokenService.PasswordStampClaim);
+                        if (!int.TryParse(idValue, out var userId) || string.IsNullOrEmpty(stamp))
+                        {
+                            context.Fail("Invalid token.");
+                            return;
+                        }
+
+                        var db = context.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+                        var currentHash = await db.Users.AsNoTracking()
+                            .Where(user => user.Id == userId)
+                            .Select(user => user.PasswordHash)
+                            .SingleOrDefaultAsync();
+                        if (currentHash is null
+                            || !string.Equals(TokenService.PasswordStamp(currentHash), stamp, StringComparison.Ordinal))
+                            context.Fail("Password has changed; please sign in again.");
+                    }
+                };
+            });
+    }
+
+    private static void AddAuthorizationPolicies(WebApplicationBuilder builder)
+    {
+        builder.Services.AddAuthorization();
+        builder.Services.AddSingleton<SystemMetricsService>();
+        builder.Services.AddHostedService(provider => provider.GetRequiredService<SystemMetricsService>());
+        // API 日志改为后台批量落库，避免每个请求同步等待 SQLite 写入。
+        builder.Services.AddSingleton<ApiLogWriter>();
+        builder.Services.AddHostedService(provider => provider.GetRequiredService<ApiLogWriter>());
+        builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+        builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+    }
+
+    private static void AddHttpClients(WebApplicationBuilder builder)
+    {
+        // Tushare data sync
+        builder.Services.Configure<TushareOptions>(builder.Configuration.GetSection(TushareOptions.SectionName));
+        builder.Services.AddHttpClient<TushareClient>();
+
+        // 理杏仁接口要求请求头 Accept-Encoding: gzip，自动解压并自动附带该请求头。
+        builder.Services.AddHttpClient<LixingerClient>(client =>
+            {
+                client.Timeout = TimeSpan.FromSeconds(LixingerClient.DefaultTimeoutSeconds);
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new System.Net.Http.HttpClientHandler
+            {
+                AutomaticDecompression = System.Net.DecompressionMethods.GZip | System.Net.DecompressionMethods.Deflate
+            });
+
+        // Manual reachability checks for Baidu Netdisk share links (admin console).
+        builder.Services.AddHttpClient(NetdiskLinkChecker.ClientName, client =>
+            {
+                client.Timeout = TimeSpan.FromSeconds(20);
+                client.DefaultRequestHeaders.UserAgent.ParseAdd(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = true,
+                MaxAutomaticRedirections = 10,
+                UseCookies = false
+            });
+    }
+
+    private static void AddSyncJobs(WebApplicationBuilder builder)
+    {
+        // Tushare 数据同步任务
+        builder.Services.AddSingleton<ISyncJob, StockBasicSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockPremarketSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, TradeCalSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockStSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StRiskStockSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, HsgtStockSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, NameChangeSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockCompanySyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockManagerSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, StockRewardSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, BseMappingSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, NewShareSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, BakBasicSyncJob>();
+
+        // 理杏仁数据同步任务
+        builder.Services.AddSingleton<ISyncJob, LixingerCompanySyncJob>();
+        builder.Services.AddSingleton<ISyncJob, LixingerUsIndexSyncJob>();
+        builder.Services.AddSingleton<ISyncJob, LixingerUsIndexTrackingFundSyncJob>();
+
+        // Python-implemented sync task (Tushare daily, doc_id=27).
+        builder.Services.AddSingleton<PythonSyncJobRunner>();
+        builder.Services.AddSingleton<ISyncJob, DailyQuoteSyncJob>();
+
+        builder.Services.AddSingleton<SyncJobRegistry>();
+        builder.Services.AddScoped<SystemVariableService>();
+        builder.Services.AddSingleton<TushareCallRecorder>();
+        builder.Services.AddScoped<SyncRunService>();
+        builder.Services.AddScoped<OfferPricingService>();
+        builder.Services.AddHostedService<SyncSchedulerHostedService>();
+    }
+}

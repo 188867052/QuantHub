@@ -20,6 +20,8 @@ frontend/               React、Vite、响应式网站
 - 账户页订单记录；已购商品拦截、套餐升级时自动抵扣已购单项金额
 - 邮箱注册和登录，PBKDF2 密码哈希，JWT 访问令牌
 - 顶栏账户下拉菜单（账户中心 / 我的订单 / 修改密码 / 退出登录）、独立的「我的订单」页面与修改密码弹窗
+- 管理后台「订单管理」页（需 `orders.manage` 权限）：按订单号/邮箱搜索、按状态筛选，并可将当前筛选下的全部订单导出为 Excel（`.xlsx`，含「订单列表」与「商品明细」两个工作表）
+- 管理后台「数据库浏览」页（需 `database.view` 权限）：只读查看所有数据表，支持表名搜索、字段搜索、分页与列排序；敏感字段自动脱敏，并可将当前表按搜索词与排序列导出为 Excel（`.xlsx`，单次最多 50,000 行，超出时截断并提示）
 - 管理员可创建角色、配置权限，并为用户分配角色；客服权限可用于处理客户工单
 - 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、排序、分页、详情与清理（需 `logs.manage` 权限）
 - 管理后台「用户登录记录」页检索成功/失败的登录尝试，支持按邮箱、IP、客户端和日期搜索（需 `logs.manage` 权限）
@@ -173,6 +175,26 @@ GET  /api/orders                 # 我的订单（需 Bearer Token）
 ```
 
 `POST /api/orders/quote` 可匿名调用；登录后返回的 `creditAmount` 会把账号已购买的单项数据金额从方案价中扣除。订单保存在 `Orders` / `OrderItems` 表中，状态 `Confirmed` 仅表示演示订单已生成。
+
+管理后台「订单管理」页（`/admin/orders`，需 `orders.manage` 权限）的「导出 Excel」按钮会按当前搜索词与状态筛选导出全部订单（不受分页限制）：
+
+```http
+GET /api/admin/orders/export?status=Confirmed&search=customer@example.com
+```
+
+该端点需要 Bearer Token，直接返回 `.xlsx` 文件（`Content-Disposition` 带文件名 `订单-yyyyMMdd-HHmm.xlsx`）。工作簿包含两个工作表：「订单列表」一行一单，列为订单号、客户邮箱、状态、商品项数、商品明细、原价、抵扣、实付、下单时间（北京时间）；「商品明细」一行一个订单商品，含订单号、客户邮箱、下单时间、商品编号、商品名称、类型与单价。金额与时间写入为 Excel 数值/日期格式并带格式、冻结首行与自动筛选；筛选结果为空时仍返回仅含表头的文件。
+
+### 数据库浏览与导出（需 `database.view` 权限）
+
+管理后台 `/admin/database` 使用以下只读接口（只执行 SELECT / PRAGMA，表名经白名单校验）：
+
+```http
+GET /api/admin/database/tables
+GET /api/admin/database/tables/{tableName}/rows?search=&sortBy=&sortDir=&page=1&pageSize=20
+GET /api/admin/database/tables/{tableName}/export?search=&sortBy=&sortDir=
+```
+
+`rows` 响应包含 `tableName`、`columns`、`rows`、`total`、`page`、`pageSize`、`totalPages`。`export` 返回 `.xlsx` 文件（文件名 `{表名}-yyyyMMdd-HHmm.xlsx`），沿用页面相同的搜索、排序、敏感字段脱敏（如 `PasswordHash`、`Token` 及 `SystemVariables` 中 `IsSecret=1` 的 `VariableValue`）与时间显示规则；整数/浮点数写为 Excel 数值，BLOB 以 `<binary N bytes>` 占位。单次最多导出 50,000 行，超出时按当前排序截断，响应头 `X-Export-Rows`（实际导出）、`X-Export-Total`（匹配总数）、`X-Export-Limit`（上限）与 `X-Export-Truncated`（是否截断）供前端提示；匹配为空时仍返回仅含表头的文件。
 
 ## 部署到腾讯云 Linux 主机
 

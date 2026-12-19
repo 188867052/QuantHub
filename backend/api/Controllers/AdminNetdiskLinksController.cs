@@ -41,7 +41,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             => link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var offer) ? offer : "未关联商品";
 
         var query = all.AsEnumerable();
-        var term = (search ?? string.Empty).Trim();
+        var term = search.SearchTerm();
         if (term.Length > 0)
             query = query.Where(x =>
                 x.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||

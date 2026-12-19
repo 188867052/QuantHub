@@ -1,3 +1,4 @@
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -14,7 +15,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Route("api/admin/data-api-usage")]
 [RequirePermission("logs.manage")]
-public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBase
+public sealed class AdminDataApiUsageController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     private const int MaxDailyLimit = 1_000_000;
 
@@ -27,7 +28,7 @@ public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBas
         CancellationToken ct = default)
     {
         (page, pageSize) = Paging.Normalize(page, pageSize);
-        var todayStartMs = BeijingTodayStartMs();
+        var todayStartMs = BeijingTime.TodayStartMs;
         var logs = db.DataApiCallLogs.AsNoTracking();
 
         var grouped = await logs
@@ -46,7 +47,7 @@ public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBas
         var quotas = await db.DataApiQuotas.AsNoTracking()
             .ToDictionaryAsync(item => item.UserEmail, item => item.DailyLimit, ct);
 
-        var filter = (search ?? string.Empty).Trim();
+        var filter = search.SearchTerm();
         var customers = grouped
             .Select(item => new
             {
@@ -151,17 +152,9 @@ public sealed class AdminDataApiUsageController(AppDbContext db) : ControllerBas
         quota.UpdatedAtUtc = DateTimeOffset.UtcNow;
         await db.SaveChangesAsync(ct);
 
-        return Ok(new DataApiQuotaDto(quota.UserEmail, quota.DailyLimit, quota.UpdatedAtUtc));
+        return Ok(mapper.Map<DataApiQuotaDto>(quota));
     }
 
-    /// <summary>Quota windows reset at 00:00 Beijing time.</summary>
-    private static long BeijingTodayStartMs()
-    {
-        var now = DateTimeOffset.UtcNow.AddHours(8);
-        return new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, TimeSpan.FromHours(8))
-            .ToUniversalTime()
-            .ToUnixTimeMilliseconds();
-    }
 }
 
 public sealed record SaveDataApiQuotaRequest(string? Email, int DailyLimit);

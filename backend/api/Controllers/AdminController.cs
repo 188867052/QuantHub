@@ -117,28 +117,25 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
         CancellationToken cancellationToken = default)
     {
         (page, pageSize) = Paging.Normalize(page, pageSize);
-        var searchFilter = (search ?? string.Empty).Trim();
+        var searchFilter = search.SearchTerm();
 
         var query = db.Users.AsNoTracking();
         if (searchFilter.Length > 0)
             query = query.Where(user => user.Email.Contains(searchFilter));
 
-        var total = await query.CountAsync(cancellationToken);
         var users = await query
             .OrderBy(user => user.Email)
             .Select(user => new { user.Id, user.Email })
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .ToListAsync(cancellationToken);
+            .ToPagedResultAsync(page, pageSize, cancellationToken);
 
-        var userIds = users.Select(user => user.Id).ToArray();
+        var userIds = users.Items.Select(user => user.Id).ToArray();
         var assignments = userIds.Length == 0
             ? new List<UserRole>()
             : await db.UserRoles.AsNoTracking()
                 .Where(assignment => userIds.Contains(assignment.UserId))
                 .ToListAsync(cancellationToken);
 
-        var items = users.Select(user => new UserAccessResponse(
+        var items = users.Items.Select(user => new UserAccessResponse(
             user.Id,
             user.Email,
             assignments.Where(assignment => assignment.UserId == user.Id)
@@ -146,7 +143,7 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
                 .OrderBy(roleKey => roleKey)
                 .ToArray())).ToArray();
 
-        return Ok(new PagedResponse<UserAccessResponse>(items, total, page, pageSize));
+        return Ok(new PagedResponse<UserAccessResponse>(items, users.Total, users.Page, users.PageSize));
     }
 
     [HttpPut("users/{userId:int}/roles")]

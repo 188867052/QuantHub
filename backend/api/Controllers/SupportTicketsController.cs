@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +14,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/support-tickets")]
-public sealed class SupportTicketsController(AppDbContext db) : ControllerBase
+public sealed class SupportTicketsController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     [HttpPost]
     [RequirePermission("tickets.create")]
@@ -79,19 +81,7 @@ public sealed class SupportTicketsController(AppDbContext db) : ControllerBase
         var tickets = await db.SupportTickets.AsNoTracking()
             .Where(ticket => ticket.UserId == userId)
             .OrderByDescending(ticket => ticket.Id)
-            .Select(ticket => new SupportTicketResponse(
-                ticket.Id,
-                ticket.Type,
-                ticket.Subject,
-                ticket.Message,
-                ticket.Market,
-                ticket.Symbols,
-                ticket.Frequency,
-                ticket.DateFrom,
-                ticket.DateTo,
-                ticket.RequestedFields,
-                ticket.Status,
-                ticket.CreatedAtUtc))
+            .ProjectTo<SupportTicketResponse>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
         return Ok(tickets);
     }
@@ -108,19 +98,7 @@ public sealed class SupportTicketsController(AppDbContext db) : ControllerBase
 
         var ticket = await db.SupportTickets.AsNoTracking()
             .Where(item => item.Id == id && item.UserId == userId)
-            .Select(item => new SupportTicketResponse(
-                item.Id,
-                item.Type,
-                item.Subject,
-                item.Message,
-                item.Market,
-                item.Symbols,
-                item.Frequency,
-                item.DateFrom,
-                item.DateTo,
-                item.RequestedFields,
-                item.Status,
-                item.CreatedAtUtc))
+            .ProjectTo<SupportTicketResponse>(mapper.ConfigurationProvider)
             .SingleOrDefaultAsync(cancellationToken);
         return ticket is null ? NotFound() : Ok(ticket);
     }

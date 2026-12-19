@@ -6,6 +6,7 @@ import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
 import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
+import { useFlashNotice } from "../hooks/use-flash-notice.js";
 
 const EMPTY_FORM = { variableName: "", variableValue: "", valueType: "string", description: "", isSecret: false };
 const DEMO_LOGIN_VARIABLE = "DemoAccount.OneClickLoginEnabled";
@@ -20,7 +21,7 @@ export default function AdminVariablesPage() {
   const [form, setForm] = useState(null);
   const [editingName, setEditingName] = useState(null);
   const [savingDemoLogin, setSavingDemoLogin] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [notice, flash, setNotice] = useFlashNotice();
   const [configTick, setConfigTick] = useState(0);
 
   useEffect(() => {
@@ -31,8 +32,6 @@ export default function AdminVariablesPage() {
       .catch((e) => { if (active) setError(e.message); });
     return () => { active = false; };
   }, [canManage, configTick, setError]);
-
-  const flash = (msg) => { setNotice(msg); setTimeout(() => setNotice(""), 4000); };
 
   const saveDemoLoginEnabled = async (enabled) => {
     setError("");

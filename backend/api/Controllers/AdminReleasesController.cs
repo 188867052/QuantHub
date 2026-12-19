@@ -48,7 +48,7 @@ public sealed class AdminReleasesController(AppDbContext db) : ControllerBase
         if (statusFilter.Length > 0)
             query = query.Where(x => string.Equals(x.Status, statusFilter, StringComparison.OrdinalIgnoreCase));
 
-        var searchFilter = (search ?? string.Empty).Trim();
+        var searchFilter = search.SearchTerm();
         if (searchFilter.Length > 0)
             query = query.Where(x =>
                 x.Name.Contains(searchFilter, StringComparison.OrdinalIgnoreCase) ||

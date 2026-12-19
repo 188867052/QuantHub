@@ -1,36 +1,41 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context.jsx";
-import AccountPage from "./pages/AccountPage.jsx";
-import { CatalogPage, DatasetPage } from "./pages/CatalogPages.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
 import AdminLayout from "./admin-layout.jsx";
 import MemberLayout from "./member-layout.jsx";
-import AdminOverviewPage from "./pages/AdminOverviewPage.jsx";
-import AdminRolesPage from "./pages/AdminRolesPage.jsx";
-import AdminUsersPage from "./pages/AdminUsersPage.jsx";
-import AdminTicketsPage from "./pages/AdminTicketsPage.jsx";
-import AdminOrdersPage from "./pages/AdminOrdersPage.jsx";
-import AdminLogsPage from "./pages/AdminLogsPage.jsx";
-import AdminDataApiUsagePage from "./pages/AdminDataApiUsagePage.jsx";
-import AdminLoginRecordsPage from "./pages/AdminLoginRecordsPage.jsx";
-import AdminSystemPage from "./pages/AdminSystemPage.jsx";
-import AdminSyncPage from "./pages/AdminSyncPage.jsx";
-import AdminVariablesPage from "./pages/AdminVariablesPage.jsx";
-import AdminTokensPage from "./pages/AdminTokensPage.jsx";
-import AdminApiTestsPage from "./pages/AdminApiTestsPage.jsx";
-import AdminDataMonitorPage from "./pages/AdminDataMonitorPage.jsx";
-import AdminDataMonitorDetailPage from "./pages/AdminDataMonitorDetailPage.jsx";
-import AdminReleasesPage from "./pages/AdminReleasesPage.jsx";
-import AdminNetdiskPage from "./pages/AdminNetdiskPage.jsx";
-import AdminProductsPage from "./pages/AdminProductsPage.jsx";
-import DocsPage from "./pages/DocsPage.jsx";
-import HomePage from "./pages/HomePage.jsx";
-import { LearnPage } from "./pages/InfoPages.jsx";
-import CheckoutPage from "./pages/CheckoutPage.jsx";
-import OrdersPage from "./pages/OrdersPage.jsx";
-import MyDataPage from "./pages/MyDataPage.jsx";
-import PricingPage from "./pages/PricingPage.jsx";
-import SupportPage from "./pages/SupportPage.jsx";
+
+// 首屏只加载首页、登录页和布局；其余页面按路由拆分，避免单个 500KB 的入口包。
+const AccountPage = lazy(() => import("./pages/AccountPage.jsx"));
+const CatalogPage = lazy(() => import("./pages/CatalogPages.jsx").then((module) => ({ default: module.CatalogPage })));
+const DatasetPage = lazy(() => import("./pages/CatalogPages.jsx").then((module) => ({ default: module.DatasetPage })));
+const AdminOverviewPage = lazy(() => import("./pages/AdminOverviewPage.jsx"));
+const AdminRolesPage = lazy(() => import("./pages/AdminRolesPage.jsx"));
+const AdminUsersPage = lazy(() => import("./pages/AdminUsersPage.jsx"));
+const AdminTicketsPage = lazy(() => import("./pages/AdminTicketsPage.jsx"));
+const AdminOrdersPage = lazy(() => import("./pages/AdminOrdersPage.jsx"));
+const AdminLogsPage = lazy(() => import("./pages/AdminLogsPage.jsx"));
+const AdminDataApiUsagePage = lazy(() => import("./pages/AdminDataApiUsagePage.jsx"));
+const AdminLoginRecordsPage = lazy(() => import("./pages/AdminLoginRecordsPage.jsx"));
+const AdminSystemPage = lazy(() => import("./pages/AdminSystemPage.jsx"));
+const AdminSyncPage = lazy(() => import("./pages/AdminSyncPage.jsx"));
+const AdminVariablesPage = lazy(() => import("./pages/AdminVariablesPage.jsx"));
+const AdminTokensPage = lazy(() => import("./pages/AdminTokensPage.jsx"));
+const AdminApiTestsPage = lazy(() => import("./pages/AdminApiTestsPage.jsx"));
+const AdminDataMonitorPage = lazy(() => import("./pages/AdminDataMonitorPage.jsx"));
+const AdminDataMonitorDetailPage = lazy(() => import("./pages/AdminDataMonitorDetailPage.jsx"));
+const AdminReleasesPage = lazy(() => import("./pages/AdminReleasesPage.jsx"));
+const AdminNetdiskPage = lazy(() => import("./pages/AdminNetdiskPage.jsx"));
+const AdminProductsPage = lazy(() => import("./pages/AdminProductsPage.jsx"));
+const AdminDatabasePage = lazy(() => import("./pages/AdminDatabasePage.jsx"));
+const DocsPage = lazy(() => import("./pages/DocsPage.jsx"));
+const LearnPage = lazy(() => import("./pages/InfoPages.jsx").then((module) => ({ default: module.LearnPage })));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage.jsx"));
+const OrdersPage = lazy(() => import("./pages/OrdersPage.jsx"));
+const MyDataPage = lazy(() => import("./pages/MyDataPage.jsx"));
+const PricingPage = lazy(() => import("./pages/PricingPage.jsx"));
+const SupportPage = lazy(() => import("./pages/SupportPage.jsx"));
 import { Layout, SectionLabel } from "./site-layout.jsx";
 import { apiRequest } from "./api.js";
 import PasswordDialog from "./components/password-dialog.jsx";
@@ -170,6 +175,7 @@ export default function App() {
 
   return <AuthContext.Provider value={authValue}>
     <ThemeContext.Provider value={themeValue}>
+      <Suspense fallback={<div className="page-shell route-loading">页面加载中…</div>}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/catalog" element={<CatalogPage />} />
@@ -178,6 +184,7 @@ export default function App() {
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route element={<MemberLayout />}>
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/my-data" element={<MyDataPage />} />
@@ -193,6 +200,7 @@ export default function App() {
           <Route path="data-api-usage" element={<AdminDataApiUsagePage />} />
           <Route path="logins" element={<AdminLoginRecordsPage />} />
           <Route path="system" element={<AdminSystemPage />} />
+          <Route path="database" element={<AdminDatabasePage />} />
           <Route path="sync" element={<AdminSyncPage />} />
           <Route path="data-monitor" element={<AdminDataMonitorPage />} />
           <Route path="data-monitor/:datasetKey" element={<AdminDataMonitorDetailPage />} />
@@ -208,6 +216,7 @@ export default function App() {
         <Route path="/support" element={<SupportPage type="Support" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
       <PasswordDialog />
     </ThemeContext.Provider>
   </AuthContext.Provider>;
