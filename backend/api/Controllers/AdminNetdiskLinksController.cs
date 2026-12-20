@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -139,43 +140,57 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         "文件大小", "描述", "备注", "启用", "访问上限", "排序值", "过期时间"
     ];
 
-    /// <summary>导出全部网盘链接为 CSV（UTF-8，可直接用 Excel 打开编辑后再导入）。</summary>
+    /// <summary>导出全部网盘链接为 CSV 文件（UTF-8 BOM，可直接用 Excel 打开编辑后再导入）。</summary>
     [HttpGet("export")]
-    public async Task<ActionResult<NetdiskExportResponse>> Export(CancellationToken cancellationToken)
+    public async Task<IActionResult> Export(CancellationToken cancellationToken)
     {
         var links = await db.BaiduPanLinks.AsNoTracking()
             .OrderBy(x => x.SortOrder).ThenBy(x => x.Id)
             .ToListAsync(cancellationToken);
         var offerNames = await LoadOfferNamesAsync(cancellationToken);
 
-        var builder = new System.Text.StringBuilder();
-        builder.AppendLine(string.Join(",", CsvHeaders));
-        foreach (var link in links)
+        // 之前先拼完整 CSV 字符串再 JSON 返回，前端还要再复制一份 Blob；
+        // 现在服务端直接写文件流，响应体和浏览器内存都少一份拷贝。
+        var stream = new MemoryStream();
+        try
         {
-            var offerName = link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "";
-            builder.AppendLine(string.Join(",", new[]
+            using (var writer = new StreamWriter(stream, new UTF8Encoding(true), 4096, leaveOpen: true))
             {
-                Csv(link.Id.ToString(CultureInfo.InvariantCulture)),
-                Csv(link.OfferId ?? ""),
-                Csv(offerName),
-                Csv(link.Title),
-                Csv(link.ShareUrl),
-                Csv(link.ExtractCode ?? ""),
-                Csv(link.CoverageStartYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                Csv(link.CoverageStartMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                Csv(link.CoverageEndYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                Csv(link.CoverageEndMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                Csv(link.FileSize ?? ""),
-                Csv(link.Description ?? ""),
-                Csv(link.Remark ?? ""),
-                Csv(link.IsEnabled ? "是" : "否"),
-                Csv(link.VisitLimit.ToString(CultureInfo.InvariantCulture)),
-                Csv(link.SortOrder.ToString(CultureInfo.InvariantCulture)),
-                Csv(FormatDate(link.ExpireAtUtc) ?? "")
-            }));
+                writer.WriteLine(string.Join(",", CsvHeaders));
+                foreach (var link in links)
+                {
+                    var offerName = link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "";
+                    writer.WriteLine(string.Join(",", new[]
+                    {
+                        Csv(link.Id.ToString(CultureInfo.InvariantCulture)),
+                        Csv(link.OfferId ?? ""),
+                        Csv(offerName),
+                        Csv(link.Title),
+                        Csv(link.ShareUrl),
+                        Csv(link.ExtractCode ?? ""),
+                        Csv(link.CoverageStartYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                        Csv(link.CoverageStartMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                        Csv(link.CoverageEndYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                        Csv(link.CoverageEndMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
+                        Csv(link.FileSize ?? ""),
+                        Csv(link.Description ?? ""),
+                        Csv(link.Remark ?? ""),
+                        Csv(link.IsEnabled ? "是" : "否"),
+                        Csv(link.VisitLimit.ToString(CultureInfo.InvariantCulture)),
+                        Csv(link.SortOrder.ToString(CultureInfo.InvariantCulture)),
+                        Csv(FormatDate(link.ExpireAtUtc) ?? "")
+                    }));
+                }
+            }
+            stream.Position = 0;
+        }
+        catch
+        {
+            stream.Dispose();
+            throw;
         }
 
-        return Ok(new NetdiskExportResponse($"网盘链接-{DateTime.Now:yyyyMMdd-HHmm}.csv", builder.ToString()));
+        return File(stream, "text/csv; charset=utf-8", $"网盘链接-{DateTime.Now:yyyyMMdd-HHmm}.csv");
     }
 
     /// <summary>
@@ -1004,8 +1019,6 @@ public sealed record NetdiskOfferStat(string? OfferId, string OfferName, int Cou
 
 /// <summary>可选商品（下拉选项）。</summary>
 public sealed record NetdiskOfferOption(string Id, string Name, string Category, string Kind, bool IsActive);
-
-public sealed record NetdiskExportResponse(string FileName, string Csv);
 
 public sealed record NetdiskImportRequest(string? Csv);
 

@@ -103,9 +103,8 @@ export default function AdminTokensPage() {
     setError("");
     try {
       setCheckResult(await apiRequest("/admin/tokens/check", { method: "POST" }));
-      // A manual check consumes one call quota slot, so refresh the counters.
-      await loadStatus();
-      reloadCalls();
+      // 检测消耗一个配额位：结果已拿到就并行刷新计数与状态，避免串行等待拉长按钮转圈。
+      await Promise.all([loadStatus(), reloadCalls()]);
     } catch (requestError) {
       setError(requestError.message);
     } finally {

@@ -210,13 +210,14 @@ export default function AdminPerformancePage() {
         {!slowCollapsed && <div className="table-scroll">
           <table className="data-table">
             <thead>
-              <tr><th>时间</th><th>方法</th><th>接口路由</th><th>耗时</th><th>状态码</th><th>用户</th></tr>
+              <tr><th>时间</th><th>方法</th><th>接口路由</th><th>参数</th><th>耗时</th><th>状态码</th><th>用户</th></tr>
             </thead>
             <tbody>
               {slowRequests.map((item) => <tr key={`${item.requestedAtUtc}-${item.path}-${item.durationMs}`}>
                 <td className="order-time-cell">{formatBeijingTime(item.requestedAtUtc)}</td>
                 <td>{item.method}</td>
                 <td><code>{item.path}</code></td>
+                <td><code className="logs-path-cell" title={item.queryString || ""}>{item.queryString && item.queryString !== "?" ? item.queryString : "—"}</code></td>
                 <td><Duration value={item.durationMs} /></td>
                 <td>{item.statusCode}</td>
                 <td>{item.userEmail ?? "—"}</td>

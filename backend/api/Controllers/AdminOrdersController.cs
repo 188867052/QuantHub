@@ -130,10 +130,21 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
         BuildOrderSheet(workbook, orders, itemsByOrder);
         BuildItemSheet(workbook, orders, items);
 
-        using var stream = new MemoryStream();
-        workbook.SaveAs(stream);
+        // 直接流式返回，省掉 ToArray() 产生的整份工作簿副本；流由框架在响应结束后释放。
+        var stream = new MemoryStream();
+        try
+        {
+            workbook.SaveAs(stream);
+            stream.Position = 0;
+        }
+        catch
+        {
+            stream.Dispose();
+            throw;
+        }
+
         var fileName = $"订单-{DateTime.UtcNow.Add(BeijingTime.Offset):yyyyMMdd-HHmm}.xlsx";
-        return File(stream.ToArray(), ExcelTableStyle.ContentType, fileName);
+        return File(stream, ExcelTableStyle.ContentType, fileName);
     }
 
     private IQueryable<OrderWithCustomer> BuildQuery(string? status, string? search)

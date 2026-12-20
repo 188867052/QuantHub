@@ -119,7 +119,7 @@ public sealed class AdminDatabaseController(IConfiguration configuration) : Cont
                 for (var i = 0; i < reader.FieldCount; i++)
                 {
                     var name = reader.GetName(i);
-                    object? value = await reader.IsDBNullAsync(i, ct) ? null : reader.GetValue(i);
+                    object? value = reader.IsDBNull(i) ? null : reader.GetValue(i);
                     if (value is byte[] bytes)
                         value = $"<binary {bytes.Length} bytes>";
                     row[name] = value;
@@ -203,17 +203,23 @@ public sealed class AdminDatabaseController(IConfiguration configuration) : Cont
             take.Value = MaxExportRows;
             cmd.Parameters.Add(take);
 
+            // SQLite 是本地同步读取：一次性把整行物化到数组，避免逐单元格 await
+            // IsDBNullAsync/GetValue 产生数万次异步状态机开销（导出 5 万行时尤其明显）。
             await using var reader = await cmd.ExecuteReaderAsync(ct);
+            var values = new object?[columns.Count];
             while (await reader.ReadAsync(ct))
             {
                 lastRow++;
+                for (var i = 0; i < columns.Count; i++)
+                    values[i] = reader.IsDBNull(i) ? null : reader.GetValue(i);
+
                 var secretRow = secretFlagIndex >= 0
-                    && !await reader.IsDBNullAsync(secretFlagIndex, ct)
-                    && Convert.ToInt32(reader.GetValue(secretFlagIndex)) == 1;
+                    && values[secretFlagIndex] is not null
+                    && Convert.ToInt32(values[secretFlagIndex]) == 1;
 
                 for (var i = 0; i < columns.Count; i++)
                 {
-                    object? value = await reader.IsDBNullAsync(i, ct) ? null : reader.GetValue(i);
+                    object? value = values[i];
                     if (value is not null && (SensitiveColumns.Contains(columns[i].Name) || (secretRow && i == secretValueIndex)))
                         value = Mask;
                     if (value is byte[] bytes)
@@ -230,8 +236,19 @@ public sealed class AdminDatabaseController(IConfiguration configuration) : Cont
 
         ExcelTableStyle.Apply(sheet, columns.Count, widths, lastRow);
 
-        using var stream = new MemoryStream();
-        workbook.SaveAs(stream);
+        // 直接把流交给 FileStreamResult，避免 ToArray() 再复制一份完整工作簿；
+        // 流由框架在响应结束后释放，这里只负责在异常时回收。
+        var stream = new MemoryStream();
+        try
+        {
+            workbook.SaveAs(stream);
+            stream.Position = 0;
+        }
+        catch
+        {
+            stream.Dispose();
+            throw;
+        }
 
         Response.Headers["X-Export-Rows"] = exportRows.ToString(CultureInfo.InvariantCulture);
         Response.Headers["X-Export-Total"] = total.ToString(CultureInfo.InvariantCulture);
@@ -239,7 +256,7 @@ public sealed class AdminDatabaseController(IConfiguration configuration) : Cont
         Response.Headers["X-Export-Truncated"] = (total > exportRows).ToString().ToLowerInvariant();
 
         var fileName = $"{tableName}-{DateTime.UtcNow.Add(BeijingTime.Offset):yyyyMMdd-HHmm}.xlsx";
-        return File(stream.ToArray(), ExcelTableStyle.ContentType, fileName);
+        return File(stream, ExcelTableStyle.ContentType, fileName);
     }
 
     private static async Task<List<ColumnInfo>> LoadColumnsAsync(SqliteConnection connection, string tableName, CancellationToken ct)

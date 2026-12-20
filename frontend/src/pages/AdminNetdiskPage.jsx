@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { apiRequest } from "../api.js";
+import { apiDownload, apiRequest, saveBlob } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { PAGE_SIZE_OPTIONS, formatTime, shorten, toLocalInput } from "../lib/format.js";
@@ -233,17 +233,8 @@ export default function AdminNetdiskPage() {
   const exportCsv = async () => {
     setError(""); setImportErrors([]);
     try {
-      const result = await apiRequest("/admin/netdisk-links/export");
-      // 加 BOM，Excel 打开中文不乱码
-      const blob = new Blob(["\uFEFF" + result.csv], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = result.fileName || "网盘链接.csv";
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      URL.revokeObjectURL(url);
+      const { blob, fileName } = await apiDownload("/admin/netdisk-links/export");
+      saveBlob(blob, fileName || "网盘链接.csv");
       flash("已导出全部链接，可用 Excel 编辑后再导入。");
     } catch (requestError) { setError(requestError.message); }
   };

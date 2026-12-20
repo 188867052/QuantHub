@@ -1567,6 +1567,9 @@ h1, h2, h3, p { margin-top: 0; }
 .sync-jobs-search { width: 190px; padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; outline: none; color: var(--text); background: var(--bg); font-size: 10.5px; }
 .sync-jobs-search:focus { border-color: #789a53; }
 :root[data-theme="light"] .sync-jobs-search { background: #f8faf6; border-color: #d6dfd1; color: #293426; }
+.sync-source-filters { display: flex; align-items: center; gap: 5px; }
+.sync-source-filters .filter-pill { padding: 6px 11px; font-size: 10px; }
+.sync-source-filters .filter-pill span { margin-left: 3px; opacity: .7; font: 9px "DM Mono", monospace; }
 .sync-jobs-table { table-layout: fixed; }
 .sync-jobs-table th, .sync-jobs-table td { white-space: normal; overflow-wrap: anywhere; }
 .sync-jobs-table th:nth-child(1), .sync-jobs-table td:nth-child(1) { width: 16%; }

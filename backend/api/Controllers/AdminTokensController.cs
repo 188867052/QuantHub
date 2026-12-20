@@ -87,7 +87,9 @@ public sealed class AdminTokensController(
 
         try
         {
-            var result = await lixingerClient.QueryCompanyPageAsync(connection, 0, ct);
+            // 同上：检测用短超时，防止理杏仁接口挂起时长时间无响应。
+            var checkConnection = connection with { TimeoutSeconds = 15 };
+            var result = await lixingerClient.QueryCompanyPageAsync(checkConnection, 0, ct);
             return Ok(new TokenCheckResultDto(
                 "valid",
                 $"理杏仁 cn/company 调用成功，共 {result.Total} 家公司，首页返回 {result.Rows.Count} 行。",
@@ -156,6 +158,9 @@ public sealed class AdminTokensController(
         try
         {
             var beijingToday = BeijingTime.TodayStamp;
+            // 检测只验证 token 可用性，用短超时避免外部接口挂起时长时间无响应；
+            // 正常网络往返（<1s）不受影响，限流仍按配置速率生效。
+            var checkConnection = connection with { TimeoutSeconds = 15 };
             await tushareClient.QueryAllAsync(
                 "trade_cal",
                 new Dictionary<string, object?>
@@ -164,7 +169,7 @@ public sealed class AdminTokensController(
                     ["start_date"] = beijingToday,
                     ["end_date"] = beijingToday
                 },
-                connection,
+                checkConnection,
                 ct,
                 source: "token-check");
 

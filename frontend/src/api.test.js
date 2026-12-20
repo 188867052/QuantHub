@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { apiRequest, apiUrl, toQuery } from "./api.js";
+import { apiDownload, apiRequest, apiUrl, toQuery } from "./api.js";
 
 describe("toQuery", () => {
   it("跳过空值并编码特殊字符", () => {
@@ -49,5 +49,37 @@ describe("apiRequest", () => {
     expect(localStorage.getItem("qf_token")).toBeNull();
     expect(listener).toHaveBeenCalledTimes(1);
     window.removeEventListener("qf:unauthorized", listener);
+  });
+});
+
+describe("apiDownload", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("带令牌下载文件并优先解析 UTF-8 文件名", async () => {
+    localStorage.setItem("qf_token", "tok");
+    const blob = new Blob(["a,b\n1,2"], { type: "text/csv;charset=utf-8" });
+    fetch.mockResolvedValue({
+      ok: true,
+      status: 200,
+      blob: async () => blob,
+      headers: {
+        get: (name) => name === "Content-Disposition"
+          ? "attachment; filename=\"fallback.csv\"; filename*=UTF-8''%E7%BD%91%E7%9B%98.csv"
+          : null
+      }
+    });
+
+    const result = await apiDownload("/admin/netdisk-links/export");
+
+    expect(fetch).toHaveBeenCalledWith("/api/admin/netdisk-links/export", expect.objectContaining({
+      headers: { Authorization: "Bearer tok" }
+    }));
+    expect(result.blob).toBe(blob);
+    expect(result.fileName).toBe("网盘.csv");
   });
 });

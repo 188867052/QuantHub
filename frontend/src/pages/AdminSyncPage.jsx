@@ -17,6 +17,17 @@ import { StatusBadge } from "../components/status-badge.jsx";
 
 const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
 
+// 任务来源按 jobKey 前缀区分：tushare.* / lixinger.*，其余归为其他。
+const sourceOf = (job) => {
+  const key = (job?.jobKey ?? "").toLowerCase();
+  if (key.startsWith("tushare.")) return "tushare";
+  if (key.startsWith("lixinger.")) return "lixinger";
+  return "other";
+};
+const SOURCE_FILTERS = [
+  ["all", "全部"], ["tushare", "Tushare"], ["lixinger", "理杏仁"]
+];
+
 // 三张表的列白名单：任务列表本地排序，运行记录与数据预览把排序参数传给后端。
 const JOB_SORT_FIELDS = [
   ["job", "任务"], ["runtime", "运行时"], ["schedule", "调度"],
@@ -105,6 +116,7 @@ export default function AdminSyncPage() {
   const jobParam = searchParams.get("job") ?? "";
   const [jobs, setJobs] = useState([]);
   const [jobSearch, setJobSearch] = useState(jobParam);
+  const [sourceFilter, setSourceFilter] = useState("all");
   const [jobsCollapsed, setJobsCollapsed] = useState(false);
   const [jobsPage, setJobsPage] = useState(1);
   const [jobsPageSize, setJobsPageSize] = useState(10);
@@ -235,13 +247,21 @@ export default function AdminSyncPage() {
 
   const errorLogs = errorRunLogs.filter((log) => log.level !== "INFO");
 
+  const sourceCounts = useMemo(() => {
+    const counts = { all: jobs.length, tushare: 0, lixinger: 0, other: 0 };
+    for (const job of jobs) counts[sourceOf(job)] += 1;
+    return counts;
+  }, [jobs]);
+
   const filteredJobs = useMemo(() => {
     const term = jobSearch.trim().toLowerCase();
-    if (!term) return jobs;
-    return jobs.filter((job) =>
-      `${job.displayName} ${job.jobKey} ${job.apiName ?? ""} ${job.runtime ?? ""} ${statusLabel(job.lastStatus)}`
-        .toLowerCase().includes(term));
-  }, [jobs, jobSearch]);
+    return jobs.filter((job) => {
+      if (sourceFilter !== "all" && sourceOf(job) !== sourceFilter) return false;
+      if (!term) return true;
+      return `${job.displayName} ${job.jobKey} ${job.apiName ?? ""} ${job.runtime ?? ""} ${statusLabel(job.lastStatus)}`
+        .toLowerCase().includes(term);
+    });
+  }, [jobs, jobSearch, sourceFilter]);
 
   // 任务列表在前端全量持有，分页/每页条数均为本地计算；搜索、排序或每页条数变化时回到第 1 页。
   const jobsTotalPages = Math.max(1, Math.ceil(filteredJobs.length / jobsPageSize));
@@ -255,6 +275,7 @@ export default function AdminSyncPage() {
     [sortedJobs, jobsSafePage, jobsPageSize]
   );
   const changeJobSearch = (value) => { setJobSearch(value); setJobsPage(1); };
+  const changeSourceFilter = (value) => { setSourceFilter(value); setJobsPage(1); };
 
   const anyRunning = jobs.some((j) => j.isRunning) || runs.some((r) => r.status === SyncRunStatus.Running);
   const displayError = error || runsError || dataError;
@@ -412,6 +433,16 @@ export default function AdminSyncPage() {
             <input type="search" className="sync-jobs-search" value={jobSearch}
               onChange={(e) => changeJobSearch(e.target.value)}
               placeholder="搜索任务名 / 标识 / 状态…" aria-label="搜索同步任务" />
+            <div className="sync-source-filters" role="group" aria-label="按数据来源筛选">
+              {SOURCE_FILTERS.map(([value, label]) => (
+                <button type="button" key={value}
+                  className={sourceFilter === value ? "filter-pill on" : "filter-pill"}
+                  aria-pressed={sourceFilter === value}
+                  onClick={() => changeSourceFilter(value)}>
+                  {label} <span>{sourceCounts[value] ?? 0}</span>
+                </button>
+              ))}
+            </div>
             <label className="admin-page-size" title="选择批量操作的范围">范围
               <select value={bulkScope} onChange={(e) => setBulkScope(e.target.value)} aria-label="批量操作范围">
                 <option value="all">搜索结果（{filteredJobs.length}）</option>

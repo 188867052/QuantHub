@@ -163,18 +163,34 @@ public sealed class DataSetsController(AppDbContext db, AutoMapper.IMapper mappe
 
     private IActionResult CsvResult(string slug, IReadOnlyList<MarketRecordDto> rows)
     {
-        var csv = new StringBuilder("tradeDate,symbol,open,high,low,close,volume,amount\r\n");
-        foreach (var row in rows)
-            csv.Append(row.TradeDate.ToString("yyyy-MM-dd")).Append(',')
-                .Append(row.Symbol).Append(',')
-                .Append(row.Open.ToString(CultureInfo.InvariantCulture)).Append(',')
-                .Append(row.High.ToString(CultureInfo.InvariantCulture)).Append(',')
-                .Append(row.Low.ToString(CultureInfo.InvariantCulture)).Append(',')
-                .Append(row.Close.ToString(CultureInfo.InvariantCulture)).Append(',')
-                .Append(row.Volume.ToString(CultureInfo.InvariantCulture)).Append(',')
-                .Append(row.Amount.ToString(CultureInfo.InvariantCulture)).Append("\r\n");
+        // 直接写入响应流：不再先拼 StringBuilder，再 ToString/GetBytes/Concat 出多份副本。
+        var stream = new MemoryStream();
+        try
+        {
+            using (var writer = new StreamWriter(stream, new UTF8Encoding(true), 4096, leaveOpen: true))
+            {
+                writer.Write("tradeDate,symbol,open,high,low,close,volume,amount\r\n");
+                foreach (var row in rows)
+                {
+                    writer.Write(row.TradeDate.ToString("yyyy-MM-dd")); writer.Write(',');
+                    writer.Write(row.Symbol); writer.Write(',');
+                    writer.Write(row.Open.ToString(CultureInfo.InvariantCulture)); writer.Write(',');
+                    writer.Write(row.High.ToString(CultureInfo.InvariantCulture)); writer.Write(',');
+                    writer.Write(row.Low.ToString(CultureInfo.InvariantCulture)); writer.Write(',');
+                    writer.Write(row.Close.ToString(CultureInfo.InvariantCulture)); writer.Write(',');
+                    writer.Write(row.Volume.ToString(CultureInfo.InvariantCulture)); writer.Write(',');
+                    writer.Write(row.Amount.ToString(CultureInfo.InvariantCulture)); writer.Write("\r\n");
+                }
+            }
+            stream.Position = 0;
+        }
+        catch
+        {
+            stream.Dispose();
+            throw;
+        }
 
-        return File(Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray(), "text/csv; charset=utf-8", $"{slug}.csv");
+        return File(stream, "text/csv; charset=utf-8", $"{slug}.csv");
     }
 }
 

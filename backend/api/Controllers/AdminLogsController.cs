@@ -102,7 +102,7 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper, ApiLogW
             .OrderByDescending(x => x.DurationMs)
             .Take(20)
             .Select(x => new ApiPerformanceSlowRequest(
-                x.RequestedAtUtc, x.Method, x.RouteTemplate ?? x.Path, x.DurationMs,
+                x.RequestedAtUtc, x.Method, x.RouteTemplate ?? x.Path, x.QueryString, x.DurationMs,
                 x.StatusCode, x.UserEmail))
             .ToListAsync(cancellationToken);
 
@@ -361,6 +361,7 @@ public sealed record ApiPerformanceSlowRequest(
     DateTimeOffset RequestedAtUtc,
     string Method,
     string Path,
+    string? QueryString,
     long DurationMs,
     int StatusCode,
     string? UserEmail);
