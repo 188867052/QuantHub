@@ -619,10 +619,24 @@ public static class TushareDatasetCatalog
             "理杏仁", spec.ApiName, LixingerCompanyApiCatalog.DocUrl(spec), IsJsonTable: true))
         .ToArray();
 
+    /// <summary>由 Tushare 积分接口配置生成的文档条目（每个接口一张独立表，走真实列读取）。</summary>
+    private static readonly IReadOnlyList<TushareApiDoc> TushareApiDocs = TushareApiCatalog.All
+        .Where(spec => !spec.AlreadyExists) // 12 个基础接口已在 Docs 字典中，避免重复
+        .Select(spec => new TushareApiDoc(
+            spec.Key, spec.ApiName, spec.DocId, spec.Description, spec.Permission,
+            spec.Category + " · " + spec.Permission,
+            TushareApiTableSchema.TableName(spec), "RowKey", spec.Inputs, spec.Outputs,
+            "Tushare", spec.ApiName, TushareApiCatalog.DocUrl(spec), IsJsonTable: true))
+        .ToArray();
+
+    private static readonly Dictionary<string, TushareApiDoc> JsonDocIndex =
+        CompanyApiDocs.Concat(TushareApiDocs)
+            .ToDictionary(d => d.DatasetKey, StringComparer.OrdinalIgnoreCase);
+
     public static TushareApiDoc? Get(string datasetKey)
         => Docs.TryGetValue(datasetKey ?? string.Empty, out var doc)
             ? doc
-            : CompanyApiDocs.FirstOrDefault(d => string.Equals(d.DatasetKey, datasetKey, StringComparison.OrdinalIgnoreCase));
+            : JsonDocIndex.TryGetValue(datasetKey ?? string.Empty, out var jsonDoc) ? jsonDoc : null;
 
-    public static IReadOnlyCollection<TushareApiDoc> All => Docs.Values.Concat(CompanyApiDocs).ToArray();
+    public static IReadOnlyCollection<TushareApiDoc> All => Docs.Values.Concat(CompanyApiDocs).Concat(TushareApiDocs).ToArray();
 }

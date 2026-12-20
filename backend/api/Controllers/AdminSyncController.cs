@@ -109,6 +109,38 @@ public sealed class AdminSyncController : ControllerBase
         return Ok(new { jobKey, isEnabled = job.IsEnabled });
     }
 
+    /// <summary>
+    /// 批量把指定任务设置为启用/禁用（直接设置目标状态，不做翻转）。
+    /// 用于「一键启用/禁用全部或当前页任务」；启用时会为未排期的任务补算下次运行时间。
+    /// </summary>
+    [HttpPost("jobs/bulk-enabled")]
+    public async Task<IActionResult> BulkSetEnabled([FromBody] BulkSetEnabledRequest req, CancellationToken ct)
+    {
+        var keys = (req.JobKeys ?? [])
+            .Where(k => !string.IsNullOrWhiteSpace(k))
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        if (keys.Length == 0)
+            return BadRequest(new { message = "未指定任务。" });
+        if (keys.Length > 1000)
+            return BadRequest(new { message = "单次操作的任务数量过多。" });
+
+        var jobs = await _db.SyncJobs.Where(j => keys.Contains(j.JobKey)).ToListAsync(ct);
+        var now = DateTime.UtcNow;
+        var changed = 0;
+        foreach (var job in jobs)
+        {
+            if (job.IsEnabled == req.IsEnabled) continue;
+            job.IsEnabled = req.IsEnabled;
+            job.UpdatedAtUtc = now;
+            if (job.IsEnabled && job.NextRunAtUtc == null)
+                job.NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(job.DailyRunAt, now);
+            changed++;
+        }
+        if (changed > 0) await _db.SaveChangesAsync(ct);
+        return Ok(new { requested = keys.Length, matched = jobs.Count, changed, isEnabled = req.IsEnabled });
+    }
+
     [HttpPost("jobs/{jobKey}/schedule")]
     public async Task<IActionResult> SetSchedule(string jobKey, [FromBody] SetScheduleRequest req, CancellationToken ct)
     {
@@ -363,6 +395,8 @@ public sealed record SyncRunDto(
 public sealed record SyncRunLogDto(long Id, string Level, string Message, DateTime CreatedAtUtc);
 
 public sealed record SetScheduleRequest(string DailyRunAt);
+
+public sealed record BulkSetEnabledRequest(IReadOnlyList<string>? JobKeys, bool IsEnabled);
 
 public sealed record SyncStatsDto(
     int JobTotal, int JobEnabled, int JobDisabled, int JobRunning,

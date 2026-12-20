@@ -1582,6 +1582,15 @@ h1, h2, h3, p { margin-top: 0; }
 .sync-jobs-table .sync-stop-button { border-color: #774b42; color: #e1a795; }
 .sync-jobs-table .sync-stop-button:hover { border-color: #e1a795; color: #f3c4b6; }
 :root[data-theme="light"] .sync-jobs-table .sync-stop-button { border-color: #e8c5bb; color: #923e2f; }
+/* 批量启停：启用用绿色、禁用用警示色，与范围选择一起放在任务工具栏。 */
+.sync-bulk-enable { border-color: #5a7d3e; color: #a9d17f; }
+.sync-bulk-enable:hover:not(:disabled) { border-color: var(--lime); color: var(--lime); }
+.sync-bulk-disable { border-color: #774b42; color: #e1a795; }
+.sync-bulk-disable:hover:not(:disabled) { border-color: #e1a795; color: #f3c4b6; }
+:root[data-theme="light"] .sync-bulk-enable { border-color: #b9d39a; color: #3f6220; }
+:root[data-theme="light"] .sync-bulk-enable:hover:not(:disabled) { border-color: #789a53; color: #335117; }
+:root[data-theme="light"] .sync-bulk-disable { border-color: #e8c5bb; color: #923e2f; }
+:root[data-theme="light"] .sync-bulk-disable:hover:not(:disabled) { border-color: #c4705f; color: #7a2e22; }
 :root[data-theme="light"] .sync-jobs-table .sync-stop-button:hover { border-color: #923e2f; color: #7a2c1e; }
 .sync-stop-link { color: #e1a795; }
 :root[data-theme="light"] .sync-stop-link { color: #923e2f; }

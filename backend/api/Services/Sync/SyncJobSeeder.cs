@@ -32,12 +32,15 @@ public static class SyncJobSeeder
             var row = await db.SyncJobs.FirstOrDefaultAsync(j => j.JobKey == impl.JobKey, ct);
             if (row == null)
             {
+                // Tushare 积分接口批量任务默认禁用：只建结构，不自动跑，避免大量消耗积分/额度。
+                // 管理员可在后台按需启用单个任务。
+                var defaultEnabled = !impl.JobKey.StartsWith("tushare.api_", StringComparison.OrdinalIgnoreCase);
                 db.SyncJobs.Add(new SyncJob
                 {
                     JobKey = impl.JobKey,
                     DisplayName = impl.DisplayName,
                     ApiName = impl.ApiName,
-                    IsEnabled = true,
+                    IsEnabled = defaultEnabled,
                     DailyRunAt = defaultDailyRunAt,
                     NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(defaultDailyRunAt, now),
                     CreatedAtUtc = now,

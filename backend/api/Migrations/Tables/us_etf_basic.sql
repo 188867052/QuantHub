@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS [us_etf_basic] (
+    [RowKey] TEXT NOT NULL CONSTRAINT [PK_us_etf_basic] PRIMARY KEY,
+    [StockCode] TEXT NULL,
+    [DataDate] TEXT NULL,
+    [name] TEXT NULL,
+    [enname] TEXT NULL,
+    [exchange] TEXT NULL,
+    [list_date] TEXT NULL,
+    [delist_date] TEXT NULL,
+    [list_status] TEXT NULL,
+    [type] TEXT NULL,
+    [setup_country] TEXT NULL,
+    [mgr_name] TEXT NULL,
+    [custod_name] TEXT NULL,
+    [invest_goal] TEXT NULL,
+    [fund_class_oper] TEXT NULL,
+    [fund_type] TEXT NULL,
+    [invest_field] TEXT NULL,
+    [invest_strat] TEXT NULL,
+    [divi_type] TEXT NULL,
+    [divi_freq] TEXT NULL,
+    [index_code] TEXT NULL,
+    [index_name] TEXT NULL,
+    [curr_type] TEXT NULL,
+    [is_lever] TEXT NULL,
+    [lever_mult] TEXT NULL,
+    [lever_adjust_freq] TEXT NULL,
+    [min_pur_redem_unit] TEXT NULL,
+    [min_pur_redem_cost] TEXT NULL,
+    [fund_desc] TEXT NULL,
+    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
+    [SyncedAtUtc] TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS [IX_us_etf_basic_StockCode] ON [us_etf_basic] ([StockCode]);
+CREATE INDEX IF NOT EXISTS [IX_us_etf_basic_DataDate] ON [us_etf_basic] ([DataDate]);

@@ -126,6 +126,9 @@ export default function AdminSyncPage() {
   const [reloadTick, setReloadTick] = useState(0);
   const [acting, setActing] = useState("");
   const [copiedKey, markCopied] = useCopiedKey(2000);
+  // 批量启停：范围（当前搜索结果 / 当前页）与进行中的动作
+  const [bulkScope, setBulkScope] = useState("all");
+  const [bulkActing, setBulkActing] = useState("");
 
   // 任务列表用本地排序，点击表头后回到第 1 页。
   const jobSort = useAdminSort({ fields: JOB_SORT_FIELDS, initialField: "", resetPage: () => setJobsPage(1) });
@@ -301,6 +304,25 @@ export default function AdminSyncPage() {
     finally { setActing(""); }
   };
 
+  // 批量启停：范围「搜索结果」用当前搜索过滤后的 filteredJobs，「当前页」用当前分页显示的 pagedJobs。
+  const bulkTargetJobs = bulkScope === "page" ? pagedJobs : filteredJobs;
+  const bulkScopeLabel = bulkScope === "page" ? "当前页" : "搜索结果";
+  const bulkSetEnabled = async (isEnabled) => {
+    if (bulkTargetJobs.length === 0) return;
+    const label = bulkScopeLabel;
+    const action = isEnabled ? "启用" : "禁用";
+    setBulkActing(action); setError("");
+    try {
+      const result = await apiRequest("/admin/sync/jobs/bulk-enabled", {
+        method: "POST",
+        body: JSON.stringify({ jobKeys: bulkTargetJobs.map((j) => j.jobKey), isEnabled })
+      });
+      flash(`已${action} ${result?.changed ?? 0} 个任务（${label} ${bulkTargetJobs.length} 个）。`);
+      refreshAll();
+    } catch (e) { setError(e.message); }
+    finally { setBulkActing(""); }
+  };
+
   const saveSchedule = async (jobKey) => {
     try {
       await apiRequest(`/admin/sync/jobs/${encodeURIComponent(jobKey)}/schedule`, {
@@ -384,6 +406,24 @@ export default function AdminSyncPage() {
             <input type="search" className="sync-jobs-search" value={jobSearch}
               onChange={(e) => changeJobSearch(e.target.value)}
               placeholder="搜索任务名 / 标识 / 状态…" aria-label="搜索同步任务" />
+            <label className="admin-page-size" title="选择批量操作的范围">范围
+              <select value={bulkScope} onChange={(e) => setBulkScope(e.target.value)} aria-label="批量操作范围">
+                <option value="all">搜索结果（{filteredJobs.length}）</option>
+                <option value="page">当前页（{pagedJobs.length}）</option>
+              </select>
+            </label>
+            <button type="button" className="button button-outline sync-bulk-enable"
+              disabled={!!bulkActing || bulkTargetJobs.length === 0}
+              onClick={() => bulkSetEnabled(true)}
+              title={`一键启用${bulkScopeLabel}任务（${bulkTargetJobs.length} 个）`}>
+              {bulkActing === "启用" ? "启用中…" : "一键启用"}
+            </button>
+            <button type="button" className="button button-outline sync-bulk-disable"
+              disabled={!!bulkActing || bulkTargetJobs.length === 0}
+              onClick={() => bulkSetEnabled(false)}
+              title={`一键禁用${bulkScopeLabel}任务（${bulkTargetJobs.length} 个）`}>
+              {bulkActing === "禁用" ? "禁用中…" : "一键禁用"}
+            </button>
             <button type="button" className="button button-outline" onClick={refreshAll}>刷新</button>
           </div>
         </div>

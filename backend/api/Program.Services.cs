@@ -176,6 +176,17 @@ public partial class Program
                 sp.GetRequiredService<ILogger<LixingerCompanyApiSyncJob>>()));
         }
 
+        // Tushare「积分接口」：每个接口注册一个带不同配置的通用 Job 实例。
+        // 已有独立表/Job 的 12 个基础接口跳过，避免重复任务。
+        foreach (var spec in TushareApiCatalog.All.Where(s => !s.AlreadyExists))
+        {
+            var captured = spec;
+            builder.Services.AddSingleton<ISyncJob>(sp => new TushareApiSyncJob(
+                captured,
+                sp.GetRequiredService<TushareClient>(),
+                sp.GetRequiredService<ILogger<TushareApiSyncJob>>()));
+        }
+
         // Python-implemented sync task (Tushare daily, doc_id=27).
         builder.Services.AddSingleton<PythonSyncJobRunner>();
         builder.Services.AddSingleton<ISyncJob, DailyQuoteSyncJob>();
