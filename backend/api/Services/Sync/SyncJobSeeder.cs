@@ -21,6 +21,7 @@ public static class SyncJobSeeder
         var now = DateTime.UtcNow;
         var changed = false;
         var ordinal = 0;
+        var registeredKeys = registry.All.Select(j => j.JobKey).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         foreach (var impl in registry.All)
         {
@@ -53,6 +54,20 @@ public static class SyncJobSeeder
                     row.NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(row.DailyRunAt, now);
                     changed = true;
                 }
+            }
+        }
+
+        // 清理已注销的理杏仁公司接口任务（如早期写错路径的 fs/balance 等），
+        // 仅限 lixinger.company_ 前缀，避免误删其他来源的任务。
+        var stale = await db.SyncJobs
+            .Where(j => j.JobKey.StartsWith("lixinger.company_"))
+            .ToListAsync(ct);
+        foreach (var row in stale)
+        {
+            if (!registeredKeys.Contains(row.JobKey))
+            {
+                db.SyncJobs.Remove(row);
+                changed = true;
             }
         }
 

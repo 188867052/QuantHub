@@ -41,12 +41,18 @@ public sealed class TushareClient
     private readonly HttpClient _http;
     private readonly TushareCallRecorder _recorder;
     private readonly ILogger<TushareClient> _logger;
+    private readonly ApiRateLimiter _rateLimiter;
 
-    public TushareClient(HttpClient http, TushareCallRecorder recorder, ILogger<TushareClient> logger)
+    public TushareClient(
+        HttpClient http,
+        TushareCallRecorder recorder,
+        ILogger<TushareClient> logger,
+        ApiRateLimiter rateLimiter)
     {
         _http = http;
         _recorder = recorder;
         _logger = logger;
+        _rateLimiter = rateLimiter;
     }
 
     /// <summary>Fetch every page for an API and return the combined rows.</summary>
@@ -95,6 +101,8 @@ public sealed class TushareClient
 
             try
             {
+                // 进程级限速：把并发同步任务对 Tushare 的请求压到配置速率以内。
+                await _rateLimiter.AcquireAsync(ApiRateLimiter.Tushare, connection.RequestsPerSecond, ct);
                 using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
                 using var resp = await _http.PostAsJsonAsync(endpoint, body, JsonOpts, timeoutCts.Token);

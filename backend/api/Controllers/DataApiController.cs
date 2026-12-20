@@ -116,6 +116,11 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
         var effectiveLimit = int.TryParse(limit, NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed)
             ? Math.Clamp(parsed, 1, MaxLimit)
             : 20;
+
+        // 理杏仁公司接口：每个接口独立表，走专用读取分支。
+        if (doc.IsJsonTable)
+            return await GetJsonRecordsAsync(doc, effectiveLimit, cancellationToken);
+
         var watch = Stopwatch.StartNew();
 
         var connection = db.Database.GetDbConnection();
@@ -206,9 +211,87 @@ public sealed class DataApiController(AppDbContext db, ILogger<DataApiController
         }
     }
 
+    /// <summary>
+    /// 理杏仁公司接口：每个接口有独立数据表，字段是文档声明的真实列，PayloadJson 兜底动态字段。
+    /// 只暴露文档声明的输出字段，输入参数走参数化过滤；排序用固定列 DataDate/RowKey。
+    /// </summary>
+    private async Task<ActionResult<DataApiResult>> GetJsonRecordsAsync(
+        TushareApiDoc doc, int effectiveLimit, CancellationToken cancellationToken)
+    {
+        var watch = Stopwatch.StartNew();
+        var connection = db.Database.GetDbConnection();
+        await connection.OpenAsync(cancellationToken);
+        try
+        {
+            var selected = doc.Outputs.Select(f => f.Name).ToArray();
+            if (selected.Length == 0)
+                return Ok(BuildResult(doc, effectiveLimit, [], [], 0, watch));
+
+            // 输出列：物理真实列（stockCode 等固定列按映射），别名用 API 字段名。
+            var columnExprs = doc.Outputs.Select(f =>
+            {
+                var physical = LixingerCompanyTableSchema.PhysicalColumn(f.Name);
+                return $"{Quote(physical)} AS {Quote(f.Name)}";
+            }).ToArray();
+            var columnList = string.Join(", ", columnExprs);
+
+            var conditions = new List<string>();
+            var parameters = new List<(string Name, object Value)>();
+
+            // 输入参数过滤：仅文档声明字段，按真实列等值过滤。
+            var outputSet = new HashSet<string>(doc.Outputs.Select(f => f.Name), StringComparer.OrdinalIgnoreCase);
+            foreach (var input in doc.Inputs)
+            {
+                var raw = Request.Query[input.Name].ToString().Trim();
+                if (raw.Length == 0 || raw.Length > 200) continue;
+                if (!outputSet.Contains(input.Name)) continue;
+                var name = $"@p{parameters.Count}";
+                var physical = LixingerCompanyTableSchema.PhysicalColumn(input.Name);
+                conditions.Add($"{Quote(physical)} = " + name);
+                parameters.Add((name, raw));
+            }
+
+            var where = conditions.Count > 0 ? " WHERE " + string.Join(" AND ", conditions) : string.Empty;
+            var table = Quote(doc.Table);
+            var countSql = $"SELECT COUNT(*) FROM {table}{where}";
+            using (var countCommand = connection.CreateCommand())
+            {
+                countCommand.CommandText = countSql;
+                BindParameters(countCommand, parameters);
+                var total = Convert.ToInt64(await countCommand.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture);
+
+                var orderBy = "[DataDate] DESC, [RowKey]";
+                var dataSql = $"SELECT {columnList} FROM {table}{where} ORDER BY {orderBy} LIMIT @p_limit";
+                using var command = connection.CreateCommand();
+                command.CommandText = dataSql;
+                BindParameters(command, parameters);
+                var limitParameter = command.CreateParameter();
+                limitParameter.ParameterName = "@p_limit";
+                limitParameter.Value = effectiveLimit;
+                command.Parameters.Add(limitParameter);
+
+                var items = new List<object?[]>();
+                using var reader = await command.ExecuteReaderAsync(cancellationToken);
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    var row = new object?[selected.Length];
+                    for (var i = 0; i < selected.Length; i++) row[i] = ReadCell(reader, i);
+                    items.Add(row);
+                }
+                return Ok(BuildResult(doc, effectiveLimit, selected, items, total, watch));
+            }
+        }
+        finally
+        {
+            await connection.CloseAsync();
+        }
+    }
+
     private static DataApiDocResponse ToDoc(TushareApiDoc doc) => new(
         doc.DatasetKey,
-        Labels.TryGetValue(doc.DatasetKey, out var label) ? label : doc.DatasetKey,
+        doc.IsJsonTable && LixingerCompanyApiCatalog.Get(doc.DatasetKey) is { } spec
+            ? spec.DisplayName
+            : Labels.TryGetValue(doc.DatasetKey, out var label) ? label : doc.DatasetKey,
         doc.ApiName,
         $"/api/data/{doc.DatasetKey}/records",
         "GET",

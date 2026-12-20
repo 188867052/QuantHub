@@ -34,7 +34,8 @@ public sealed class AdminTokensController(
             SystemVariableService.Mask(connection.Password),
             !string.IsNullOrWhiteSpace(connection.Token),
             !string.IsNullOrWhiteSpace(connection.Account),
-            !string.IsNullOrWhiteSpace(connection.Password)));
+            !string.IsNullOrWhiteSpace(connection.Password),
+            connection.RequestsPerSecond));
     }
 
     /// <summary>保存理杏仁凭据。留空的字段表示保留原值；clear* 为真表示清除。</summary>
@@ -61,6 +62,9 @@ public sealed class AdminTokensController(
         await SaveOrClear(SystemVariableKeys.LixingerPassword, request.Password, request.ClearPassword,
             "string", "理杏仁开放平台登录密码");
 
+        if (request.RequestsPerSecond.HasValue)
+            await SaveRateLimitAsync(SystemVariableKeys.LixingerRequestsPerSecond, request.RequestsPerSecond.Value, ct);
+
         var connection = await variables.GetLixingerConnectionAsync(ct);
         return Ok(new LixingerStatusDto(
             connection.BaseUrl,
@@ -69,7 +73,8 @@ public sealed class AdminTokensController(
             SystemVariableService.Mask(connection.Password),
             !string.IsNullOrWhiteSpace(connection.Token),
             !string.IsNullOrWhiteSpace(connection.Account),
-            !string.IsNullOrWhiteSpace(connection.Password)));
+            !string.IsNullOrWhiteSpace(connection.Password),
+            connection.RequestsPerSecond));
     }
 
     /// <summary>用理杏仁 Token 调用 cn/company 首页验证连通性。</summary>
@@ -112,6 +117,9 @@ public sealed class AdminTokensController(
                 isSecret: true,
                 ct);
         }
+
+        if (request.RequestsPerSecond.HasValue)
+            await SaveRateLimitAsync(SystemVariableKeys.TushareRequestsPerSecond, request.RequestsPerSecond.Value, ct);
 
         if (request.ClearExpiry)
         {
@@ -224,6 +232,7 @@ public sealed class AdminTokensController(
             SystemVariableService.Mask(connection.Token),
             !string.IsNullOrWhiteSpace(connection.Token),
             expiry?.VariableValue,
+            connection.RequestsPerSecond,
             await BuildUsageAsync(ct));
     }
 
@@ -298,9 +307,20 @@ public sealed class AdminTokensController(
                 ? Math.Min(value, 10_000_000)
                 : 0;
     }
+
+    /// <summary>保存每秒访问次数；超出范围回退到默认 2 次/秒。</summary>
+    private Task SaveRateLimitAsync(string name, int requestsPerSecond, CancellationToken ct)
+        => variables.SetAsync(
+            name,
+            ApiRateLimiter.Normalize(requestsPerSecond).ToString(CultureInfo.InvariantCulture),
+            "int",
+            "接口调用限流：每秒访问次数",
+            isSecret: false,
+            ct);
 }
 
-public sealed record SaveTushareTokenRequest(string? Token, string? ExpiresAtUtc, bool ClearExpiry);
+public sealed record SaveTushareTokenRequest(
+    string? Token, string? ExpiresAtUtc, bool ClearExpiry, int? RequestsPerSecond = null);
 
 public sealed record SaveLixingerCredentialsRequest(
     string? Token,
@@ -308,7 +328,8 @@ public sealed record SaveLixingerCredentialsRequest(
     string? Password,
     bool ClearToken,
     bool ClearAccount,
-    bool ClearPassword);
+    bool ClearPassword,
+    int? RequestsPerSecond = null);
 
 public sealed record LixingerStatusDto(
     string BaseUrl,
@@ -317,13 +338,15 @@ public sealed record LixingerStatusDto(
     string MaskedPassword,
     bool TokenConfigured,
     bool AccountConfigured,
-    bool PasswordConfigured);
+    bool PasswordConfigured,
+    int RequestsPerSecond);
 
 public sealed record TokenManagementStatusDto(
     string BaseUrl,
     string MaskedToken,
     bool TokenConfigured,
     string? ExpiresAtUtc,
+    int RequestsPerSecond,
     TokenUsageDto Usage);
 
 /// <summary>Quota snapshot for the Tushare token (limits are 0 when not configured).</summary>

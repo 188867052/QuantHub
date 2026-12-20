@@ -13,6 +13,8 @@ public partial class Program
         await MigrationRunner.ApplyAsync(
             db.Database.GetDbConnection(),
             Path.Combine(AppContext.BaseDirectory, "Migrations"));
+        // 理杏仁公司接口：按配置为 53 个接口各自建独立表，并把旧通用表数据迁移过去。
+        await LixingerCompanyTableInitializer.EnsureAsync(db);
         await AdminBootstrapper.ProvisionAsync(db, configuration["Bootstrap:AdminEmail"]);
 
         var syncRegistry = scope.ServiceProvider.GetRequiredService<SyncJobRegistry>();

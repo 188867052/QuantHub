@@ -19,6 +19,7 @@ export default function AdminTokensPage() {
   const [status, setStatus] = useState(null);
   const [token, setToken] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
+  const [tushareRps, setTushareRps] = useState(2);
   const [checkResult, setCheckResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -28,6 +29,7 @@ export default function AdminTokensPage() {
 
   // 理杏仁凭据
   const [lxStatus, setLxStatus] = useState(null);
+  const [lxRps, setLxRps] = useState(2);
   const [lxToken, setLxToken] = useState("");
   const [lxAccount, setLxAccount] = useState("");
   const [lxPassword, setLxPassword] = useState("");
@@ -48,6 +50,7 @@ export default function AdminTokensPage() {
     const data = await apiRequest("/admin/tokens");
     setStatus(data);
     setExpiresAt(toLocalInput(data.expiresAtUtc));
+    setTushareRps(data.requestsPerSecond ?? 2);
     return data;
   }, []);
 
@@ -60,6 +63,7 @@ export default function AdminTokensPage() {
         if (active) {
           setStatus(data);
           setExpiresAt(toLocalInput(data.expiresAtUtc));
+          setTushareRps(data.requestsPerSecond ?? 2);
           setError("");
         }
       })
@@ -79,7 +83,8 @@ export default function AdminTokensPage() {
         body: JSON.stringify({
           token: token.trim() || null,
           expiresAtUtc: expiresAt ? new Date(expiresAt).toISOString() : null,
-          clearExpiry: !expiresAt
+          clearExpiry: !expiresAt,
+          requestsPerSecond: Number(tushareRps)
         })
       });
       setStatus(data);
@@ -121,6 +126,7 @@ export default function AdminTokensPage() {
   const loadLixinger = useCallback(async () => {
     const data = await apiRequest("/admin/tokens/lixinger");
     setLxStatus(data);
+    setLxRps(data.requestsPerSecond ?? 2);
     return data;
   }, []);
 
@@ -128,7 +134,12 @@ export default function AdminTokensPage() {
     if (!canManage) return undefined;
     let active = true;
     apiRequest("/admin/tokens/lixinger")
-      .then((data) => { if (active) setLxStatus(data); })
+      .then((data) => {
+        if (active) {
+          setLxStatus(data);
+          setLxRps(data.requestsPerSecond ?? 2);
+        }
+      })
       .catch(() => {});
     return () => { active = false; };
   }, [canManage]);
@@ -147,7 +158,8 @@ export default function AdminTokensPage() {
           password: lxPassword || null,
           clearToken: false,
           clearAccount: false,
-          clearPassword: false
+          clearPassword: false,
+          requestsPerSecond: Number(lxRps)
         })
       });
       setLxStatus(data);
@@ -204,6 +216,10 @@ export default function AdminTokensPage() {
             <span>预计失效时间</span>
             <strong className={isExpired ? "variable-status-warn" : ""}>{status?.expiresAtUtc ? formatTime(status.expiresAtUtc) : "未设置"}</strong>
           </div>
+          <div className="variable-status-item">
+            <span>访问频率上限</span>
+            <strong>{status?.requestsPerSecond ?? 2} 次/秒</strong>
+          </div>
         </div>
         <div className="variable-form-actions">
           <button type="button" className="button button-outline" onClick={checkToken} disabled={!status?.tokenConfigured || checking || busy}>
@@ -230,6 +246,10 @@ export default function AdminTokensPage() {
           <div className="variable-status-item">
             <span>登录密码</span>
             {lxStatus?.passwordConfigured ? <code>{lxStatus.maskedPassword}</code> : <strong className="variable-status-warn">未配置</strong>}
+          </div>
+          <div className="variable-status-item">
+            <span>访问频率上限</span>
+            <strong>{lxStatus?.requestsPerSecond ?? 2} 次/秒</strong>
           </div>
         </div>
         <div className="variable-form-actions">
@@ -339,7 +359,11 @@ export default function AdminTokensPage() {
           <label>预计失效时间
             <input type="datetime-local" value={expiresAt} onChange={(event) => setExpiresAt(event.target.value)} />
           </label>
-          <p className="variable-hint">Tushare 测试接口不提供 Token 的准确失效日期；此时间由管理员维护，仅作提醒。留空并保存会清除失效时间。</p>
+          <label>每秒访问次数
+            <input type="number" min="1" max="100" step="1" value={tushareRps}
+              onChange={(event) => setTushareRps(event.target.value)} />
+          </label>
+          <p className="variable-hint">Tushare 测试接口不提供 Token 的准确失效日期；此时间由管理员维护，仅作提醒。留空并保存会清除失效时间。访问频率默认 2 次/秒，范围 1–100，保存后立即对所有同步任务生效。</p>
           <div className="variable-form-actions">
             <button type="submit" className="button button-lime" disabled={busy}>{busy ? "保存中…" : "保存配置"}</button>
           </div>
@@ -364,7 +388,11 @@ export default function AdminTokensPage() {
               placeholder={lxStatus?.passwordConfigured ? "留空表示保留当前密码" : "请输入理杏仁登录密码"}
               onChange={(event) => setLxPassword(event.target.value)} />
           </label>
-          <p className="variable-hint">凭据以密文形式保存、页面脱敏展示；留空的字段保留原值。如需清除，请到「系统变量」处理。</p>
+          <label>每秒访问次数
+            <input type="number" min="1" max="100" step="1" value={lxRps}
+              onChange={(event) => setLxRps(event.target.value)} />
+          </label>
+          <p className="variable-hint">凭据以密文形式保存、页面脱敏展示；留空的字段保留原值。如需清除，请到「系统变量」处理。访问频率默认 2 次/秒，范围 1–100，保存后立即对所有同步任务生效。</p>
           <div className="variable-form-actions">
             <button type="submit" className="button button-lime" disabled={lxBusy}>{lxBusy ? "保存中…" : "保存凭据"}</button>
           </div>

@@ -17,5 +17,8 @@ public sealed class TushareOptions
 
 /// <summary>
 /// 生效的 Tushare 连接参数（由系统变量表解析得出，appsettings 仅作回退）。
+/// RequestsPerSecond 为调用限流上限，默认 2 次/秒。
 /// </summary>
-public sealed record TushareConnection(string BaseUrl, string Token, int TimeoutSeconds, int PageLimit);
+public sealed record TushareConnection(
+    string BaseUrl, string Token, int TimeoutSeconds, int PageLimit,
+    int RequestsPerSecond = ApiRateLimiter.DefaultRequestsPerSecond);

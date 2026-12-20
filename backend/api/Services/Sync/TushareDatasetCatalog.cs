@@ -17,10 +17,13 @@ public sealed record TushareApiDoc(
     IReadOnlyList<ApiField> Outputs,
     string Provider = "Tushare",
     string DocRef = "",
-    string? CustomDocUrl = null)
+    string? CustomDocUrl = null,
+    bool IsJsonTable = false)
 {
     public string DocUrl => CustomDocUrl ?? $"https://tushare.pro/document/2?doc_id={DocId}";
     public string DocReference => string.IsNullOrWhiteSpace(DocRef) ? DocId.ToString() : DocRef;
+    /// <summary>true 表示理杏仁公司接口（独立表、真实列 + PayloadJson 兜底），走专用读取分支。</summary>
+    public bool IsJsonTable { get; } = IsJsonTable;
 }
 
 /// <summary>
@@ -608,8 +611,18 @@ public static class TushareDatasetCatalog
             "理杏仁", "us/index/hot", "https://www.lixinger.com/open/api/doc?api-key=us/index/hot")
     };
 
-    public static TushareApiDoc? Get(string datasetKey)
-        => Docs.TryGetValue(datasetKey ?? string.Empty, out var doc) ? doc : null;
+    /// <summary>由理杏仁公司接口配置生成的文档条目（每个接口一张独立表，走真实列读取）。</summary>
+    private static readonly IReadOnlyList<TushareApiDoc> CompanyApiDocs = LixingerCompanyApiCatalog.All
+        .Select(spec => new TushareApiDoc(
+            spec.Key, spec.ApiName, spec.DocId, spec.Description, spec.Permission, spec.Strategy,
+            LixingerCompanyTableSchema.TableName(spec), "RowKey", spec.Inputs, spec.Outputs,
+            "理杏仁", spec.ApiName, LixingerCompanyApiCatalog.DocUrl(spec), IsJsonTable: true))
+        .ToArray();
 
-    public static IReadOnlyCollection<TushareApiDoc> All => Docs.Values;
+    public static TushareApiDoc? Get(string datasetKey)
+        => Docs.TryGetValue(datasetKey ?? string.Empty, out var doc)
+            ? doc
+            : CompanyApiDocs.FirstOrDefault(d => string.Equals(d.DatasetKey, datasetKey, StringComparison.OrdinalIgnoreCase));
+
+    public static IReadOnlyCollection<TushareApiDoc> All => Docs.Values.Concat(CompanyApiDocs).ToArray();
 }

@@ -125,15 +125,20 @@ public sealed class SystemVariableService
             SystemVariableKeys.TushareBaseUrl,
             SystemVariableKeys.TushareToken,
             SystemVariableKeys.TushareTimeoutSeconds,
-            SystemVariableKeys.TusharePageLimit
+            SystemVariableKeys.TusharePageLimit,
+            SystemVariableKeys.TushareRequestsPerSecond
         }, ct);
 
         var baseUrl = Resolve(values, SystemVariableKeys.TushareBaseUrl, _fallback.BaseUrl);
         var token = Resolve(values, SystemVariableKeys.TushareToken, _fallback.Token);
         var timeout = ParsePositiveInt(Resolve(values, SystemVariableKeys.TushareTimeoutSeconds, _fallback.TimeoutSeconds.ToString()), _fallback.TimeoutSeconds, 300);
         var limit = ParsePositiveInt(Resolve(values, SystemVariableKeys.TusharePageLimit, _fallback.PageLimit.ToString()), _fallback.PageLimit, 10000);
+        var rps = ParsePositiveInt(
+            Resolve(values, SystemVariableKeys.TushareRequestsPerSecond, ApiRateLimiter.DefaultRequestsPerSecond.ToString()),
+            ApiRateLimiter.DefaultRequestsPerSecond, ApiRateLimiter.MaxRequestsPerSecond);
+        rps = ApiRateLimiter.Normalize(rps);
 
-        return new TushareConnection(baseUrl, token, timeout, limit);
+        return new TushareConnection(baseUrl, token, timeout, limit, rps);
     }
 
     /// <summary>解析当前生效的理杏仁连接参数（系统变量优先，缺省用内置默认值）。</summary>
@@ -145,7 +150,8 @@ public sealed class SystemVariableService
             SystemVariableKeys.LixingerToken,
             SystemVariableKeys.LixingerAccount,
             SystemVariableKeys.LixingerPassword,
-            SystemVariableKeys.LixingerTimeoutSeconds
+            SystemVariableKeys.LixingerTimeoutSeconds,
+            SystemVariableKeys.LixingerRequestsPerSecond
         }, ct);
 
         var baseUrl = Resolve(values, SystemVariableKeys.LixingerBaseUrl, LixingerClient.DefaultBaseUrl);
@@ -155,8 +161,12 @@ public sealed class SystemVariableService
         var timeout = ParsePositiveInt(
             Resolve(values, SystemVariableKeys.LixingerTimeoutSeconds, LixingerClient.DefaultTimeoutSeconds.ToString()),
             LixingerClient.DefaultTimeoutSeconds, 300);
+        var rps = ParsePositiveInt(
+            Resolve(values, SystemVariableKeys.LixingerRequestsPerSecond, ApiRateLimiter.DefaultRequestsPerSecond.ToString()),
+            ApiRateLimiter.DefaultRequestsPerSecond, ApiRateLimiter.MaxRequestsPerSecond);
+        rps = ApiRateLimiter.Normalize(rps);
 
-        return new LixingerConnection(baseUrl, token, account, password, timeout);
+        return new LixingerConnection(baseUrl, token, account, password, timeout, rps);
     }
 
     /// <summary>取系统变量的值并去掉首尾空白；未配置或为空白时回退到内置默认值。</summary>

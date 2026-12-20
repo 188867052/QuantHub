@@ -4,13 +4,14 @@ using System.Text.Json.Serialization;
 
 namespace QuantFold.Api.Services.Sync;
 
-/// <summary>当前生效的理杏仁连接参数。</summary>
+/// <summary>当前生效的理杏仁连接参数。RequestsPerSecond 为调用限流上限，默认 2 次/秒。</summary>
 public sealed record LixingerConnection(
     string BaseUrl,
     string Token,
     string Account,
     string Password,
-    int TimeoutSeconds);
+    int TimeoutSeconds,
+    int RequestsPerSecond = ApiRateLimiter.DefaultRequestsPerSecond);
 
 /// <summary>理杏仁接口原始响应包络。</summary>
 public sealed class LixingerResponse
@@ -55,11 +56,13 @@ public sealed class LixingerClient
 
     private readonly HttpClient _http;
     private readonly ILogger<LixingerClient> _logger;
+    private readonly ApiRateLimiter _rateLimiter;
 
-    public LixingerClient(HttpClient http, ILogger<LixingerClient> logger)
+    public LixingerClient(HttpClient http, ILogger<LixingerClient> logger, ApiRateLimiter rateLimiter)
     {
         _http = http;
         _logger = logger;
+        _rateLimiter = rateLimiter;
     }
 
     /// <summary>拉取单页；pageIndex 从 0 开始。</summary>
@@ -83,6 +86,8 @@ public sealed class LixingerClient
         LixingerResponse parsed;
         try
         {
+            // 进程级限速：把并发同步任务对理杏仁的请求压到配置速率以内。
+            await _rateLimiter.AcquireAsync(ApiRateLimiter.Lixinger, connection.RequestsPerSecond, ct);
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeout));
             using var resp = await _http.PostAsJsonAsync(endpoint, body, JsonOpts, timeoutCts.Token);
@@ -139,6 +144,8 @@ public sealed class LixingerClient
         LixingerResponse parsed;
         try
         {
+            // 进程级限速：把并发同步任务对理杏仁的请求压到配置速率以内。
+            await _rateLimiter.AcquireAsync(ApiRateLimiter.Lixinger, connection.RequestsPerSecond, ct);
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeout));
             using var resp = await _http.PostAsJsonAsync(endpoint, body, JsonOpts, timeoutCts.Token);

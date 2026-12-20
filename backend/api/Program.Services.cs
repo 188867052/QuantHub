@@ -112,6 +112,9 @@ public partial class Program
 
     private static void AddHttpClients(WebApplicationBuilder builder)
     {
+        // Tushare / Lixinger 接口进程级调用限流（默认 2 次/秒，后台 Token 管理可配置）
+        builder.Services.AddSingleton<ApiRateLimiter>();
+
         // Tushare data sync
         builder.Services.Configure<TushareOptions>(builder.Configuration.GetSection(TushareOptions.SectionName));
         builder.Services.AddHttpClient<TushareClient>();
@@ -162,6 +165,16 @@ public partial class Program
         builder.Services.AddSingleton<ISyncJob, LixingerCompanySyncJob>();
         builder.Services.AddSingleton<ISyncJob, LixingerUsIndexSyncJob>();
         builder.Services.AddSingleton<ISyncJob, LixingerUsIndexTrackingFundSyncJob>();
+
+        // 理杏仁「公司接口」：每个接口注册一个带不同配置的通用 Job 实例。
+        foreach (var spec in LixingerCompanyApiCatalog.All)
+        {
+            var captured = spec;
+            builder.Services.AddSingleton<ISyncJob>(sp => new LixingerCompanyApiSyncJob(
+                captured,
+                sp.GetRequiredService<LixingerClient>(),
+                sp.GetRequiredService<ILogger<LixingerCompanyApiSyncJob>>()));
+        }
 
         // Python-implemented sync task (Tushare daily, doc_id=27).
         builder.Services.AddSingleton<PythonSyncJobRunner>();

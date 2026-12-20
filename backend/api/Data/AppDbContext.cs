@@ -38,6 +38,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<LixingerCompany> LixingerCompanies => Set<LixingerCompany>();
     public DbSet<LixingerUsIndex> LixingerUsIndexes => Set<LixingerUsIndex>();
     public DbSet<LixingerUsIndexTrackingFund> LixingerUsIndexTrackingFunds => Set<LixingerUsIndexTrackingFund>();
+    public DbSet<LixingerCompanyApiRow> LixingerCompanyApiRows => Set<LixingerCompanyApiRow>();
     public DbSet<BaiduPanLink> BaiduPanLinks => Set<BaiduPanLink>();
     public DbSet<DailyQuote> DailyQuotes => Set<DailyQuote>();
     public DbSet<OfferConfig> OfferConfigs => Set<OfferConfig>();
@@ -288,6 +289,17 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Name).HasMaxLength(200);
             entity.Property(x => x.ShortName).HasMaxLength(100);
             entity.HasIndex(x => x.StockCode);
+        });
+
+        modelBuilder.Entity<LixingerCompanyApiRow>(entity =>
+        {
+            entity.HasKey(x => new { x.ApiKey, x.RowKey });
+            entity.Property(x => x.ApiKey).HasMaxLength(64);
+            entity.Property(x => x.RowKey).HasMaxLength(128);
+            entity.Property(x => x.StockCode).HasMaxLength(24);
+            entity.Property(x => x.DataDate).HasMaxLength(32);
+            entity.HasIndex(x => new { x.ApiKey, x.StockCode });
+            entity.HasIndex(x => new { x.ApiKey, x.DataDate });
         });
 
         modelBuilder.Entity<StockPremarket>(entity =>
