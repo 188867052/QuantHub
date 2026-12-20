@@ -192,6 +192,8 @@ public partial class Program
         builder.Services.AddSingleton<ISyncJob, DailyQuoteSyncJob>();
 
         builder.Services.AddSingleton<SyncJobRegistry>();
+        // 数据监控页行数：从 sqlite_stat1 系统表读取，启动/同步成功后由该服务刷新。
+        builder.Services.AddSingleton<SqliteTableStatsService>();
         builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddSingleton<TushareCallRecorder>();
         builder.Services.AddSingleton<SyncRunCancellationRegistry>();

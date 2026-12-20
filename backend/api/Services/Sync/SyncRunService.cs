@@ -19,15 +19,18 @@ public sealed class SyncRunService
     private readonly SyncJobRegistry _registry;
     private readonly SystemVariableService _variables;
     private readonly SyncRunCancellationRegistry _cancellations;
+    private readonly SqliteTableStatsService _tableStats;
     private readonly ILogger<SyncRunService> _logger;
 
     public SyncRunService(AppDbContext db, SyncJobRegistry registry, SystemVariableService variables,
-        SyncRunCancellationRegistry cancellations, ILogger<SyncRunService> logger)
+        SyncRunCancellationRegistry cancellations, SqliteTableStatsService tableStats,
+        ILogger<SyncRunService> logger)
     {
         _db = db;
         _registry = registry;
         _variables = variables;
         _cancellations = cancellations;
+        _tableStats = tableStats;
         _logger = logger;
     }
 
@@ -188,6 +191,10 @@ public sealed class SyncRunService
         job.UpdatedAtUtc = now;
 
         await _db.SaveChangesAsync();
+
+        // 数据监控页读 sqlite_stat1；成功后刷新对应数据集表的行数统计。
+        if (success)
+            await _tableStats.RefreshForJobAsync(job.JobKey);
     }
 
     private async Task LogAsync(long runId, string level, string message)

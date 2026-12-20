@@ -46,7 +46,7 @@ export default function AdminDataMonitorDetailPage() {
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · DATA MONITOR</SectionLabel>
       <h1>{data?.displayName ?? "数据集监控"}</h1>
-      <p>数据表 {data?.tableName ?? "—"} · 同步任务 {data?.jobKey ?? "—"} · 数据来源 Tushare {data?.key ?? ""}</p>
+      <p>分类 {data?.category ?? "—"} · 数据表 {data?.tableName ?? "—"} · 同步任务 {data?.jobKey ?? "—"} · 数据来源 Tushare {data?.key ?? ""}</p>
       <p className="orders-admin-back"><Link to="/admin/data-monitor">← 返回数据监控</Link></p>
     </div>
 
@@ -72,6 +72,7 @@ export default function AdminDataMonitorDetailPage() {
       {data && <>
         <StatCards className="monitor-stats" items={[
           { label: "总条数", value: formatCount(data.totalCount) },
+          { label: "列数", value: formatCount(data.columnCount) },
           { label: data.latestDateLabel && data.latestDateLabel !== "—" ? data.latestDateLabel : "最新数据日期", value: formatTradeDate(data.latestDate), valueClassName: "monitor-time" },
           { label: "最近同步", value: formatTime(data.lastSyncedAtUtc), valueClassName: "monitor-time" },
           { label: "最近运行", value: formatTime(data.lastRunAtUtc), valueClassName: "monitor-time" }

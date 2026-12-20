@@ -7,8 +7,9 @@ using QuantFold.Api.Services.Sync;
 namespace QuantFold.Api.Controllers;
 
 /// <summary>
-/// 数据监控：概览「基础数据」各数据集的规模、最新数据日期与同步状态，
-/// 并提供股票基础信息的结构分布明细。与「数据同步」共用 sync.manage 权限。
+/// 数据监控：概览全部数据集（基础数据集 + Tushare 积分接口独立表）的规模、
+/// 最新数据日期与同步状态，并提供股票基础信息的结构分布明细。
+/// 与「数据同步」共用 sync.manage 权限。列表使用服务端分页，避免一次构建数百张表。
 /// </summary>
 [ApiController]
 [Route("api/admin/data-monitor")]
@@ -18,196 +19,263 @@ public sealed class AdminDataMonitorController : ControllerBase
     private const string StockBasicJobKey = "tushare.stock_basic";
 
     private readonly AppDbContext _db;
+    private readonly SqliteTableStatsService _tableStats;
 
-    public AdminDataMonitorController(AppDbContext db) => _db = db;
+    public AdminDataMonitorController(AppDbContext db, SqliteTableStatsService tableStats)
+    {
+        _db = db;
+        _tableStats = tableStats;
+    }
 
-    /// <summary>全部基础数据集的条数、最新数据日期与最近同步状态。</summary>
+    /// <summary>全部数据集的元信息（内存构建，不查库）。</summary>
+    private static IReadOnlyList<DatasetMeta> BuildMetas()
+    {
+        var metas = new List<DatasetMeta>(230)
+        {
+            new("stock_basic", "股票列表", "StockBasics", "tushare.stock_basic", "基础数据", "最新上市日期", "ListDate", false),
+            new("stk_premarket", "每日股本·盘前", "StockPremarkets", "tushare.stk_premarket", "基础数据", "最新交易日期", "TradeDate", false),
+            new("trade_cal", "交易日历", "TradeCals", "tushare.trade_cal", "基础数据", "最新日历日期", "CalDate", false),
+            new("stock_st", "ST 股票列表", "StockSts", "tushare.stock_st", "基础数据", "最新交易日期", "TradeDate", false),
+            new("st", "ST 风险警示板股票", "StRiskStocks", "tushare.st", "基础数据", "最新公告日期", "PubDate", false),
+            new("stock_hsgt", "沪深港通股票列表", "HsgtStocks", "tushare.stock_hsgt", "基础数据", "最新交易日期", "TradeDate", false),
+            new("namechange", "股票曾用名", "NameChanges", "tushare.namechange", "基础数据", "最新起始日期", "StartDate", false),
+            new("stock_company", "上市公司基本信息", "StockCompanies", "tushare.stock_company", "基础数据", "—", null, false),
+            new("stk_managers", "上市公司管理层", "StockManagers", "tushare.stk_managers", "基础数据", "最新公告日期", "AnnDate", false),
+            new("stk_rewards", "管理层薪酬和持股", "StockRewards", "tushare.stk_rewards", "基础数据", "最新报告期", "EndDate", false),
+            new("bse_mapping", "北交所新旧代码对照", "BseMappings", "tushare.bse_mapping", "基础数据", "最新上市日期", "ListDate", false),
+            new("new_share", "IPO 新股上市", "NewShares", "tushare.new_share", "基础数据", "最新发行日期", "IpoDate", false),
+            new("bak_basic", "股票历史列表", "BakBasics", "tushare.bak_basic", "基础数据", "最新交易日期", "TradeDate", false),
+            new("daily", "A股日线行情", "DailyQuotes", "tushare.daily", "基础数据", "最新交易日期", "TradeDate", false)
+        };
+
+        // 209 个 Tushare 积分接口：每张独立表即一个数据集，表名 = key，jobKey = tushare.api_{key}。
+        foreach (var spec in TushareApiCatalog.All.Where(s => !s.AlreadyExists))
+        {
+            metas.Add(new DatasetMeta(
+                spec.Key,
+                spec.DisplayName,
+                TushareApiTableSchema.TableName(spec),
+                "tushare.api_" + spec.Key,
+                spec.Category,
+                spec.DateField is null ? "—" : "最新数据日期",
+                TushareApiTableSchema.DataDateColumn,
+                true));
+        }
+
+        return metas;
+    }
+
+    private static readonly IReadOnlyList<DatasetMeta> AllMetas = BuildMetas();
+
+    /// <summary>数据集分页列表：支持搜索、分类筛选，页码从 1 开始。</summary>
     [HttpGet("datasets")]
-    public async Task<ActionResult<IReadOnlyList<DatasetMonitorDto>>> GetDatasets(CancellationToken ct = default)
-        => Ok(await BuildSummariesAsync(ct));
+    public async Task<ActionResult<DatasetPageDto>> GetDatasets(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        [FromQuery] string? search = null,
+        [FromQuery] string? category = null,
+        CancellationToken ct = default)
+    {
+        var safePage = Math.Max(1, page);
+        var safePageSize = Math.Clamp(pageSize, 1, 200);
+
+        var filtered = FilterMetas(search, category);
+        // 行数来自 sqlite_stat1 系统表；一次查询覆盖全部数据集。
+        var counts = await _tableStats.GetRowCountsAsync(filtered.Select(m => m.TableName), ct);
+        long Count(string table) => counts.TryGetValue(table, out var value) ? value : 0L;
+
+        var totalRows = filtered.Sum(m => Count(m.TableName));
+        var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)safePageSize));
+        var currentPage = Math.Min(safePage, totalPages);
+        var pageItems = filtered
+            .Skip((currentPage - 1) * safePageSize)
+            .Take(safePageSize)
+            .ToArray();
+
+        var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
+        var freshness = await _tableStats.GetFreshnessAsync(
+            pageItems.Select(m => (m.TableName, m.DateColumn)), ct);
+        var columnCounts = await _tableStats.GetColumnCountsAsync(pageItems.Select(m => m.TableName), ct);
+
+        var items = pageItems.Select(meta =>
+        {
+            freshness.TryGetValue(meta.TableName, out var fresh);
+            columnCounts.TryGetValue(meta.TableName, out var columnCount);
+            return Describe(meta, (int)Count(meta.TableName), columnCount,
+                fresh?.LatestDate, fresh?.SyncedAtUtc, jobs);
+        }).ToList();
+
+        return Ok(new DatasetPageDto(
+            items,
+            filtered.Count,
+            totalRows,
+            currentPage,
+            safePageSize,
+            totalPages,
+            BuildCategories()));
+    }
 
     /// <summary>单个数据集的监控详情：规模、时点、分布与最近运行记录。</summary>
     [HttpGet("datasets/{key}")]
     public async Task<ActionResult<DatasetDetailDto>> GetDataset(string key, CancellationToken ct = default)
     {
-        var summaries = await BuildSummariesAsync(ct);
-        var meta = summaries.FirstOrDefault(d => string.Equals(d.Key, key, StringComparison.OrdinalIgnoreCase));
+        var meta = AllMetas.FirstOrDefault(m => string.Equals(m.Key, key, StringComparison.OrdinalIgnoreCase));
         if (meta is null)
             return NotFound(new { message = $"未知的数据集：{key}" });
 
-        var sections = await BuildSectionsAsync(meta.Key, ct);
+        var total = (int)await _tableStats.GetRowCountAsync(meta.TableName, ct);
+        var freshnessMap = await _tableStats.GetFreshnessAsync(
+            new[] { (meta.TableName, meta.DateColumn) }, ct);
+        freshnessMap.TryGetValue(meta.TableName, out var fresh);
+        var columnCounts = await _tableStats.GetColumnCountsAsync(new[] { meta.TableName }, ct);
+        columnCounts.TryGetValue(meta.TableName, out var columnCount);
+
+        var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == meta.JobKey, ct);
+        var sections = await BuildSectionsAsync(meta, ct);
         var runs = await RecentRunsAsync(meta.JobKey, 10, ct);
 
         return Ok(new DatasetDetailDto(
-            meta.Key, meta.DisplayName, meta.TableName, meta.JobKey,
-            meta.TotalCount, meta.LatestDate, meta.LatestDateLabel, meta.LastSyncedAtUtc,
-            meta.LastRunAtUtc, meta.LastStatus, meta.LastRowsAffected, meta.IsEnabled,
+            meta.Key, meta.DisplayName, meta.Category, meta.TableName, meta.JobKey,
+            total, columnCount, fresh?.LatestDate, meta.LatestDateLabel, fresh?.SyncedAtUtc,
+            job?.LastFinishedAtUtc, job?.LastStatus, job?.LastRowsAffected, job?.IsEnabled ?? false,
             sections, runs, TushareDatasetCatalog.Get(meta.Key)));
     }
 
-    private async Task<IReadOnlyList<DatasetMonitorDto>> BuildSummariesAsync(CancellationToken ct)
+    private static IReadOnlyList<DatasetMeta> FilterMetas(string? search, string? category)
     {
-        var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
-
-        var datasets = new List<DatasetMonitorDto>
+        IEnumerable<DatasetMeta> query = AllMetas;
+        if (!string.IsNullOrWhiteSpace(category) &&
+            !string.Equals(category, "all", StringComparison.OrdinalIgnoreCase))
         {
-            Describe("stock_basic", "股票列表", "StockBasics", "tushare.stock_basic", "最新上市日期",
-                await _db.StockBasics.CountAsync(ct),
-                await _db.StockBasics.MaxAsync(x => x.ListDate),
-                await _db.StockBasics.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
+            query = query.Where(m => string.Equals(m.Category, category, StringComparison.OrdinalIgnoreCase));
+        }
 
-            Describe("stk_premarket", "每日股本·盘前", "StockPremarkets", "tushare.stk_premarket", "最新交易日期",
-                await _db.StockPremarkets.CountAsync(ct),
-                await _db.StockPremarkets.MaxAsync(x => x.TradeDate),
-                await _db.StockPremarkets.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
+        var keyword = search?.Trim();
+        if (!string.IsNullOrEmpty(keyword))
+        {
+            query = query.Where(m =>
+                m.Key.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                m.DisplayName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                m.TableName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                m.Category.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+        }
 
-            Describe("trade_cal", "交易日历", "TradeCals", "tushare.trade_cal", "最新日历日期",
-                await _db.TradeCals.CountAsync(ct),
-                await _db.TradeCals.MaxAsync(x => x.CalDate),
-                await _db.TradeCals.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("stock_st", "ST 股票列表", "StockSts", "tushare.stock_st", "最新交易日期",
-                await _db.StockSts.CountAsync(ct),
-                await _db.StockSts.MaxAsync(x => x.TradeDate),
-                await _db.StockSts.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("st", "ST 风险警示板股票", "StRiskStocks", "tushare.st", "最新公告日期",
-                await _db.StRiskStocks.CountAsync(ct),
-                await _db.StRiskStocks.MaxAsync(x => x.PubDate),
-                await _db.StRiskStocks.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("stock_hsgt", "沪深港通股票列表", "HsgtStocks", "tushare.stock_hsgt", "最新交易日期",
-                await _db.HsgtStocks.CountAsync(ct),
-                await _db.HsgtStocks.MaxAsync(x => x.TradeDate),
-                await _db.HsgtStocks.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("namechange", "股票曾用名", "NameChanges", "tushare.namechange", "最新起始日期",
-                await _db.NameChanges.CountAsync(ct),
-                await _db.NameChanges.MaxAsync(x => x.StartDate),
-                await _db.NameChanges.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("stock_company", "上市公司基本信息", "StockCompanies", "tushare.stock_company", "—",
-                await _db.StockCompanies.CountAsync(ct),
-                null,
-                await _db.StockCompanies.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("stk_managers", "上市公司管理层", "StockManagers", "tushare.stk_managers", "最新公告日期",
-                await _db.StockManagers.CountAsync(ct),
-                await _db.StockManagers.MaxAsync(x => x.AnnDate),
-                await _db.StockManagers.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("stk_rewards", "管理层薪酬和持股", "StockRewards", "tushare.stk_rewards", "最新报告期",
-                await _db.StockRewards.CountAsync(ct),
-                await _db.StockRewards.MaxAsync(x => x.EndDate),
-                await _db.StockRewards.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("bse_mapping", "北交所新旧代码对照", "BseMappings", "tushare.bse_mapping", "最新上市日期",
-                await _db.BseMappings.CountAsync(ct),
-                await _db.BseMappings.MaxAsync(x => x.ListDate),
-                await _db.BseMappings.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("new_share", "IPO 新股上市", "NewShares", "tushare.new_share", "最新发行日期",
-                await _db.NewShares.CountAsync(ct),
-                await _db.NewShares.MaxAsync(x => x.IpoDate),
-                await _db.NewShares.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("bak_basic", "股票历史列表", "BakBasics", "tushare.bak_basic", "最新交易日期",
-                await _db.BakBasics.CountAsync(ct),
-                await _db.BakBasics.MaxAsync(x => x.TradeDate),
-                await _db.BakBasics.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs),
-
-            Describe("daily", "A股日线行情", "DailyQuotes", "tushare.daily", "最新交易日期",
-                await _db.DailyQuotes.CountAsync(ct),
-                await _db.DailyQuotes.MaxAsync(x => x.TradeDate),
-                await _db.DailyQuotes.MaxAsync(x => (DateTime?)x.SyncedAtUtc), jobs)
-        };
-
-        return datasets;
+        // 基础数据集在前，其余按分类 + 名称排序，保证顺序稳定。
+        return query
+            .OrderBy(m => m.IsJsonTable)
+            .ThenBy(m => m.Category, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(m => m.DisplayName, StringComparer.OrdinalIgnoreCase)
+            .ToList();
     }
 
-    private async Task<IReadOnlyList<MonitorSectionDto>> BuildSectionsAsync(string key, CancellationToken ct)
+    private static IReadOnlyList<DatasetCategoryDto> BuildCategories()
+        => AllMetas
+            .GroupBy(m => m.Category, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new DatasetCategoryDto(g.Key, g.Count()))
+            .OrderByDescending(c => c.Count)
+            .ThenBy(c => c.Category, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+    private async Task<IReadOnlyList<MonitorSectionDto>> BuildSectionsAsync(DatasetMeta meta, CancellationToken ct)
     {
-        var sections = new List<MonitorSectionDto>();
-        switch (key)
+        // 通用 Tushare 表：用固定列做最近日期条数与股票代码 Top 10。
+        if (meta.IsJsonTable)
+        {
+            var sections = new List<MonitorSectionDto>();
+            var dates = await _tableStats.GetGroupCountsAsync(
+                meta.TableName, TushareApiTableSchema.DataDateColumn, 10, orderByKey: true, ct);
+            if (dates.Count > 0)
+                sections.Add(new MonitorSectionDto("最近数据日期条数", ToDistribution(dates)));
+
+            var codes = await _tableStats.GetGroupCountsAsync(
+                meta.TableName, TushareApiTableSchema.StockCodeColumn, 10, orderByKey: false, ct);
+            if (codes.Count > 0)
+                sections.Add(new MonitorSectionDto("股票代码 Top 10", ToDistribution(codes)));
+            return sections;
+        }
+
+        var result = new List<MonitorSectionDto>();
+        switch (meta.Key)
         {
             case "stock_basic":
-                sections.Add(new MonitorSectionDto("上市状态", await TopAsync(_db.StockBasics, x => x.ListStatus, 10, ct)));
-                sections.Add(new MonitorSectionDto("市场板块", await TopAsync(_db.StockBasics, x => x.Market, 10, ct)));
-                sections.Add(new MonitorSectionDto("交易所", await TopAsync(_db.StockBasics, x => x.Exchange, 10, ct)));
-                sections.Add(new MonitorSectionDto("沪深港通", await TopAsync(_db.StockBasics, x => x.IsHs, 10, ct)));
-                sections.Add(new MonitorSectionDto("行业 Top 10", await TopAsync(_db.StockBasics, x => x.Industry, 10, ct)));
-                sections.Add(new MonitorSectionDto("地区 Top 10", await TopAsync(_db.StockBasics, x => x.Area, 10, ct)));
+                result.Add(new MonitorSectionDto("上市状态", await TopAsync(_db.StockBasics, x => x.ListStatus, 10, ct)));
+                result.Add(new MonitorSectionDto("市场板块", await TopAsync(_db.StockBasics, x => x.Market, 10, ct)));
+                result.Add(new MonitorSectionDto("交易所", await TopAsync(_db.StockBasics, x => x.Exchange, 10, ct)));
+                result.Add(new MonitorSectionDto("沪深港通", await TopAsync(_db.StockBasics, x => x.IsHs, 10, ct)));
+                result.Add(new MonitorSectionDto("行业 Top 10", await TopAsync(_db.StockBasics, x => x.Industry, 10, ct)));
+                result.Add(new MonitorSectionDto("地区 Top 10", await TopAsync(_db.StockBasics, x => x.Area, 10, ct)));
                 break;
 
             case "stk_premarket":
-                sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.StockPremarkets, x => x.TradeDate, 10, ct)));
+                result.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.StockPremarkets, x => x.TradeDate, 10, ct)));
                 break;
 
             case "trade_cal":
-                sections.Add(new MonitorSectionDto("交易所", await TopAsync(_db.TradeCals, x => x.Exchange, 10, ct)));
-                sections.Add(new MonitorSectionDto("是否交易日（1 交易 / 0 休市）", await TopAsync(_db.TradeCals, x => x.IsOpen, 10, ct)));
+                result.Add(new MonitorSectionDto("交易所", await TopAsync(_db.TradeCals, x => x.Exchange, 10, ct)));
+                result.Add(new MonitorSectionDto("是否交易日（1 交易 / 0 休市）", await TopAsync(_db.TradeCals, x => x.IsOpen, 10, ct)));
                 break;
 
             case "stock_st":
-                sections.Add(new MonitorSectionDto("ST 类型", await TopAsync(_db.StockSts, x => x.TypeName, 10, ct)));
-                sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.StockSts, x => x.TradeDate, 10, ct)));
+                result.Add(new MonitorSectionDto("ST 类型", await TopAsync(_db.StockSts, x => x.TypeName, 10, ct)));
+                result.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.StockSts, x => x.TradeDate, 10, ct)));
                 break;
 
             case "st":
-                sections.Add(new MonitorSectionDto("变更类型 Top 10", await TopAsync(_db.StRiskStocks, x => x.StType, 10, ct)));
-                sections.Add(new MonitorSectionDto("最近公告日期条数", await RecentSeriesAsync(_db.StRiskStocks, x => x.PubDate, 10, ct)));
+                result.Add(new MonitorSectionDto("变更类型 Top 10", await TopAsync(_db.StRiskStocks, x => x.StType, 10, ct)));
+                result.Add(new MonitorSectionDto("最近公告日期条数", await RecentSeriesAsync(_db.StRiskStocks, x => x.PubDate, 10, ct)));
                 break;
 
             case "stock_hsgt":
-                sections.Add(new MonitorSectionDto("通道类型", await TopAsync(_db.HsgtStocks, x => x.TypeName, 10, ct)));
-                sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.HsgtStocks, x => x.TradeDate, 10, ct)));
+                result.Add(new MonitorSectionDto("通道类型", await TopAsync(_db.HsgtStocks, x => x.TypeName, 10, ct)));
+                result.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.HsgtStocks, x => x.TradeDate, 10, ct)));
                 break;
 
             case "namechange":
-                sections.Add(new MonitorSectionDto("变更原因 Top 10", await TopAsync(_db.NameChanges, x => x.ChangeReason, 10, ct)));
-                sections.Add(new MonitorSectionDto("最近起始日期条数", await RecentSeriesAsync(_db.NameChanges, x => x.StartDate, 10, ct)));
+                result.Add(new MonitorSectionDto("变更原因 Top 10", await TopAsync(_db.NameChanges, x => x.ChangeReason, 10, ct)));
+                result.Add(new MonitorSectionDto("最近起始日期条数", await RecentSeriesAsync(_db.NameChanges, x => x.StartDate, 10, ct)));
                 break;
 
             case "stock_company":
-                sections.Add(new MonitorSectionDto("交易所", await TopAsync(_db.StockCompanies, x => x.Exchange, 10, ct)));
-                sections.Add(new MonitorSectionDto("省份 Top 10", await TopAsync(_db.StockCompanies, x => x.Province, 10, ct)));
-                sections.Add(new MonitorSectionDto("城市 Top 10", await TopAsync(_db.StockCompanies, x => x.City, 10, ct)));
+                result.Add(new MonitorSectionDto("交易所", await TopAsync(_db.StockCompanies, x => x.Exchange, 10, ct)));
+                result.Add(new MonitorSectionDto("省份 Top 10", await TopAsync(_db.StockCompanies, x => x.Province, 10, ct)));
+                result.Add(new MonitorSectionDto("城市 Top 10", await TopAsync(_db.StockCompanies, x => x.City, 10, ct)));
                 break;
 
             case "stk_managers":
-                sections.Add(new MonitorSectionDto("岗位类别 Top 10", await TopAsync(_db.StockManagers, x => x.Lev, 10, ct)));
-                sections.Add(new MonitorSectionDto("性别", await TopAsync(_db.StockManagers, x => x.Gender, 10, ct)));
-                sections.Add(new MonitorSectionDto("最近公告日期条数", await RecentSeriesAsync(_db.StockManagers, x => x.AnnDate, 10, ct)));
+                result.Add(new MonitorSectionDto("岗位类别 Top 10", await TopAsync(_db.StockManagers, x => x.Lev, 10, ct)));
+                result.Add(new MonitorSectionDto("性别", await TopAsync(_db.StockManagers, x => x.Gender, 10, ct)));
+                result.Add(new MonitorSectionDto("最近公告日期条数", await RecentSeriesAsync(_db.StockManagers, x => x.AnnDate, 10, ct)));
                 break;
 
             case "stk_rewards":
-                sections.Add(new MonitorSectionDto("报告期条数", await RecentSeriesAsync(_db.StockRewards, x => x.EndDate, 10, ct)));
+                result.Add(new MonitorSectionDto("报告期条数", await RecentSeriesAsync(_db.StockRewards, x => x.EndDate, 10, ct)));
                 break;
 
             case "bse_mapping":
-                sections.Add(new MonitorSectionDto("按上市日期 Top 10", await TopAsync(_db.BseMappings, x => x.ListDate, 10, ct)));
+                result.Add(new MonitorSectionDto("按上市日期 Top 10", await TopAsync(_db.BseMappings, x => x.ListDate, 10, ct)));
                 break;
 
             case "new_share":
-                sections.Add(new MonitorSectionDto("最近发行日期条数", await RecentSeriesAsync(_db.NewShares, x => x.IpoDate, 10, ct)));
+                result.Add(new MonitorSectionDto("最近发行日期条数", await RecentSeriesAsync(_db.NewShares, x => x.IpoDate, 10, ct)));
                 break;
 
             case "bak_basic":
-                sections.Add(new MonitorSectionDto("行业 Top 10", await TopAsync(_db.BakBasics, x => x.Industry, 10, ct)));
-                sections.Add(new MonitorSectionDto("地区 Top 10", await TopAsync(_db.BakBasics, x => x.Area, 10, ct)));
-                sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.BakBasics, x => x.TradeDate, 10, ct)));
+                result.Add(new MonitorSectionDto("行业 Top 10", await TopAsync(_db.BakBasics, x => x.Industry, 10, ct)));
+                result.Add(new MonitorSectionDto("地区 Top 10", await TopAsync(_db.BakBasics, x => x.Area, 10, ct)));
+                result.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.BakBasics, x => x.TradeDate, 10, ct)));
                 break;
 
             case "daily":
-                sections.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.DailyQuotes, x => x.TradeDate, 10, ct)));
+                result.Add(new MonitorSectionDto("最近交易日条数", await RecentSeriesAsync(_db.DailyQuotes, x => x.TradeDate, 10, ct)));
                 break;
-
-            default:
-                return Array.Empty<MonitorSectionDto>();
         }
 
-        return sections;
+        return result;
     }
+
+    private static IReadOnlyList<DistributionItem> ToDistribution(IReadOnlyList<TableValueCount> rows)
+        => rows.Select(x => new DistributionItem(
+            string.IsNullOrWhiteSpace(x.Key) ? "未标注" : x.Key, x.Count)).ToList();
 
     /// <summary>按字段分组并按条数取 Top N。</summary>
     private static async Task<IReadOnlyList<DistributionItem>> TopAsync<T>(
@@ -275,37 +343,26 @@ public sealed class AdminDataMonitorController : ControllerBase
     }
 
     private static DatasetMonitorDto Describe(
-        string key,
-        string displayName,
-        string tableName,
-        string jobKey,
-        string latestDateLabel,
+        DatasetMeta meta,
         int totalCount,
+        int columnCount,
         string? latestDate,
         DateTime? lastSyncedAtUtc,
         IReadOnlyDictionary<string, Models.SyncJob> jobs)
     {
-        jobs.TryGetValue(jobKey, out var job);
+        jobs.TryGetValue(meta.JobKey, out var job);
         return new DatasetMonitorDto(
-            key,
-            displayName,
-            tableName,
-            jobKey,
-            totalCount,
-            latestDate,
-            latestDateLabel,
-            lastSyncedAtUtc,
-            job?.LastFinishedAtUtc,
-            job?.LastStatus,
-            job?.LastRowsAffected,
-            job?.IsEnabled ?? false);
+            meta.Key, meta.DisplayName, meta.Category, meta.TableName, meta.JobKey,
+            totalCount, columnCount, latestDate, meta.LatestDateLabel,
+            lastSyncedAtUtc, job?.LastFinishedAtUtc, job?.LastStatus,
+            job?.LastRowsAffected, job?.IsEnabled ?? false);
     }
 
     [HttpGet("stock-basic")]
     public async Task<ActionResult<StockBasicMonitorDto>> GetStockBasic(CancellationToken ct = default)
     {
         var query = _db.StockBasics.AsNoTracking();
-        var total = await query.CountAsync(ct);
+        var total = (int)await _tableStats.GetRowCountAsync("StockBasics", ct);
 
         DateTime? lastSyncedAtUtc = null;
         DateTime? firstSyncedAtUtc = null;
@@ -405,6 +462,16 @@ public sealed class AdminDataMonitorController : ControllerBase
             .OrderByDescending(x => x.Count)
             .ToList();
     }
+
+    private sealed record DatasetMeta(
+        string Key,
+        string DisplayName,
+        string TableName,
+        string JobKey,
+        string Category,
+        string LatestDateLabel,
+        string? DateColumn,
+        bool IsJsonTable);
 }
 
 public sealed record StockBasicMonitorDto(
@@ -427,13 +494,28 @@ public sealed record StockBasicMonitorDto(
 
 public sealed record DistributionItem(string Name, int Count);
 
+/// <summary>数据集分页列表响应。</summary>
+public sealed record DatasetPageDto(
+    IReadOnlyList<DatasetMonitorDto> Items,
+    int Total,
+    long TotalRows,
+    int Page,
+    int PageSize,
+    int TotalPages,
+    IReadOnlyList<DatasetCategoryDto> Categories);
+
+/// <summary>分类筛选项。</summary>
+public sealed record DatasetCategoryDto(string Category, int Count);
+
 /// <summary>单个数据集的监控摘要。</summary>
 public sealed record DatasetMonitorDto(
     string Key,
     string DisplayName,
+    string Category,
     string TableName,
     string JobKey,
     int TotalCount,
+    int ColumnCount,
     string? LatestDate,
     string LatestDateLabel,
     DateTime? LastSyncedAtUtc,
@@ -449,9 +531,11 @@ public sealed record MonitorSectionDto(string Title, IReadOnlyList<DistributionI
 public sealed record DatasetDetailDto(
     string Key,
     string DisplayName,
+    string Category,
     string TableName,
     string JobKey,
     int TotalCount,
+    int ColumnCount,
     string? LatestDate,
     string LatestDateLabel,
     DateTime? LastSyncedAtUtc,

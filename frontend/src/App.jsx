@@ -16,6 +16,7 @@ const AdminUsersPage = lazy(() => import("./pages/AdminUsersPage.jsx"));
 const AdminTicketsPage = lazy(() => import("./pages/AdminTicketsPage.jsx"));
 const AdminOrdersPage = lazy(() => import("./pages/AdminOrdersPage.jsx"));
 const AdminLogsPage = lazy(() => import("./pages/AdminLogsPage.jsx"));
+const AdminPerformancePage = lazy(() => import("./pages/AdminPerformancePage.jsx"));
 const AdminDataApiUsagePage = lazy(() => import("./pages/AdminDataApiUsagePage.jsx"));
 const AdminLoginRecordsPage = lazy(() => import("./pages/AdminLoginRecordsPage.jsx"));
 const AdminSystemPage = lazy(() => import("./pages/AdminSystemPage.jsx"));
@@ -197,6 +198,7 @@ export default function App() {
           <Route path="tickets" element={<AdminTicketsPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="logs" element={<AdminLogsPage />} />
+          <Route path="performance" element={<AdminPerformancePage />} />
           <Route path="data-api-usage" element={<AdminDataApiUsagePage />} />
           <Route path="logins" element={<AdminLoginRecordsPage />} />
           <Route path="system" element={<AdminSystemPage />} />

@@ -14,6 +14,8 @@ namespace QuantFold.Api.Controllers;
 [Route("api/admin/logs")]
 public sealed class AdminLogsController(AppDbContext db, IMapper mapper) : ControllerBase
 {
+    private const long SlowThresholdMs = 1000;
+
     [HttpGet]
     [RequirePermission("logs.manage")]
     public async Task<ActionResult<ApiLogPageResponse>> GetLogs(
@@ -70,6 +72,102 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper) : Contr
             descending ? "desc" : "asc"));
     }
 
+    /// <summary>Aggregated response-time statistics grouped by API route, for spotting slow pages/endpoints.</summary>
+    [HttpGet("performance")]
+    [RequirePermission("logs.manage")]
+    public async Task<ActionResult<ApiPerformanceResponse>> GetPerformance(
+        [FromQuery] string? from = null,
+        [FromQuery] string? to = null,
+        [FromQuery] string? search = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var now = DateTimeOffset.UtcNow;
+        var effectiveFrom = string.IsNullOrWhiteSpace(from) ? now.AddDays(-7).ToString("o") : from;
+
+        var query = db.ApiLogs.AsNoTracking().AsQueryable();
+        query = TimeRangeFilter.Apply(query, effectiveFrom, to, x => x.RequestedAtUnixMs);
+
+        var term = (search ?? string.Empty).Trim();
+        if (term.Length > 0)
+            query = query.Where(x =>
+                x.Path.Contains(term) ||
+                (x.RouteTemplate != null && x.RouteTemplate.Contains(term)));
+
+        var slowRequests = await query
+            .OrderByDescending(x => x.DurationMs)
+            .Take(20)
+            .Select(x => new ApiPerformanceSlowRequest(
+                x.RequestedAtUtc, x.Method, x.RouteTemplate ?? x.Path, x.DurationMs,
+                x.StatusCode, x.UserEmail))
+            .ToListAsync(cancellationToken);
+
+        // Percentiles need the durations in memory. Cap the sample so a huge log table
+        // cannot turn this admin page into a memory problem.
+        const int maxSample = 200_000;
+        var rows = await query
+            .OrderByDescending(x => x.RequestedAtUnixMs)
+            .Take(maxSample)
+            .Select(x => new PerformanceLogRow(
+                x.Method, x.RouteTemplate ?? x.Path, x.DurationMs, x.Succeeded, x.RequestedAtUtc))
+            .ToListAsync(cancellationToken);
+
+        var allDurations = rows.Select(x => x.DurationMs).OrderBy(x => x).ToList();
+        var summary = new ApiPerformanceSummary(
+            rows.Count,
+            rows.Count(x => !x.Succeeded),
+            allDurations.Count == 0 ? 0 : Math.Round(allDurations.Average(), 1),
+            Percentile(allDurations, 0.50),
+            Percentile(allDurations, 0.95),
+            Percentile(allDurations, 0.99),
+            allDurations.Count == 0 ? 0 : allDurations[^1],
+            allDurations.Count(x => x >= SlowThresholdMs));
+
+        var endpoints = rows
+            .GroupBy(x => new { x.Method, Path = NormalizeRoute(x.Path) })
+            .Select(group =>
+            {
+                var durations = group.Select(x => x.DurationMs).OrderBy(x => x).ToList();
+                return new ApiPerformanceEndpoint(
+                    group.Key.Method,
+                    group.Key.Path,
+                    group.Count(),
+                    group.Count(x => !x.Succeeded),
+                    Math.Round(durations.Average(), 1),
+                    Percentile(durations, 0.50),
+                    Percentile(durations, 0.95),
+                    Percentile(durations, 0.99),
+                    durations[^1],
+                    group.Max(x => x.RequestedAtUtc));
+            })
+            .ToList();
+
+        var ordered = (sortBy ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "avg" => endpoints.OrderByDescending(x => x.AverageMs).ThenByDescending(x => x.P95Ms),
+            "max" => endpoints.OrderByDescending(x => x.MaxMs).ThenByDescending(x => x.P95Ms),
+            "p50" => endpoints.OrderByDescending(x => x.P50Ms).ThenByDescending(x => x.P95Ms),
+            "count" => endpoints.OrderByDescending(x => x.Calls).ThenByDescending(x => x.P95Ms),
+            _ => endpoints.OrderByDescending(x => x.P95Ms).ThenByDescending(x => x.Calls)
+        };
+
+        var allEndpoints = ordered.ToArray();
+        var total = allEndpoints.Length;
+        page = Paging.ClampPage(page, total, pageSize);
+        var pagedEndpoints = allEndpoints
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToArray();
+
+        return Ok(new ApiPerformanceResponse(
+            summary, pagedEndpoints, slowRequests,
+            rows.Count >= maxSample, effectiveFrom, to,
+            total, page, pageSize, Paging.TotalPages(total, pageSize)));
+    }
+
     [HttpGet("{id:long}")]
     [RequirePermission("logs.manage")]
     public async Task<ActionResult<ApiLogResponse>> GetLog(long id, CancellationToken cancellationToken)
@@ -102,6 +200,19 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper) : Contr
         var deleted = await query.ExecuteDeleteAsync(cancellationToken);
         return Ok(new ClearLogsResponse(deleted, olderThanDays));
     }
+
+    private static string NormalizeRoute(string route)
+        => string.IsNullOrWhiteSpace(route) ? "/" : route;
+
+    private static long Percentile(IReadOnlyList<long> sorted, double fraction)
+    {
+        if (sorted.Count == 0) return 0;
+        var index = (int)Math.Ceiling(fraction * sorted.Count) - 1;
+        return sorted[Math.Clamp(index, 0, sorted.Count - 1)];
+    }
+
+    private sealed record PerformanceLogRow(
+        string Method, string Path, long DurationMs, bool Succeeded, DateTimeOffset RequestedAtUtc);
 
     /// <summary>Whitelists the sort field and direction; unknown values fall back to newest first.</summary>
     private static (string Field, bool Descending) NormalizeSort(string? sortBy, string? sortDir)
@@ -214,3 +325,49 @@ public sealed record ApiLogPageResponse(
 
 /// <summary>Result of a log cleanup.</summary>
 public sealed record ClearLogsResponse(int Deleted, int OlderThanDays);
+
+/// <summary>Overall response-time summary for the selected time window.</summary>
+public sealed record ApiPerformanceSummary(
+    long TotalCalls,
+    long FailedCalls,
+    double AverageMs,
+    long P50Ms,
+    long P95Ms,
+    long P99Ms,
+    long MaxMs,
+    long SlowCalls);
+
+/// <summary>Response-time distribution for one API route.</summary>
+public sealed record ApiPerformanceEndpoint(
+    string Method,
+    string Path,
+    long Calls,
+    long FailedCalls,
+    double AverageMs,
+    long P50Ms,
+    long P95Ms,
+    long P99Ms,
+    long MaxMs,
+    DateTimeOffset LastSeenAtUtc);
+
+/// <summary>One of the slowest individual requests in the window.</summary>
+public sealed record ApiPerformanceSlowRequest(
+    DateTimeOffset RequestedAtUtc,
+    string Method,
+    string Path,
+    long DurationMs,
+    int StatusCode,
+    string? UserEmail);
+
+/// <summary>Performance page payload. Endpoints are paginated; summary and slow requests cover the whole window.</summary>
+public sealed record ApiPerformanceResponse(
+    ApiPerformanceSummary Summary,
+    IReadOnlyList<ApiPerformanceEndpoint> Endpoints,
+    IReadOnlyList<ApiPerformanceSlowRequest> SlowRequests,
+    bool Truncated,
+    string From,
+    string? To,
+    int Total = 0,
+    int Page = 1,
+    int PageSize = 20,
+    int TotalPages = 1);

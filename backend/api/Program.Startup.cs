@@ -17,6 +17,8 @@ public partial class Program
         await LixingerCompanyTableInitializer.EnsureAsync(db);
         // Tushare 积分接口：按配置为新增接口各自建独立表（幂等补列）。
         await TushareApiTableInitializer.EnsureAsync(db);
+        // 数据监控页从 sqlite_stat1 读取行数，启动时先为相关数据集表建立统计。
+        await scope.ServiceProvider.GetRequiredService<SqliteTableStatsService>().EnsureDatasetStatsAsync();
         await AdminBootstrapper.ProvisionAsync(db, configuration["Bootstrap:AdminEmail"]);
 
         var syncRegistry = scope.ServiceProvider.GetRequiredService<SyncJobRegistry>();
