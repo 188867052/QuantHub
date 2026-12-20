@@ -645,17 +645,20 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             }
         }));
 
-        // Apply all results to tracked entities in one pass.
+        // Load every affected row in one query, then apply results in memory — avoids N+1 lookups.
         var now = DateTimeOffset.UtcNow;
+        var ids = links.Select(link => link.Id).ToArray();
+        var tracked = await db.BaiduPanLinks
+            .Where(link => ids.Contains(link.Id))
+            .ToDictionaryAsync(link => link.Id, cancellationToken);
         var details = new List<NetdiskCheckItemResult>();
         var disabledCount = 0;
         for (var i = 0; i < links.Count; i++)
         {
             var result = checkedResults[i];
             if (result is null) continue;
-            var tracked = await db.BaiduPanLinks.SingleOrDefaultAsync(x => x.Id == links[i].Id, cancellationToken);
-            if (tracked is null) continue;
-            var disabled = ApplyCheckResult(tracked, result, now);
+            if (!tracked.TryGetValue(links[i].Id, out var link)) continue;
+            var disabled = ApplyCheckResult(link, result, now);
             if (disabled) disabledCount++;
             details.Add(new NetdiskCheckItemResult(links[i].Id, links[i].Title, result.Status.ToString(), result.Message, disabled));
         }

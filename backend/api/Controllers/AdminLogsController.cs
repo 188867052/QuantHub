@@ -36,13 +36,23 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper, ApiLogW
         var (sortField, descending) = NormalizeSort(sortBy, sortDir);
         var ordered = ApplyOrder(query, sortField, descending);
 
-        var total = await query.LongCountAsync(cancellationToken);
-        var failedCalls = await query.LongCountAsync(x => !x.Succeeded, cancellationToken);
-        var averageDuration = total == 0
-            ? 0
-            : await query.Select(x => (double?)x.DurationMs).AverageAsync(cancellationToken) ?? 0;
+        // 四个聚合值合并为一次往返：SQLite 把条件 Count 翻译成 SUM(CASE WHEN ...)，
+        // 相比原先四次独立 COUNT/AVERAGE 查询，减少三次数据库往返。
         var todayStartMs = BeijingTime.TodayStartMs;
-        var callsToday = await query.LongCountAsync(x => x.RequestedAtUnixMs >= todayStartMs, cancellationToken);
+        var stats = await query
+            .GroupBy(_ => 1)
+            .Select(g => new
+            {
+                Total = g.LongCount(),
+                Failed = g.LongCount(x => !x.Succeeded),
+                Average = g.Average(x => (double?)x.DurationMs),
+                Today = g.LongCount(x => x.RequestedAtUnixMs >= todayStartMs)
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+        var total = stats?.Total ?? 0;
+        var failedCalls = stats?.Failed ?? 0;
+        var averageDuration = stats?.Average ?? 0;
+        var callsToday = stats?.Today ?? 0;
         // Grouping is done in memory over the most recent rows: SQLite cannot translate
         // a GroupBy key built from COALESCE(RouteTemplate, Path).
         var recentEndpoints = await query
