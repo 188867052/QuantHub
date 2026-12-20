@@ -21,7 +21,7 @@ public sealed class SystemVariableService
         _fallback = fallback.Value;
     }
 
-    public async Task<SystemVariablePage> ListPageAsync(
+    public async Task<PagedResult<SystemVariable>> ListPageAsync(
         string? search,
         int page,
         int pageSize,
@@ -38,12 +38,9 @@ public sealed class SystemVariableService
             query = query.Where(v => v.VariableName.Contains(filter)
                 || (v.Description != null && v.Description.Contains(filter)));
 
-        var paged = await query.OrderBy(v => v.VariableName)
+        return await query.OrderBy(v => v.VariableName)
             .ToPagedResultAsync(page, pageSize, ct);
-        return new SystemVariablePage(paged.Items.ToList(), paged.Total, paged.Page, paged.PageSize);
     }
-
-    public sealed record SystemVariablePage(List<SystemVariable> Items, int Total, int Page, int PageSize);
 
     public async Task<SystemVariable?> GetAsync(string name, CancellationToken ct = default)
         => await _db.SystemVariables.AsNoTracking().FirstOrDefaultAsync(v => v.VariableName == name, ct);
@@ -131,13 +128,10 @@ public sealed class SystemVariableService
             SystemVariableKeys.TusharePageLimit
         }, ct);
 
-        string Resolve(string key, string fallback)
-            => values.TryGetValue(key, out var v) && !string.IsNullOrWhiteSpace(v) ? v.Trim() : fallback;
-
-        var baseUrl = Resolve(SystemVariableKeys.TushareBaseUrl, _fallback.BaseUrl);
-        var token = Resolve(SystemVariableKeys.TushareToken, _fallback.Token);
-        var timeout = ParsePositiveInt(Resolve(SystemVariableKeys.TushareTimeoutSeconds, _fallback.TimeoutSeconds.ToString()), _fallback.TimeoutSeconds, 300);
-        var limit = ParsePositiveInt(Resolve(SystemVariableKeys.TusharePageLimit, _fallback.PageLimit.ToString()), _fallback.PageLimit, 10000);
+        var baseUrl = Resolve(values, SystemVariableKeys.TushareBaseUrl, _fallback.BaseUrl);
+        var token = Resolve(values, SystemVariableKeys.TushareToken, _fallback.Token);
+        var timeout = ParsePositiveInt(Resolve(values, SystemVariableKeys.TushareTimeoutSeconds, _fallback.TimeoutSeconds.ToString()), _fallback.TimeoutSeconds, 300);
+        var limit = ParsePositiveInt(Resolve(values, SystemVariableKeys.TusharePageLimit, _fallback.PageLimit.ToString()), _fallback.PageLimit, 10000);
 
         return new TushareConnection(baseUrl, token, timeout, limit);
     }
@@ -154,19 +148,20 @@ public sealed class SystemVariableService
             SystemVariableKeys.LixingerTimeoutSeconds
         }, ct);
 
-        string Resolve(string key, string fallback)
-            => values.TryGetValue(key, out var v) && !string.IsNullOrWhiteSpace(v) ? v.Trim() : fallback;
-
-        var baseUrl = Resolve(SystemVariableKeys.LixingerBaseUrl, LixingerClient.DefaultBaseUrl);
-        var token = Resolve(SystemVariableKeys.LixingerToken, string.Empty);
-        var account = Resolve(SystemVariableKeys.LixingerAccount, string.Empty);
-        var password = Resolve(SystemVariableKeys.LixingerPassword, string.Empty);
+        var baseUrl = Resolve(values, SystemVariableKeys.LixingerBaseUrl, LixingerClient.DefaultBaseUrl);
+        var token = Resolve(values, SystemVariableKeys.LixingerToken, string.Empty);
+        var account = Resolve(values, SystemVariableKeys.LixingerAccount, string.Empty);
+        var password = Resolve(values, SystemVariableKeys.LixingerPassword, string.Empty);
         var timeout = ParsePositiveInt(
-            Resolve(SystemVariableKeys.LixingerTimeoutSeconds, LixingerClient.DefaultTimeoutSeconds.ToString()),
+            Resolve(values, SystemVariableKeys.LixingerTimeoutSeconds, LixingerClient.DefaultTimeoutSeconds.ToString()),
             LixingerClient.DefaultTimeoutSeconds, 300);
 
         return new LixingerConnection(baseUrl, token, account, password, timeout);
     }
+
+    /// <summary>取系统变量的值并去掉首尾空白；未配置或为空白时回退到内置默认值。</summary>
+    private static string Resolve(IReadOnlyDictionary<string, string> values, string key, string fallback)
+        => values.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value) ? value.Trim() : fallback;
 
     private static int ParsePositiveInt(string raw, int fallback, int max)
         => int.TryParse(raw, out var parsed) && parsed > 0 ? Math.Min(parsed, max) : fallback;

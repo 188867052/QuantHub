@@ -260,6 +260,27 @@ export default function AdminSyncPage() {
     finally { setActing(""); }
   };
 
+  const stopJob = async (job) => {
+    setActing(`stop-${job.jobKey}`); setError("");
+    try {
+      await apiRequest(`/admin/sync/jobs/${encodeURIComponent(job.jobKey)}/stop`, { method: "POST" });
+      flash(`已发送停止指令，「${job.displayName}」将尽快终止。`);
+      refreshAll();
+    } catch (e) { setError(e.message); }
+    finally { setActing(""); }
+  };
+
+  const stopRun = async (run) => {
+    if (!run.jobKey) return;
+    setActing(`stop-run-${run.id}`); setError("");
+    try {
+      await apiRequest(`/admin/sync/jobs/${encodeURIComponent(run.jobKey)}/stop`, { method: "POST" });
+      flash(`已发送停止指令，运行 #${run.id} 将尽快终止。`);
+      refreshAll();
+    } catch (e) { setError(e.message); }
+    finally { setActing(""); }
+  };
+
   const retryRun = async (runId) => {
     setActing(`retry-${runId}`); setError("");
     try {
@@ -303,7 +324,7 @@ export default function AdminSyncPage() {
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · DATA SYNC</SectionLabel>
       <h1>数据同步管理</h1>
-      <p>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、失败重试、启停与调整调度时间；时间均按北京时间显示和编辑。</p>
+      <p>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、运行中立即停止、失败重试、启停与调整调度时间；时间均按北京时间显示和编辑。</p>
       <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
     </div>
 
@@ -415,8 +436,14 @@ export default function AdminSyncPage() {
                 </td>
                 <td>{job.lastRowsAffected ?? "—"}</td>
                 <td className="sync-actions-cell">
-                  <button type="button" className="button button-outline" disabled={acting === job.jobKey || job.isRunning}
-                    onClick={() => runNow(job.jobKey, job.displayName)}>立即同步</button>
+                  {job.isRunning
+                    ? <button type="button" className="button button-outline sync-stop-button"
+                        disabled={acting === `stop-${job.jobKey}`}
+                        onClick={() => stopJob(job)}>
+                        {acting === `stop-${job.jobKey}` ? "停止中…" : "立即停止"}
+                      </button>
+                    : <button type="button" className="button button-outline" disabled={acting === job.jobKey}
+                        onClick={() => runNow(job.jobKey, job.displayName)}>立即同步</button>}
                   <button type="button" className="button button-outline" disabled={acting === `toggle-${job.jobKey}`}
                     onClick={() => toggleJob(job)}>{job.isEnabled ? "停用" : "启用"}</button>
                   {job.apiName === "stock_basic" && (
@@ -488,6 +515,10 @@ export default function AdminSyncPage() {
                 <td>{run.rowsAffected}</td>
                 <td className="sync-error-cell" title={run.errorMessage ?? ""}>{run.errorMessage ? run.errorMessage.slice(0, 50) + (run.errorMessage.length > 50 ? "…" : "") : "—"}</td>
                 <td>
+                  {run.status === "Running" && (
+                    <button type="button" className="detail-link sync-stop-link" disabled={acting === `stop-run-${run.id}`}
+                      onClick={() => stopRun(run)}>{acting === `stop-run-${run.id}` ? "停止中…" : "停止"}</button>
+                  )}
                   <button type="button" className="detail-link" onClick={() => setSelectedRunId(run.id)}>日志</button>
                   {run.errorMessage && (
                     <button type="button" className="detail-link" onClick={() => setErrorRun(run)}>错误日志</button>

@@ -515,7 +515,7 @@ export default function AdminNetdiskPage() {
             <label>访问人数上限
               <input type="number" min="0" max="1000000" value={form.visitLimit}
                 onChange={(event) => setForm({ ...form, visitLimit: event.target.value })} />
-              <small className="netdisk-form-hint">0 或留空表示不限制；{editingId ? `当前已访问 ${form.visitCount ?? 0} 人。` : "打开链接时计入访问人数。"}</small>
+              <small className="netdisk-form-hint">0 或留空表示不限制；达到上限后仍可正常访问，仅作统计与提醒。{editingId ? `当前已访问 ${form.visitCount ?? 0} 人。` : ""}</small>
             </label>
             <label>排序值
               <input type="number" value={form.sortOrder}

@@ -22,7 +22,7 @@ public sealed class AdminSystemVariablesController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<SystemVariablePageDto>> List(
+    public async Task<ActionResult<PagedResult<SystemVariableDto>>> List(
         [FromQuery] string? search = null,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
@@ -30,7 +30,7 @@ public sealed class AdminSystemVariablesController : ControllerBase
     {
         (page, pageSize) = Paging.Normalize(page, pageSize);
         var result = await _variables.ListPageAsync(search, page, pageSize, ct);
-        return Ok(new SystemVariablePageDto(
+        return Ok(new PagedResult<SystemVariableDto>(
             result.Items.Select(_mapper.Map<SystemVariableDto>).ToList(),
             result.Total,
             result.Page,
@@ -89,12 +89,6 @@ public sealed class AdminSystemVariablesController : ControllerBase
     private static bool IsTokenVariable(string name)
         => name is SystemVariableKeys.TushareToken or SystemVariableKeys.TushareTokenExpiresAtUtc;
 }
-
-public sealed record SystemVariablePageDto(
-    IReadOnlyList<SystemVariableDto> Items,
-    int Total,
-    int Page,
-    int PageSize);
 
 public sealed record SystemVariableDto(
     string VariableName,

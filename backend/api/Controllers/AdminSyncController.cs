@@ -74,6 +74,27 @@ public sealed class AdminSyncController : ControllerBase
         return Ok(new { runId });
     }
 
+    /// <summary>立即停止该任务正在执行的运行（.NET 任务在当前步骤结束时终止，Python 任务直接终止子进程）。</summary>
+    [HttpPost("jobs/{jobKey}/stop")]
+    public async Task<IActionResult> StopJob(string jobKey, CancellationToken ct)
+    {
+        var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == jobKey, ct);
+        if (job == null) return NotFound(new { message = "任务不存在。" });
+
+        var runId = await _db.SyncRuns.AsNoTracking()
+            .Where(r => r.JobId == job.Id && r.Status == SyncRunStatus.Running)
+            .OrderByDescending(r => r.Id)
+            .Select(r => (long?)r.Id)
+            .FirstOrDefaultAsync(ct);
+        if (runId == null)
+            return Conflict(new { message = "该任务当前没有正在运行的记录。" });
+
+        if (!_sync.RequestStop(runId.Value))
+            return Conflict(new { message = "未找到可停止的运行进程，可能刚刚结束，请刷新后重试。" });
+
+        return Ok(new { jobKey, runId, message = "已发送停止指令，运行将尽快终止。" });
+    }
+
     [HttpPost("jobs/{jobKey}/toggle")]
     public async Task<IActionResult> ToggleJob(string jobKey, CancellationToken ct)
     {
@@ -109,7 +130,7 @@ public sealed class AdminSyncController : ControllerBase
     // ---------- Runs ----------
 
     [HttpGet("runs")]
-    public async Task<ActionResult<PagedResponse<SyncRunDto>>> GetRuns(
+    public async Task<ActionResult<PagedResult<SyncRunDto>>> GetRuns(
         [FromQuery] string? jobKey = null,
         [FromQuery] string? search = null,
         [FromQuery] int page = 1,
@@ -124,7 +145,7 @@ public sealed class AdminSyncController : ControllerBase
         if (!string.IsNullOrWhiteSpace(jobKey))
         {
             var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == jobKey, ct);
-            if (job == null) return Ok(new PagedResponse<SyncRunDto>(Array.Empty<SyncRunDto>(), 0, page, pageSize));
+            if (job == null) return Ok(new PagedResult<SyncRunDto>(Array.Empty<SyncRunDto>(), 0, page, pageSize));
             query = query.Where(r => r.JobId == job.Id);
         }
 
@@ -169,7 +190,7 @@ public sealed class AdminSyncController : ControllerBase
 
         var items = runs.Select(r => _mapper.Map<SyncRunDto>(r)).ToList();
 
-        return Ok(new PagedResponse<SyncRunDto>(items, total, page, pageSize));
+        return Ok(new PagedResult<SyncRunDto>(items, total, page, pageSize));
     }
 
     [HttpGet("runs/{runId:long}/logs")]
@@ -210,7 +231,7 @@ public sealed class AdminSyncController : ControllerBase
     // ---------- Data preview ----------
 
     [HttpGet("stock-basic")]
-    public async Task<ActionResult<PagedResponse<StockBasicDto>>> GetStockBasic(
+    public async Task<ActionResult<PagedResult<StockBasicDto>>> GetStockBasic(
         [FromQuery] string? search = null,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
@@ -261,7 +282,7 @@ public sealed class AdminSyncController : ControllerBase
             .ProjectTo<StockBasicDto>(_mapper.ConfigurationProvider)
             .ToListAsync(ct);
 
-        return Ok(new PagedResponse<StockBasicDto>(rows, total, page, pageSize));
+        return Ok(new PagedResult<StockBasicDto>(rows, total, page, pageSize));
     }
 
     // ---------- Statistics (shown above the jobs table) ----------

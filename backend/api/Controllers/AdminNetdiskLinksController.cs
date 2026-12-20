@@ -542,7 +542,8 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
 
     /// <summary>
     /// Records one visit (opening the share link) and returns the URL to open. Visits are
-    /// rejected once the link is disabled, expired or its configured visit quota is reached.
+    /// rejected once the link is disabled, expired or marked invalid; the configured visit
+    /// quota is only used for statistics and never blocks opening the link.
     /// </summary>
     [HttpPost("{id:int}/visit")]
     public async Task<ActionResult<NetdiskVisitResponse>> VisitLink(int id, CancellationToken cancellationToken = default)
@@ -557,8 +558,6 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             return BadRequest(new { message = "该链接检测结果为已失效，请先重新检测确认后再访问。" });
         if (IsExpired(link, now))
             return BadRequest(new { message = "该链接已过期，无法访问。" });
-        if (IsFull(link))
-            return BadRequest(new { message = "该链接已达到访问人数上限，无法访问。" });
 
         link.VisitCount++;
         link.LastVisitedAtUtc = now;

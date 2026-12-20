@@ -4,6 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 import { formatMoney } from "../lib/format.js";
+import { planKindLabel } from "../lib/orders.js";
 
 // 打包类商品名里常带「（打包）」，与右侧的「打包」角标重复，展示时去掉后缀只留角标
 const offerName = (offer) => (offer.bundle ? offer.name.replace(/（打包）/g, "").trim() : offer.name);
@@ -68,7 +69,7 @@ function PlanCard({ plan, onBuy, onDetail }) {
   return <article className={plan.featured ? "plan-card featured" : "plan-card"}>
     {plan.tag && <div className="plan-ribbon">{plan.tag}</div>}
     <PlanIcon id={plan.id} />
-    <span className="plan-label">{plan.kind === "Package" ? "年度方案" : "单项数据"}</span>
+    <span className="plan-label">{planKindLabel(plan.kind)}</span>
     <h2 className="plan-name">{plan.name}</h2>
     <p className="plan-description">{plan.description}</p>
     <div className="plan-promo">{plan.originalPrice ? <><s>原价 {formatMoney(plan.originalPrice)}</s><b>限时特惠</b></> : <span>&nbsp;</span>}</div>

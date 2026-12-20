@@ -4,8 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatMoney, formatTime } from "../lib/format.js";
-
-const kindLabel = (kind) => ({ Package: "套餐", Item: "单品", Dataset: "数据" }[kind] ?? kind);
+import { orderKindLabel } from "../lib/orders.js";
 
 export default function MyDataPage() {
   const { isAuthenticated, signOut } = useAuth();
@@ -58,7 +57,7 @@ export default function MyDataPage() {
         {items.map((item) => <article className="member-data-card" key={item.offerId}>
           <div className="member-data-card-top">
             <span className="member-data-category">{item.category}</span>
-            <span className="member-data-kind">{kindLabel(item.kind)}</span>
+            <span className="member-data-kind">{orderKindLabel(item.kind)}</span>
           </div>
           <h2>{item.name}</h2>
           <p className="member-data-description">{item.description || "已购买的数据产品。"}</p>

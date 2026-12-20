@@ -170,6 +170,7 @@ public partial class Program
         builder.Services.AddSingleton<SyncJobRegistry>();
         builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddSingleton<TushareCallRecorder>();
+        builder.Services.AddSingleton<SyncRunCancellationRegistry>();
         builder.Services.AddScoped<SyncRunService>();
         builder.Services.AddScoped<OfferPricingService>();
         builder.Services.AddHostedService<SyncSchedulerHostedService>();

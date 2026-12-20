@@ -18,13 +18,16 @@ public sealed class SyncRunService
     private readonly AppDbContext _db;
     private readonly SyncJobRegistry _registry;
     private readonly SystemVariableService _variables;
+    private readonly SyncRunCancellationRegistry _cancellations;
     private readonly ILogger<SyncRunService> _logger;
 
-    public SyncRunService(AppDbContext db, SyncJobRegistry registry, SystemVariableService variables, ILogger<SyncRunService> logger)
+    public SyncRunService(AppDbContext db, SyncJobRegistry registry, SystemVariableService variables,
+        SyncRunCancellationRegistry cancellations, ILogger<SyncRunService> logger)
     {
         _db = db;
         _registry = registry;
         _variables = variables;
+        _cancellations = cancellations;
         _logger = logger;
     }
 
@@ -51,19 +54,31 @@ public sealed class SyncRunService
         job.LastStartedAtUtc = now;
         job.UpdatedAtUtc = now;
         await _db.SaveChangesAsync(ct);
+        // 先登记取消令牌再返回，管理端在运行刚开始时点「立即停止」也能生效。
+        _cancellations.Register(run.Id);
         return run.Id;
     }
+
+    /// <summary>请求停止正在执行的运行；返回 false 表示本进程没有该运行的可取消令牌。</summary>
+    public bool RequestStop(long runId) => _cancellations.RequestStop(runId);
 
     /// <summary>Execute an already-started run to completion (with retries).</summary>
     public async Task ExecuteRunAsync(long runId, CancellationToken ct = default)
     {
         var previousSource = TushareCallRecorder.CurrentSource;
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, _cancellations.TokenFor(runId));
         try
         {
-            await ExecuteCoreAsync(runId, ct);
+            await ExecuteCoreAsync(runId, linked.Token);
+        }
+        catch (OperationCanceledException) when (linked.IsCancellationRequested)
+        {
+            // 取消可能发生在首次查询之前，此时执行体还没有机会收尾，这里兜底把运行记录标为结束。
+            await MarkCancelledAsync(runId);
         }
         finally
         {
+            _cancellations.Remove(runId);
             TushareCallRecorder.CurrentSource = previousSource;
         }
     }
@@ -146,6 +161,14 @@ public sealed class SyncRunService
                 }
             }
         }
+    }
+
+    /// <summary>把仍处于 Running 的运行记录收尾为失败：用于取消发生在执行体收尾之前的情况。</summary>
+    private async Task MarkCancelledAsync(long runId)
+    {
+        var run = await _db.SyncRuns.Include(r => r.Job).FirstOrDefaultAsync(r => r.Id == runId);
+        if (run?.Job == null || run.Status != SyncRunStatus.Running) return;
+        await FinalizeAsync(run, run.Job, run.StartedAtUtc, success: false, rows: run.RowsAffected, error: "任务被取消");
     }
 
     private async Task FinalizeAsync(SyncRun run, SyncJob job, DateTime started, bool success, int rows, string? error)

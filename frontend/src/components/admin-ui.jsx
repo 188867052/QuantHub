@@ -21,10 +21,11 @@ export function AdminPagination({
   pageSizeOptions = PAGE_SIZE_OPTIONS,
   pageSizeSuffix = "",
   hideControls = false,
+  className = "",
   children
 }) {
   const go = (next) => onPageChange(Math.min(totalPages, Math.max(1, next)));
-  return <div className="admin-pagination">
+  return <div className={`admin-pagination${className ? ` ${className}` : ""}`}>
     <span className="admin-pagination-info">{info}</span>
     {pageSize != null && onPageSizeChange && <PageSizeSelect value={pageSize} onChange={onPageSizeChange}
       options={pageSizeOptions} suffix={pageSizeSuffix} disabled={busy} />}

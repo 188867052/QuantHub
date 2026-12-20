@@ -4,11 +4,11 @@ import { apiDownload, saveBlob, toQuery } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMoney, formatTime } from "../lib/format.js";
+import { orderStatusClass, orderStatusLabel } from "../lib/orders.js";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { OrderAmounts } from "../components/order-history.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 import { useFlashNotice } from "../hooks/use-flash-notice.js";
-
-const statusLabel = (status) => ({ Confirmed: "已确认", Submitted: "待确认", Cancelled: "已取消", Refunded: "已退款" }[status] ?? status);
 
 const STATUS_OPTIONS = [
   ["", "全部"],
@@ -16,17 +16,6 @@ const STATUS_OPTIONS = [
   ["Submitted", "待确认"],
   ["Cancelled", "已取消"]
 ];
-
-function statusClass(status) {
-  return `order-status order-status-${(status || "unknown").toLowerCase()}`;
-}
-
-function OrderAmounts({ order }) {
-  return <div className="order-amounts">
-    {order.creditAmount > 0 && <span className="order-amount-sub">原价 {formatMoney(order.listAmount)} · 抵扣 {formatMoney(order.creditAmount)}</span>}
-    <strong className="order-amount-total">{formatMoney(order.totalAmount)}</strong>
-  </div>;
-}
 
 export default function AdminOrdersPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -128,7 +117,7 @@ export default function AdminOrdersPage() {
               {orders.map((order) => <tr key={order.id}>
                 <td className="order-no-cell">{order.orderNo}</td>
                 <td>{order.userEmail}</td>
-                <td><span className={statusClass(order.status)}>{statusLabel(order.status)}</span></td>
+                <td><span className={orderStatusClass(order.status)}>{orderStatusLabel(order.status)}</span></td>
                 <td className="order-items-cell">
                   <span className="order-item-count">{order.items.length} 项</span>
                   <span className="order-item-names">{order.items.map((i) => i.name).join("、")}</span>
@@ -144,7 +133,7 @@ export default function AdminOrdersPage() {
           {orders.map((order) => <article className="order-item" key={order.id}>
             <div className="order-item-top">
               <strong className="order-no-cell">{order.orderNo}</strong>
-              <span className={statusClass(order.status)}>{statusLabel(order.status)}</span>
+              <span className={orderStatusClass(order.status)}>{orderStatusLabel(order.status)}</span>
             </div>
             <p className="order-item-customer">{order.userEmail}</p>
             <p>{order.items.length} 项 · {order.items.map((i) => i.name).join("、")}</p>
@@ -159,7 +148,7 @@ export default function AdminOrdersPage() {
         busy={busy}
         onPageChange={setPage}
         pageSize={pageSize}
-        onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+        onPageSizeChange={setPageSize}
       />}
     </>}
   </div>;

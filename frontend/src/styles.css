@@ -140,6 +140,11 @@ h1, h2, h3, p { margin-top: 0; }
 .meta-dot { width: 5px; height: 5px; background: var(--lime); border-radius: 50%; }
 .coverage { display: flex; justify-content: space-between; padding-top: 13px; color: #6f786e; font-size: 10px; }
 .coverage strong { color: #b1b9ad; font: 10px "DM Mono", monospace; }
+.catalog-section-heading { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 16px; }
+.catalog-section-heading > span { color: #6f786e; font: 10px "DM Mono", monospace; }
+.catalog-section-heading + .dataset-grid { margin-bottom: 40px; }
+.catalog-type-filters { border-left: 1px solid #30372f; padding-left: 15px; }
+.api-card-name { color: #afd47e; font-size: 10px; }
 .loading-row, .empty-state { padding: 46px; border: 1px dashed #303930; border-radius: 8px; color: #8e978b; text-align: center; font-size: 13px; }
 .inline-error { padding: 13px 16px; border: 1px solid #774b42; border-radius: 6px; color: #e1a795; background: rgba(130,61,44,.12); font-size: 12px; }
 .research-section { padding-top: 20px; }
@@ -819,6 +824,9 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .dataset-meta { border-color: #e2e8de; color: #596650; }
 :root[data-theme="light"] .coverage { color: #6c7766; }
 :root[data-theme="light"] .coverage strong { color: #4f5d47; }
+:root[data-theme="light"] .api-card-name { color: #426b22; }
+:root[data-theme="light"] .catalog-type-filters { border-left-color: #d8e0d3; }
+:root[data-theme="light"] .catalog-section-heading > span { color: #6c7766; }
 :root[data-theme="light"] .loading-row, :root[data-theme="light"] .empty-state { border-color: #d4dfcf; color: #5e6a56; background: rgba(255,255,255,.5); }
 :root[data-theme="light"] .inline-error { border-color: #e8c5bb; color: #923e2f; background: #fff4f0; }
 :root[data-theme="light"] .research-panel { border-color: var(--border); background: #fff; }
@@ -1570,6 +1578,13 @@ h1, h2, h3, p { margin-top: 0; }
 .sync-jobs-table .sync-badge { padding: 1px 7px; font-size: 9px; }
 .sync-jobs-table .button-outline { padding: 4px 8px; font-size: 9px; }
 .sync-jobs-table .detail-link { font-size: 9.5px; }
+/* 运行中任务的「立即停止」：用警示色与普通操作区分。 */
+.sync-jobs-table .sync-stop-button { border-color: #774b42; color: #e1a795; }
+.sync-jobs-table .sync-stop-button:hover { border-color: #e1a795; color: #f3c4b6; }
+:root[data-theme="light"] .sync-jobs-table .sync-stop-button { border-color: #e8c5bb; color: #923e2f; }
+:root[data-theme="light"] .sync-jobs-table .sync-stop-button:hover { border-color: #923e2f; color: #7a2c1e; }
+.sync-stop-link { color: #e1a795; }
+:root[data-theme="light"] .sync-stop-link { color: #923e2f; }
 @media (max-width: 760px) {
   .sync-jobs-table th:nth-child(2), .sync-jobs-table td:nth-child(2),
   .sync-jobs-table th:nth-child(7), .sync-jobs-table td:nth-child(7) { display: none; }

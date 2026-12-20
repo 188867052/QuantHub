@@ -4,6 +4,7 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 import { formatMoney } from "../lib/format.js";
+import { planKindLabel } from "../lib/orders.js";
 
 export default function CheckoutPage() {
   const [params] = useSearchParams();
@@ -70,7 +71,7 @@ export default function CheckoutPage() {
     {order && <div className="checkout-card">
       <div className="checkout-success"><span>✓</span><h2>演示订单已生成</h2><p>订单号 {order.orderNo}</p></div>
       <div className="checkout-lines">{order.items.map((item) => <div className="checkout-line" key={item.offerId}>
-        <div><strong>{item.name}</strong><small>{item.kind === "Package" ? "年度方案" : "单项数据"}</small></div><span>{formatMoney(item.price)}</span>
+        <div><strong>{item.name}</strong><small>{planKindLabel(item.kind)}</small></div><span>{formatMoney(item.price)}</span>
       </div>)}</div>
       {order.creditAmount > 0 && <p className="checkout-credit-line">原价 {formatMoney(order.listAmount)} · 已购抵扣 {formatMoney(order.creditAmount)}</p>}
       <div className="checkout-total"><span>合计（演示）</span><strong>{formatMoney(order.totalAmount)}</strong></div>

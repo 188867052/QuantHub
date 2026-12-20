@@ -110,7 +110,7 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
 
     [HttpGet("users")]
     [RequirePermission("users.manage")]
-    public async Task<ActionResult<PagedResponse<UserAccessResponse>>> GetUsers(
+    public async Task<ActionResult<PagedResult<UserAccessResponse>>> GetUsers(
         [FromQuery] string? search = null,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
@@ -143,7 +143,7 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
                 .OrderBy(roleKey => roleKey)
                 .ToArray())).ToArray();
 
-        return Ok(new PagedResponse<UserAccessResponse>(items, users.Total, users.Page, users.PageSize));
+        return Ok(new PagedResult<UserAccessResponse>(items, users.Total, users.Page, users.PageSize));
     }
 
     [HttpPut("users/{userId:int}/roles")]
@@ -249,9 +249,6 @@ public sealed record SetRolePermissionsRequest
 
 /// <summary>User account with its assigned roles.</summary>
 public sealed record UserAccessResponse(int Id, string Email, IReadOnlyList<string> RoleKeys);
-
-/// <summary>Paginated list result with total count and current page metadata.</summary>
-public sealed record PagedResponse<T>(IReadOnlyList<T> Items, int Total, int Page, int PageSize);
 
 /// <summary>Payload for replacing a user's role assignments.</summary>
 public sealed record SetUserRolesRequest

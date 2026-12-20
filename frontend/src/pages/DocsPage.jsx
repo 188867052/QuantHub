@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { apiRequest, apiUrl } from "../api.js";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 import { copyText } from "../lib/clipboard.js";
@@ -7,6 +7,8 @@ import { useCopiedKey } from "../hooks/use-flash-notice.js";
 
 export default function DocsPage() {
   const [copiedKey, markCopied] = useCopiedKey(1800);
+  const [params, setParams] = useSearchParams();
+  const requestedKey = params.get("api") ?? "";
 
   const [apis, setApis] = useState([]);
   const [apiError, setApiError] = useState("");
@@ -25,7 +27,10 @@ export default function DocsPage() {
         const items = Array.isArray(list) ? list : [];
         setApis(items);
         setApiError("");
-        if (items.length > 0) setSelectedKey((current) => current || items[0].key);
+        if (items.length > 0) {
+          const target = items.find((api) => api.key === requestedKey) ?? items[0];
+          setSelectedKey(target.key);
+        }
       })
       .catch((e) => { if (active) setApiError(e.message); })
       .finally(() => { if (active) setApiLoading(false); });
@@ -39,12 +44,26 @@ export default function DocsPage() {
       `${api.key} ${api.displayName} ${api.apiName} ${api.table} ${api.description}`.toLowerCase().includes(term));
   }, [apis, search]);
 
+  // 目录页 /docs?api=<key> 深链：URL 参数变化时同步选中项。
+  useEffect(() => {
+    if (!requestedKey || apis.length === 0) return;
+    const target = apis.find((api) => api.key === requestedKey);
+    if (target && target.key !== selectedKey) {
+      setSelectedKey(target.key);
+      setValues({});
+      setCall({ state: "idle", status: 0, elapsedMs: 0, url: "", body: null, error: "" });
+    }
+  }, [requestedKey, apis, selectedKey]);
+
   const selected = apis.find((api) => api.key === selectedKey) ?? null;
 
   const selectApi = (key) => {
     setSelectedKey(key);
     setValues({});
     setCall({ state: "idle", status: 0, elapsedMs: 0, url: "", body: null, error: "" });
+    const next = new URLSearchParams(params);
+    next.set("api", key);
+    setParams(next, { replace: true });
   };
 
   const buildParams = () => {
