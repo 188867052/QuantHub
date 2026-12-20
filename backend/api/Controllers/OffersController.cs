@@ -18,8 +18,8 @@ public sealed class OffersController(OfferPricingService pricing) : ControllerBa
         var categories = await pricing.GetCategoriesAsync(cancellationToken);
         return Ok(new OffersResponse(
             categories,
-            offers.Where(x => x.Kind == "Package").Select(ToDto).ToArray(),
-            offers.Where(x => x.Kind == "Item").Select(ToDto).ToArray()));
+            offers.Where(x => x.Kind == OfferKind.Package).Select(ToDto).ToArray(),
+            offers.Where(x => x.Kind == OfferKind.Item).Select(ToDto).ToArray()));
     }
 
     internal static OfferDto ToDto(OfferDefinition offer) => new(
@@ -51,8 +51,8 @@ public sealed record OffersResponse(
 public sealed record OfferDto(
     string Id,
     string Name,
-    string Kind,
-    string Channel,
+    OfferKind Kind,
+    OfferChannel Channel,
     string Category,
     string Description,
     string Coverage,

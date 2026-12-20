@@ -51,21 +51,14 @@ public sealed class AdminDatabaseController(IConfiguration configuration) : Cont
                 tables.Add(new DatabaseTableDto(reader.GetString(0), 0, 0));
         }
 
+        // 批量统计：行数用 UNION ALL 一次查出，列数用 pragma_table_info 表值函数一次查出。
+        // 取代原先逐表 COUNT(*) + PRAGMA（300+ 张表约 600 次往返），首次加载明显更快。
+        var rowCounts = await ReadTableRowCountsAsync(connection, tables, ct);
+        var columnCounts = await ReadTableColumnCountsAsync(connection, tables, ct);
         foreach (var table in tables)
         {
-            await using (var countCmd = connection.CreateCommand())
-            {
-                countCmd.CommandText = $"SELECT COUNT(*) FROM [{table.Name}]";
-                table.RowCount = Convert.ToInt32(await countCmd.ExecuteScalarAsync(ct));
-            }
-            await using (var infoCmd = connection.CreateCommand())
-            {
-                infoCmd.CommandText = $"PRAGMA table_info([{table.Name}])";
-                await using var infoReader = await infoCmd.ExecuteReaderAsync(ct);
-                var columnCount = 0;
-                while (await infoReader.ReadAsync(ct)) columnCount++;
-                table.ColumnCount = columnCount;
-            }
+            table.RowCount = rowCounts.TryGetValue(table.Name, out var rows) ? rows : 0;
+            table.ColumnCount = columnCounts.TryGetValue(table.Name, out var cols) ? cols : 0;
         }
 
         return Ok(new DatabaseTablesDto(tables, tables.Count));
@@ -436,6 +429,53 @@ public sealed class AdminDatabaseController(IConfiguration configuration) : Cont
             }
         }
     }
+
+    // 表名来自 sqlite_master，经正则白名单校验后以双引号转义，防止注入。
+    private static string Quote(string name) => "\"" + name.Replace("\"", "\"\"") + "\"";
+
+    /// <summary>一次 SQL 批量取所有表的行数（ UNION ALL COUNT(*)），保持精确值。</summary>
+    private static async Task<Dictionary<string, int>> ReadTableRowCountsAsync(
+        SqliteConnection connection, IReadOnlyList<DatabaseTableDto> tables, CancellationToken ct)
+    {
+        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        if (tables.Count == 0) return result;
+
+        // 分批构建 UNION ALL，避免超长 SQL；表名已校验。
+        const int batchSize = 100;
+        foreach (var batch in tables.Chunk(batchSize))
+        {
+            var selects = batch.Select(t => $"SELECT {SqlLiteral(t.Name)} AS n, COUNT(*) AS c FROM {Quote(t.Name)}");
+            await using var cmd = connection.CreateCommand();
+            cmd.CommandText = string.Join(" UNION ALL ", selects);
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+                result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
+        }
+        return result;
+    }
+
+    /// <summary>一次 SQL 批量取所有表的列数（pragma_table_info 表值函数）。</summary>
+    private static async Task<Dictionary<string, int>> ReadTableColumnCountsAsync(
+        SqliteConnection connection, IReadOnlyList<DatabaseTableDto> tables, CancellationToken ct)
+    {
+        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        if (tables.Count == 0) return result;
+
+        const int batchSize = 100;
+        foreach (var batch in tables.Chunk(batchSize))
+        {
+            var selects = batch.Select(t =>
+                $"SELECT {SqlLiteral(t.Name)} AS n, COUNT(*) AS c FROM pragma_table_info({SqlLiteral(t.Name)})");
+            await using var cmd = connection.CreateCommand();
+            cmd.CommandText = string.Join(" UNION ALL ", selects);
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+                result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
+        }
+        return result;
+    }
+
+    private static string SqlLiteral(string value) => "'" + value.Replace("'", "''") + "'";
 
     private static bool IsValidTableName(string name)
         => !string.IsNullOrWhiteSpace(name)

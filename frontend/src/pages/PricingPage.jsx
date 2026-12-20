@@ -5,6 +5,8 @@ import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 import { formatMoney } from "../lib/format.js";
 import { planKindLabel } from "../lib/orders.js";
+import { OfferChannel } from "../lib/enums.js";
+import { useEscapeKey } from "../hooks/use-escape-key.js";
 
 // 打包类商品名里常带「（打包）」，与右侧的「打包」角标重复，展示时去掉后缀只留角标
 const offerName = (offer) => (offer.bundle ? offer.name.replace(/（打包）/g, "").trim() : offer.name);
@@ -46,11 +48,7 @@ function PlanIcon({ id }) {
 }
 
 function DetailModal({ offer, onClose }) {
-  useEffect(() => {
-    const onKey = (event) => { if (event.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  useEscapeKey(true, onClose);
 
   const lines = offer.detail?.length ? offer.detail : offer.features ?? [];
   return <div className="modal-backdrop" onClick={onClose} role="presentation">
@@ -77,7 +75,7 @@ function PlanCard({ plan, onBuy, onDetail }) {
     {plan.monthlyNote && <div className="plan-per">{plan.monthlyNote}</div>}
     {plan.historyNote && <div className="plan-history">{plan.historyNote}</div>}
     <button className={plan.featured ? "button button-lime" : "button button-outline"} type="button" onClick={() => onBuy(plan.id)}>
-      {plan.channel === "api" ? "订阅方案" : "购买年付"} <span>↗</span>
+      {plan.channel === OfferChannel.api ? "订阅方案" : "购买年付"} <span>↗</span>
     </button>
     <ul className="plan-features">{(plan.features ?? []).map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul>
     {(plan.detail?.length ?? 0) > 0 && <button className="plan-more" type="button" onClick={() => onDetail(plan)}>查看包含什么 ▾</button>}
@@ -89,7 +87,7 @@ export default function PricingPage() {
   const { isAuthenticated } = useAuth();
   const [catalog, setCatalog] = useState(null);
   const [loadError, setLoadError] = useState("");
-  const [channel, setChannel] = useState("download");
+  const [channel, setChannel] = useState(OfferChannel.download);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("全部");
   const [cart, setCart] = useState([]);
@@ -141,8 +139,8 @@ export default function PricingPage() {
     <div className="pricing-badges">{badges.map(([bold, text]) => <span className="pricing-badge" key={bold}><b>{bold}</b> · {text}</span>)}</div>
 
     <div className="channel-tabs" role="tablist" aria-label="购买类型">
-      <button type="button" role="tab" aria-selected={channel === "download"} className={channel === "download" ? "on" : ""} onClick={() => setChannel("download")}>量化数据</button>
-      <button type="button" role="tab" aria-selected={channel === "api"} className={channel === "api" ? "on" : ""} onClick={() => setChannel("api")}>API 与查询</button>
+      <button type="button" role="tab" aria-selected={channel === OfferChannel.download} className={channel === OfferChannel.download ? "on" : ""} onClick={() => setChannel(OfferChannel.download)}>量化数据</button>
+      <button type="button" role="tab" aria-selected={channel === OfferChannel.api} className={channel === OfferChannel.api ? "on" : ""} onClick={() => setChannel(OfferChannel.api)}>API 与查询</button>
     </div>
 
     {loadError && <div className="pricing-notice error">商品目录加载失败：{loadError} <button type="button" onClick={loadCatalog}>重试</button></div>}

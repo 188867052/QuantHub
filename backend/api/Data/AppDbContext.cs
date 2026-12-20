@@ -84,23 +84,29 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<SupportTicket>(entity =>
         {
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Type).HasMaxLength(32).IsRequired();
+            entity.Property(x => x.Type).HasMaxLength(32).IsRequired().HasConversion<string>();
             entity.Property(x => x.Subject).HasMaxLength(120).IsRequired();
             entity.Property(x => x.Message).HasMaxLength(4000).IsRequired();
             entity.Property(x => x.Market).HasMaxLength(80);
             entity.Property(x => x.Symbols).HasMaxLength(1000);
             entity.Property(x => x.Frequency).HasMaxLength(80);
             entity.Property(x => x.RequestedFields).HasMaxLength(1000);
-            entity.Property(x => x.Status).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Status).HasMaxLength(24).IsRequired().HasConversion<string>();
             entity.HasIndex(x => new { x.UserId, x.Id });
             entity.HasOne<SiteUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Offer>(entity =>
+        {
+            entity.Property(x => x.Kind).HasConversion<string>();
+            entity.Property(x => x.Channel).HasConversion<string>();
         });
 
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasKey(x => x.Id);
             entity.Property(x => x.OrderNo).HasMaxLength(40).IsRequired();
-            entity.Property(x => x.Status).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Status).HasMaxLength(24).IsRequired().HasConversion<string>();
             entity.Property(x => x.ListAmount).HasPrecision(18, 2);
             entity.Property(x => x.CreditAmount).HasPrecision(18, 2);
             entity.Property(x => x.TotalAmount).HasPrecision(18, 2);
@@ -115,7 +121,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.HasKey(x => x.Id);
             entity.Property(x => x.OfferId).HasMaxLength(64).IsRequired();
             entity.Property(x => x.Name).HasMaxLength(160).IsRequired();
-            entity.Property(x => x.Kind).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Kind).HasMaxLength(24).IsRequired().HasConversion<string>();
             entity.Property(x => x.Price).HasPrecision(18, 2);
             entity.HasIndex(x => new { x.OrderId, x.OfferId });
         });
@@ -123,7 +129,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<Notification>(entity =>
         {
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Kind).HasMaxLength(24).IsRequired();
+            entity.Property(x => x.Kind).HasMaxLength(24).IsRequired().HasConversion<string>();
             entity.Property(x => x.Title).HasMaxLength(120).IsRequired();
             entity.Property(x => x.Message).HasMaxLength(500).IsRequired();
             entity.Property(x => x.LinkUrl).HasMaxLength(200);
@@ -411,7 +417,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.DisplayName).HasMaxLength(120).IsRequired();
             entity.Property(x => x.ApiName).HasMaxLength(120).IsRequired();
             entity.Property(x => x.DailyRunAt).HasMaxLength(8).IsRequired();
-            entity.Property(x => x.LastStatus).HasMaxLength(16);
+            entity.Property(x => x.LastStatus).HasMaxLength(16); // 运行状态缓存字符串，非枚举字段
             entity.Property(x => x.LastErrorMessage).HasMaxLength(2000);
             entity.HasIndex(x => x.JobKey).IsUnique();
             entity.HasMany(x => x.Runs).WithOne(x => x.Job!).HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Cascade);
@@ -428,7 +434,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<SyncRunLog>(entity =>
         {
             entity.HasKey(x => x.Id);
-            entity.Property(x => x.Level).HasMaxLength(8).IsRequired();
+            entity.Property(x => x.Level).HasMaxLength(8).IsRequired().HasConversion<string>();
             entity.Property(x => x.Message).HasMaxLength(4000).IsRequired();
             entity.HasIndex(x => new { x.RunId, x.Id });
         });
@@ -479,7 +485,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.Description).HasMaxLength(1000);
             entity.Property(x => x.FileSize).HasMaxLength(64);
             entity.Property(x => x.Remark).HasMaxLength(1000);
-            entity.Property(x => x.CheckStatus).HasMaxLength(16);
+            entity.Property(x => x.CheckStatus).HasMaxLength(16).HasConversion<string>();
             entity.Property(x => x.CheckMessage).HasMaxLength(500);
             entity.Property(x => x.CreatedByEmail).HasMaxLength(320);
             entity.HasIndex(x => new { x.IsEnabled, x.SortOrder, x.Id });

@@ -13,8 +13,8 @@ public sealed class Offer
     [Key]
     public required string Id { get; set; }
     public required string Name { get; set; }
-    public required string Kind { get; set; }
-    public string Channel { get; set; } = "download";
+    public OfferKind Kind { get; set; }
+    public OfferChannel Channel { get; set; } = OfferChannel.download;
     public string Category { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Coverage { get; set; } = string.Empty;

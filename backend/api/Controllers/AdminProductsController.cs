@@ -31,7 +31,7 @@ public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : C
                 offer.Id.ToLower().Contains(term)
                 || offer.Name.ToLower().Contains(term)
                 || offer.Category.ToLower().Contains(term)
-                || offer.Kind.ToLower().Contains(term)
+                || offer.Kind.ToString().ToLower().Contains(term)
                 || offer.Description.ToLower().Contains(term)
                 || offer.Coverage.ToLower().Contains(term)
                 || offer.Billing.ToLower().Contains(term)
@@ -39,11 +39,11 @@ public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : C
         }
 
         var total = await query.CountAsync(ct);
-        var packageCount = await query.CountAsync(offer => offer.Kind == "Package", ct);
+        var packageCount = await query.CountAsync(offer => offer.Kind == OfferKind.Package, ct);
         var itemCount = total - packageCount;
         page = Paging.ClampPage(page, total, pageSize);
         var offers = await query
-            .OrderBy(offer => offer.Kind == "Package" ? 0 : 1)
+            .OrderBy(offer => offer.Kind == OfferKind.Package ? 0 : 1)
             .ThenBy(offer => offer.SortOrder)
             .ThenBy(offer => offer.Id)
             .Skip((page - 1) * pageSize)
@@ -62,7 +62,7 @@ public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : C
         if (await db.Offers.AnyAsync(x => x.Id == id, ct))
             return Conflict(new { message = "商品编号已存在。" });
 
-        var offer = new Offer { Id = id, Name = string.Empty, Kind = "Item", UpdatedAtUtc = DateTime.UtcNow };
+        var offer = new Offer { Id = id, Name = string.Empty, Kind = OfferKind.Item, UpdatedAtUtc = DateTime.UtcNow };
         Apply(offer, request);
         db.Offers.Add(offer);
         await db.SaveChangesAsync(ct);
@@ -124,7 +124,8 @@ public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : C
             return "商品编号不能为空且不超过 64 字符。";
         if (string.IsNullOrWhiteSpace(request.Name))
             return "商品名称不能为空。";
-        if (request.Kind is not ("Package" or "Item"))
+        if (!Enum.TryParse<OfferKind>(request.Kind, ignoreCase: true, out var kind)
+            || kind is not (OfferKind.Package or OfferKind.Item))
             return "商品类型必须是 Package 或 Item。";
         if (request.Price < 0)
             return "价格不能为负数。";
@@ -136,8 +137,11 @@ public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : C
     private static void Apply(Offer offer, SaveProductRequest request)
     {
         offer.Name = request.Name.Trim();
-        offer.Kind = request.Kind;
-        offer.Channel = string.IsNullOrWhiteSpace(request.Channel) ? "download" : request.Channel.Trim();
+        offer.Kind = Enum.Parse<OfferKind>(request.Kind, ignoreCase: true);
+        offer.Channel = !string.IsNullOrWhiteSpace(request.Channel)
+            && Enum.TryParse<OfferChannel>(request.Channel.Trim(), ignoreCase: true, out var channel)
+            ? channel
+            : OfferChannel.download;
         offer.Category = (request.Category ?? string.Empty).Trim();
         offer.Description = request.Description ?? string.Empty;
         offer.Coverage = request.Coverage ?? string.Empty;
@@ -162,8 +166,8 @@ public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : C
 public sealed record ProductDto(
     string Id,
     string Name,
-    string Kind,
-    string Channel,
+    OfferKind Kind,
+    OfferChannel Channel,
     string Category,
     string Description,
     string Coverage,

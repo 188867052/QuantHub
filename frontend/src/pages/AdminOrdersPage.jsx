@@ -5,6 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMoney, formatTime } from "../lib/format.js";
 import { orderStatusClass, orderStatusLabel } from "../lib/orders.js";
+import { OrderStatus } from "../lib/enums.js";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
 import { OrderAmounts } from "../components/order-history.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
@@ -12,9 +13,9 @@ import { useFlashNotice } from "../hooks/use-flash-notice.js";
 
 const STATUS_OPTIONS = [
   ["", "全部"],
-  ["Confirmed", "已确认"],
-  ["Submitted", "待确认"],
-  ["Cancelled", "已取消"]
+  [OrderStatus.Confirmed, "已确认"],
+  [OrderStatus.Submitted, "待确认"],
+  [OrderStatus.Cancelled, "已取消"]
 ];
 
 export default function AdminOrdersPage() {

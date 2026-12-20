@@ -6,8 +6,8 @@ namespace QuantFold.Api.Models;
 public sealed record OfferDefinition(
     string Id,
     string Name,
-    string Kind,
-    string Channel,
+    OfferKind Kind,
+    OfferChannel Channel,
     string Category,
     string Description,
     string Coverage,
@@ -39,27 +39,27 @@ public static class OfferCatalog
     public static readonly IReadOnlyDictionary<string, OfferDefinition> ById =
         All.ToDictionary(x => x.Id, StringComparer.OrdinalIgnoreCase);
 
-    public static IEnumerable<OfferDefinition> Packages => All.Where(x => x.Kind == "Package");
-    public static IEnumerable<OfferDefinition> Items => All.Where(x => x.Kind == "Item");
+    public static IEnumerable<OfferDefinition> Packages => All.Where(x => x.Kind == OfferKind.Package);
+    public static IEnumerable<OfferDefinition> Items => All.Where(x => x.Kind == OfferKind.Item);
 
     private static OfferDefinition Package(
-        string id, string name, string channel, string description, decimal price, decimal? original,
+        string id, string name, OfferChannel channel, string description, decimal price, decimal? original,
         string tag, bool featured, string monthly, string history, string[] features, string[] detail,
         string[] creditCategories) => new(
-        id, name, "Package", channel, "套餐", description, history, price, original, "/ 年",
+        id, name, OfferKind.Package, channel, "套餐", description, history, price, original, "/ 年",
         tag, featured, false, false, monthly, history, features, detail, creditCategories);
 
     private static OfferDefinition Item(
         string id, string name, string category, string description, string coverage, decimal price,
         bool exclusive = false, bool bundle = false, string[]? detail = null) => new(
-        id, name, "Item", "download", category, description, coverage, price, null, "一次付费",
+        id, name, OfferKind.Item, OfferChannel.download, category, description, coverage, price, null, "一次付费",
         null, false, exclusive, bundle, null, coverage, [], detail ?? [], []);
 
     private static IReadOnlyList<OfferDefinition> Build()
     {
         var list = new List<OfferDefinition>
         {
-            Package("pkg_core", "量化核心包", "download",
+            Package("pkg_core", "量化核心包", OfferChannel.download,
                 "A 股量化研究常用数据一次配齐，附带全球研究坐标。", 239m, 299m,
                 "入门首选", false, "折合每月 ¥20 · 含一年每日更新", "15 年历史数据",
                 [
@@ -79,7 +79,7 @@ public static class OfferCatalog
                 ],
                 Categories.ToArray()),
 
-            Package("pkg_pro", "量化进阶包", "download",
+            Package("pkg_pro", "量化进阶包", OfferChannel.download,
                 "在核心研究底座之上，扩展港美股、期货与机构级数据。", 399m, 559m,
                 "主推 · 最多人选", true, "折合每月 ¥33 · 含一年每日更新", "20 年历史数据",
                 [
@@ -99,7 +99,7 @@ public static class OfferCatalog
                 ],
                 Categories.ToArray()),
 
-            Package("api_basic", "API 基础版", "api",
+            Package("api_basic", "API 基础版", OfferChannel.api,
                 "下载与数据查询一站购齐，适合把数据接进自己的研究脚本。", 699m, null,
                 "入门", false, "折合每月 ¥58 · 含一年每日更新", "含核心包下载权益",
                 [
@@ -118,7 +118,7 @@ public static class OfferCatalog
                 ],
                 Categories.ToArray()),
 
-            Package("api_pro", "API 进阶版", "api",
+            Package("api_pro", "API 进阶版", OfferChannel.api,
                 "更高配额、机构级数据与服务端计算，适配自动化研究工作流。", 999m, 1199m,
                 "含 API · 主推", true, "折合每月 ¥83 · 含一年每日更新", "含进阶包下载权益",
                 [

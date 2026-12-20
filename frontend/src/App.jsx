@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context.jsx";
+import { TicketType } from "./lib/enums.js";
 import LoginPage from "./pages/LoginPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import AdminLayout from "./admin-layout.jsx";
@@ -52,6 +53,8 @@ function getEmailFromToken(token) {
   }
 }
 
+const EMPTY_AUTH = { isAuthenticated: false, accountEmail: "", roles: [], permissions: [], profileLoaded: true };
+
 // 权限来自异步的 /auth/me。刷新管理后台时若等接口返回再渲染侧边栏，
 // 首屏会短暂只剩一行“无权限”文字，看起来像样式没加载。
 // 把上次的权限缓存下来，刷新时用缓存立即渲染，接口返回后再校准。
@@ -102,12 +105,13 @@ export default function App() {
     clearCachedProfile();
     setAuth({ isAuthenticated: true, accountEmail: email, roles: [], permissions: [], profileLoaded: false });
   };
-  const signOut = () => {
+  const clearSession = () => {
     localStorage.removeItem("qf_token");
     localStorage.removeItem("qf_email");
     clearCachedProfile();
-    setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [], profileLoaded: true });
+    setAuth(EMPTY_AUTH);
   };
+  const signOut = clearSession;
 
   useEffect(() => {
     const handleUnauthorized = () => signOut();
@@ -136,10 +140,7 @@ export default function App() {
     }).catch((error) => {
       if (!active) return;
       if (error.status === 401) {
-        localStorage.removeItem("qf_token");
-        localStorage.removeItem("qf_email");
-        clearCachedProfile();
-        setAuth({ isAuthenticated: false, accountEmail: "", roles: [], permissions: [], profileLoaded: true });
+        clearSession();
       } else {
         // 接口异常时也要结束加载态，避免管理后台一直停在缓存权限上。
         setAuth((current) => ({ ...current, profileLoaded: true }));
@@ -214,8 +215,8 @@ export default function App() {
           <Route path="prices" element={<AdminProductsPage />} />
           <Route path="products" element={<AdminProductsPage />} />
         </Route>
-        <Route path="/custom-data" element={<SupportPage type="CustomData" />} />
-        <Route path="/support" element={<SupportPage type="Support" />} />
+        <Route path="/custom-data" element={<SupportPage type={TicketType.CustomData} />} />
+        <Route path="/support" element={<SupportPage type={TicketType.Support} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </Suspense>

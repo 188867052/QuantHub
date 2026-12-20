@@ -202,7 +202,7 @@ public sealed class SyncRunService
         _db.SyncRunLogs.Add(new SyncRunLog
         {
             RunId = runId,
-            Level = level,
+            Level = Enum.TryParse<SyncLogLevel>(level, ignoreCase: true, out var parsed) ? parsed : SyncLogLevel.INFO,
             Message = message.TruncateOrEmpty(4000),
             CreatedAtUtc = DateTime.UtcNow
         });

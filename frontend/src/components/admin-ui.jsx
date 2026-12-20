@@ -21,16 +21,21 @@ export function AdminPagination({
   pageSizeOptions = PAGE_SIZE_OPTIONS,
   pageSizeSuffix = "",
   hideControls = false,
+  pageSizeInControls = false,
   className = "",
   children
 }) {
   const go = (next) => onPageChange(Math.min(totalPages, Math.max(1, next)));
+  const sizeSelect = pageSize != null && onPageSizeChange
+    ? <PageSizeSelect value={pageSize} onChange={onPageSizeChange}
+        options={pageSizeOptions} suffix={pageSizeSuffix} disabled={busy} />
+    : null;
   return <div className={`admin-pagination${className ? ` ${className}` : ""}`}>
     <span className="admin-pagination-info">{info}</span>
-    {pageSize != null && onPageSizeChange && <PageSizeSelect value={pageSize} onChange={onPageSizeChange}
-      options={pageSizeOptions} suffix={pageSizeSuffix} disabled={busy} />}
+    {!pageSizeInControls && sizeSelect}
     {children}
     {!hideControls && <div className="admin-pagination-controls">
+      {pageSizeInControls && sizeSelect}
       <button type="button" className="button button-outline" onClick={() => go(page - 1)} disabled={page <= 1 || busy}>上一页</button>
       <button type="button" className="button button-outline" onClick={() => go(page + 1)} disabled={page >= totalPages || busy}>下一页</button>
     </div>}
@@ -76,6 +81,53 @@ export function AdminPermissionNotice({ signedIn, allowed, feature = "", deniedT
   if (!signedIn) return <div className="admin-message">{signInText ?? <>请先<Link to="/login">登录</Link>后访问{feature}。</>}</div>;
   if (!allowed) return <div className="admin-message">{deniedText ?? `当前账户没有${feature}权限。如需开通，请联系管理员。`}</div>;
   return null;
+}
+
+/**
+ * 危险操作的确认弹窗（清空日志、重置统计等）：统一图标、遮罩点击、错误位与按钮。
+ * summary 为可选的「范围 -> 值」行，warning 为可选的补充说明。
+ */
+export function AdminConfirmDialog({
+  open, title, description, summary, warning, error,
+  busy = false, confirmLabel = "确认", cancelLabel = "取消", busyLabel,
+  titleId = "admin-confirm-title", onConfirm, onCancel
+}) {
+  if (!open) return null;
+  return <div className="modal-backdrop log-clear-backdrop" onClick={() => { if (!busy) onCancel(); }}>
+    <section className="offer-modal log-clear-modal" role="dialog" aria-modal="true" aria-labelledby={titleId}
+      onClick={(event) => event.stopPropagation()}>
+      <div className="log-clear-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+        </svg>
+      </div>
+      <h2 id={titleId}>{title}</h2>
+      {description && <p className="log-clear-description">{description}</p>}
+      {summary && <div className="log-clear-summary">
+        <span>{summary.label}</span>
+        <strong>{summary.value}</strong>
+      </div>}
+      {warning && <p className="log-clear-warning">{warning}</p>}
+      {error && <div className="inline-error log-clear-error">{error}</div>}
+      <div className="log-clear-actions">
+        <button type="button" className="button button-outline" onClick={onCancel} disabled={busy}>{cancelLabel}</button>
+        <button type="button" className="button log-clear-confirm" onClick={onConfirm} disabled={busy}>
+          {busy ? (busyLabel ?? "处理中…") : confirmLabel}
+        </button>
+      </div>
+    </section>
+  </div>;
+}
+
+/** 面板标题的折叠开关：图标、aria 属性与旋转动画统一封装，供多个后台面板复用。 */
+export function CollapseToggle({ collapsed, onToggle, label }) {
+  return <button type="button" className="sync-collapse-toggle" onClick={onToggle}
+    aria-expanded={!collapsed} aria-label={`${collapsed ? "展开" : "折叠"}${label}`}
+    title={collapsed ? "展开" : "折叠"}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>;
 }
 
 export function AdminModal({ title, onClose, children, className = "", bodyClassName = "", headActions }) {

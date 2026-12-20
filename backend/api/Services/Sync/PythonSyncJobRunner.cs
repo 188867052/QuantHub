@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json;
+using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Services.Sync;
 
@@ -116,13 +117,14 @@ public sealed class PythonSyncJobRunner
                 }
 
                 var message = root.TryGetProperty("message", out var m) ? m.GetString() ?? line : line;
-                var level = root.TryGetProperty("level", out var l) ? l.GetString() ?? "INFO" : "INFO";
-                if (level.Equals("ERROR", StringComparison.OrdinalIgnoreCase)) KeepTail(tail, message);
+                var defaultLevel = SyncLogLevel.INFO.ToString();
+                var level = root.TryGetProperty("level", out var l) ? l.GetString() ?? defaultLevel : defaultLevel;
+                if (level.Equals(SyncLogLevel.ERROR.ToString(), StringComparison.OrdinalIgnoreCase)) KeepTail(tail, message);
                 if (pending.Count < 500) pending.Add((level, message));
             }
             catch (JsonException)
             {
-                if (pending.Count < 500) pending.Add(("INFO", line));
+                if (pending.Count < 500) pending.Add((SyncLogLevel.INFO.ToString(), line));
             }
         }
     }
@@ -133,8 +135,8 @@ public sealed class PythonSyncJobRunner
         {
             switch (level.ToUpperInvariant())
             {
-                case "WARN": await ctx.WarnAsync(message); break;
-                case "ERROR": await ctx.ErrorAsync(message); break;
+                case nameof(SyncLogLevel.WARN): await ctx.WarnAsync(message); break;
+                case nameof(SyncLogLevel.ERROR): await ctx.ErrorAsync(message); break;
                 default: await ctx.InfoAsync(message); break;
             }
         }

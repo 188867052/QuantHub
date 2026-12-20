@@ -1,23 +1,25 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format.js";
+import { MigrationStatus, MigrationScriptType } from "../lib/enums.js";
 import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui.jsx";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
+import { useEscapeKey } from "../hooks/use-escape-key.js";
 
-const TYPE_OPTIONS = [["", "全部类型"], ["Init", "表定义"], ["Seed", "数据种子"], ["Once", "一次性脚本"], ["Legacy", "历史导入"]];
-const STATUS_OPTIONS = [["", "全部状态"], ["Applied", "成功"], ["Failed", "失败"], ["Legacy", "历史"]];
+const TYPE_OPTIONS = [["", "全部类型"], [MigrationScriptType.Init, "表定义"], [MigrationScriptType.Seed, "数据种子"], [MigrationScriptType.Once, "一次性脚本"], [MigrationScriptType.Legacy, "历史导入"]];
+const STATUS_OPTIONS = [["", "全部状态"], [MigrationStatus.Applied, "成功"], [MigrationStatus.Failed, "失败"], [MigrationStatus.Legacy, "历史"]];
 const SORT_FIELDS = [["time", "执行时间"], ["duration", "耗时"], ["status", "状态"], ["name", "脚本名"], ["type", "类型"], ["batch", "批次"]];
 const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "asc", name: "asc", type: "asc", batch: "asc" };
 const SORT_COLUMNS = [["time", "时间"], ["batch", "批次"], ["type", "类型"], ["name", "脚本"], ["status", "状态"], ["duration", "耗时"]];
 
 const typeLabel = (value) => TYPE_OPTIONS.find(([key]) => key === value)?.[1] ?? value;
-const statusClass = (status) => status === "Failed"
+const statusClass = (status) => status === MigrationStatus.Failed
   ? "log-status log-status-error"
-  : status === "Applied" ? "log-status log-status-ok" : "log-status log-status-warn";
+  : status === MigrationStatus.Applied ? "log-status log-status-ok" : "log-status log-status-warn";
 
 export default function AdminReleasesPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -39,12 +41,7 @@ export default function AdminReleasesPage() {
   const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
   bindPageReset(() => setPage(1));
 
-  useEffect(() => {
-    if (!detail) return undefined;
-    const onKeyDown = (event) => { if (event.key === "Escape") setDetail(null); };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [detail]);
+  useEscapeKey(Boolean(detail), () => setDetail(null));
 
   const stats = list.data?.stats ?? { totalRuns: 0, appliedRuns: 0, failedRuns: 0, batchCount: 0, averageDurationMs: 0, totalDurationMs: 0, lastAppliedAt: null, typeCounts: [] };
   const batches = list.data?.batches ?? [];

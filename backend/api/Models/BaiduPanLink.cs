@@ -28,8 +28,8 @@ public sealed class BaiduPanLink
     public DateTimeOffset? LastVisitedAtUtc { get; set; }
     /// <summary>Whether the most recent manual check found the share link invalid (unopenable).</summary>
     public bool IsInvalid { get; set; }
-    /// <summary>valid / invalid / unknown; null means never checked.</summary>
-    public string? CheckStatus { get; set; }
+    /// <summary>null means never checked.</summary>
+    public LinkCheckStatus? CheckStatus { get; set; }
     public string? CheckMessage { get; set; }
     public int? CheckHttpStatus { get; set; }
     public DateTimeOffset? LastCheckedAtUtc { get; set; }

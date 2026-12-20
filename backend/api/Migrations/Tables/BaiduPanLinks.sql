@@ -11,9 +11,25 @@ CREATE TABLE IF NOT EXISTS [BaiduPanLinks] (
     [SortOrder] INTEGER NOT NULL DEFAULT 0,
     [ExpireAtUtc] TEXT NULL,
     [Remark] TEXT NULL,
+    -- 历史遗留列：EF Core 已不再读写，保留以兼容既有库与数据。
+    [CopyCount] INTEGER NULL,
+    [LastCopiedAtUtc] TEXT NULL,
     [CreatedAtUtc] TEXT NOT NULL,
     [UpdatedAtUtc] TEXT NOT NULL,
-    [CreatedByEmail] TEXT NULL
+    [CreatedByEmail] TEXT NULL,
+    [VisitLimit] INTEGER NOT NULL DEFAULT 0,
+    [VisitCount] INTEGER NOT NULL DEFAULT 0,
+    [LastVisitedAtUtc] TEXT NULL,
+    [IsInvalid] INTEGER NOT NULL DEFAULT 0,
+    [CheckStatus] TEXT NULL,
+    [CheckMessage] TEXT NULL,
+    [CheckHttpStatus] INTEGER NULL,
+    [LastCheckedAtUtc] TEXT NULL,
+    [OfferId] TEXT NULL,
+    [CoverageStartYear] INTEGER NULL,
+    [CoverageStartMonth] INTEGER NULL,
+    [CoverageEndYear] INTEGER NULL,
+    [CoverageEndMonth] INTEGER NULL
 );
 
 CREATE INDEX IF NOT EXISTS [IX_BaiduPanLinks_Enabled_Sort] ON [BaiduPanLinks] ([IsEnabled], [SortOrder], [Id]);

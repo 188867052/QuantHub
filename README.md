@@ -60,6 +60,22 @@ npm run dev
 
 浏览器打开 `http://localhost:5173`。Vite 会将 `/api` 请求代理到 `http://localhost:5081`。API 启动时会按 `backend/api/Migrations/Tables/_Order.txt` 执行表定义脚本，并按 `backend/api/Migrations/once/_Order.txt` 执行尚未应用的一次性脚本。
 
+## 自动化测试
+
+后端（xUnit，覆盖限流、接口目录/独立表 schema、AutoMapper 映射与枚举契约）：
+
+```powershell
+dotnet test .\backend\tests\api.tests\api.tests.csproj
+```
+
+前端（Vitest + Testing Library，覆盖 `useAdminList` 与 `api.js`）：
+
+```powershell
+Set-Location .\frontend
+npm install
+npm test
+```
+
 ## 数据库脚本
 
 每个脚本目录下用 `_Order.txt` 列出执行顺序（下划线前缀使其在按文件名排序时固定在端点，便于查找）；每行一个脚本名，`#` 开头为注释，未列出的 `*.sql` 会按文件名顺序追加并给出警告。

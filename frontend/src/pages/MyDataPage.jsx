@@ -5,6 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatMoney, formatTime } from "../lib/format.js";
 import { orderKindLabel } from "../lib/orders.js";
+import { OfferChannel } from "../lib/enums.js";
 
 export default function MyDataPage() {
   const { isAuthenticated, signOut } = useAuth();
@@ -68,8 +69,8 @@ export default function MyDataPage() {
           </div>
           <div className="member-data-card-bottom">
             <time dateTime={item.purchasedAtUtc}>购买于 {formatTime(item.purchasedAtUtc)}</time>
-            <Link to={item.channel === "api" ? "/docs" : "/catalog"}>
-              {item.channel === "api" ? "查看 API 文档 ↗" : "浏览数据目录 ↗"}
+            <Link to={item.channel === OfferChannel.api ? "/docs" : "/catalog"}>
+              {item.channel === OfferChannel.api ? "查看 API 文档 ↗" : "浏览数据目录 ↗"}
             </Link>
           </div>
         </article>)}

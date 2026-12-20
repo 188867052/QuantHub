@@ -1,17 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import {
   formatBeijingTime, formatCompactBeijingTime, formatCount, formatDuration
 } from "../lib/format.js";
-import { STATUS_BADGE, statusLabel } from "../lib/data-monitor.js";
+import { statusLabel } from "../lib/data-monitor.js";
+import { SyncRunStatus } from "../lib/enums.js";
 import { copyText } from "../lib/clipboard.js";
 import { useAdminList } from "../hooks/use-admin-list.js";
 import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice.js";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect } from "../components/admin-ui.jsx";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle } from "../components/admin-ui.jsx";
 import { useAdminSort } from "../components/admin-sort.jsx";
+import { StatusBadge } from "../components/status-badge.jsx";
 
 const BEIJING_UTC_OFFSET_MINUTES = 8 * 60;
 
@@ -43,7 +45,7 @@ const jobSortValue = (job, field) => {
     case "schedule": return job.dailyRunAt ?? "";
     case "next": return toTime(job.nextRunAtUtc);
     case "last": return toTime(job.lastStartedAtUtc);
-    case "status": return job.isRunning ? "Running" : job.lastStatus ?? "";
+    case "status": return job.isRunning ? SyncRunStatus.Running : job.lastStatus ?? "";
     case "rows": return job.lastRowsAffected == null ? null : Number(job.lastRowsAffected);
     default: return null;
   }
@@ -98,8 +100,11 @@ export default function AdminSyncPage() {
   const { isAuthenticated, hasPermission } = useAuth();
   const canManage = isAuthenticated && hasPermission("sync.manage");
 
+  const [searchParams] = useSearchParams();
+  // 数据监控详情页的「去同步」会带 ?job=<jobKey> 跳过来，直接定位到对应任务。
+  const jobParam = searchParams.get("job") ?? "";
   const [jobs, setJobs] = useState([]);
-  const [jobSearch, setJobSearch] = useState("");
+  const [jobSearch, setJobSearch] = useState(jobParam);
   const [jobsCollapsed, setJobsCollapsed] = useState(false);
   const [jobsPage, setJobsPage] = useState(1);
   const [jobsPageSize, setJobsPageSize] = useState(10);
@@ -154,6 +159,13 @@ export default function AdminSyncPage() {
 
   const logEndRef = useRef(null);
 
+  // URL 参数变化时同步搜索框：支持从详情页跳转，也支持浏览器前进/后退切换数据集。
+  useEffect(() => {
+    if (!jobParam) return;
+    setJobSearch(jobParam);
+    setJobsPage(1);
+  }, [jobParam]);
+
   // load jobs
   useEffect(() => {
     if (!canManage) return undefined;
@@ -198,7 +210,7 @@ export default function AdminSyncPage() {
     };
     load();
     const run = runsData?.items?.find((r) => r.id === selectedRunId);
-    if (run?.status === "Running") {
+    if (run?.status === SyncRunStatus.Running) {
       timer = setInterval(() => { load(); refreshAll(); }, 3000);
     }
     return () => { active = false; if (timer) clearInterval(timer); };
@@ -244,7 +256,7 @@ export default function AdminSyncPage() {
   );
   const changeJobSearch = (value) => { setJobSearch(value); setJobsPage(1); };
 
-  const anyRunning = jobs.some((j) => j.isRunning) || runs.some((r) => r.status === "Running");
+  const anyRunning = jobs.some((j) => j.isRunning) || runs.some((r) => r.status === SyncRunStatus.Running);
   const displayError = error || runsError || dataError;
 
   const copyWithFeedback = async (text, key) => {
@@ -393,13 +405,7 @@ export default function AdminSyncPage() {
       <div className="admin-panel">
         <div className="admin-panel-head sync-jobs-panel-head">
           <h2>
-            <button type="button" className="sync-collapse-toggle" onClick={() => setJobsCollapsed((v) => !v)}
-              aria-expanded={!jobsCollapsed} aria-label={jobsCollapsed ? "展开同步任务" : "折叠同步任务"}
-              title={jobsCollapsed ? "展开" : "折叠"}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+            <CollapseToggle collapsed={jobsCollapsed} onToggle={() => setJobsCollapsed((v) => !v)} label="同步任务" />
             同步任务 <span className="sync-jobs-count">{jobSearch.trim() ? `${filteredJobs.length} / ${jobs.length}` : jobs.length}</span>
           </h2>
           <div className="sync-jobs-tools">
@@ -471,7 +477,7 @@ export default function AdminSyncPage() {
                   {job.isRunning
                     ? <span className="sync-badge sync-badge-running">运行中</span>
                     : job.lastStatus
-                      ? <span className={STATUS_BADGE[job.lastStatus] ?? "sync-badge"}>{statusLabel(job.lastStatus)}</span>
+                      ? <StatusBadge status={job.lastStatus} />
                       : <span className="sync-badge">从未</span>}
                 </td>
                 <td>{job.lastRowsAffected ?? "—"}</td>
@@ -498,14 +504,15 @@ export default function AdminSyncPage() {
             </tbody>
           </table>
         </div>
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {jobsSafePage} / {jobsTotalPages} 页 · 共 {filteredJobs.length} 个任务</span>
-          <div className="admin-pagination-controls">
-            <PageSizeSelect value={jobsPageSize} onChange={(size) => { setJobsPageSize(size); setJobsPage(1); }} />
-            <button type="button" className="button button-outline" onClick={() => setJobsPage((p) => Math.max(1, p - 1))} disabled={jobsSafePage <= 1}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setJobsPage((p) => Math.min(jobsTotalPages, p + 1))} disabled={jobsSafePage >= jobsTotalPages}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination
+          info={`第 ${jobsSafePage} / ${jobsTotalPages} 页 · 共 ${filteredJobs.length} 个任务`}
+          page={jobsSafePage}
+          totalPages={jobsTotalPages}
+          onPageChange={setJobsPage}
+          pageSize={jobsPageSize}
+          onPageSizeChange={(size) => { setJobsPageSize(size); setJobsPage(1); }}
+          pageSizeInControls
+        />
         </>}
       </div>
 
@@ -549,13 +556,13 @@ export default function AdminSyncPage() {
                 <td className="order-time-cell">{formatBeijingTime(run.startedAtUtc)}</td>
                 <td>{run.jobDisplayName ?? run.jobKey ?? "—"}</td>
                 <td>{run.triggeredBy === "Manual" ? "手动" : "定时"}</td>
-                <td><span className={STATUS_BADGE[run.status] ?? "sync-badge"}>{statusLabel(run.status)}</span></td>
+                <td><StatusBadge status={run.status} /></td>
                 <td>{run.attempt}</td>
                 <td className="order-time-cell">{formatDuration(run.durationMs)}</td>
                 <td>{run.rowsAffected}</td>
                 <td className="sync-error-cell" title={run.errorMessage ?? ""}>{run.errorMessage ? run.errorMessage.slice(0, 50) + (run.errorMessage.length > 50 ? "…" : "") : "—"}</td>
                 <td>
-                  {run.status === "Running" && (
+                  {run.status === SyncRunStatus.Running && (
                     <button type="button" className="detail-link sync-stop-link" disabled={acting === `stop-run-${run.id}`}
                       onClick={() => stopRun(run)}>{acting === `stop-run-${run.id}` ? "停止中…" : "停止"}</button>
                   )}
@@ -563,7 +570,7 @@ export default function AdminSyncPage() {
                   {run.errorMessage && (
                     <button type="button" className="detail-link" onClick={() => setErrorRun(run)}>错误日志</button>
                   )}
-                  {run.status === "Failed" && (
+                  {run.status === SyncRunStatus.Failed && (
                     <button type="button" className="detail-link" disabled={acting === `retry-${run.id}`} onClick={() => retryRun(run.id)}>重试</button>
                   )}
                 </td>
@@ -571,14 +578,15 @@ export default function AdminSyncPage() {
             </tbody>
           </table>
         </div>
-        <div className="admin-pagination">
-          <span className="admin-pagination-info">第 {runsPage} / {runsTotalPages} 页 · 共 {runsTotal} 条记录</span>
-          <div className="admin-pagination-controls">
-            <PageSizeSelect value={runsPageSize} onChange={setRunsPageSize} />
-            <button type="button" className="button button-outline" onClick={() => setRunsPage((p) => Math.max(1, p - 1))} disabled={runsPage <= 1}>上一页</button>
-            <button type="button" className="button button-outline" onClick={() => setRunsPage((p) => Math.min(runsTotalPages, p + 1))} disabled={runsPage >= runsTotalPages}>下一页</button>
-          </div>
-        </div>
+        <AdminPagination
+          info={`第 ${runsPage} / ${runsTotalPages} 页 · 共 ${runsTotal} 条记录`}
+          page={runsPage}
+          totalPages={runsTotalPages}
+          onPageChange={setRunsPage}
+          pageSize={runsPageSize}
+          onPageSizeChange={setRunsPageSize}
+          pageSizeInControls
+        />
       </div>
     </>}
 
@@ -621,7 +629,7 @@ export default function AdminSyncPage() {
       onClose={() => setSelectedRunId(null)}
       headActions={<button type="button" className="button button-outline"
         onClick={() => copyWithFeedback(buildRunErrorText(currentRun, logs), "logs")}>
-        {copiedKey === "logs" ? "已复制" : currentRun?.status === "Failed" ? "复制错误日志" : "复制全部日志"}
+        {copiedKey === "logs" ? "已复制" : currentRun?.status === SyncRunStatus.Failed ? "复制错误日志" : "复制全部日志"}
       </button>}>
       <div className="sync-log-list" ref={logEndRef}>
         {logs.length === 0 && !logLoading && <div className="empty-state">暂无日志。</div>}
@@ -633,7 +641,7 @@ export default function AdminSyncPage() {
           </div>
         ))}
       </div>
-      {currentRunStatus === "Failed" && <div className="sync-log-actions">
+      {currentRunStatus === SyncRunStatus.Failed && <div className="sync-log-actions">
         <button type="button" className="button button-outline" disabled={acting === `retry-${selectedRunId}`}
           onClick={() => retryRun(selectedRunId)}>重试本次</button>
       </div>}

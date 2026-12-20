@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "./api.js";
 import { useAuth } from "./app-context.jsx";
@@ -8,7 +8,9 @@ const kindLabels = { Support: "工单", Order: "订单", OrderAdmin: "新订单"
 const formatTime = (value) =>
   new Date(value).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
 
-export default function NotificationBell() {
+// 挂在全站 Header 上：主题切换、账户菜单开关等父级状态变化会重渲染 Header，
+// 但通知铃无 props、仅订阅 AuthContext（context 变化会穿透 memo），可安全跳过这些渲染。
+const NotificationBell = memo(function NotificationBell() {
   const { isAuthenticated, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
@@ -134,4 +136,6 @@ export default function NotificationBell() {
               <div className="notification-list">{items.map(renderItem)}</div>}
     </div>}
   </div>;
-}
+});
+
+export default NotificationBell;

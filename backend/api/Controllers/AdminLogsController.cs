@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
 using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
+using QuantFold.Api.Monitoring;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -12,7 +13,7 @@ namespace QuantFold.Api.Controllers;
 /// <summary>API call log management for authorized operators.</summary>
 [ApiController]
 [Route("api/admin/logs")]
-public sealed class AdminLogsController(AppDbContext db, IMapper mapper) : ControllerBase
+public sealed class AdminLogsController(AppDbContext db, IMapper mapper, ApiLogWriter logWriter) : ControllerBase
 {
     private const long SlowThresholdMs = 1000;
 
@@ -189,6 +190,11 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper) : Contr
     {
         if (olderThanDays is < 0 or > 3650)
             return BadRequest(new { message = "清理天数需在 0 到 3650 之间。" });
+
+        // A full reset must also drop logs queued by the background writer, otherwise
+        // requests made just before the clear reappear in the fresh statistics.
+        if (olderThanDays == 0)
+            await logWriter.ClearPendingAsync(cancellationToken);
 
         var query = db.ApiLogs.AsQueryable();
         if (olderThanDays > 0)

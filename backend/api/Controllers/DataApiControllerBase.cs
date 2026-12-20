@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Security.Claims;
+using System.Data.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -83,7 +84,12 @@ public abstract class DataApiControllerBase : ControllerBase
         HttpContext http,
         CancellationToken cancellationToken = default)
     {
-        // Only this endpoint is metered: it is the "try it out" call from the /docs page.
+        // 一键测试探测请求（X-Probe-Request）：跳过配额检查与调用记录，避免测试流量污染统计、
+        // 消耗客户额度并产生每次请求的 SQLite 写事务（几百并发时是主要的写锁竞争来源）。
+        var isProbe = http.Request.Headers.ContainsKey("X-Probe-Request");
+        if (isProbe)
+            return await GetRecordsCoreAsync(key, limit, http, cancellationToken);
+
         var callerEmail = http.User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLowerInvariant();
         var clientIp = ResolveClientIp(http);
         var quota = await CheckDailyQuotaAsync(callerEmail, cancellationToken);
@@ -168,38 +174,8 @@ public abstract class DataApiControllerBase : ControllerBase
 
             var where = conditions.Count > 0 ? " WHERE " + string.Join(" AND ", conditions) : string.Empty;
             var columnList = string.Join(", ", selected.Select(s => Quote(s.Column)));
-            var table = Quote(doc.Table);
-            var countSql = $"SELECT COUNT(*) FROM {table}{where}";
-
-            using var countCommand = connection.CreateCommand();
-            countCommand.CommandText = countSql;
-            BindParameters(countCommand, parameters);
-            var total = Convert.ToInt64(await countCommand.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture);
-
-            var limitName = "@p_limit";
-            var dataSql = $"SELECT {columnList} FROM {table}{where} ORDER BY 1 LIMIT {limitName}";
-
-            using var command = connection.CreateCommand();
-            command.CommandText = dataSql;
-            BindParameters(command, parameters);
-            var limitParameter = command.CreateParameter();
-            limitParameter.ParameterName = limitName;
-            limitParameter.Value = effectiveLimit;
-            command.Parameters.Add(limitParameter);
-
-            var items = new List<object?[]>();
-            using (var reader = await command.ExecuteReaderAsync(cancellationToken))
-            {
-                while (await reader.ReadAsync(cancellationToken))
-                {
-                    var row = new object?[selected.Count];
-                    for (var i = 0; i < selected.Count; i++)
-                        row[i] = ReadCell(reader, i);
-                    items.Add(row);
-                }
-            }
-
-            return Ok(BuildResult(doc, effectiveLimit, selected.Select(s => s.ApiName).ToArray(), items, total, watch));
+            return await QueryRowsAsync(connection, doc, effectiveLimit, columnList,
+                selected.Select(s => s.ApiName).ToArray(), where, parameters, "1", watch, cancellationToken);
         }
         finally
         {
@@ -250,39 +226,56 @@ public abstract class DataApiControllerBase : ControllerBase
             }
 
             var where = conditions.Count > 0 ? " WHERE " + string.Join(" AND ", conditions) : string.Empty;
-            var table = Quote(doc.Table);
-            var countSql = $"SELECT COUNT(*) FROM {table}{where}";
-            using (var countCommand = connection.CreateCommand())
-            {
-                countCommand.CommandText = countSql;
-                BindParameters(countCommand, parameters);
-                var total = Convert.ToInt64(await countCommand.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture);
-
-                var orderBy = "[DataDate] DESC, [RowKey]";
-                var dataSql = $"SELECT {columnList} FROM {table}{where} ORDER BY {orderBy} LIMIT @p_limit";
-                using var command = connection.CreateCommand();
-                command.CommandText = dataSql;
-                BindParameters(command, parameters);
-                var limitParameter = command.CreateParameter();
-                limitParameter.ParameterName = "@p_limit";
-                limitParameter.Value = effectiveLimit;
-                command.Parameters.Add(limitParameter);
-
-                var items = new List<object?[]>();
-                using var reader = await command.ExecuteReaderAsync(cancellationToken);
-                while (await reader.ReadAsync(cancellationToken))
-                {
-                    var row = new object?[selected.Length];
-                    for (var i = 0; i < selected.Length; i++) row[i] = ReadCell(reader, i);
-                    items.Add(row);
-                }
-                return Ok(BuildResult(doc, effectiveLimit, selected, items, total, watch));
-            }
+            const string orderBy = "[DataDate] DESC, [RowKey]";
+            return await QueryRowsAsync(connection, doc, effectiveLimit, columnList,
+                selected, where, parameters, orderBy, watch, cancellationToken);
         }
         finally
         {
             await connection.CloseAsync();
         }
+    }
+
+    /// <summary>
+    /// 两个读取分支共用的查询执行：总数统计（快照优先）+ 分页读取 + 组装响应。
+    /// 差异部分（列表达式、过滤条件、排序）由调用方构建后传入。
+    /// </summary>
+    private async Task<ActionResult<DataApiResult>> QueryRowsAsync(
+        DbConnection connection,
+        TushareApiDoc doc,
+        int effectiveLimit,
+        string columnList,
+        string[] fields,
+        string where,
+        IReadOnlyList<(string Name, object Value)> parameters,
+        string orderBy,
+        Stopwatch watch,
+        CancellationToken cancellationToken)
+    {
+        var total = await ResolveRowCountAsync(
+            connection, doc.Table, parameters.Count > 0,
+            $"SELECT COUNT(*) FROM {Quote(doc.Table)}{where}", parameters, cancellationToken);
+
+        using var command = connection.CreateCommand();
+        command.CommandText = $"SELECT {columnList} FROM {Quote(doc.Table)}{where} ORDER BY {orderBy} LIMIT @p_limit";
+        BindParameters(command, parameters);
+        var limitParameter = command.CreateParameter();
+        limitParameter.ParameterName = "@p_limit";
+        limitParameter.Value = effectiveLimit;
+        command.Parameters.Add(limitParameter);
+
+        var items = new List<object?[]>();
+        using (var reader = await command.ExecuteReaderAsync(cancellationToken))
+        {
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                var row = new object?[fields.Length];
+                for (var i = 0; i < fields.Length; i++)
+                    row[i] = ReadCell(reader, i);
+                items.Add(row);
+            }
+        }
+        return Ok(BuildResult(doc, effectiveLimit, fields, items, total, watch));
     }
 
     protected static DataApiDocResponse ToDoc(TushareApiDoc doc) => new(
@@ -393,6 +386,47 @@ public abstract class DataApiControllerBase : ControllerBase
             : StatusCodes.Status200OK;
 
     private static int RowsOf(ActionResult<DataApiResult> result) => result.Value?.Data.Items.Count ?? 0;
+
+    /// <summary>
+    /// 无过滤条件时的行数：优先读 sqlite_stat1 系统表快照（启动时 ANALYZE、同步成功后刷新），
+    /// 避免每次请求对大表做全表 COUNT(*)。读不到统计时回退到精确 COUNT(*)。
+    /// 带过滤条件时不能用快照，仍走精确 COUNT(*)。
+    /// </summary>
+    private static async Task<long> ResolveRowCountAsync(
+        DbConnection connection, string table, bool hasFilter,
+        string exactSql, IReadOnlyList<(string Name, object Value)> parameters,
+        CancellationToken ct)
+    {
+        if (!hasFilter)
+        {
+            try
+            {
+                await using var statExists = connection.CreateCommand();
+                statExists.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='sqlite_stat1'";
+                if (await statExists.ExecuteScalarAsync(ct) is not null)
+                {
+                    await using var stat = connection.CreateCommand();
+                    stat.CommandText = "SELECT stat FROM sqlite_stat1 WHERE tbl = $tbl LIMIT 1";
+                    var tblParam = stat.CreateParameter();
+                    tblParam.ParameterName = "$tbl";
+                    tblParam.Value = table;
+                    stat.Parameters.Add(tblParam);
+                    var raw = await stat.ExecuteScalarAsync(ct) as string;
+                    var first = raw?.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+                    if (long.TryParse(first, out var snapshot)) return snapshot;
+                }
+            }
+            catch
+            {
+                // 统计读取失败时回退精确计数，不影响接口。
+            }
+        }
+
+        await using var countCommand = connection.CreateCommand();
+        countCommand.CommandText = exactSql;
+        BindParameters(countCommand, parameters);
+        return Convert.ToInt64(await countCommand.ExecuteScalarAsync(ct), CultureInfo.InvariantCulture);
+    }
 
     private static string? ResolveClientIp(HttpContext http)
     {

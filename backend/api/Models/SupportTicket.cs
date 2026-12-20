@@ -4,7 +4,7 @@ public sealed class SupportTicket
 {
     public int Id { get; set; }
     public int UserId { get; set; }
-    public required string Type { get; set; }
+    public TicketType Type { get; set; }
     public required string Subject { get; set; }
     public required string Message { get; set; }
     public string? Market { get; set; }
@@ -13,6 +13,6 @@ public sealed class SupportTicket
     public DateOnly? DateFrom { get; set; }
     public DateOnly? DateTo { get; set; }
     public string? RequestedFields { get; set; }
-    public required string Status { get; set; }
+    public TicketStatus Status { get; set; }
     public DateTimeOffset CreatedAtUtc { get; set; }
 }

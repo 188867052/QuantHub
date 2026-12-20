@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format.js";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui.jsx";
+import { AdminConfirmDialog, AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui.jsx";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
+import { useEscapeKey } from "../hooks/use-escape-key.js";
 
 const METHOD_OPTIONS = [["", "全部方法"], ["GET", "GET"], ["POST", "POST"], ["PUT", "PUT"], ["DELETE", "DELETE"], ["PATCH", "PATCH"]];
 const RESULT_OPTIONS = [["", "全部结果"], ["success", "成功"], ["failed", "失败"]];
@@ -45,16 +46,10 @@ export default function AdminLogsPage() {
   const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
   bindPageReset(() => setPage(1));
 
-  useEffect(() => {
-    if (!detail && !clearConfirmOpen) return undefined;
-    const onKeyDown = (event) => {
-      if (event.key !== "Escape") return;
-      if (clearConfirmOpen) setClearConfirmOpen(false);
-      else setDetail(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [detail, clearConfirmOpen]);
+  useEscapeKey(Boolean(detail || clearConfirmOpen), () => {
+    if (clearConfirmOpen) setClearConfirmOpen(false);
+    else setDetail(null);
+  });
 
   const stats = list.data?.stats ?? { totalCalls: 0, failedCalls: 0, averageDurationMs: 0, callsToday: 0, topEndpoints: [] };
 
@@ -203,30 +198,14 @@ export default function AdminLogsPage() {
       </>}
     </>}
 
-    {clearConfirmOpen && <div className="modal-backdrop log-clear-backdrop" onClick={() => { if (!clearing) setClearConfirmOpen(false); }}>
-      <section className="offer-modal log-clear-modal" role="dialog" aria-modal="true" aria-labelledby="log-clear-title"
-        onClick={(event) => event.stopPropagation()}>
-        <div className="log-clear-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3" />
-          </svg>
-        </div>
-        <h2 id="log-clear-title">确认清理 API 日志？</h2>
-        <p className="log-clear-description">清理后将无法恢复，请确认本次操作范围。</p>
-        <div className="log-clear-summary">
-          <span>清理范围</span>
-          <strong>{clearDays === 0 ? "全部 API 日志" : `${clearDays} 天前的 API 日志`}</strong>
-        </div>
-        <p className="log-clear-warning">此操作不可撤销。</p>
-        {clearError && <div className="inline-error log-clear-error">{clearError}</div>}
-        <div className="log-clear-actions">
-          <button type="button" className="button button-outline" onClick={() => setClearConfirmOpen(false)} disabled={clearing}>取消</button>
-          <button type="button" className="button log-clear-confirm" onClick={clearLogs} disabled={clearing}>
-            {clearing ? "清理中…" : "确认清理"}
-          </button>
-        </div>
-      </section>
-    </div>}
+    <AdminConfirmDialog open={clearConfirmOpen}
+      title="确认清理 API 日志？"
+      description="清理后将无法恢复，请确认本次操作范围。"
+      summary={{ label: "清理范围", value: clearDays === 0 ? "全部 API 日志" : `${clearDays} 天前的 API 日志` }}
+      warning="此操作不可撤销。"
+      error={clearError} busy={clearing} busyLabel="清理中…" confirmLabel="确认清理"
+      titleId="log-clear-title"
+      onConfirm={clearLogs} onCancel={() => setClearConfirmOpen(false)} />
 
     {detail && <AdminModal className="log-detail-modal" title={`日志详情 #${detail.id}`} onClose={() => setDetail(null)}>
       <ul className="log-detail-list">

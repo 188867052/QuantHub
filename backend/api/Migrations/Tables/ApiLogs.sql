@@ -13,9 +13,12 @@ CREATE TABLE IF NOT EXISTS [ApiLogs] (
     [ClientIp] TEXT NULL,
     [UserAgent] TEXT NULL,
     [RequestBody] TEXT NULL,
-    [ErrorMessage] TEXT NULL
+    [ErrorMessage] TEXT NULL,
+    [RequestedAtUnixMs] INTEGER NOT NULL DEFAULT 0
 );
 
+-- 历史遗留索引：线上库已存在，保留定义以免全新库与线上结构不一致。
+CREATE INDEX IF NOT EXISTS [IX_ApiLogs_RequestedAtUtc] ON [ApiLogs] ([RequestedAtUtc]);
 CREATE INDEX IF NOT EXISTS [IX_ApiLogs_StatusCode] ON [ApiLogs] ([StatusCode]);
 CREATE INDEX IF NOT EXISTS [IX_ApiLogs_Path] ON [ApiLogs] ([Path]);
 CREATE INDEX IF NOT EXISTS [IX_ApiLogs_UserEmail] ON [ApiLogs] ([UserEmail]);

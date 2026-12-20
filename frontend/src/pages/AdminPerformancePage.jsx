@@ -4,7 +4,8 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatBeijingTime, formatCount, formatMilliseconds } from "../lib/format.js";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
+import { AdminConfirmDialog, AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle, StatCards } from "../components/admin-ui.jsx";
+import { useEscapeKey } from "../hooks/use-escape-key.js";
 
 const RANGES = [
   { value: "1h", label: "最近 1 小时", ms: 60 * 60 * 1000 },
@@ -42,6 +43,10 @@ export default function AdminPerformancePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [reloadTick, setReloadTick] = useState(0);
+  const [clearing, setClearing] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [clearError, setClearError] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (!canManage) return undefined;
@@ -56,16 +61,40 @@ export default function AdminPerformancePage() {
     });
     setLoading(true);
     setError("");
-    apiRequest(`/admin/logs/performance?${query}`)
+    // 性能页自身的查询不写入日志，避免刷新统计时产生新样本。
+    apiRequest(`/admin/logs/performance?${query}`, { headers: { "X-Probe-Request": "1" } })
       .then((result) => { if (active) setData(result); })
       .catch((requestError) => { if (active) setError(requestError.message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [canManage, range, appliedSearch, sortBy, page, pageSize, reloadTick]);
 
+  useEscapeKey(clearConfirmOpen && !clearing, () => setClearConfirmOpen(false));
+
   const submitSearch = (value) => { setAppliedSearch(value); setPage(1); };
   const changeRange = (value) => { setRange(value); setPage(1); };
   const changeSort = (value) => { setSortBy(value); setPage(1); };
+
+  const clearPerformanceData = async () => {
+    setClearing(true);
+    setClearError("");
+    setNotice("");
+    try {
+      // 探测标识让清理请求和随后刷新统计的请求都不写入日志，避免清空后立刻产生新样本。
+      const result = await apiRequest("/admin/logs/clear?olderThanDays=0", {
+        method: "DELETE",
+        headers: { "X-Probe-Request": "1" }
+      });
+      setNotice(`已清空 ${result.deleted} 条统计记录，后续请求将重新统计。`);
+      setClearConfirmOpen(false);
+      setPage(1);
+      setReloadTick((tick) => tick + 1);
+    } catch (requestError) {
+      setClearError(requestError.message);
+    } finally {
+      setClearing(false);
+    }
+  };
 
   const summary = data?.summary;
   const endpoints = data?.endpoints ?? [];
@@ -85,7 +114,7 @@ export default function AdminPerformancePage() {
       deniedText="当前账户没有 API 日志管理权限。如需开通，请联系管理员。" />
 
     {canManage && <>
-      <AdminFeedback error={error} />
+      <AdminFeedback error={error} notice={notice} />
 
       <StatCards items={[
         { label: "请求总数", value: formatCount(summary?.totalCalls) },
@@ -111,6 +140,8 @@ export default function AdminPerformancePage() {
           </label>
           <button type="button" className="button button-outline" disabled={loading}
             onClick={() => setReloadTick((tick) => tick + 1)}>刷新</button>
+          <button type="button" className="button button-outline log-clear-trigger" disabled={clearing || loading}
+            onClick={() => { setClearError(""); setNotice(""); setClearConfirmOpen(true); }}>清空数据</button>
         </div>
       </div>
 
@@ -122,15 +153,8 @@ export default function AdminPerformancePage() {
       {!loading && endpoints.length > 0 && <section className="admin-panel">
         <div className="admin-panel-heading sync-jobs-panel-head">
           <h2>
-            <button type="button" className="sync-collapse-toggle"
-              onClick={() => setEndpointsCollapsed((v) => !v)}
-              aria-expanded={!endpointsCollapsed}
-              aria-label={endpointsCollapsed ? "展开按接口统计" : "折叠按接口统计"}
-              title={endpointsCollapsed ? "展开" : "折叠"}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+            <CollapseToggle collapsed={endpointsCollapsed}
+              onToggle={() => setEndpointsCollapsed((v) => !v)} label="按接口统计" />
             按接口统计
           </h2>
           <span className="admin-count">{total} 个路由 · 失败 {formatCount(summary?.failedCalls)} 次</span>
@@ -177,15 +201,8 @@ export default function AdminPerformancePage() {
       {!loading && slowRequests.length > 0 && <section className="admin-panel">
         <div className="admin-panel-heading sync-jobs-panel-head">
           <h2>
-            <button type="button" className="sync-collapse-toggle"
-              onClick={() => setSlowCollapsed((v) => !v)}
-              aria-expanded={!slowCollapsed}
-              aria-label={slowCollapsed ? "展开最慢请求" : "折叠最慢请求"}
-              title={slowCollapsed ? "展开" : "折叠"}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+            <CollapseToggle collapsed={slowCollapsed}
+              onToggle={() => setSlowCollapsed((v) => !v)} label="最慢请求" />
             最慢请求（Top {slowRequests.length}）
           </h2>
           <span className="admin-count">当前时间范围内耗时最高的单个请求</span>
@@ -209,5 +226,12 @@ export default function AdminPerformancePage() {
         </div>}
       </section>}
     </>}
+
+    <AdminConfirmDialog open={clearConfirmOpen} titleId="performance-clear-title"
+      title="清空统计数据并重新统计？"
+      description="将清空全部 API 日志（响应速度统计的数据来源），并丢弃后台尚未写入的日志记录。清空后从新的请求开始统计，历史数据无法恢复。"
+      warning="API 日志管理页及登录记录中的相关历史也会一并清空，此操作不可撤销。"
+      error={clearError} busy={clearing} busyLabel="清空中…" confirmLabel="确认清空"
+      onConfirm={clearPerformanceData} onCancel={() => setClearConfirmOpen(false)} />
   </div>;
 }

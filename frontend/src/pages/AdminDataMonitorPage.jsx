@@ -4,10 +4,23 @@ import { apiRequest, toQuery } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
-import { STATUS_BADGE, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
+import { formatTradeDate } from "../lib/data-monitor.js";
 import {
   AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm
 } from "../components/admin-ui.jsx";
+import { AdminSortSelects, useAdminSort } from "../components/admin-sort.jsx";
+import { StatusBadge } from "../components/status-badge.jsx";
+
+const SORT_FIELDS = [
+  ["default", "默认顺序"], ["name", "数据集"], ["category", "分类"], ["table", "数据表"],
+  ["columns", "列数"], ["rows", "条数"], ["latest", "最新数据"], ["earliest", "最老数据"],
+  ["synced", "最近同步"], ["run", "最近运行"], ["status", "状态"]
+];
+const DEFAULT_SORT_DIR = {
+  name: "asc", category: "asc", table: "asc", columns: "desc", rows: "desc",
+  latest: "desc", earliest: "asc", synced: "desc", run: "desc", status: "asc"
+};
+const SORT_COLUMNS = SORT_FIELDS.filter(([field]) => field !== "default");
 
 const EMPTY_PAGE = {
   items: [], total: 0, totalRows: 0, page: 1, pageSize: 20, totalPages: 1, categories: []
@@ -26,12 +39,19 @@ export default function AdminDataMonitorPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [reloadTick, setReloadTick] = useState(0);
+  const { sortBy, sortDir, sortHeader, changeField, changeDirection } = useAdminSort({
+    fields: SORT_FIELDS,
+    defaultDirections: DEFAULT_SORT_DIR,
+    initialField: "default",
+    initialDirection: "asc",
+    resetPage: () => setPage(1)
+  });
 
   useEffect(() => {
     if (!canView) return undefined;
     let active = true;
     setLoading(true);
-    const query = toQuery({ page, pageSize, search: appliedSearch, category });
+    const query = toQuery({ page, pageSize, search: appliedSearch, category, sortBy, sortDir });
     apiRequest(`/admin/data-monitor/datasets?${query}`)
       .then((result) => {
         if (!active) return;
@@ -41,7 +61,7 @@ export default function AdminDataMonitorPage() {
       .catch((e) => { if (active) setError(e.message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [canView, page, pageSize, appliedSearch, category, reloadTick]);
+  }, [canView, page, pageSize, appliedSearch, category, sortBy, sortDir, reloadTick]);
 
   const submitSearch = (value) => {
     setAppliedSearch(value);
@@ -93,26 +113,18 @@ export default function AdminDataMonitorPage() {
             ))}
           </select>
         </label>
+        <AdminSortSelects fields={SORT_FIELDS} sortBy={sortBy} sortDir={sortDir}
+          onFieldChange={changeField} onDirectionChange={changeDirection} />
       </div>
 
       <section className="admin-panel">
         <div className="table-scroll">
           <table className="data-table">
             <thead>
-              <tr>
-                <th>数据集</th>
-                <th>分类</th>
-                <th>数据表</th>
-                <th>列数</th>
-                <th>条数</th>
-                <th>最新数据</th>
-                <th>最近同步</th>
-                <th>最近运行</th>
-                <th>状态</th>
-              </tr>
+              <tr>{SORT_COLUMNS.map(([field, label]) => sortHeader(field, label))}</tr>
             </thead>
             <tbody>
-              {pageData.items.length === 0 && !loading && <tr><td colSpan={9} className="empty-state">暂无数据集。</td></tr>}
+              {pageData.items.length === 0 && !loading && <tr><td colSpan={10} className="empty-state">暂无数据集。</td></tr>}
               {pageData.items.map((item) => <tr key={item.key}>
                 <td><Link className="detail-link" to={`/admin/data-monitor/${item.key}`}>{item.displayName}</Link></td>
                 <td className="monitor-muted">{item.category}</td>
@@ -120,11 +132,12 @@ export default function AdminDataMonitorPage() {
                 <td>{formatCount(item.columnCount)}</td>
                 <td>{formatCount(item.totalCount)}</td>
                 <td className="order-time-cell" title={item.latestDateLabel}>{formatTradeDate(item.latestDate)}</td>
+                <td className="order-time-cell" title="最老数据日期">{formatTradeDate(item.earliestDate)}</td>
                 <td className="order-time-cell">{formatTime(item.lastSyncedAtUtc)}</td>
                 <td className="order-time-cell">{formatTime(item.lastRunAtUtc)}</td>
                 <td>
                   {item.lastStatus
-                    ? <span className={STATUS_BADGE[item.lastStatus] ?? "sync-badge"}>{statusLabel(item.lastStatus)}</span>
+                    ? <StatusBadge status={item.lastStatus} />
                     : <span className="monitor-muted">未运行</span>}
                 </td>
               </tr>)}

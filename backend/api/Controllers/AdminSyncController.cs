@@ -392,7 +392,7 @@ public sealed record SyncRunDto(
     DateTime? FinishedAtUtc, string Status, string TriggeredBy, int RowsAffected,
     int Attempt, long DurationMs, string? ErrorMessage);
 
-public sealed record SyncRunLogDto(long Id, string Level, string Message, DateTime CreatedAtUtc);
+public sealed record SyncRunLogDto(long Id, SyncLogLevel Level, string Message, DateTime CreatedAtUtc);
 
 public sealed record SetScheduleRequest(string DailyRunAt);
 

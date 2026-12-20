@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
 using QuantFold.Api.Infrastructure;
+using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -52,8 +53,7 @@ public sealed class AdminTicketsController(AppDbContext db) : ControllerBase
         UpdateTicketStatusRequest request,
         CancellationToken cancellationToken)
     {
-        var status = request.Status.Trim();
-        if (status is not ("Submitted" or "InProgress" or "Resolved" or "Closed"))
+        if (!Enum.TryParse<TicketStatus>(request.Status.Trim(), ignoreCase: false, out var status))
             return BadRequest(new { message = "工单状态无效。" });
 
         var updated = await db.SupportTickets
@@ -68,7 +68,7 @@ public sealed record ManagedTicketResponse(
     int Id,
     int UserId,
     string UserEmail,
-    string Type,
+    TicketType Type,
     string Subject,
     string Message,
     string? Market,
@@ -77,7 +77,7 @@ public sealed record ManagedTicketResponse(
     DateOnly? DateFrom,
     DateOnly? DateTo,
     string? RequestedFields,
-    string Status,
+    TicketStatus Status,
     DateTimeOffset CreatedAtUtc);
 
 public sealed record ManagedTicketPageResponse(

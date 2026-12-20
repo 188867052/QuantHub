@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
@@ -8,6 +8,7 @@ import { AdminFeedback, AdminPermissionNotice } from "../components/admin-ui.jsx
 
 const REFRESH_OPTIONS = [[0, "暂停"], [3, "3 秒"], [5, "5 秒"], [10, "10 秒"], [30, "30 秒"]];
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
+const EMPTY_HISTORY = [];
 
 function formatBytes(value, digits = 1) {
   const number = Number(value ?? 0);
@@ -33,7 +34,9 @@ function formatUptime(seconds) {
   return parts.join(" ");
 }
 
-function Sparkline({ values, max, tone = "lime", secondaryValues }) {
+// 轮询页每次 setBusy 都会重渲染父组件；这三个展示组件只依赖 props，
+// 配合下方 useMemo 稳定的数组引用即可跳过无谓的 SVG 重算。
+const Sparkline = memo(function Sparkline({ values, max, tone = "lime", secondaryValues }) {
   const width = 260;
   const height = 62;
   const pad = 4;
@@ -52,9 +55,9 @@ function Sparkline({ values, max, tone = "lime", secondaryValues }) {
     {secondary && <polyline className="system-spark-secondary" points={toPoints(secondary)} />}
     <polyline className="system-spark-line" points={primaryPoints} />
   </svg>;
-}
+});
 
-function MetricCard({ label, value, sub, percent, tone = "lime", children }) {
+const MetricCard = memo(function MetricCard({ label, value, sub, percent, tone = "lime", children }) {
   return <article className={`system-metric-card system-tone-${tone}`}>
     <span className="system-metric-label">{label}</span>
     <strong className="system-metric-value">{value}</strong>
@@ -64,9 +67,9 @@ function MetricCard({ label, value, sub, percent, tone = "lime", children }) {
     <p className="system-metric-sub">{sub}</p>
     {children}
   </article>;
-}
+});
 
-function ChartCard({ title, value, sub, values, max, tone, secondaryValues }) {
+const ChartCard = memo(function ChartCard({ title, value, sub, values, max, tone, secondaryValues }) {
   const peak = Math.max(0, ...values);
   return <article className={`system-chart-card system-tone-${tone}`}>
     <div className="system-chart-head">
@@ -76,7 +79,7 @@ function ChartCard({ title, value, sub, values, max, tone, secondaryValues }) {
     <Sparkline values={values} max={max} tone={tone} secondaryValues={secondaryValues} />
     <div className="system-chart-foot"><span>{values.length} 个采样点</span><span>最近 {Math.round(values.length * 2)} 秒</span></div>
   </article>;
-}
+});
 
 export default function AdminSystemPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -115,18 +118,19 @@ export default function AdminSystemPage() {
     return () => window.clearInterval(timer);
   }, [canManage, refreshSeconds, load]);
 
-  const history = data?.history ?? [];
+  const history = data?.history ?? EMPTY_HISTORY;
   const cpu = data?.cpu ?? { usagePercent: 0, processUsagePercent: 0, processorCount: 0, source: "—" };
   const memory = data?.memory ?? { totalBytes: 0, usedBytes: 0, availableBytes: 0, usagePercent: 0, processWorkingSetBytes: 0 };
   const network = data?.network ?? { receiveBytesPerSecond: 0, sendBytesPerSecond: 0, totalReceivedBytes: 0, totalSentBytes: 0, interfaces: [] };
   const database = data?.database ?? { provider: "—", path: "—", fileSizeBytes: 0, walSizeBytes: 0, shmSizeBytes: 0, totalSizeBytes: 0, lastModifiedUtc: null, diskTotalBytes: 0, diskFreeBytes: 0 };
   const selfProcess = data?.selfProcess ?? { pid: 0, name: "—", workingSetBytes: 0, privateBytes: 0, threads: 0, managedHeapBytes: 0 };
   const topProcesses = data?.topProcesses ?? [];
-  const cpuHistory = history.map((sample) => sample.cpuPercent);
-  const memoryHistory = history.map((sample) => sample.memoryPercent);
-  const rxHistory = history.map((sample) => sample.receiveBytesPerSecond);
-  const txHistory = history.map((sample) => sample.sendBytesPerSecond);
-  const networkPeak = Math.max(0, ...rxHistory, ...txHistory, 1);
+  // 图表数组只在采样数据变化时重算；setBusy 等无关渲染保持引用稳定，配合 memo 子组件跳过 SVG 重绘。
+  const cpuHistory = useMemo(() => history.map((sample) => sample.cpuPercent), [history]);
+  const memoryHistory = useMemo(() => history.map((sample) => sample.memoryPercent), [history]);
+  const rxHistory = useMemo(() => history.map((sample) => sample.receiveBytesPerSecond), [history]);
+  const txHistory = useMemo(() => history.map((sample) => sample.sendBytesPerSecond), [history]);
+  const networkPeak = useMemo(() => Math.max(0, ...rxHistory, ...txHistory, 1), [rxHistory, txHistory]);
 
   return <div className="admin-shell system-admin-shell">
     <div className="admin-heading">

@@ -116,10 +116,10 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
     public async Task<ActionResult<NetdiskOfferOption[]>> GetOfferOptions(CancellationToken cancellationToken)
     {
         var offers = await db.Offers.AsNoTracking()
-            .OrderBy(x => x.Kind == "Package" ? 0 : 1)
+            .OrderBy(x => x.Kind == OfferKind.Package ? 0 : 1)
             .ThenBy(x => x.SortOrder)
             .ThenBy(x => x.Id)
-            .Select(x => new NetdiskOfferOption(x.Id, x.Name, x.Category, x.Kind, x.IsActive))
+            .Select(x => new NetdiskOfferOption(x.Id, x.Name, x.Category, x.Kind.ToString(), x.IsActive))
             .ToListAsync(cancellationToken);
         return Ok(offers.ToArray());
     }
@@ -587,7 +587,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         await db.SaveChangesAsync(cancellationToken);
 
         var message = result.Message.Length > 500 ? result.Message[..500] : result.Message;
-        return Ok(new NetdiskCheckResponse(link.Id, link.IsInvalid, result.Status,
+        return Ok(new NetdiskCheckResponse(link.Id, link.IsInvalid, result.Status.ToString(),
             message, result.HttpStatus, result.FinalUrl, FormatDate(now), IsAvailable(link, now), disabled));
     }
 
@@ -622,7 +622,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             }
             catch (Exception error)
             {
-                checkedResults[index] = new NetdiskCheckResult("unknown", TrimForMessage(error.Message), null, null);
+                checkedResults[index] = new NetdiskCheckResult(LinkCheckStatus.unknown, TrimForMessage(error.Message), null, null);
             }
             finally
             {
@@ -642,13 +642,13 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             if (tracked is null) continue;
             var disabled = ApplyCheckResult(tracked, result, now);
             if (disabled) disabledCount++;
-            details.Add(new NetdiskCheckItemResult(links[i].Id, links[i].Title, result.Status, result.Message, disabled));
+            details.Add(new NetdiskCheckItemResult(links[i].Id, links[i].Title, result.Status.ToString(), result.Message, disabled));
         }
         await db.SaveChangesAsync(cancellationToken);
 
-        var valid = details.Count(x => x.Status == "valid");
-        var invalid = details.Count(x => x.Status == "invalid");
-        var unknown = details.Count(x => x.Status == "unknown");
+        var valid = details.Count(x => x.Status == LinkCheckStatus.valid.ToString());
+        var invalid = details.Count(x => x.Status == LinkCheckStatus.invalid.ToString());
+        var unknown = details.Count(x => x.Status == LinkCheckStatus.unknown.ToString());
         return Ok(new NetdiskCheckAllResponse(details.Count, valid, invalid, unknown, disabledCount, details));
     }
 
@@ -656,7 +656,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
     private static bool ApplyCheckResult(BaiduPanLink link, NetdiskCheckResult result, DateTimeOffset now)
     {
         var wasEnabled = link.IsEnabled;
-        link.IsInvalid = result.Status == "invalid";
+        link.IsInvalid = result.Status == LinkCheckStatus.invalid;
         link.CheckStatus = result.Status;
         link.CheckMessage = result.Message.Length > 500 ? result.Message[..500] : result.Message;
         link.CheckHttpStatus = result.HttpStatus;
@@ -851,7 +851,7 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
         link.VisitCount,
         FormatDate(link.LastVisitedAtUtc),
         link.IsInvalid,
-        link.CheckStatus,
+        link.CheckStatus?.ToString(),
         link.CheckMessage,
         link.CheckHttpStatus,
         FormatDate(link.LastCheckedAtUtc),

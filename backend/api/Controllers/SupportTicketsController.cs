@@ -27,18 +27,19 @@ public sealed class SupportTicketsController(AppDbContext db, IMapper mapper) : 
     {
         if (!TryGetUserId(out var userId))
             return Unauthorized();
-        if (request.Type is not ("CustomData" or "Support"))
+        if (!Enum.TryParse<TicketType>(request.Type.Trim(), ignoreCase: false, out var ticketType)
+            || ticketType is not (TicketType.CustomData or TicketType.Support))
             return BadRequest(new { message = "工单类型无效。" });
         if (request.DateFrom.HasValue && request.DateTo.HasValue && request.DateFrom > request.DateTo)
             return BadRequest(new { message = "开始日期不能晚于结束日期。" });
-        if (request.Type == "CustomData" &&
+        if (ticketType == TicketType.CustomData &&
             (string.IsNullOrWhiteSpace(request.Market) || string.IsNullOrWhiteSpace(request.Frequency)))
             return BadRequest(new { message = "定制数据工单需要填写市场和数据频率。" });
 
         var ticket = new SupportTicket
         {
             UserId = userId,
-            Type = request.Type,
+            Type = ticketType,
             Subject = request.Subject.Trim(),
             Message = request.Message.Trim(),
             Market = NullIfWhiteSpace(request.Market),
@@ -47,7 +48,7 @@ public sealed class SupportTicketsController(AppDbContext db, IMapper mapper) : 
             DateFrom = request.DateFrom,
             DateTo = request.DateTo,
             RequestedFields = NullIfWhiteSpace(request.RequestedFields),
-            Status = "Submitted",
+            Status = TicketStatus.Submitted,
             CreatedAtUtc = DateTimeOffset.UtcNow
         };
 
@@ -57,10 +58,10 @@ public sealed class SupportTicketsController(AppDbContext db, IMapper mapper) : 
         db.Notifications.Add(new Notification
         {
             UserId = userId,
-            Kind = "Support",
-            Title = ticket.Type == "CustomData" ? "定制数据需求已提交" : "客服工单已提交",
+            Kind = NotificationKind.Support,
+            Title = ticketType == TicketType.CustomData ? "定制数据需求已提交" : "客服工单已提交",
             Message = $"工单 #{ticket.Id}「{ticket.Subject}」已提交，处理进展会通过通知告知你。",
-            LinkUrl = ticket.Type == "CustomData" ? "/custom-data" : "/support",
+            LinkUrl = ticketType == TicketType.CustomData ? "/custom-data" : "/support",
             CreatedAtUtc = DateTimeOffset.UtcNow
         });
         await db.SaveChangesAsync(cancellationToken);
@@ -166,7 +167,7 @@ public sealed record CreateSupportTicketRequest
 /// <summary>Support ticket details visible to its owner.</summary>
 public sealed record SupportTicketResponse(
     int Id,
-    string Type,
+    TicketType Type,
     string Subject,
     string Message,
     string? Market,
@@ -175,5 +176,5 @@ public sealed record SupportTicketResponse(
     DateOnly? DateFrom,
     DateOnly? DateTo,
     string? RequestedFields,
-    string Status,
+    TicketStatus Status,
     DateTimeOffset CreatedAtUtc);

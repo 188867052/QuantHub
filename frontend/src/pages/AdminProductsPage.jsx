@@ -4,14 +4,15 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatMoney, formatTime, splitLines } from "../lib/format.js";
+import { OfferKind, OfferChannel } from "../lib/enums.js";
 import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PriceSwitch } from "../components/admin-ui.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 
 const emptyForm = () => ({
   id: "",
   name: "",
-  kind: "Item",
-  channel: "download",
+  kind: OfferKind.Item,
+  channel: OfferChannel.download,
   category: "",
   description: "",
   coverage: "",
@@ -35,7 +36,7 @@ const fromRow = (row) => ({
   id: row.id,
   name: row.name,
   kind: row.kind,
-  channel: row.channel || "download",
+  channel: row.channel || OfferChannel.download,
   category: row.category || "",
   description: row.description || "",
   coverage: row.coverage || "",
@@ -59,7 +60,7 @@ const toPayload = (form) => ({
   id: form.id.trim(),
   name: form.name.trim(),
   kind: form.kind,
-  channel: form.channel.trim() || "download",
+  channel: form.channel.trim() || OfferChannel.download,
   category: form.category.trim(),
   description: form.description,
   coverage: form.coverage,
@@ -94,8 +95,8 @@ export default function AdminProductsPage() {
   const packageCount = list.data?.packageCount ?? 0;
   const itemCount = list.data?.itemCount ?? 0;
 
-  const packages = rows.filter((x) => x.kind === "Package");
-  const items = rows.filter((x) => x.kind === "Item");
+  const packages = rows.filter((x) => x.kind === OfferKind.Package);
+  const items = rows.filter((x) => x.kind === OfferKind.Item);
 
   const openCreate = () => {
     setNotice("");
@@ -184,7 +185,7 @@ export default function AdminProductsPage() {
       <div className="price-id">{row.id}</div>
     </td>
     <td>{row.category || "—"}</td>
-    <td>{row.kind === "Package" ? "套餐" : "单项"}</td>
+    <td>{row.kind === OfferKind.Package ? "套餐" : "单项"}</td>
     <td className="price-num">{formatMoney(row.price)}</td>
     <td className="price-num">{row.originalPrice == null ? "—" : formatMoney(row.originalPrice)}</td>
     <td>
@@ -271,14 +272,14 @@ export default function AdminProductsPage() {
             <div className="product-form-grid cols-4">
               <label>类型
                 <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
-                  <option value="Item">单项数据</option>
-                  <option value="Package">套餐</option>
+                  <option value={OfferKind.Item}>单项数据</option>
+                  <option value={OfferKind.Package}>套餐</option>
                 </select>
               </label>
               <label>渠道
                 <select value={form.channel} onChange={(e) => setForm({ ...form, channel: e.target.value })}>
-                  <option value="download">网盘下载</option>
-                  <option value="api">API</option>
+                  <option value={OfferChannel.download}>网盘下载</option>
+                  <option value={OfferChannel.api}>API</option>
                 </select>
               </label>
               <label>分类

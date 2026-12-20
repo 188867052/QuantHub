@@ -1,4 +1,5 @@
 using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Services.Sync;
 
@@ -30,7 +31,7 @@ public sealed class SyncRunContext
     public long RunId { get; init; }
     public required Func<string, string, Task> WriteLogAsync { get; init; }
 
-    public Task InfoAsync(string message) => WriteLogAsync("INFO", message);
-    public Task WarnAsync(string message) => WriteLogAsync("WARN", message);
-    public Task ErrorAsync(string message) => WriteLogAsync("ERROR", message);
+    public Task InfoAsync(string message) => WriteLogAsync(SyncLogLevel.INFO.ToString(), message);
+    public Task WarnAsync(string message) => WriteLogAsync(SyncLogLevel.WARN.ToString(), message);
+    public Task ErrorAsync(string message) => WriteLogAsync(SyncLogLevel.ERROR.ToString(), message);
 }

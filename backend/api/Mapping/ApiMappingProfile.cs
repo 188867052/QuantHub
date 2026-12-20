@@ -30,6 +30,17 @@ public sealed class ApiMappingProfile : Profile
 
         CreateMap<DataApiQuota, DataApiQuotaDto>();
 
+        // 订单：Order.Items 由 OrderItem→OrderLine 的映射自动展开。
+        CreateMap<OrderItem, OrderLine>();
+        // 报价行：OfferId 对应商品 Id，其余字段同名。
+        CreateMap<OfferDefinition, QuoteLine>()
+            .ForCtorParam("OfferId", opt => opt.MapFrom(offer => offer.Id));
+        CreateMap<Order, OrderResponse>()
+            .ForCtorParam("Items", opt => opt.MapFrom(order => order.Items));
+
+        // 权限：纯字段投影，无外部上下文。
+        CreateMap<AccessPermission, PermissionResponse>();
+
         CreateMap<SyncRun, SyncRunDto>()
             .ForCtorParam("JobKey", opt => opt.MapFrom(r => r.Job != null ? r.Job.JobKey : null))
             .ForCtorParam("JobDisplayName", opt => opt.MapFrom(r => r.Job != null ? r.Job.DisplayName : null))

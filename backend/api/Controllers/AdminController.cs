@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
@@ -10,7 +12,7 @@ namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/admin")]
-public sealed class AdminController(AppDbContext db) : ControllerBase
+public sealed class AdminController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     [HttpGet("permissions")]
     [RequirePermission("roles.manage")]
@@ -18,10 +20,7 @@ public sealed class AdminController(AppDbContext db) : ControllerBase
     {
         var permissions = await db.Permissions.AsNoTracking()
             .OrderBy(permission => permission.PermissionKey)
-            .Select(permission => new PermissionResponse(
-                permission.PermissionKey,
-                permission.DisplayName,
-                permission.Description))
+            .ProjectTo<PermissionResponse>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
         return Ok(permissions);
     }

@@ -1,3 +1,4 @@
+using AutoMapper;
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +12,7 @@ namespace QuantFold.Api.Controllers;
 /// <summary>Read-only order list and Excel export for authorized operators (order management).</summary>
 [ApiController]
 [Route("api/admin/orders")]
-public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
+public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : ControllerBase
 {
     private const string OrderSheetName = "订单列表";
     private const string ItemSheetName = "商品明细";
@@ -63,7 +64,7 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
             .GroupBy(x => x.OrderId)
             .ToDictionary(
                 x => x.Key,
-                x => x.Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray());
+                x => mapper.Map<IReadOnlyList<OrderLine>>(x));
 
         var orders = rows.Select(x => new ManagedOrderResponse(
             x.Id,
@@ -139,14 +140,19 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
     {
         var statusFilter = (status ?? string.Empty).Trim();
         var searchFilter = search.SearchTerm();
+        var statusProvided = statusFilter.Length > 0;
+        var statusParsed = Enum.TryParse<OrderStatus>(statusFilter, ignoreCase: true, out var statusValue);
 
         var query =
             from order in db.Orders.AsNoTracking()
             join user in db.Users.AsNoTracking() on order.UserId equals user.Id
             select new OrderWithCustomer { Order = order, Email = user.Email };
 
-        if (statusFilter.Length > 0)
-            query = query.Where(x => x.Order.Status == statusFilter);
+        // 传入了状态但无法解析时返回空集，与改造前「按未知字符串过滤」的行为一致。
+        if (statusProvided && !statusParsed)
+            query = query.Where(x => false);
+        else if (statusParsed)
+            query = query.Where(x => x.Order.Status == statusValue);
 
         if (searchFilter.Length > 0)
             query = query.Where(x =>
@@ -236,20 +242,20 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
         cell.Style.NumberFormat.Format = BeijingTimeFormat;
     }
 
-    private static string StatusLabel(string status) => status switch
+    private static string StatusLabel(OrderStatus status) => status switch
     {
-        "Confirmed" => "已确认",
-        "Submitted" => "待确认",
-        "Cancelled" => "已取消",
-        "Refunded" => "已退款",
-        _ => status
+        OrderStatus.Confirmed => "已确认",
+        OrderStatus.Submitted => "待确认",
+        OrderStatus.Cancelled => "已取消",
+        OrderStatus.Refunded => "已退款",
+        _ => status.ToString()
     };
 
-    private static string KindLabel(string kind) => kind switch
+    private static string KindLabel(OfferKind kind) => kind switch
     {
-        "Item" => "单项数据",
-        "Package" => "数据套餐",
-        _ => kind
+        OfferKind.Item => "单项数据",
+        OfferKind.Package => "数据套餐",
+        _ => kind.ToString()
     };
 
     private sealed class OrderWithCustomer
@@ -264,7 +270,7 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
         public int Id { get; init; }
         public required string OrderNo { get; init; }
         public required string Email { get; init; }
-        public required string Status { get; init; }
+        public OrderStatus Status { get; init; }
         public decimal ListAmount { get; init; }
         public decimal CreditAmount { get; init; }
         public decimal TotalAmount { get; init; }
@@ -276,7 +282,7 @@ public sealed class AdminOrdersController(AppDbContext db) : ControllerBase
         public int OrderId { get; init; }
         public required string OfferId { get; init; }
         public required string Name { get; init; }
-        public required string Kind { get; init; }
+        public OfferKind Kind { get; init; }
         public decimal Price { get; init; }
     }
 }
@@ -286,7 +292,7 @@ public sealed record ManagedOrderResponse(
     int Id,
     string OrderNo,
     string UserEmail,
-    string Status,
+    OrderStatus Status,
     decimal ListAmount,
     decimal CreditAmount,
     decimal TotalAmount,

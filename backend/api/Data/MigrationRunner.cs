@@ -2,6 +2,9 @@ using System.Data.Common;
 using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Data;
 
@@ -36,7 +39,7 @@ public static class MigrationRunner
             foreach (var file in tableFiles)
             {
                 var name = "Tables/" + Path.GetFileName(file);
-                await ExecuteAsync(connection, "Init", name, file, batchId, cancellationToken);
+                await ExecuteAsync(connection, MigrationScriptType.Init.ToString(), name, file, batchId, cancellationToken);
             }
 
             // Seeds run on every boot (like Tables) with no checksum lock, so each script
@@ -48,7 +51,7 @@ public static class MigrationRunner
                 foreach (var file in OrderedSql(seedsDirectory))
                 {
                     var name = "Seeds/" + Path.GetFileName(file);
-                    await ExecuteAsync(connection, "Seed", name, file, batchId, cancellationToken);
+                    await ExecuteAsync(connection, MigrationScriptType.Seed.ToString(), name, file, batchId, cancellationToken);
                     appliedSeeds++;
                 }
             }
@@ -67,7 +70,7 @@ public static class MigrationRunner
                     continue;
                 }
 
-                await ExecuteAsync(connection, "Once", name, file, batchId, cancellationToken);
+                await ExecuteAsync(connection, MigrationScriptType.Once.ToString(), name, file, batchId, cancellationToken);
                 appliedOnce[name] = checksum;
                 newlyApplied++;
             }
@@ -123,10 +126,10 @@ public static class MigrationRunner
             await InsertLogAsync(
                 connection,
                 batchId,
-                "Legacy",
+                MigrationScriptType.Legacy.ToString(),
                 $"{LegacyLogTable}/{legacyName}",
                 string.Empty,
-                "Legacy",
+                MigrationStatus.Legacy.ToString(),
                 0,
                 "Imported from the previous script log.",
                 null,
@@ -143,11 +146,16 @@ public static class MigrationRunner
         CancellationToken cancellationToken)
     {
         var checksum = Checksum(path);
-        var sql = await File.ReadAllTextAsync(path, cancellationToken);
+        var rawSql = await File.ReadAllTextAsync(path, cancellationToken);
         var stopwatch = Stopwatch.StartNew();
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         try
         {
+            // 基表脚本已包含当前全部列；once 脚本里的 ADD COLUMN 在全新库上会重复。
+            // 按列存在性跳过这些语句（其余 UPDATE / CREATE INDEX 照常执行）。
+            var sql = string.Equals(scriptType, MigrationScriptType.Once.ToString(), StringComparison.Ordinal)
+                ? await SkipExistingAddColumnAsync(connection, rawSql, cancellationToken)
+                : rawSql;
             await using (var command = connection.CreateCommand())
             {
                 command.Transaction = transaction;
@@ -157,7 +165,7 @@ public static class MigrationRunner
 
             stopwatch.Stop();
             await InsertLogAsync(
-                connection, batchId, scriptType, name, checksum, "Applied",
+                connection, batchId, scriptType, name, checksum, MigrationStatus.Applied.ToString(),
                 stopwatch.ElapsedMilliseconds, string.Empty, transaction, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
             Console.WriteLine($"[migrate] {scriptType} {name} applied ({stopwatch.ElapsedMilliseconds} ms).");
@@ -167,7 +175,7 @@ public static class MigrationRunner
             stopwatch.Stop();
             await transaction.RollbackAsync(cancellationToken);
             await InsertLogAsync(
-                connection, batchId, scriptType, name, checksum, "Failed",
+                connection, batchId, scriptType, name, checksum, MigrationStatus.Failed.ToString(),
                 stopwatch.ElapsedMilliseconds, exception.Message, null, cancellationToken);
             Console.Error.WriteLine($"[migrate] {scriptType} {name} failed: {exception.Message}");
             throw;
@@ -232,6 +240,53 @@ public static class MigrationRunner
         AddParameter(command, "@Name", tableName);
 
         return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
+    }
+
+    private static readonly Regex AddColumnStatement = new(
+        @"(?im)^[ \t]*ALTER\s+TABLE\s+\[([^\]]+)\]\s+ADD\s+COLUMN\s+\[([^\]]+)\][^;]*;",
+        RegexOptions.Compiled);
+
+    /// <summary>
+    /// 一次性补列脚本的兼容处理：基表脚本已经是当前结构的完整快照，
+    /// 全新库执行 once 脚本时这些列已存在，SQLite 的 ADD COLUMN 会报错。
+    /// 这里只跳过已存在的列，脚本中的回填 UPDATE 与 CREATE INDEX 仍然执行。
+    /// </summary>
+    private static async Task<string> SkipExistingAddColumnAsync(
+        DbConnection connection,
+        string sql,
+        CancellationToken cancellationToken)
+    {
+        var matches = AddColumnStatement.Matches(sql);
+        if (matches.Count == 0) return sql;
+
+        var result = new StringBuilder();
+        var position = 0;
+        foreach (Match match in matches)
+        {
+            result.Append(sql, position, match.Index - position);
+            var table = match.Groups[1].Value;
+            var column = match.Groups[2].Value;
+            if (await ColumnExistsAsync(connection, table, column, cancellationToken))
+                result.Append("-- [migrate] skipped existing column [").Append(column).Append("];");
+            else
+                result.Append(match.Value);
+            position = match.Index + match.Length;
+        }
+        result.Append(sql, position, sql.Length - position);
+        return result.ToString();
+    }
+
+    private static async Task<bool> ColumnExistsAsync(
+        DbConnection connection,
+        string table,
+        string column,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM pragma_table_info(@Table) WHERE [name] = @Column;";
+        AddParameter(command, "@Table", table);
+        AddParameter(command, "@Column", column);
+        return Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
     }
 
     private static List<string> OrderedSql(string directory)

@@ -33,6 +33,14 @@ public sealed class ApiLoggingMiddleware(
             return;
         }
 
+        // 一键测试页的探测请求带 X-Probe-Request 标识：不写 ApiLog，避免几百个并发探测
+        // 污染性能统计并产生 SQLite 写锁竞争。测试流量本身不代表真实用户访问。
+        if (context.Request.Headers.ContainsKey("X-Probe-Request"))
+        {
+            await next(context);
+            return;
+        }
+
         var startedAt = DateTimeOffset.UtcNow;
         var stopwatch = Stopwatch.StartNew();
         var requestBody = await ReadBodyAsync(context);

@@ -23,5 +23,7 @@ public partial class Program
 
         var syncRegistry = scope.ServiceProvider.GetRequiredService<SyncJobRegistry>();
         await SyncJobSeeder.SeedAsync(db, syncRegistry);
+        // 任务种子完成后写入监控物化快照：列表页直接读 SyncJobs，不再逐表查询。
+        await scope.ServiceProvider.GetRequiredService<SqliteTableStatsService>().RefreshAllMonitorSnapshotsAsync();
     }
 }

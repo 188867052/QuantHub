@@ -1,0 +1,53 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { apiRequest, apiUrl, toQuery } from "./api.js";
+
+describe("toQuery", () => {
+  it("跳过空值并编码特殊字符", () => {
+    expect(toQuery({ page: 1, search: "", status: null, sortBy: "a b" }))
+      .toBe("page=1&sortBy=a+b");
+  });
+
+  it("拼接 API 前缀", () => {
+    expect(apiUrl("/admin/rows")).toBe("/api/admin/rows");
+  });
+});
+
+describe("apiRequest", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.stubGlobal("fetch", vi.fn());
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("带上令牌请求并解析 JSON", async () => {
+    localStorage.setItem("qf_token", "tok");
+    fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
+
+    await expect(apiRequest("/rows")).resolves.toEqual({ ok: true });
+    expect(fetch).toHaveBeenCalledWith("/api/rows", expect.objectContaining({
+      headers: { Authorization: "Bearer tok" }
+    }));
+  });
+
+  it("204 响应返回 null", async () => {
+    fetch.mockResolvedValue({ ok: true, status: 204 });
+    await expect(apiRequest("/rows", { method: "DELETE" })).resolves.toBeNull();
+  });
+
+  it("401 时清除令牌并广播失效事件", async () => {
+    localStorage.setItem("qf_token", "tok");
+    const listener = vi.fn();
+    window.addEventListener("qf:unauthorized", listener);
+    fetch.mockResolvedValue({
+      ok: false,
+      status: 401,
+      json: async () => ({ message: "登录失效" })
+    });
+
+    await expect(apiRequest("/rows")).rejects.toMatchObject({ status: 401, message: "登录失效" });
+    expect(localStorage.getItem("qf_token")).toBeNull();
+    expect(listener).toHaveBeenCalledTimes(1);
+    window.removeEventListener("qf:unauthorized", listener);
+  });
+});

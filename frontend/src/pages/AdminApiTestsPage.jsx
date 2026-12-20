@@ -62,19 +62,21 @@ export default function AdminApiTestsPage() {
         : { state: "registered", message: endpoint.skipReason, durationMs: null }
     ])));
 
-    // 接口数量较多时逐个 await 会把耗时累加；限流并发既提速又避免打满后端。
-    const setResult = (key, value) => setResults((current) => ({ ...current, [key]: value }));
-    let cursor = 0;
-    let stopped = false;
-    const worker = async () => {
-      while (!stopped) {
-        const index = cursor++;
-        if (index >= probeTargets.length) return;
-        const endpoint = probeTargets[index];
-        const key = endpointKey(endpoint);
-        const startedAt = performance.now();
-        try {
-          await apiRequest(endpoint.requestPath);
+  // 低并发 + 每个请求后短暂让出，避免瞬时打满后端造成 P95 尖峰（几百个接口曾在 3 秒内涌入 507 个请求）。
+  // X-Probe-Request 标识让后端跳过 ApiLog / 配额 / 调用记录，测试流量不污染统计、不产生写锁竞争。
+  const setResult = (key, value) => setResults((current) => ({ ...current, [key]: value }));
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  let cursor = 0;
+  let stopped = false;
+  const worker = async () => {
+    while (!stopped) {
+      const index = cursor++;
+      if (index >= probeTargets.length) return;
+      const endpoint = probeTargets[index];
+      const key = endpointKey(endpoint);
+      const startedAt = performance.now();
+      try {
+        await apiRequest(endpoint.requestPath, { headers: { "X-Probe-Request": "1" } });
           if (!stopped) setResult(key, {
             state: "success",
             message: "GET 请求成功",
@@ -102,12 +104,14 @@ export default function AdminApiTestsPage() {
           }
         } finally {
           setProgress((current) => ({ done: current.done + 1, total: probeTargets.length }));
+          // 每个请求之间插入微小间隔，削平突发流量；并发数已降低，这里让 SQLite 有时间处理写事务。
+          if (!stopped) await sleep(60);
         }
       }
     };
 
     try {
-      const concurrency = Math.min(6, probeTargets.length);
+      const concurrency = Math.min(3, probeTargets.length);
       await Promise.all(Array.from({ length: concurrency }, () => worker()));
       setLastRunAt(new Date().toISOString());
     } finally {

@@ -12,7 +12,14 @@ CREATE TABLE IF NOT EXISTS [SyncJobs] (
     [LastRowsAffected] INTEGER NULL,
     [LastErrorMessage] TEXT NULL,
     [CreatedAtUtc] TEXT NOT NULL,
-    [UpdatedAtUtc] TEXT NOT NULL
+    [UpdatedAtUtc] TEXT NOT NULL,
+    -- 数据监控页物化统计字段（历史版本由 once 脚本补列，新库直接建在基表里）。
+    [RowCount] INTEGER NULL,
+    [ColumnCount] INTEGER NULL,
+    [LatestDate] TEXT NULL,
+    [DataSyncedAtUtc] TEXT NULL,
+    [EarliestDate] TEXT NULL
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS [IX_SyncJobs_JobKey] ON [SyncJobs] ([JobKey]);
+

@@ -4,8 +4,9 @@ import { apiRequest } from "../api.js";
 import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { formatCount, formatTime } from "../lib/format.js";
-import { STATUS_BADGE, formatDuration, formatTradeDate, statusLabel } from "../lib/data-monitor.js";
+import { formatDuration, formatTradeDate } from "../lib/data-monitor.js";
 import { AdminFeedback, StatCards, AdminPermissionNotice } from "../components/admin-ui.jsx";
+import { StatusBadge } from "../components/status-badge.jsx";
 
 function BarList({ items, emptyText }) {
   if (!items || items.length === 0) return <div className="empty-state">{emptyText}</div>;
@@ -58,12 +59,13 @@ export default function AdminDataMonitorDetailPage() {
       <div className="admin-panel-head monitor-toolbar">
         <h2>同步概况</h2>
         <div className="monitor-actions">
-          {data?.lastStatus && <span className={STATUS_BADGE[data.lastStatus] ?? "sync-badge"}>最近运行：{statusLabel(data.lastStatus)}</span>}
+          {data?.lastStatus && <StatusBadge status={data.lastStatus} prefix="最近运行：" />}
           {data && !data.isEnabled && <span className="sync-badge sync-badge-failed">任务已停用</span>}
           <button type="button" className="button button-outline" disabled={loading} onClick={() => setReloadTick((t) => t + 1)}>
             {loading ? "刷新中…" : "刷新"}
           </button>
-          <Link className="button button-outline" to="/admin/sync">去同步</Link>
+          <Link className="button button-outline"
+            to={`/admin/sync${data?.jobKey ? `?job=${encodeURIComponent(data.jobKey)}` : ""}`}>去同步</Link>
         </div>
       </div>
 
@@ -74,6 +76,7 @@ export default function AdminDataMonitorDetailPage() {
           { label: "总条数", value: formatCount(data.totalCount) },
           { label: "列数", value: formatCount(data.columnCount) },
           { label: data.latestDateLabel && data.latestDateLabel !== "—" ? data.latestDateLabel : "最新数据日期", value: formatTradeDate(data.latestDate), valueClassName: "monitor-time" },
+          { label: "最老数据日期", value: formatTradeDate(data.earliestDate), valueClassName: "monitor-time" },
           { label: "最近同步", value: formatTime(data.lastSyncedAtUtc), valueClassName: "monitor-time" },
           { label: "最近运行", value: formatTime(data.lastRunAtUtc), valueClassName: "monitor-time" }
         ]} />
@@ -159,7 +162,7 @@ export default function AdminDataMonitorDetailPage() {
                 {(!data.recentRuns || data.recentRuns.length === 0) && <tr><td colSpan={6} className="empty-state">暂无运行记录。</td></tr>}
                 {(data.recentRuns ?? []).map((run) => <tr key={run.id} title={run.errorMessage ?? ""}>
                   <td className="order-time-cell">{formatTime(run.startedAtUtc)}</td>
-                  <td><span className={STATUS_BADGE[run.status] ?? "sync-badge"}>{statusLabel(run.status)}</span></td>
+                  <td><StatusBadge status={run.status} /></td>
                   <td>{run.attempt}</td>
                   <td className="order-time-cell">{formatDuration(run.durationMs)}</td>
                   <td>{formatCount(run.rowsAffected)}</td>

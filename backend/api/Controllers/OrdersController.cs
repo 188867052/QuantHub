@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +13,7 @@ namespace QuantFold.Api.Controllers;
 
 [ApiController]
 [Route("api/orders")]
-public sealed class OrdersController(AppDbContext db, OfferPricingService pricing) : ControllerBase
+public sealed class OrdersController(AppDbContext db, OfferPricingService pricing, IMapper mapper) : ControllerBase
 {
     /// <summary>Prices a selection. Safe to call anonymously; credits require a signed-in account.</summary>
     [HttpPost("quote")]
@@ -28,7 +29,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         var quote = await BuildQuoteAsync(ids, cancellationToken);
         return Ok(new QuoteResponse(
             quote.SignedIn,
-            quote.Offers.Select(x => new QuoteLine(x.Id, x.Name, x.Price, x.Billing)).ToArray(),
+            mapper.Map<IReadOnlyList<QuoteLine>>(quote.Offers),
             quote.ListPrice,
             quote.CreditAmount,
             quote.TotalAmount,
@@ -57,7 +58,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         {
             UserId = userId,
             OrderNo = $"QF{DateTimeOffset.UtcNow:yyyyMMddHHmmss}{Random.Shared.Next(100, 999)}",
-            Status = "Confirmed",
+            Status = OrderStatus.Confirmed,
             ListAmount = quote.ListPrice,
             CreditAmount = quote.CreditAmount,
             TotalAmount = quote.TotalAmount,
@@ -85,7 +86,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         db.Notifications.Add(new Notification
         {
             UserId = userId,
-            Kind = "Order",
+            Kind = NotificationKind.Order,
             Title = "订单已确认",
             Message = $"订单 {order.OrderNo} 已确认，共 {order.Items.Count} 项，应付 ¥{order.TotalAmount:N2}。",
             LinkUrl = "/orders",
@@ -94,7 +95,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         db.Notifications.AddRange(orderManagerIds.Select(adminId => new Notification
         {
             UserId = adminId,
-            Kind = "OrderAdmin",
+            Kind = NotificationKind.OrderAdmin,
             Title = "收到新订单",
             Message = $"订单 {order.OrderNo} 已创建，包含 {order.Items.Count} 项，订单金额 ¥{order.TotalAmount:N2}，请前往后台查看。",
             LinkUrl = "/admin/orders",
@@ -153,8 +154,8 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
 
         var pageItems = orders.Select(x => new OrderResponse(
             x.Id, x.OrderNo, x.Status, x.ListAmount, x.CreditAmount, x.TotalAmount, x.CreatedAtUtc,
-            (grouped.TryGetValue(x.Id, out var lines) ? lines : [])
-                .Select(i => new OrderLine(i.OfferId, i.Name, i.Kind, i.Price)).ToArray())).ToArray();
+            mapper.Map<IReadOnlyList<OrderLine>>(
+                grouped.TryGetValue(x.Id, out var lines) ? lines : []))).ToArray();
 
         return Ok(new OrderHistoryPage(pageItems, paged.Total, paged.Page, paged.PageSize, totalAmount));
     }
@@ -170,7 +171,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         var purchasedItems = await (
             from order in db.Orders.AsNoTracking()
             join item in db.OrderItems.AsNoTracking() on order.Id equals item.OrderId
-            where order.UserId == userId && order.Status == "Confirmed"
+            where order.UserId == userId && order.Status == OrderStatus.Confirmed
             // SQLite cannot sort DateTimeOffset values; order IDs increase with creation time.
             orderby order.Id descending, item.Id
             select new
@@ -195,7 +196,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
                     item.Name,
                     item.Kind,
                     offer?.Category ?? "数据",
-                    offer?.Channel ?? "download",
+                    offer?.Channel ?? OfferChannel.download,
                     offer?.Description ?? string.Empty,
                     offer?.Coverage ?? string.Empty,
                     item.Price,
@@ -218,7 +219,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
             return new QuoteResult(offers, listPrice, 0m, listPrice, [], false);
 
         var owned = await db.Orders.AsNoTracking()
-            .Where(x => x.UserId == userId && x.Status == "Confirmed")
+            .Where(x => x.UserId == userId && x.Status == OrderStatus.Confirmed)
             .SelectMany(x => x.Items)
             .Select(x => new { x.OfferId, x.Kind })
             .Distinct()
@@ -228,12 +229,12 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
         var alreadyOwned = offers.Where(x => ownedIds.Contains(x.Id)).Select(x => x.Name).ToArray();
 
         decimal credit = 0m;
-        if (alreadyOwned.Length == 0 && offers.Any(x => x.Kind == "Package"))
+        if (alreadyOwned.Length == 0 && offers.Any(x => x.Kind == OfferKind.Package))
         {
-            var covered = offers.Where(x => x.Kind == "Package")
+            var covered = offers.Where(x => x.Kind == OfferKind.Package)
                 .SelectMany(x => x.CreditCategories)
                 .ToHashSet(StringComparer.Ordinal);
-            credit = owned.Where(x => x.Kind == "Item")
+            credit = owned.Where(x => x.Kind == OfferKind.Item)
                 .Select(x => byId.TryGetValue(x.OfferId, out var offer) ? offer : null)
                 .Where(x => x is not null && covered.Contains(x.Category))
                 .Sum(x => x!.Price);
@@ -294,10 +295,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
             && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
     }
 
-    private static OrderResponse ToResponse(Order order) => new(
-        order.Id, order.OrderNo, order.Status, order.ListAmount, order.CreditAmount, order.TotalAmount,
-        order.CreatedAtUtc,
-        order.Items.Select(x => new OrderLine(x.OfferId, x.Name, x.Kind, x.Price)).ToArray());
+    private OrderResponse ToResponse(Order order) => mapper.Map<OrderResponse>(order);
 
     private sealed record QuoteResult(
         IReadOnlyList<OfferDefinition> Offers,
@@ -330,12 +328,12 @@ public sealed record QuoteResponse(
     decimal TotalAmount,
     IReadOnlyList<string> AlreadyOwned);
 
-public sealed record OrderLine(string OfferId, string Name, string Kind, decimal Price);
+public sealed record OrderLine(string OfferId, string Name, OfferKind Kind, decimal Price);
 
 public sealed record OrderResponse(
     int Id,
     string OrderNo,
-    string Status,
+    OrderStatus Status,
     decimal ListAmount,
     decimal CreditAmount,
     decimal TotalAmount,
@@ -354,9 +352,9 @@ public sealed record MyDataResponse(IReadOnlyList<MyDataItem> Items, int Total);
 public sealed record MyDataItem(
     string OfferId,
     string Name,
-    string Kind,
+    OfferKind Kind,
     string Category,
-    string Channel,
+    OfferChannel Channel,
     string Description,
     string Coverage,
     decimal Price,

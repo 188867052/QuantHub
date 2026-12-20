@@ -6,8 +6,9 @@ using QuantFold.Api.Services.Sync;
 namespace QuantFold.Api.Controllers;
 
 /// <summary>
-/// Public, read-only data API. 通用入口 /api/data/{key}/records 覆盖所有数据集（含理杏仁）。
-/// 每个 Tushare 积分接口另有独立 Controller + 专属静态路由，但共享本类的读取基类逻辑。
+/// Public, read-only data API. 唯一动态入口 /api/data/{key}/records 覆盖全部数据集
+/// （基础表 + Tushare 积分接口 + 理杏仁接口）。key 由 catalog 白名单校验，命中即按
+/// 数据集元数据走通用表或独立 JSON 表读取；未知 key 返回 404。
 /// </summary>
 [ApiController]
 [Route("api")]

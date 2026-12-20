@@ -5,10 +5,12 @@ import { useAuth } from "../app-context.jsx";
 import { SectionLabel } from "../site-layout.jsx";
 import { PAGE_SIZE_OPTIONS, formatTime, shorten, toLocalInput } from "../lib/format.js";
 import { copyText } from "../lib/clipboard.js";
+import { LinkCheckStatus, OfferKind } from "../lib/enums.js";
 import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui.jsx";
 import { useAdminSort } from "../components/admin-sort.jsx";
 import { useAdminList } from "../hooks/use-admin-list.js";
 import { useFlashNotice } from "../hooks/use-flash-notice.js";
+import { useEscapeKey } from "../hooks/use-escape-key.js";
 
 const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"], ["invalid", "已失效"]];
 const SORT_FIELDS = [
@@ -102,12 +104,7 @@ export default function AdminNetdiskPage() {
     return () => { active = false; };
   }, [canManage]);
 
-  useEffect(() => {
-    if (!form) return undefined;
-    const onKeyDown = (event) => { if (event.key === "Escape") setForm(null); };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [form]);
+  useEscapeKey(Boolean(form), () => setForm(null));
 
   const stats = list.data?.stats ?? { total: 0, enabled: 0, disabled: 0, expired: 0, totalVisits: 0, fullCount: 0, invalidCount: 0, offerCount: 0 };
   const offerStats = list.data?.offers ?? [];
@@ -215,7 +212,7 @@ export default function AdminNetdiskPage() {
     setCheckingId(item.id);
     try {
       const result = await apiRequest(`/admin/netdisk-links/${item.id}/check`, { method: "POST" });
-      flash(`${item.title}：${result.checkStatus === "invalid" ? "❌ " : result.checkStatus === "valid" ? "✅ " : "⚠️ "}${result.checkMessage}`);
+      flash(`${item.title}：${result.checkStatus === LinkCheckStatus.invalid ? "❌ " : result.checkStatus === LinkCheckStatus.valid ? "✅ " : "⚠️ "}${result.checkMessage}`);
       reload();
     } catch (requestError) { setError(requestError.message); }
     finally { setCheckingId(null); }
@@ -268,7 +265,7 @@ export default function AdminNetdiskPage() {
   };
 
   const checkBadge = (item) => {
-    const status = item.checkStatus ?? "unknown";
+    const status = item.checkStatus ?? LinkCheckStatus.unknown;
     const label = item.checkStatus ? (CHECK_LABELS[status] ?? status) : "未检测";
     const cls = item.checkStatus ? `netdisk-badge-${status}` : "netdisk-badge-unchecked";
     return <span className={`netdisk-badge ${cls}`} title={item.checkMessage || "尚未检测该链接是否可以打开"}>{label}</span>;
@@ -445,10 +442,10 @@ export default function AdminNetdiskPage() {
                 <option value="">请选择该链接对应的商品</option>
                 {form.offerId && !offerOptions.some((option) => option.id === form.offerId) && <option value={form.offerId}>{form.offerId}（商品已删除）</option>}
                 <optgroup label="套餐">
-                  {offerOptions.filter((option) => option.kind === "Package").map((option) => <option key={option.id} value={option.id}>{option.name}（{option.id}）</option>)}
+                  {offerOptions.filter((option) => option.kind === OfferKind.Package).map((option) => <option key={option.id} value={option.id}>{option.name}（{option.id}）</option>)}
                 </optgroup>
                 <optgroup label="单项数据">
-                  {offerOptions.filter((option) => option.kind !== "Package").map((option) => <option key={option.id} value={option.id}>{option.name}（{option.id}）</option>)}
+                  {offerOptions.filter((option) => option.kind !== OfferKind.Package).map((option) => <option key={option.id} value={option.id}>{option.name}（{option.id}）</option>)}
                 </optgroup>
               </select>
               <small className="netdisk-form-hint">一个商品可以挂多条链接，前台按商品展示该商品的全部网盘链接。</small>

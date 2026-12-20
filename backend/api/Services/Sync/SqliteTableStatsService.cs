@@ -17,6 +17,33 @@ public sealed class SqliteTableStatsService
     /// <summary>数据监控页需要统计的全部业务表。</summary>
     public static readonly string[] DatasetTables = DatasetTableByJobKey.Values.Distinct().ToArray();
 
+    /// <summary>每张数据集表用于计算「最新数据日期」的列；基础表各异，Tushare 接口表统一为 DataDate。</summary>
+    private static readonly IReadOnlyDictionary<string, string?> DatasetDateColumnByJobKey = BuildDateColumnMap();
+
+    private static Dictionary<string, string?> BuildDateColumnMap()
+    {
+        var map = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["tushare.stock_basic"] = "ListDate",
+            ["tushare.stk_premarket"] = "TradeDate",
+            ["tushare.trade_cal"] = "CalDate",
+            ["tushare.stock_st"] = "TradeDate",
+            ["tushare.st"] = "PubDate",
+            ["tushare.stock_hsgt"] = "TradeDate",
+            ["tushare.namechange"] = "StartDate",
+            ["tushare.stock_company"] = null,
+            ["tushare.stk_managers"] = "AnnDate",
+            ["tushare.stk_rewards"] = "EndDate",
+            ["tushare.bse_mapping"] = "ListDate",
+            ["tushare.new_share"] = "IpoDate",
+            ["tushare.bak_basic"] = "TradeDate",
+            ["tushare.daily"] = "TradeDate"
+        };
+        foreach (var spec in TushareApiCatalog.All.Where(s => !s.AlreadyExists))
+            map["tushare.api_" + spec.Key] = TushareApiTableSchema.DataDateColumn;
+        return map;
+    }
+
     private static Dictionary<string, string> BuildTableMap()
     {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -52,6 +79,37 @@ public sealed class SqliteTableStatsService
     {
         _connectionString = configuration.GetConnectionString("Default") ?? "Data Source=qdcdata.db";
         _logger = logger;
+    }
+
+    /// <summary>
+    /// 一次性读取单张表的行数、列数、最新日期与写入时间，全程复用一个连接。
+    /// 数据监控详情页原来分别调用 GetRowCount/GetFreshness/GetColumnCounts，
+    /// 每次都 OpenAsync 一个新连接；这里合并为一次往返，降低 SQLite 连接开销。
+    /// </summary>
+    public async Task<TableStatsSnapshot> GetTableStatsAsync(
+        string table, string? dateColumn, CancellationToken ct = default)
+    {
+        if (!IsSafeTableName(table))
+            return new TableStatsSnapshot(0, 0, new TableFreshness(null, null, null));
+
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(ct);
+        if (!await TableExistsAsync(connection, table, ct))
+            return new TableStatsSnapshot(0, 0, new TableFreshness(null, null, null));
+
+        var counts = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+        await ReadStatsAsync(connection, new[] { table }, counts, ct);
+        if (!counts.ContainsKey(table))
+        {
+            await EnsureAnalyzedAsync(connection, new[] { table }, ct);
+            counts.Clear();
+            await ReadStatsAsync(connection, new[] { table }, counts, ct);
+        }
+        var rowCount = counts.TryGetValue(table, out var rc) ? rc : await CountAsync(connection, table, ct);
+
+        var columnCount = await ReadColumnCountAsync(connection, table, ct);
+        var freshness = await ReadFreshnessAsync(connection, table, dateColumn, ct);
+        return new TableStatsSnapshot(rowCount, columnCount, freshness);
     }
 
     /// <summary>取单张表的行数；优先读 sqlite_stat1，缺失时补做 ANALYZE，再退化为 COUNT(*)。</summary>
@@ -92,15 +150,86 @@ public sealed class SqliteTableStatsService
         return result;
     }
 
-    /// <summary>启动时为数据监控页涉及的表建立统计。</summary>
+    /// <summary>启动时为数据监控页涉及的表建立统计（在任务种子之前执行）。</summary>
     public Task EnsureDatasetStatsAsync(CancellationToken ct = default)
         => EnsureAnalyzedAsync(DatasetTables, ct);
 
-    /// <summary>某个同步任务成功后刷新对应表的统计。</summary>
-    public Task RefreshForJobAsync(string jobKey, CancellationToken ct = default)
-        => DatasetTableByJobKey.TryGetValue(jobKey, out var table)
-            ? EnsureAnalyzedAsync(new[] { table }, ct)
-            : Task.CompletedTask;
+    /// <summary>任务种子之后把物化快照写入 SyncJobs，确保新种子的任务行也已存在。</summary>
+    public Task RefreshAllMonitorSnapshotsAsync(CancellationToken ct = default)
+        => RefreshMonitorSnapshotAsync(DatasetTableByJobKey.Keys, ct);
+
+    /// <summary>某个同步任务成功后刷新对应表的统计与物化快照。</summary>
+    public async Task RefreshForJobAsync(string jobKey, CancellationToken ct = default)
+    {
+        if (!DatasetTableByJobKey.TryGetValue(jobKey, out var table)) return;
+        await EnsureAnalyzedAsync(new[] { table }, ct);
+        await RefreshMonitorSnapshotAsync(new[] { jobKey }, ct);
+    }
+
+    /// <summary>
+    /// 计算指定任务对应表的行数/列数/最新日期/最近同步时间，一次性 UPDATE 回 SyncJobs。
+    /// 列表页直接读这些字段，不再逐表查询。失败只记日志，不影响同步任务或启动。
+    /// </summary>
+    private async Task RefreshMonitorSnapshotAsync(
+        IEnumerable<string> jobKeys, CancellationToken ct = default)
+    {
+        var jobs = jobKeys
+            .Where(k => DatasetTableByJobKey.ContainsKey(k))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        if (jobs.Length == 0) return;
+
+        try
+        {
+            await using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync(ct);
+
+            var rowCounts = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            await ReadStatsAsync(connection,
+                jobs.Select(k => DatasetTableByJobKey[k]).ToArray(), rowCounts, ct);
+
+            await using var update = connection.CreateCommand();
+            update.CommandText = """
+                UPDATE [SyncJobs]
+                SET [RowCount] = $rows, [ColumnCount] = $cols, [LatestDate] = $date,
+                    [EarliestDate] = $earliest, [DataSyncedAtUtc] = $synced
+                WHERE [JobKey] = $key;
+                """;
+            var rowsParam = update.Parameters.Add("$rows", SqliteType.Integer);
+            var colsParam = update.Parameters.Add("$cols", SqliteType.Integer);
+            var dateParam = update.Parameters.Add("$date", SqliteType.Text);
+            var earliestParam = update.Parameters.Add("$earliest", SqliteType.Text);
+            var syncedParam = update.Parameters.Add("$synced", SqliteType.Text);
+            var keyParam = update.Parameters.Add("$key", SqliteType.Text);
+
+            foreach (var jobKey in jobs)
+            {
+                ct.ThrowIfCancellationRequested();
+                var table = DatasetTableByJobKey[jobKey];
+                if (!await TableExistsAsync(connection, table, ct)) continue;
+
+                DatasetDateColumnByJobKey.TryGetValue(jobKey, out var dateColumn);
+                var freshness = await ReadFreshnessAsync(connection, table, dateColumn, ct);
+                var columnCount = await ReadColumnCountAsync(connection, table, ct);
+                var rowCount = rowCounts.TryGetValue(table, out var rc)
+                    ? rc : await CountAsync(connection, table, ct);
+
+                rowsParam.Value = rowCount;
+                colsParam.Value = columnCount;
+                dateParam.Value = (object?)freshness.LatestDate ?? DBNull.Value;
+                earliestParam.Value = (object?)freshness.EarliestDate ?? DBNull.Value;
+                syncedParam.Value = freshness.SyncedAtUtc.HasValue
+                    ? freshness.SyncedAtUtc.Value.ToString("o", CultureInfo.InvariantCulture)
+                    : DBNull.Value;
+                keyParam.Value = jobKey;
+                await update.ExecuteNonQueryAsync(ct);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "刷新数据监控物化快照失败");
+        }
+    }
 
     /// <summary>
     /// 批量取数据表的最新数据日期与最近写入时间（通用表读 DataDate / SyncedAtUtc）。
@@ -128,7 +257,7 @@ public sealed class SqliteTableStatsService
         {
             result[item.Table] = await TableExistsAsync(connection, item.Table, ct)
                 ? await ReadFreshnessAsync(connection, item.Table, item.DateColumn, ct)
-                : new TableFreshness(null, null);
+                : new TableFreshness(null, null, null);
         }
         return result;
     }
@@ -148,14 +277,20 @@ public sealed class SqliteTableStatsService
         foreach (var name in names)
         {
             if (!await TableExistsAsync(connection, name, ct)) continue;
-            await using var command = connection.CreateCommand();
-            command.CommandText = $"PRAGMA table_info({Quote(name)})";
-            var count = 0;
-            await using var reader = await command.ExecuteReaderAsync(ct);
-            while (await reader.ReadAsync(ct)) count++;
-            result[name] = count;
+            result[name] = await ReadColumnCountAsync(connection, name, ct);
         }
         return result;
+    }
+
+    private static async Task<int> ReadColumnCountAsync(
+        SqliteConnection connection, string table, CancellationToken ct)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = $"PRAGMA table_info({Quote(table)})";
+        var count = 0;
+        await using var reader = await command.ExecuteReaderAsync(ct);
+        while (await reader.ReadAsync(ct)) count++;
+        return count;
     }
 
     private static async Task<bool> TableExistsAsync(
@@ -202,22 +337,24 @@ public sealed class SqliteTableStatsService
         SqliteConnection connection, string table, string? dateColumn, CancellationToken ct)
     {
         // 日期列逐表不同（基础表用 ListDate/TradeDate 等，通用表用 DataDate）；无日期列时只取写入时间。
+        // 一次扫描同时取最早/最新日期，避免为了「最老数据」再遍历一遍全表。
         var hasDate = !string.IsNullOrWhiteSpace(dateColumn) && IsSafeTableName(dateColumn);
         await using var command = connection.CreateCommand();
-        var dateExpr = hasDate ? $"MAX([{dateColumn}])" : "NULL";
+        var dateExpr = hasDate ? $"MAX([{dateColumn}]), MIN([{dateColumn}])" : "NULL, NULL";
         command.CommandText = $"SELECT {dateExpr}, MAX([{TushareApiTableSchema.SyncedColumn}]) FROM {Quote(table)}";
         await using var reader = await command.ExecuteReaderAsync(ct);
-        if (!await reader.ReadAsync(ct)) return new TableFreshness(null, null);
+        if (!await reader.ReadAsync(ct)) return new TableFreshness(null, null, null);
 
         var latestDate = reader.IsDBNull(0) ? null : Convert.ToString(reader.GetValue(0), CultureInfo.InvariantCulture);
+        var earliestDate = reader.IsDBNull(1) ? null : Convert.ToString(reader.GetValue(1), CultureInfo.InvariantCulture);
         DateTime? synced = null;
-        if (!reader.IsDBNull(1))
+        if (!reader.IsDBNull(2))
         {
-            var raw = Convert.ToString(reader.GetValue(1), CultureInfo.InvariantCulture);
+            var raw = Convert.ToString(reader.GetValue(2), CultureInfo.InvariantCulture);
             if (DateTime.TryParse(raw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var parsed))
                 synced = parsed;
         }
-        return new TableFreshness(latestDate, synced);
+        return new TableFreshness(latestDate, earliestDate, synced);
     }
 
     private async Task EnsureAnalyzedAsync(IEnumerable<string> tableNames, CancellationToken ct)
@@ -312,7 +449,10 @@ public sealed class SqliteTableStatsService
 }
 
 /// <summary>数据表的最新数据日期与最近写入时间。</summary>
-public sealed record TableFreshness(string? LatestDate, DateTime? SyncedAtUtc);
+public sealed record TableFreshness(string? LatestDate, string? EarliestDate, DateTime? SyncedAtUtc);
+
+/// <summary>单张表的一次性统计快照：行数、列数、最新日期与写入时间。</summary>
+public sealed record TableStatsSnapshot(long RowCount, int ColumnCount, TableFreshness Freshness);
 
 /// <summary>按固定列分组的统计结果。</summary>
 public sealed record TableValueCount(string Key, int Count);

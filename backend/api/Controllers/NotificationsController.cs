@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Controllers;
 
@@ -80,7 +81,7 @@ public sealed class NotificationsController(AppDbContext db, IMapper mapper) : C
 /// <summary>A single notification shown in the header bell.</summary>
 public sealed record NotificationResponse(
     int Id,
-    string Kind,
+    NotificationKind Kind,
     string Title,
     string Message,
     string? LinkUrl,

@@ -67,43 +67,45 @@ public sealed class AdminDataMonitorController : ControllerBase
 
     private static readonly IReadOnlyList<DatasetMeta> AllMetas = BuildMetas();
 
-    /// <summary>数据集分页列表：支持搜索、分类筛选，页码从 1 开始。</summary>
+    /// <summary>数据集分页列表：支持搜索、分类筛选、字段排序，页码从 1 开始。</summary>
     [HttpGet("datasets")]
     public async Task<ActionResult<DatasetPageDto>> GetDatasets(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
         [FromQuery] string? search = null,
         [FromQuery] string? category = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDir = null,
         CancellationToken ct = default)
     {
         var safePage = Math.Max(1, page);
         var safePageSize = Math.Clamp(pageSize, 1, 200);
 
         var filtered = FilterMetas(search, category);
-        // 行数来自 sqlite_stat1 系统表；一次查询覆盖全部数据集。
-        var counts = await _tableStats.GetRowCountsAsync(filtered.Select(m => m.TableName), ct);
-        long Count(string table) => counts.TryGetValue(table, out var value) ? value : 0L;
+        // 一次查询加载全部任务；行数/列数/最早与最新日期/最近同步时间已在启动时与同步成功后
+        // 物化到 SyncJobs（见 SqliteTableStatsService），列表页不再逐表查询。
+        var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
 
-        var totalRows = filtered.Sum(m => Count(m.TableName));
+        var totalRows = filtered.Sum(m =>
+            jobs.TryGetValue(m.JobKey, out var job) ? job.RowCount ?? 0L : 0L);
         var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)safePageSize));
         var currentPage = Math.Min(safePage, totalPages);
-        var pageItems = filtered
+
+        // 摘要数量有限（约 220 条）且全部在内存里：先整体排序再分页，保证跨页顺序稳定。
+        // 不传 sortBy（或 default）时保留 FilterMetas 的基础数据优先 + 分类 + 名称顺序。
+        var all = filtered.Select(meta => Describe(meta, jobs)).ToList();
+        var descending = string.Equals(sortDir, "desc", StringComparison.OrdinalIgnoreCase);
+        IEnumerable<DatasetMonitorDto> ordered = all;
+        if (!string.IsNullOrWhiteSpace(sortBy) &&
+            !string.Equals(sortBy, "default", StringComparison.OrdinalIgnoreCase))
+        {
+            ordered = all.OrderBy(item => SortKey(item, sortBy), new MonitorSortComparer(descending));
+        }
+
+        var items = ordered
             .Skip((currentPage - 1) * safePageSize)
             .Take(safePageSize)
-            .ToArray();
-
-        var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
-        var freshness = await _tableStats.GetFreshnessAsync(
-            pageItems.Select(m => (m.TableName, m.DateColumn)), ct);
-        var columnCounts = await _tableStats.GetColumnCountsAsync(pageItems.Select(m => m.TableName), ct);
-
-        var items = pageItems.Select(meta =>
-        {
-            freshness.TryGetValue(meta.TableName, out var fresh);
-            columnCounts.TryGetValue(meta.TableName, out var columnCount);
-            return Describe(meta, (int)Count(meta.TableName), columnCount,
-                fresh?.LatestDate, fresh?.SyncedAtUtc, jobs);
-        }).ToList();
+            .ToList();
 
         return Ok(new DatasetPageDto(
             items,
@@ -115,6 +117,36 @@ public sealed class AdminDataMonitorController : ControllerBase
             BuildCategories()));
     }
 
+    /// <summary>可排序字段白名单：返回 null 的字段保持原顺序。</summary>
+    private static object? SortKey(DatasetMonitorDto item, string field) => field switch
+    {
+        "name" => item.DisplayName,
+        "category" => item.Category,
+        "table" => item.TableName,
+        "columns" => (long)item.ColumnCount,
+        "rows" => (long)item.TotalCount,
+        "latest" => item.LatestDate,
+        "earliest" => item.EarliestDate,
+        "synced" => item.LastSyncedAtUtc,
+        "run" => item.LastRunAtUtc,
+        "status" => item.LastStatus,
+        _ => null
+    };
+
+    /// <summary>排序比较器：空值恒排末尾，日期/数值用自身类型比较，字符串忽略大小写。</summary>
+    private sealed class MonitorSortComparer(bool descending) : IComparer<object?>
+    {
+        public int Compare(object? x, object? y)
+        {
+            if (x is null) return y is null ? 0 : 1;
+            if (y is null) return -1;
+            var result = x is string sx && y is string sy
+                ? StringComparer.OrdinalIgnoreCase.Compare(sx, sy)
+                : Comparer<object>.Default.Compare(x, y);
+            return descending ? -result : result;
+        }
+    }
+
     /// <summary>单个数据集的监控详情：规模、时点、分布与最近运行记录。</summary>
     [HttpGet("datasets/{key}")]
     public async Task<ActionResult<DatasetDetailDto>> GetDataset(string key, CancellationToken ct = default)
@@ -123,12 +155,8 @@ public sealed class AdminDataMonitorController : ControllerBase
         if (meta is null)
             return NotFound(new { message = $"未知的数据集：{key}" });
 
-        var total = (int)await _tableStats.GetRowCountAsync(meta.TableName, ct);
-        var freshnessMap = await _tableStats.GetFreshnessAsync(
-            new[] { (meta.TableName, meta.DateColumn) }, ct);
-        freshnessMap.TryGetValue(meta.TableName, out var fresh);
-        var columnCounts = await _tableStats.GetColumnCountsAsync(new[] { meta.TableName }, ct);
-        columnCounts.TryGetValue(meta.TableName, out var columnCount);
+        // 行数/列数/新鲜度合并为一次连接读取，避免三次 OpenAsync 往返。
+        var stats = await _tableStats.GetTableStatsAsync(meta.TableName, meta.DateColumn, ct);
 
         var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == meta.JobKey, ct);
         var sections = await BuildSectionsAsync(meta, ct);
@@ -136,7 +164,8 @@ public sealed class AdminDataMonitorController : ControllerBase
 
         return Ok(new DatasetDetailDto(
             meta.Key, meta.DisplayName, meta.Category, meta.TableName, meta.JobKey,
-            total, columnCount, fresh?.LatestDate, meta.LatestDateLabel, fresh?.SyncedAtUtc,
+            (int)stats.RowCount, stats.ColumnCount, stats.Freshness.LatestDate,
+            stats.Freshness.EarliestDate, meta.LatestDateLabel, stats.Freshness.SyncedAtUtc,
             job?.LastFinishedAtUtc, job?.LastStatus, job?.LastRowsAffected, job?.IsEnabled ?? false,
             sections, runs, TushareDatasetCatalog.Get(meta.Key)));
     }
@@ -344,18 +373,14 @@ public sealed class AdminDataMonitorController : ControllerBase
 
     private static DatasetMonitorDto Describe(
         DatasetMeta meta,
-        int totalCount,
-        int columnCount,
-        string? latestDate,
-        DateTime? lastSyncedAtUtc,
         IReadOnlyDictionary<string, Models.SyncJob> jobs)
     {
         jobs.TryGetValue(meta.JobKey, out var job);
         return new DatasetMonitorDto(
             meta.Key, meta.DisplayName, meta.Category, meta.TableName, meta.JobKey,
-            totalCount, columnCount, latestDate, meta.LatestDateLabel,
-            lastSyncedAtUtc, job?.LastFinishedAtUtc, job?.LastStatus,
-            job?.LastRowsAffected, job?.IsEnabled ?? false);
+            (int)(job?.RowCount ?? 0), job?.ColumnCount ?? 0, job?.LatestDate, job?.EarliestDate,
+            meta.LatestDateLabel, job?.DataSyncedAtUtc, job?.LastFinishedAtUtc,
+            job?.LastStatus, job?.LastRowsAffected, job?.IsEnabled ?? false);
     }
 
     [HttpGet("stock-basic")]
@@ -517,6 +542,7 @@ public sealed record DatasetMonitorDto(
     int TotalCount,
     int ColumnCount,
     string? LatestDate,
+    string? EarliestDate,
     string LatestDateLabel,
     DateTime? LastSyncedAtUtc,
     DateTime? LastRunAtUtc,
@@ -537,6 +563,7 @@ public sealed record DatasetDetailDto(
     int TotalCount,
     int ColumnCount,
     string? LatestDate,
+    string? EarliestDate,
     string LatestDateLabel,
     DateTime? LastSyncedAtUtc,
     DateTime? LastRunAtUtc,

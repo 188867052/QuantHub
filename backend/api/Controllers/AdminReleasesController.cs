@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
 using QuantFold.Api.Infrastructure;
+using QuantFold.Api.Models;
 using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Controllers;
@@ -67,8 +68,8 @@ public sealed class AdminReleasesController(AppDbContext db) : ControllerBase
         var batches = SummarizeBatches(all);
         var stats = new ReleaseStatsResponse(
             all.Count,
-            all.Count(x => x.Status == "Applied"),
-            all.Count(x => x.Status == "Failed"),
+            all.Count(x => x.Status == MigrationStatus.Applied.ToString()),
+            all.Count(x => x.Status == MigrationStatus.Failed.ToString()),
             all.Select(x => x.BatchId).Where(x => x.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Count(),
             all.Count == 0 ? 0 : Math.Round(all.Average(x => x.DurationMs), 1),
             all.Sum(x => x.DurationMs),
@@ -132,8 +133,8 @@ public sealed class AdminReleasesController(AppDbContext db) : ControllerBase
             .Select(group => new ReleaseBatchResponse(
                 group.Key,
                 group.Count(),
-                group.Count(x => x.Status == "Applied"),
-                group.Count(x => x.Status == "Failed"),
+                group.Count(x => x.Status == MigrationStatus.Applied.ToString()),
+                group.Count(x => x.Status == MigrationStatus.Failed.ToString()),
                 group.Sum(x => x.DurationMs),
                 NormalizeDate(group.Min(x => x.AppliedAtRaw)!),
                 NormalizeDate(group.Max(x => x.AppliedAtRaw)!),

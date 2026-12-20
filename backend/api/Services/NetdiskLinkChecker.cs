@@ -1,10 +1,11 @@
 using QuantFold.Api.Controllers;
+using QuantFold.Api.Models;
 
 namespace QuantFold.Api.Services;
 
 /// <summary>Result of a manual reachability check against a Baidu Netdisk share page.</summary>
 public sealed record NetdiskCheckResult(
-    string Status,
+    LinkCheckStatus Status,
     string Message,
     int? HttpStatus,
     string? FinalUrl);
@@ -54,34 +55,34 @@ public static class NetdiskLinkChecker
 
             var invalidPhrase = InvalidPhrases.FirstOrDefault(p => html.Contains(p, StringComparison.OrdinalIgnoreCase));
             if (status is 404 or 410 || invalidPhrase is not null)
-                return new NetdiskCheckResult("invalid",
+                return new NetdiskCheckResult(LinkCheckStatus.invalid,
                     invalidPhrase is not null ? $"链接已失效：{invalidPhrase}" : $"链接已失效（HTTP {status}）",
                     status, finalUrl);
 
             if (CaptchaPhrases.Any(p => html.Contains(p, StringComparison.OrdinalIgnoreCase)) || status is 403 or 429)
-                return new NetdiskCheckResult("unknown", $"触发百度访问验证（HTTP {status}），无法自动判定，请手动打开确认", status, finalUrl);
+                return new NetdiskCheckResult(LinkCheckStatus.unknown, $"触发百度访问验证（HTTP {status}），无法自动判定，请手动打开确认", status, finalUrl);
 
             if (status >= 500)
-                return new NetdiskCheckResult("unknown", $"百度网盘暂时不可用（HTTP {status}），请稍后重试", status, finalUrl);
+                return new NetdiskCheckResult(LinkCheckStatus.unknown, $"百度网盘暂时不可用（HTTP {status}），请稍后重试", status, finalUrl);
 
             if (status == 200 && (finalUrl?.Contains("/share/init", StringComparison.OrdinalIgnoreCase) == true
                     || html.Contains("请输入提取码", StringComparison.OrdinalIgnoreCase)))
-                return new NetdiskCheckResult("valid",
+                return new NetdiskCheckResult(LinkCheckStatus.valid,
                     string.IsNullOrWhiteSpace(extractCode) ? "链接可打开" : $"链接可打开（需要提取码 {extractCode}）",
                     status, finalUrl);
 
             if (status == 200 && ValidPhrases.Any(p => html.Contains(p, StringComparison.OrdinalIgnoreCase)))
-                return new NetdiskCheckResult("valid", "链接可打开", status, finalUrl);
+                return new NetdiskCheckResult(LinkCheckStatus.valid, "链接可打开", status, finalUrl);
 
-            return new NetdiskCheckResult("unknown", $"无法确定链接状态（HTTP {status}），请手动打开确认", status, finalUrl);
+            return new NetdiskCheckResult(LinkCheckStatus.unknown, $"无法确定链接状态（HTTP {status}），请手动打开确认", status, finalUrl);
         }
         catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return new NetdiskCheckResult("unknown", "检测超时，百度网盘未在限定时间内响应", null, null);
+            return new NetdiskCheckResult(LinkCheckStatus.unknown, "检测超时，百度网盘未在限定时间内响应", null, null);
         }
         catch (HttpRequestException error)
         {
-            return new NetdiskCheckResult("unknown", $"检测请求失败：{Trim(error.Message)}", null, null);
+            return new NetdiskCheckResult(LinkCheckStatus.unknown, $"检测请求失败：{Trim(error.Message)}", null, null);
         }
     }
 

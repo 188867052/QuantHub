@@ -11,3 +11,5 @@ BaiduPanLinks_add_check_status.sql
 Offers_init.sql
 BaiduPanLinks_add_offer_coverage.sql
 SyncJobs_stagger_daily_run_at.sql
+SyncJobs_add_monitor_stats.sql
+SyncJobs_add_earliest_date.sql

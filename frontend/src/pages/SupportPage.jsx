@@ -5,6 +5,7 @@ import { useAuth } from "../app-context.jsx";
 import { Layout, SectionLabel } from "../site-layout.jsx";
 import { formatTime } from "../lib/format.js";
 import { TICKET_STATUS_LABELS, TICKET_TYPE_LABELS } from "../lib/tickets.js";
+import { TicketType } from "../lib/enums.js";
 
 const emptyForm = {
   subject: "",
@@ -26,7 +27,7 @@ export default function SupportPage({ type }) {
   const [success, setSuccess] = useState("");
   const [loadingTickets, setLoadingTickets] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const isCustomData = type === "CustomData";
+  const isCustomData = type === TicketType.CustomData;
 
   useEffect(() => {
     if (!isAuthenticated) {
