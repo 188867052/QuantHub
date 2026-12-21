@@ -55,10 +55,9 @@ public sealed class AdminDatabaseController(
 
         // 行数读 sqlite_stat1（ANALYZE 快照）：一次系统表查询即可覆盖全部表，
         // 取代对 300+ 张表逐张 COUNT(*) 全表扫描（stk_rewards 118 万行等大表是主要慢源）。
-        // SqliteTableStatsService 会在统计缺失时补做 ANALYZE，极端情况才退化 COUNT(*)。
-        // 列数仍用 pragma_table_info 表值函数一次查出。
+        // 列数只在 DDL 时变化，按 schema_version 缓存全库列数，命中时零 pragma 查询。
         var rowCounts = await tableStats.GetRowCountsAsync(tables.Select(t => t.Name), ct);
-        var columnCounts = await ReadTableColumnCountsAsync(connection, tables, ct);
+        var columnCounts = await tableStats.GetColumnCountsAsync(tables.Select(t => t.Name), ct);
         foreach (var table in tables)
         {
             table.RowCount = rowCounts.TryGetValue(table.Name, out var rows) ? (int)Math.Min(rows, int.MaxValue) : 0;
@@ -450,29 +449,6 @@ public sealed class AdminDatabaseController(
             }
         }
     }
-
-    /// <summary>一次 SQL 批量取所有表的列数（pragma_table_info 表值函数）。</summary>
-    private static async Task<Dictionary<string, int>> ReadTableColumnCountsAsync(
-        SqliteConnection connection, IReadOnlyList<DatabaseTableDto> tables, CancellationToken ct)
-    {
-        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        if (tables.Count == 0) return result;
-
-        const int batchSize = 100;
-        foreach (var batch in tables.Chunk(batchSize))
-        {
-            var selects = batch.Select(t =>
-                $"SELECT {SqlLiteral(t.Name)} AS n, COUNT(*) AS c FROM pragma_table_info({SqlLiteral(t.Name)})");
-            await using var cmd = connection.CreateCommand();
-            cmd.CommandText = string.Join(" UNION ALL ", selects);
-            await using var reader = await cmd.ExecuteReaderAsync(ct);
-            while (await reader.ReadAsync(ct))
-                result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
-        }
-        return result;
-    }
-
-    private static string SqlLiteral(string value) => "'" + value.Replace("'", "''") + "'";
 
     private static bool IsValidTableName(string name)
         => !string.IsNullOrWhiteSpace(name)

@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace QuantFold.Api.Services.Sync;
 
@@ -74,11 +75,14 @@ public sealed class SqliteTableStatsService
     private readonly string _connectionString;
     private readonly SemaphoreSlim _analyzeLock = new(1, 1);
     private readonly ILogger<SqliteTableStatsService> _logger;
+    private readonly IMemoryCache _cache;
 
-    public SqliteTableStatsService(IConfiguration configuration, ILogger<SqliteTableStatsService> logger)
+    public SqliteTableStatsService(
+        IConfiguration configuration, ILogger<SqliteTableStatsService> logger, IMemoryCache cache)
     {
         _connectionString = configuration.GetConnectionString("Default") ?? "Data Source=qdcdata.db";
         _logger = logger;
+        _cache = cache;
     }
 
     /// <summary>
@@ -263,7 +267,15 @@ public sealed class SqliteTableStatsService
     }
 
     /// <summary>
-    /// 批量取表的列数（PRAGMA table_info）。只查当前页可见的表。
+    /// 缓存键前缀 + 当前 schema 版本。列数只在 DDL（建表/加列/删列）时变化，
+    /// 用 PRAGMA schema_version 作失效键：命中时只需一次标量查询（约 0.01ms），
+    /// 避免每次对 300+ 张表逐表 pragma_table_info（实测约 11ms，是 database/tables 的主要耗时）。
+    /// </summary>
+    private const string ColumnCountsCacheKeyPrefix = "table.column-counts.";
+
+    /// <summary>
+    /// 批量取表的列数（PRAGMA table_info），结果按 schema 版本缓存。
+    /// 缓存的是全库表，与调用方传入的表子集无关，因此任意请求都能命中；DDL 后版本变化自动失效。
     /// </summary>
     public async Task<IReadOnlyDictionary<string, int>> GetColumnCountsAsync(
         IEnumerable<string> tableNames, CancellationToken ct = default)
@@ -274,13 +286,61 @@ public sealed class SqliteTableStatsService
 
         await using var connection = new SqliteConnection(_connectionString);
         await connection.OpenAsync(ct);
-        foreach (var name in names)
+
+        var schemaVersion = await ReadSchemaVersionAsync(connection, ct);
+        var cacheKey = ColumnCountsCacheKeyPrefix + schemaVersion.ToString(CultureInfo.InvariantCulture);
+        if (!_cache.TryGetValue(cacheKey, out Dictionary<string, int>? all) || all is null)
         {
-            if (!await TableExistsAsync(connection, name, ct)) continue;
-            result[name] = await ReadColumnCountAsync(connection, name, ct);
+            all = await ReadAllColumnCountsAsync(connection, ct);
+            _cache.Set(cacheKey, all, new MemoryCacheEntryOptions
+            {
+                // 列数只在 DDL 时变化，缓存 1 小时足够；带 Size 以符合缓存 SizeLimit=10000。
+                Size = 1,
+                AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1)
+            });
+        }
+
+        foreach (var name in names)
+            if (all.TryGetValue(name, out var count)) result[name] = count;
+        return result;
+    }
+
+    private static async Task<int> ReadSchemaVersionAsync(SqliteConnection connection, CancellationToken ct)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA schema_version";
+        return Convert.ToInt32(await command.ExecuteScalarAsync(ct) ?? 0);
+    }
+
+    /// <summary>一次批量读取所有表的列数（pragma_table_info 表值函数 UNION ALL）。</summary>
+    private static async Task<Dictionary<string, int>> ReadAllColumnCountsAsync(
+        SqliteConnection connection, CancellationToken ct)
+    {
+        var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var names = new List<string>();
+        await using (var namesCommand = connection.CreateCommand())
+        {
+            namesCommand.CommandText =
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name";
+            await using var reader = await namesCommand.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct)) names.Add(reader.GetString(0));
+        }
+
+        const int batchSize = 100;
+        foreach (var batch in names.Chunk(batchSize))
+        {
+            var selects = batch.Select(t =>
+                $"SELECT {SqlLiteral(t)} AS n, COUNT(*) AS c FROM pragma_table_info({SqlLiteral(t)})");
+            await using var command = connection.CreateCommand();
+            command.CommandText = string.Join(" UNION ALL ", selects);
+            await using var reader = await command.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+                result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
         }
         return result;
     }
+
+    private static string SqlLiteral(string value) => "'" + value.Replace("'", "''") + "'";
 
     private static async Task<int> ReadColumnCountAsync(
         SqliteConnection connection, string table, CancellationToken ct)
