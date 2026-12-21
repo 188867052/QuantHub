@@ -312,35 +312,34 @@ public sealed class SqliteTableStatsService
         return Convert.ToInt32(await command.ExecuteScalarAsync(ct) ?? 0);
     }
 
-    /// <summary>一次批量读取所有表的列数（pragma_table_info 表值函数 UNION ALL）。</summary>
+    /// <summary>
+    /// 一次批量读取所有表的列数。表名拼接与 pragma_table_info 统计都下推到 SQLite 内部：
+    /// GROUP_CONCAT 用 quote() 生成安全的字符串字面量并拼出 UNION ALL，
+    /// C# 侧不再先把 300+ 表名读进内存再 foreach 拼接，整个统计只有一次往返。
+    /// </summary>
     private static async Task<Dictionary<string, int>> ReadAllColumnCountsAsync(
         SqliteConnection connection, CancellationToken ct)
     {
         var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        var names = new List<string>();
-        await using (var namesCommand = connection.CreateCommand())
-        {
-            namesCommand.CommandText =
-                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name";
-            await using var reader = await namesCommand.ExecuteReaderAsync(ct);
-            while (await reader.ReadAsync(ct)) names.Add(reader.GetString(0));
-        }
 
-        const int batchSize = 100;
-        foreach (var batch in names.Chunk(batchSize))
-        {
-            var selects = batch.Select(t =>
-                $"SELECT {SqlLiteral(t)} AS n, COUNT(*) AS c FROM pragma_table_info({SqlLiteral(t)})");
-            await using var command = connection.CreateCommand();
-            command.CommandText = string.Join(" UNION ALL ", selects);
-            await using var reader = await command.ExecuteReaderAsync(ct);
-            while (await reader.ReadAsync(ct))
-                result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
-        }
+        await using var namesCommand = connection.CreateCommand();
+        namesCommand.CommandText = """
+            SELECT GROUP_CONCAT(
+                'SELECT ' || quote(name) || ' AS n, COUNT(*) AS c FROM pragma_table_info(' || quote(name) || ')',
+                ' UNION ALL ') AS sql
+            FROM sqlite_master
+            WHERE type = 'table' AND name NOT LIKE 'sqlite_%'
+            """;
+        var sql = Convert.ToString(await namesCommand.ExecuteScalarAsync(ct));
+        if (string.IsNullOrEmpty(sql)) return result;
+
+        await using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        await using var reader = await command.ExecuteReaderAsync(ct);
+        while (await reader.ReadAsync(ct))
+            result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
         return result;
     }
-
-    private static string SqlLiteral(string value) => "'" + value.Replace("'", "''") + "'";
 
     private static async Task<int> ReadColumnCountAsync(
         SqliteConnection connection, string table, CancellationToken ct)
