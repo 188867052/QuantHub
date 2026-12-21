@@ -197,7 +197,7 @@ export default function AdminTokensPage() {
       <AdminFeedback error={error || callsError} notice={notice} />
 
       <section className="admin-panel">
-        <div className="admin-panel-head"><h2>当前配置</h2></div>
+        <div className="admin-panel-head"><h2>Tushare 开放平台</h2></div>
         <div className="variable-status-grid">
           <div className="variable-status-item"><span>接口地址</span><code>{status?.baseUrl || "加载中…"}</code></div>
           <div className="variable-status-item">
