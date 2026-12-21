@@ -27,9 +27,14 @@ public sealed class TrialRequestsController(AppDbContext db) : ControllerBase
         if (hasPending)
             return Conflict(new { message = "该邮箱已有待审批的申请，请耐心等待。" });
 
-        var hasActiveToken = await db.ClientTokens.AsNoTracking()
-            .AnyAsync(item => item.Email == email && item.IsEnabled
-                && item.ExpiresAtUtc > DateTimeOffset.UtcNow, cancellationToken);
+        // SQLite 把 DateTimeOffset 存成 TEXT，EF provider 无法在 SQL 谓词里翻译时间比较。
+        // 每个邮箱的 token 很少，只投影到期时间到内存再比较，避免翻译失败导致 500。
+        var now = DateTimeOffset.UtcNow;
+        var activeExpiries = await db.ClientTokens.AsNoTracking()
+            .Where(item => item.Email == email && item.IsEnabled)
+            .Select(item => item.ExpiresAtUtc)
+            .ToListAsync(cancellationToken);
+        var hasActiveToken = activeExpiries.Any(expiry => expiry > now);
         if (hasActiveToken)
             return Conflict(new { message = "该邮箱已有有效的 API token，无需重复申请。" });
 
