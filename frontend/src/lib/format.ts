@@ -71,3 +71,9 @@ export const splitLines = (text) =>
 
 export const shorten = (value, max = 42) =>
   (value ?? "").length > max ? `${(value ?? "").slice(0, max)}…` : (value ?? "");
+
+// Token 明文较长（qf_ + 64 位），列表里保留首尾便于辨识，中间省略；完整值放 title。
+export const maskToken = (value, head = 12, tail = 4) => {
+  const token = value ?? "";
+  return token.length > head + tail + 1 ? `${token.slice(0, head)}…${token.slice(-tail)}` : token;
+};

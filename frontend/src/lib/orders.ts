@@ -15,7 +15,7 @@ export const memberOrderStatusLabel = (status) => (status === OrderStatus.Confir
 
 export const orderStatusClass = (status) => `order-status order-status-${(status || "unknown").toLowerCase()}`;
 
-// 商品类型：订单明细与「我的数据」共用。
+// 商品类型：订单明细展示用。
 export const orderKindLabel = (kind) => ({ [OfferKind.Package]: "套餐", [OfferKind.Item]: "单品", [OfferKind.Dataset]: "数据" }[kind] ?? kind);
 
 // 定价页与结算页的方案类型。

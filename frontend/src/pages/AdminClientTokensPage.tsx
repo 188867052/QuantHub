@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { formatCount, formatTime } from "../lib/format";
+import { formatCount, formatTime, maskToken } from "../lib/format";
 import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useEscapeKey } from "../hooks/use-escape-key";
@@ -159,7 +159,7 @@ export default function AdminClientTokensPage() {
                 <td>{row.email}</td>
                 <td>
                   {row.token
-                    ? <span className="client-token-value"><code title={row.token}>{row.token}</code>
+                    ? <span className="client-token-value"><code title={row.token}>{maskToken(row.token)}</code>
                         <button type="button" className="detail-link" onClick={() => copyToken(row.token, `token-${row.id}`)}>
                           {copiedKey === `token-${row.id}` ? "已复制" : "复制"}</button></span>
                     : <code className="client-token-prefix">{row.tokenPrefix}…（历史无明文）</code>}
@@ -211,7 +211,7 @@ export default function AdminClientTokensPage() {
       headActions={<button type="button" className="detail-link" onClick={() => copyToken(issued.token)}>
         {copiedKey === "issued-token" ? "已复制" : "复制"}</button>}>
       <p className="client-token-issued-hint">此 token 可访问全部数据接口；管理员可在列表、客户可在「我的账户」随时查看完整明文，请提醒客户妥善保管。</p>
-      <code className="client-token-issued-value">{issued.token}</code>
+      <code className="client-token-issued-value" title={issued.token}>{maskToken(issued.token)}</code>
       <ul className="log-detail-list">
         <li><span>客户邮箱</span><em>{issued.email}</em></li>
         <li><span>到期时间</span><em>{formatTime(issued.expiresAtUtc)}</em></li>

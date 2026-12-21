@@ -4,6 +4,7 @@ import { useAuth } from "../app-context";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
 import { MigrationStatus, MigrationScriptType } from "../lib/enums";
 import { commitUrl, shortRef } from "../lib/github";
+import { parseJiraRefs } from "../lib/jira";
 import { commitsBetween, loadGitHistory, type GitHistory } from "../lib/git-history";
 import { statusToneClass } from "../lib/status";
 import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
@@ -31,6 +32,13 @@ const ReleaseRef = ({ value, empty = "—", className = "" }) => {
     ? <a className="release-ref" href={url} target="_blank" rel="noreferrer" title={`在 GitHub 查看 ${value} 的代码变更`}><code className={className}>{text}</code></a>
     : <code className={className}>{text}</code>;
 };
+
+// 提交说明里的 SSO-N 渲染成 Jira 链接，点击直达看板 issue；其余部分保持纯文本。
+const CommitSubject = ({ subject }: { subject: string }) => <>
+  {parseJiraRefs(subject).map((part, index) => part.kind === "issue" && part.url
+    ? <a key={index} className="jira-ref" href={part.url} target="_blank" rel="noreferrer" title={`在 Jira 查看 ${part.text}`}>{part.text}</a>
+    : <span key={index}>{part.text}</span>)}
+</>;
 
 export default function AdminReleasesPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -143,7 +151,7 @@ export default function AdminReleasesPage() {
             <tbody>
               {releaseCommits.map((commit) => <tr key={commit.sha}>
                 <td><ReleaseRef value={commit.sha} /></td>
-                <td className="releases-commit-subject" title={commit.subject}>{commit.subject}</td>
+                <td className="releases-commit-subject" title={commit.subject}><CommitSubject subject={commit.subject} /></td>
                 <td>{commit.author}</td>
                 <td className="order-time-cell">{formatTime(commit.date)}</td>
               </tr>)}

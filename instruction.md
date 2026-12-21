@@ -22,17 +22,65 @@
 3. **列的 rename / delete 不能自动推断**：只会在启动日志告警，必须新建 `backend/api/Migrations/once/` 一次性脚本处理。
 4. **一次性脚本执行后严禁修改**（校验和锁定，改动会导致启动失败）；要改就新增脚本。
 5. 前端使用 **TypeScript / TSX + TanStack Query**，非首屏页面懒加载；所有改动必须通过 `dotnet test`、`npm test`、`npm run typecheck`、`npm run build`。
-6. **每次有新的改动，都必须同步到 Jira 看板 SSO**（`http://122.51.32.81:8082/p/SSO/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track。详见下方「变更记录（Jira）」章节。
+6. **每次有新的改动，都必须同步到 Jira 看板 QUANT**（`http://122.51.32.81:8082/p/QUANT/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track。详见下方「变更记录（Jira）」章节。
+7. **git commit title 必须以 Jira 编号开头**（如 `QUANT-5 迁移看板`）。Release 记录页会把标题里的 `QUANT-N` 渲染成可点击链接直达看板 issue；新建 issue 后需在 `frontend/src/lib/jira.ts` 的 `ISSUE_ID_BY_NUMBER` 追加「编号 → 数据库 Id」映射，否则链接降级为纯文本。历史 commit 里的 `SSO-N` 也会识别，链接同样指向 QUANT 项目。
+8. **代码提交必须走 Pull Request：提交代码 → 建 PR → merge，禁止直接 push 到 `main`**。流程见下方「代码提交流程（PR）」章节。
 
 完整细节、执行顺序、迁移流程与检查清单以各模块文档为准。
 
 ---
 
+## 代码提交流程（PR）
+
+**任何代码改动都不能直接提交到 `main`。必须走完整 PR 流程：建分支 → 提交 → push 分支 → 创建 PR → merge 到 main。**
+
+- 仓库：`https://github.com/188867052/quant`（私有；匿名 GitHub API 返回 404，需带 token）
+- 认证：本机 git credential manager 已配置，`git push` 可直接用；调 GitHub API 取 token：
+
+```bash
+TOKEN=$(printf "protocol=https\nhost=github.com\n\n" | git credential fill | grep '^password=' | cut -d= -f2-)
+```
+
+- 标准流程（`main` 为基线）：
+
+```bash
+# 1) 同步 main（若有本地未推提交先 git push origin main）
+git checkout main && git pull origin main
+
+# 2) 建分支并提交（commit title 以 Jira 编号开头，如 QUANT-5 xxx）
+git checkout -b feature/<简短描述>
+git add -A && git commit -m "QUANT-N 改动说明"
+
+# 3) push 分支
+git push -u origin feature/<简短描述>
+
+# 4) 创建 PR（head=分支，base=main）
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"QUANT-N 改动说明","head":"feature/<简短描述>","base":"main","body":"变更内容/验证结果"}' \
+  https://api.github.com/repos/188867052/quant/pulls
+
+# 5) squash merge（<PR号> 为上一步返回的 number）
+curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+  -H "Content-Type: application/json" \
+  -d '{"commit_title":"QUANT-N 改动说明 (#<PR号>)","merge_method":"squash"}' \
+  https://api.github.com/repos/188867052/quant/pulls/<PR号>/merge
+
+# 6) 本地同步并清理分支
+git checkout main && git pull origin main
+git branch -d feature/<简短描述> && git push origin --delete feature/<简短描述>
+```
+
+- 验证：PR 页面显示 `Merged`；本地 `git log` 能看到 merge commit；工作区干净。
+- 配套：merge 后给相关 Jira issue 补 comment，带 PR 链接与 merge commit 链接。
+
+---
+
 ## 变更记录（Jira）
 
-**规则**：每次对仓库有实质改动（代码、配置、文档、部署），都要在 Jira 项目 **SSO** 创建一条 issue。即使是小改动也要记录，方便追溯。
+**规则**：每次对仓库有实质改动（代码、配置、文档、部署），都要在 Jira 项目 **QUANT** 创建一条 issue。即使是小改动也要记录，方便追溯。
 
-- 看板：`http://122.51.32.81:8082/p/SSO/board`（Jira Lite，自建 SPA，项目 Key `SSO`，ProjectId = 4）
+- 看板：`http://122.51.32.81:8082/p/QUANT/board`（Jira Lite，自建 SPA，项目 Key `QUANT`，ProjectId = 3）
 - issue 内容至少包含：变更时间、涉及文件/范围、改动内容、验证结果（测试结果 / 部署结果）、commit hash（若有）。
 - 写入方式：Jira Lite 的创建接口需 SSO 登录 token，自动化不可靠；**约定直接写服务端 SQLite 库**（`root@122.51.32.81:/var/lib/jira/jira.db`），这是本项目已采用的写法。
 
@@ -43,21 +91,26 @@ ssh root@122.51.32.81 'sqlite3 /var/lib/jira/jira.db "
 INSERT INTO Issues
   (ProjectId, Number, Title, Description, Type, Priority, ColumnId, ReporterId, Rank, CreatedAtUtc, UpdatedAtUtc)
 SELECT
-  4,
-  COALESCE((SELECT MAX(Number) FROM Issues WHERE ProjectId=4), 0) + 1,
+  3,
+  COALESCE((SELECT MAX(Number) FROM Issues WHERE ProjectId=3), 0) + 1,
   '<标题>',
   '<描述：时间/范围/内容/验证/commit>',
   'Task', 'Medium',
-  13,            -- SSO 的 Done 列（ColumnId=13）；进行中可用 12，待办用 11
+  10,            -- QUANT 的 Done 列（ColumnId=10）；进行中可用 9，待办用 8
   6,             -- ReporterId=6 即 542153354@qq.com
-  COALESCE((SELECT MAX(Rank) FROM Issues WHERE ProjectId=4), 0) + 1024,
+  COALESCE((SELECT MAX(Rank) FROM Issues WHERE ProjectId=3), 0) + 1024,
   datetime('now'), datetime('now');
 "'
 ```
 
-写入后校验：`sqlite3 /var/lib/jira/jira.db "SELECT Number,Title FROM Issues WHERE ProjectId=4 ORDER BY Number DESC LIMIT 3;"`。
+写入后校验：`sqlite3 /var/lib/jira/jira.db "SELECT Number,Title FROM Issues WHERE ProjectId=3 AND Number=(SELECT MAX(Number) FROM Issues WHERE ProjectId=3);"` 拿到新 issue 的 `Number` 与 `Id`。
 
 > 注意：描述里的单引号需转义为 `''`；换行用 `\n` 或直接写在同一行。不要把密码、token 等敏感信息写进 issue。
+
+**commit title 与可点击链接**：提交的 title 必须以 `QUANT-N` 开头（N 即上面的 Number），例如 `QUANT-5 迁移 Jira 看板`。Release 记录页的「提交说明」列把 `QUANT-N` 渲染成 Jira 链接（历史 `SSO-N` 也识别，统一指向 QUANT 项目）。Jira Lite 详情页按数据库 `Id` 定位（`/p/QUANT/issues/{id}`），不是展示编号，所以每建一条 issue 都要在 `frontend/src/lib/jira.ts`：
+1. 在 `ISSUE_ID_BY_NUMBER` 追加 `N: Id`（如 `5: 39`）；
+2. 若新增了映射，`lib/jira.test.ts` 的用例按需补充。
+未登记的编号会降级为纯文本，不会产生死链。
 
 ---
 
