@@ -142,6 +142,23 @@ if [[ "$ready" -ne 1 ]]; then
     exit 1
 fi
 
+# 保留最近 5 个 release，删除更早的，避免历史版本累积撑满磁盘（每个约 220MB）。
+# 当前运行版本一定保留（即使它不是最近 5 个之一），防止回滚时无版本可用。
+KEEP_RELEASES=5
+current_release="$(basename "$(readlink -f /opt/qdcdata/current)")"
+mapfile -t all_releases < <(find /opt/qdcdata/releases -maxdepth 1 -mindepth 1 -type d \
+    -name '20??????T??????Z' -printf '%f\n' | sort)
+removed=0
+for (( i = 0; i < ${#all_releases[@]} - KEEP_RELEASES; i++ )); do
+    old="${all_releases[$i]}"
+    [[ "$old" == "$current_release" ]] && continue
+    rm -rf -- "/opt/qdcdata/releases/$old"
+    removed=$((removed + 1))
+done
+if (( removed > 0 )); then
+    echo "Pruned $removed old release(s), kept the latest $KEEP_RELEASES."
+fi
+
 echo "Deployment ready: http://$(hostname -I | awk '{print $1}'):${http_port}"
 echo "API health: http://127.0.0.1:${http_port}/api/health"
 echo "SQLite data: /var/lib/qdcdata/qdcdata.db"
