@@ -10,6 +10,24 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, "../..");
 const outFile = resolve(scriptDir, "../public/git-history.json");
 
+// 页面上的作者统一取本地 git 配置（user.name，缺省回退 user.email），
+// 这样换邮箱后无需重写历史提交即可让展示一致。单人项目所有提交都归属当前配置作者。
+function readConfigAuthor() {
+  for (const key of ["user.name", "user.email"]) {
+    try {
+      const value = execFileSync("git", ["config", key], {
+        cwd: repoRoot,
+        encoding: "utf8"
+      }).trim();
+      if (value) return value;
+    } catch {
+      // key 未配置则尝试下一个
+    }
+  }
+  return null;
+}
+const displayAuthor = readConfigAuthor();
+
 // 用控制字符做分隔，避免 commit message 里的逗号/引号破坏格式。
 const FS = "\x1f"; // 字段分隔
 const RS = "\x1e"; // 记录分隔
@@ -38,7 +56,7 @@ for (const record of raw.split(RS)) {
     sha,
     short,
     parents: parents.split(" ").filter(Boolean),
-    author,
+    author: displayAuthor || author,
     date,
     subject
   });
