@@ -1,6 +1,7 @@
 // Release 记录页把 commit title 里的 Jira 编号（如 QUANT-5）渲染成可点击链接。
 // Jira Lite 详情页按数据库 Id 定位（/p/QUANT/issues/{id}），不是展示编号 QUANT-N，
-// 所以这里维护一份「展示编号 → Issues.Id」映射；每次在 QUANT 看板新建 issue 后追加一行。
+// 所以这里维护一份「展示编号 → Issues.Id」映射；每次在 QUANT 看板新建 issue 后【必须】追加一行，
+// 否则该编号在 Release 页只会显示为纯文本（不可点击）。漏登记过的编号见下方映射。
 // 历史 commit 曾使用 SSO-N 前缀（当时记录已迁到 QUANT 项目），parseJiraRefs 同时兼容两种前缀。
 // 注：SSO-1 / SSO-2 两条记录已迁回 SSO 看板（/p/SSO/issues/41、42），此处不再登记，避免指向已删除的 QUANT issue 造成死链。
 // 映射随前端构建打包，不依赖运行时访问 Jira，构建机无需 Jira 凭据。
@@ -12,7 +13,13 @@ const JIRA_PROJECT_KEY = "QUANT";
 const ISSUE_ID_BY_NUMBER: Record<number, number> = {
   3: 32,
   4: 36,
-  5: 39
+  5: 39,
+  6: 47,
+  7: 75,
+  8: 100,
+  9: 150,
+  10: 152,
+  11: 154
 };
 
 export interface JiraRef {

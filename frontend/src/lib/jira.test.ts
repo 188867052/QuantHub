@@ -7,6 +7,13 @@ describe("jiraIssueUrl", () => {
     expect(jiraIssueUrl(4)).toBe("http://122.51.32.81:8082/p/QUANT/issues/36");
   });
 
+  it("QUANT-6 到 QUANT-11 均已登记，可生成链接", () => {
+    const expected = { 6: 47, 7: 75, 8: 100, 9: 150, 10: 152, 11: 154 };
+    for (const [number, id] of Object.entries(expected)) {
+      expect(jiraIssueUrl(Number(number))).toBe(`http://122.51.32.81:8082/p/QUANT/issues/${id}`);
+    }
+  });
+
   it("未登记编号返回 null", () => {
     expect(jiraIssueUrl(999)).toBeNull();
   });
@@ -17,6 +24,13 @@ describe("parseJiraRefs", () => {
     expect(parseJiraRefs("QUANT-5 迁移 Jira 看板")).toEqual([
       { kind: "issue", text: "QUANT-5", number: 5, url: "http://122.51.32.81:8082/p/QUANT/issues/39" },
       { kind: "text", text: " 迁移 Jira 看板" }
+    ]);
+  });
+
+  it("QUANT-8 提交说明解析为可点击链接（此前漏登记为纯文本）", () => {
+    expect(parseJiraRefs("QUANT-8 左上角品牌名加站点切换下拉")).toEqual([
+      { kind: "issue", text: "QUANT-8", number: 8, url: "http://122.51.32.81:8082/p/QUANT/issues/100" },
+      { kind: "text", text: " 左上角品牌名加站点切换下拉" }
     ]);
   });
 
