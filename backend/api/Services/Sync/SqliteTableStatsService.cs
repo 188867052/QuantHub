@@ -72,6 +72,14 @@ public sealed class SqliteTableStatsService
         return map;
     }
 
+    // sqlite_stat1 只在 ANALYZE 时刷新，日志/记录表频繁增删，快照会过期
+    // （线上曾出现 ApiLogs 快照 652 行、实际 315 行）。这几张表用精确 COUNT(*)，
+    // 其余表保留 stat1 估算，避免对大表做全表扫描。新增高频写入表时请加入此集合。
+    private static readonly HashSet<string> VolatileTables = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "ApiLogs", "TushareApiCalls", "__MigrationLogs"
+    };
+
     private readonly string _connectionString;
     private readonly SemaphoreSlim _analyzeLock = new(1, 1);
     private readonly ILogger<SqliteTableStatsService> _logger;
@@ -144,6 +152,12 @@ public sealed class SqliteTableStatsService
             await ReadStatsAsync(connection, names, result, ct);
         }
 
+        // 日志/记录表频繁增删，sqlite_stat1 快照会过期（线上 ApiLogs 快照 652 行、实际 315 行）。
+        // 这些表用 COUNT(*) 校正，保证列表与详情页一致；其余表保留 stat1，避免大表全表扫描。
+        var volatileTables = names.Where(VolatileTables.Contains).ToArray();
+        if (volatileTables.Length > 0)
+            await ReadExactRowCountsAsync(connection, volatileTables, result, ct);
+
         // 极端情况下仍拿不到统计，则退化为精确 COUNT(*)，保证页面数字可用。
         foreach (var name in names)
         {
@@ -152,6 +166,25 @@ public sealed class SqliteTableStatsService
         }
 
         return result;
+    }
+
+    /// <summary>一次批量取指定表的精确行数（UNION ALL COUNT(*)），消除 sqlite_stat1 快照过期误差。</summary>
+    private static async Task ReadExactRowCountsAsync(
+        SqliteConnection connection,
+        string[] names,
+        Dictionary<string, long> result,
+        CancellationToken ct)
+    {
+        const int batchSize = 100;
+        foreach (var batch in names.Chunk(batchSize))
+        {
+            var selects = batch.Select(t => $"SELECT {SqlLiteral(t)} AS n, COUNT(*) AS c FROM {Quote(t)}");
+            await using var command = connection.CreateCommand();
+            command.CommandText = string.Join(" UNION ALL ", selects);
+            await using var reader = await command.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+                result[reader.GetString(0)] = Convert.ToInt64(reader.GetValue(1));
+        }
     }
 
     /// <summary>启动时为数据监控页涉及的表建立统计（在任务种子之前执行）。</summary>
@@ -516,6 +549,8 @@ public sealed class SqliteTableStatsService
         => !string.IsNullOrWhiteSpace(name) && name.All(ch => char.IsLetterOrDigit(ch) || ch == '_');
 
     private static string Quote(string name) => $"\"{name.Replace("\"", "\"\"")}\"";
+
+    private static string SqlLiteral(string value) => "'" + value.Replace("'", "''") + "'";
 }
 
 /// <summary>数据表的最新数据日期与最近写入时间。</summary>

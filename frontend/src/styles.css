@@ -17,6 +17,13 @@
   --lime: #b6f36b;
   --lime-dark: #91ca4e;
   --white: #f1f3ee;
+  /* SQL 语法高亮（VS Code Dark+ 配色） */
+  --sql-keyword: #569cd6;
+  --sql-identifier: #9cdcfe;
+  --sql-string: #ce9178;
+  --sql-number: #b5cea8;
+  --sql-comment: #6a9955;
+  --sql-gutter: #6b746a;
 }
 
 * { box-sizing: border-box; }
@@ -766,6 +773,13 @@ h1, h2, h3, p { margin-top: 0; }
   --lime: #4e7828;
   --lime-dark: #42691f;
   --white: #20291d;
+  /* SQL 语法高亮（VS Code Light+ 配色） */
+  --sql-keyword: #0000ff;
+  --sql-identifier: #0451a5;
+  --sql-string: #a31515;
+  --sql-number: #098658;
+  --sql-comment: #008000;
+  --sql-gutter: #9aa594;
 }
 
 :root[data-theme="light"] body { color: var(--text); background: var(--bg); }
@@ -1635,10 +1649,17 @@ h1, h2, h3, p { margin-top: 0; }
 .ddl-modal { width: min(920px,100%); max-height: 82vh; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 .ddl-modal-head h2 { margin: 6px 0 0; color: var(--text); font: 600 17px "DM Mono", monospace; }
 .ddl-modal-body { padding: 18px 20px; overflow: auto; }
-.ddl-modal-body h3 { margin: 4px 0 10px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.ddl-modal-body pre { margin: 0 0 12px; padding: 14px 16px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-soft); color: var(--text); font: 11.5px/1.7 "DM Mono", monospace; white-space: pre-wrap; word-break: break-word; }
-.ddl-modal-body pre:last-child { margin-bottom: 0; }
-.ddl-empty { color: var(--muted); font-size: 11px; }
+.ddl-modal-body pre.sql-code { margin: 0 0 12px; padding: 12px 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-soft); color: var(--text); font: 12px/1.65 "DM Mono", monospace; white-space: pre; }
+.ddl-modal-body pre.sql-code:last-child { margin-bottom: 0; }
+.sql-line { display: block; padding: 0 16px 0 0; min-width: max-content; }
+.sql-line:hover { background: rgba(127,127,127,.07); }
+.sql-line-no { display: inline-block; width: 34px; margin-right: 16px; padding-right: 10px; border-right: 1px solid var(--border); color: var(--sql-gutter); text-align: right; user-select: none; }
+.sql-line-text { white-space: pre; }
+.sql-keyword { color: var(--sql-keyword); }
+.sql-identifier { color: var(--sql-identifier); }
+.sql-string { color: var(--sql-string); }
+.sql-number { color: var(--sql-number); }
+.sql-comment { color: var(--sql-comment); font-style: italic; }
 :root[data-theme="light"] .ddl-modal { box-shadow: 0 30px 80px rgba(42,59,34,.2); }
 .db-panel-title h2 { margin: 0; font-size: 15px; color: var(--text); font-family: "DM Mono", monospace; }
 .db-panel-badge { padding: 2px 8px; border-radius: 10px; font-size: 9.5px; color: var(--muted); background: var(--panel-soft); border: 1px solid var(--border); }

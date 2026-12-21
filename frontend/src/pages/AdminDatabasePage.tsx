@@ -5,6 +5,7 @@ import { useAuth } from "../app-context";
 import { SectionLabel } from "../site-layout";
 import { formatCount } from "../lib/format";
 import { copyText } from "../lib/clipboard";
+import { SqlCode } from "../lib/sql-highlight";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui";
 import { useFlashNotice } from "../hooks/use-flash-notice";
 
@@ -298,12 +299,7 @@ export default function AdminDatabasePage() {
             </div>
           </div>
           <div className="ddl-modal-body">
-            <pre><code>{ddl.createSql}</code></pre>
-            {ddl.indexes?.length > 0 && <>
-              <h3>索引</h3>
-              {ddl.indexes.map((sql, index) => <pre key={index}><code>{sql}</code></pre>)}
-            </>}
-            {(!ddl.indexes || ddl.indexes.length === 0) && <p className="ddl-empty">该表没有用户索引。</p>}
+            <SqlCode sql={[ddl.createSql, ...(ddl.indexes ?? [])].join(";\n") + ";"} />
           </div>
         </div>
       </div>}
