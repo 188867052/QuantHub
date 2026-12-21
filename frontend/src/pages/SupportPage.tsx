@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
 import { Layout, SectionLabel } from "../site-layout";
-import { formatTime } from "../lib/format";
-import { TICKET_STATUS_LABELS, TICKET_TYPE_LABELS } from "../lib/tickets";
 import { TicketType } from "../lib/enums";
 
 const emptyForm = {
@@ -21,33 +19,10 @@ const emptyForm = {
 export default function SupportPage({ type }) {
   const { accountEmail, isAuthenticated, signOut } = useAuth();
   const [form, setForm] = useState(emptyForm);
-  const [tickets, setTickets] = useState([]);
-  const [loadError, setLoadError] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [success, setSuccess] = useState("");
-  const [loadingTickets, setLoadingTickets] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const isCustomData = type === TicketType.CustomData;
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setTickets([]);
-      return;
-    }
-
-    setLoadingTickets(true);
-    apiRequest("/support-tickets/mine")
-      .then((result) => { setTickets(result); setLoadError(""); })
-      .catch((error) => {
-        if (error.status === 401) {
-          signOut();
-          setLoadError("登录状态已失效，请重新登录。");
-          return;
-        }
-        setLoadError(error.message);
-      })
-      .finally(() => setLoadingTickets(false));
-  }, [isAuthenticated, signOut]);
 
   const updateForm = (event) => {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -67,8 +42,7 @@ export default function SupportPage({ type }) {
         method: "POST",
         body: JSON.stringify(payload)
       });
-      setTickets((current) => [ticket, ...current]);
-      setSuccess(`工单 #${ticket.id} 已提交，可在右侧查看处理状态。`);
+      setSuccess(`工单 #${ticket.id} 已提交，可到会员中心「我的工单」查看处理状态。`);
       setForm(emptyForm);
     } catch (error) {
       if (error.status === 401) {
@@ -86,7 +60,7 @@ export default function SupportPage({ type }) {
     <div className="page-intro">
       <SectionLabel>{isCustomData ? "CUSTOM DATA REQUEST" : "CUSTOMER SUPPORT"}</SectionLabel>
       <h1>{isCustomData ? "告诉我们你需要什么数据。" : "有什么问题？我们来帮你。"}</h1>
-      <p>{isCustomData ? "提交市场、频率和字段需求，客服会通过站内工单跟进。" : "通过站内工单联系客户服务，并在这里查看你的工单记录。"}</p>
+      <p>{isCustomData ? "提交市场、频率和字段需求，客服会通过站内工单跟进。" : "通过站内工单联系客户服务，提交后可到会员中心查看处理状态。"}</p>
     </div>
 
     <nav className="support-tabs" aria-label="客服服务">
@@ -102,7 +76,7 @@ export default function SupportPage({ type }) {
         </div>
 
         {!isAuthenticated ? <div className="support-login">
-          <p>登录后即可提交工单，并在此查看处理状态。</p>
+          <p>登录后即可提交工单，并到会员中心查看处理状态。</p>
           <Link className="button button-lime" to="/login">登录或注册 <span>↗</span></Link>
         </div> : <form className="support-form" onSubmit={submit}>
           <label>工单主题
@@ -148,21 +122,9 @@ export default function SupportPage({ type }) {
         <section className="support-card contact-card">
           <SectionLabel>CONTACT</SectionLabel>
           <h2>站内联系客服</h2>
-          <p>提交工单后，客服可以根据工单内容为你提供帮助。你可在本页查看自己提交的工单和当前状态。</p>
+          <p>提交工单后，客服可以根据工单内容为你提供帮助。处理进展可通过会员中心查看。</p>
+          <Link className="text-link" to="/my-tickets">查看我的工单 <span>↗</span></Link>
           {!isCustomData && <Link className="text-link" to="/custom-data">申请定制数据 <span>↗</span></Link>}
-        </section>
-        <section className="support-card ticket-card">
-          <div className="ticket-list-heading"><div><SectionLabel>MY TICKETS</SectionLabel><h2>我的工单</h2></div><span>{tickets.length}</span></div>
-          {!isAuthenticated ? <p className="ticket-empty">{loadError || "登录后可查看工单记录。"}</p> :
-            loadingTickets ? <p className="ticket-empty">正在加载工单…</p> :
-              loadError ? <div className="inline-error" role="alert">{loadError}</div> :
-                tickets.length === 0 ? <p className="ticket-empty">还没有工单，提交需求后会显示在这里。</p> :
-                  <div className="ticket-list">{tickets.map((ticket) => <article className="ticket-item" key={ticket.id}>
-                    <div className="ticket-item-top"><span className="market-chip">{TICKET_TYPE_LABELS[ticket.type] ?? ticket.type}</span><span className="ticket-status">{TICKET_STATUS_LABELS[ticket.status] ?? ticket.status}</span></div>
-                    <h3>#{ticket.id} · {ticket.subject}</h3>
-                    <p>{ticket.message}</p>
-                    <time dateTime={ticket.createdAtUtc}>{formatTime(ticket.createdAtUtc)}</time>
-                  </article>)}</div>}
         </section>
       </aside>
     </div>

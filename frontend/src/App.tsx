@@ -40,6 +40,7 @@ const LearnPage = lazy(() => import("./pages/InfoPages").then((module) => ({ def
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
 const OrdersPage = lazy(() => import("./pages/OrdersPage"));
 const MyDataPage = lazy(() => import("./pages/MyDataPage"));
+const MyTicketsPage = lazy(() => import("./pages/MyTicketsPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const SupportPage = lazy(() => import("./pages/SupportPage"));
 import { Layout, SectionLabel } from "./site-layout";
@@ -216,6 +217,7 @@ export default function App() {
           <Route element={<MemberLayout />}>
             <Route path="/orders" element={<PurchaseRoute><OrdersPage /></PurchaseRoute>} />
             <Route path="/my-data" element={<MyDataPage />} />
+            <Route path="/my-tickets" element={<MyTicketsPage />} />
             <Route path="/account" element={<AccountPage />} />
           </Route>
           <Route path="/admin" element={<AdminLayout />}>

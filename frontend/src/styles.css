@@ -1787,3 +1787,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* SSO 单点登录入口 */
 .account-card .sso-entry { margin-top: 14px; }
+
+/* 会员中心「我的工单」 */
+.member-ticket-list { display: grid; gap: 12px; max-width: 720px; }
+.member-ticket-list .ticket-item { padding: 15px; }
