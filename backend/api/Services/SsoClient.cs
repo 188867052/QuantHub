@@ -1,0 +1,108 @@
+using System.Net.Http.Json;
+using System.Security.Cryptography;
+using Microsoft.EntityFrameworkCore;
+using QuantFold.Api.Data;
+using QuantFold.Api.Models;
+
+namespace QuantFold.Api.Services;
+
+/// <summary>
+/// 自研 SSO 客户端：把浏览器带来的一次性票据交给 SSO 服务端校验，
+/// 校验通过后按邮箱查找或创建本地影子账号，再签发本站 JWT。
+/// 不依赖任何第三方认证框架。
+/// </summary>
+public sealed class SsoClient(
+    HttpClient http,
+    IConfiguration configuration,
+    AppDbContext db,
+    IPasswordHasher<SiteUser> passwordHasher,
+    TokenService tokens,
+    ILogger<SsoClient> logger)
+{
+    private string ServerUrl => configuration["Sso:ServerUrl"]?.TrimEnd('/') ?? "http://localhost:5083";
+    private string ClientId => configuration["Sso:ClientId"] ?? "quant";
+    private string ClientSecret => configuration["Sso:ClientSecret"] ?? "";
+    private string RedirectUri => configuration["Sso:RedirectUri"] ?? "http://localhost:5173/api/auth/sso/callback";
+
+    public string BuildLoginUrl(string state, string next)
+    {
+        var query = new Dictionary<string, string>
+        {
+            ["clientId"] = ClientId,
+            ["redirectUri"] = RedirectUri,
+            ["state"] = state,
+            ["next"] = next
+        };
+        return $"{ServerUrl}/login?{string.Join('&', query.Select(item =>
+            $"{Uri.EscapeDataString(item.Key)}={Uri.EscapeDataString(item.Value)}"))}";
+    }
+
+    public async Task<SsoResult> RedeemAsync(
+        string ticket, string state, string next, CancellationToken cancellationToken)
+    {
+        // 1. 服务器到服务器校验票据（clientSecret 不下发浏览器）。
+        var response = await http.PostAsJsonAsync($"{ServerUrl}/api/sso/tickets/validate", new
+        {
+            ticket,
+            clientId = ClientId,
+            clientSecret = ClientSecret,
+            redirectUri = RedirectUri
+        }, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            logger.LogWarning("SSO ticket validation failed with status {Status}", (int)response.StatusCode);
+            return SsoResult.Failed("单点登录票据无效或已过期，请重新登录。");
+        }
+
+        var identity = await response.Content.ReadFromJsonAsync<SsoIdentity>(cancellationToken);
+        if (identity is null || string.IsNullOrWhiteSpace(identity.Email))
+            return SsoResult.Failed("单点登录未返回有效身份。");
+
+        // 2. 按邮箱查找或创建本地账号；SSO 账号首次登录自动开通本站权限。
+        var email = identity.Email.Trim().ToLowerInvariant();
+        var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email, cancellationToken);
+        if (user is null)
+        {
+            user = new SiteUser
+            {
+                Email = email,
+                PasswordHash = string.Empty,
+                CreatedAtUtc = DateTime.UtcNow
+            };
+            user.PasswordHash = passwordHasher.HashPassword(user, RandomPassword());
+            db.Users.Add(user);
+            await db.SaveChangesAsync(cancellationToken);
+            db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "user" });
+            var bootstrapEmail = configuration["Bootstrap:AdminEmail"];
+            if (!string.IsNullOrWhiteSpace(bootstrapEmail)
+                && string.Equals(bootstrapEmail.Trim(), email, StringComparison.OrdinalIgnoreCase))
+                db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "admin" });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        // 3. 构造仅供本站使用的 token，再回跳前端完成登录态写入。
+        var token = tokens.Create(user);
+        var fragment = string.Join('&', new[]
+        {
+            $"accessToken={Uri.EscapeDataString(token)}",
+            $"email={Uri.EscapeDataString(email)}",
+            $"state={Uri.EscapeDataString(state ?? string.Empty)}",
+            $"next={Uri.EscapeDataString(SafeNext(next))}"
+        });
+        return SsoResult.Ok($"/sso/callback#{fragment}");
+    }
+
+    private static string SafeNext(string? next)
+        => !string.IsNullOrEmpty(next) && next.StartsWith('/') && !next.StartsWith("//") ? next : "/account";
+
+    private static string RandomPassword()
+        => Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+}
+
+public sealed record SsoIdentity(string Email, string DisplayName);
+
+public sealed record SsoResult(bool Success, string ValueOrError)
+{
+    public static SsoResult Ok(string redirect) => new(true, redirect);
+    public static SsoResult Failed(string error) => new(false, error);
+}

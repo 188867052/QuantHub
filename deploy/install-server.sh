@@ -88,6 +88,26 @@ if [[ -n "$release_ref" ]]; then
     printf 'Release__Ref=%s\n' "$release_ref" >> /etc/qdcdata/qdcdata.env
 fi
 
+# SSO 配置：幂等追加。共享密钥从 /etc/sso/sso.env 读取（SSO 首次部署时生成），
+# 保证业务系统与 SSO 的 clientSecret 完全一致；SSO 尚未部署时用占位符并告警。
+if ! grep -q '^Sso__ClientSecret=' /etc/qdcdata/qdcdata.env 2>/dev/null; then
+    sso_secret="replace-with-the-quant-secret-from-sso-env"
+    if [[ -f /etc/sso/sso.env ]]; then
+        generated="$(sed -n 's/^Sso__Clients__quant__Secret=//p' /etc/sso/sso.env | head -n1)"
+        [[ -n "$generated" ]] && sso_secret="$generated"
+    else
+        echo "WARNING: /etc/sso/sso.env not found; SSO clientSecret is a placeholder. Deploy SSO first and update /etc/qdcdata/qdcdata.env." >&2
+    fi
+    cat >> /etc/qdcdata/qdcdata.env <<EOF
+Sso__Enabled=true
+Sso__ServerUrl=http://122.51.32.81:8083
+Sso__ClientId=quant
+Sso__ClientSecret=$sso_secret
+Sso__RedirectUri=http://122.51.32.81:8080/api/auth/sso/callback
+EOF
+    chmod 0600 /etc/qdcdata/qdcdata.env
+fi
+
 install -m 0644 /tmp/qdcdata.service /etc/systemd/system/qdcdata.service
 install -d -m 0755 /etc/systemd/system/qdcdata.service.d
 cat > /etc/systemd/system/qdcdata.service.d/listen.conf <<EOF

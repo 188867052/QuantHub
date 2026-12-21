@@ -9,6 +9,7 @@ const MemberLayout = lazy(() => import("./member-layout"));
 // 所有页面按路由拆分，避免页面代码进入入口包。
 const HomePage = lazy(() => import("./pages/HomePage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
+const SsoCallbackPage = lazy(() => import("./pages/SsoCallbackPage"));
 const AccountPage = lazy(() => import("./pages/AccountPage"));
 const CatalogPage = lazy(() => import("./pages/CatalogPages").then((module) => ({ default: module.CatalogPage })));
 const DatasetPage = lazy(() => import("./pages/CatalogPages").then((module) => ({ default: module.DatasetPage })));
@@ -210,6 +211,7 @@ export default function App() {
         <Route path="/pricing" element={<PurchaseRoute><PricingPage /></PurchaseRoute>} />
         <Route path="/checkout" element={<PurchaseRoute><CheckoutPage /></PurchaseRoute>} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/sso/callback" element={<SsoCallbackPage />} />
         <Route element={<RequireAuth />}>
           <Route element={<MemberLayout />}>
             <Route path="/orders" element={<PurchaseRoute><OrdersPage /></PurchaseRoute>} />

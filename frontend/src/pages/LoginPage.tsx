@@ -18,6 +18,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [demoLoginEnabled, setDemoLoginEnabled] = useState(false);
   const [demoLoginError, setDemoLoginError] = useState("");
+  const [ssoLoginUrl, setSsoLoginUrl] = useState("");
 
   const destination = () => {
     const next = params.get("next");
@@ -34,6 +35,9 @@ export default function LoginPage() {
     apiRequest("/auth/demo-login-enabled")
       .then((result) => { if (active) setDemoLoginEnabled(result.enabled); })
       .catch((err) => { if (active) setDemoLoginError(err.message); });
+    apiRequest("/auth/sso/config")
+      .then((result) => { if (active && result.enabled) setSsoLoginUrl(result.loginUrl); })
+      .catch(() => {});
     return () => { active = false; };
   }, []);
 
@@ -80,6 +84,12 @@ export default function LoginPage() {
           {error && <div className="inline-error">{error}</div>}
           <button className="button button-lime full-width" disabled={busy}>{busy ? "处理中…" : mode === "login" ? "登录账户" : "创建账户"} <span>↗</span></button>
         </form>
+        {ssoLoginUrl && <button type="button" className="button button-outline full-width sso-entry" onClick={() => {
+          const next = destination();
+          const state = Math.random().toString(36).slice(2);
+          sessionStorage.setItem("qf_sso_state", state);
+          window.location.href = `${ssoLoginUrl}&state=${encodeURIComponent(state)}&next=${encodeURIComponent(next)}`;
+        }}>使用统一身份认证（SSO）登录 <span>↗</span></button>}
         <div className="account-switch">{mode === "login" ? "还没有账户？" : "已经有账户？"}<button onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}>{mode === "login" ? "立即注册" : "返回登录"}</button></div>
         {demoLoginError && <div className="inline-error">{demoLoginError}</div>}
         {mode === "login" && demoLoginEnabled && <div className="account-demo">

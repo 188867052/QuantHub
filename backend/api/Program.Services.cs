@@ -40,6 +40,7 @@ public partial class Program
                 .AddInterceptors(new SqliteConnectionPragmaInterceptor()));
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
+        builder.Services.AddHttpClient<SsoClient>();
         builder.Services.AddSingleton<TokenCipher>();
         builder.Services.AddScoped<TokenTestService>();
         // 登录失败退避（账号维度）与 RateLimiter（IP 维度）互补；缓存条目有上限，避免被随机邮箱撑爆内存。
