@@ -2,8 +2,8 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, Route, Routes } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context";
 import { TicketType } from "./lib/enums";
-import AdminLayout from "./admin-layout";
-import MemberLayout from "./member-layout";
+const AdminLayout = lazy(() => import("./admin-layout"));
+const MemberLayout = lazy(() => import("./member-layout"));
 
 // 所有页面按路由拆分，避免页面代码进入入口包。
 const HomePage = lazy(() => import("./pages/HomePage"));

@@ -344,9 +344,10 @@ public sealed class AdminSyncController : ControllerBase
                 RowsAffected = g.Sum(r => (long?)r.RowsAffected) ?? 0L
             })
             .FirstOrDefaultAsync(ct);
-        var runningJobIds = await _db.SyncRuns.AsNoTracking()
+        // HashSet 替代 List.Contains：runningJobs 统计从 O(n*m) 降为 O(n)。
+        var runningJobIds = (await _db.SyncRuns.AsNoTracking()
             .Where(r => r.Status == SyncRunStatus.Running)
-            .Select(r => r.JobId).Distinct().ToListAsync(ct);
+            .Select(r => r.JobId).Distinct().ToListAsync(ct)).ToHashSet();
         var lastRun = await _db.SyncRuns.AsNoTracking().Include(r => r.Job)
             .OrderByDescending(r => r.Id).FirstOrDefaultAsync(ct);
 

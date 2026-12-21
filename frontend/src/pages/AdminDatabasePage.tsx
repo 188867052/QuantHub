@@ -4,6 +4,7 @@ import { apiDownload, apiRequest, saveBlob, toQuery } from "../api";
 import { useAuth } from "../app-context";
 import { SectionLabel } from "../site-layout";
 import { formatCount } from "../lib/format";
+import { copyText } from "../lib/clipboard";
 import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui";
 import { useFlashNotice } from "../hooks/use-flash-notice";
 
@@ -30,6 +31,9 @@ export default function AdminDatabasePage() {
   const [sortDir, setSortDir] = useState("asc");
   const [busy, setBusy] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [ddl, setDdl] = useState(null);
+  const [ddlLoading, setDdlLoading] = useState(false);
+  const [ddlError, setDdlError] = useState("");
   const [notice, flash] = useFlashNotice();
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -80,6 +84,7 @@ export default function AdminDatabasePage() {
   }, [canView, selected, page, pageSize, appliedSearch, sortBy, sortDir]);
 
   const selectTable = (name) => {
+    setDdl(null);
     setSelected(name);
     setPage(1);
     setSearch("");
@@ -135,6 +140,33 @@ export default function AdminDatabasePage() {
     }
   };
 
+  // 弹窗打开时支持 Esc 关闭。
+  useEffect(() => {
+    if (!ddl) return undefined;
+    const onKey = (event) => { if (event.key === "Escape") setDdl(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ddl]);
+
+  const viewDdl = async () => {
+    if (!selected || ddlLoading) return;
+    setDdlError("");
+    setDdlLoading(true);
+    try {
+      setDdl(await apiRequest(`${TABLE_PATH}/${encodeURIComponent(selected)}/ddl`));
+    } catch (requestError) {
+      setDdlError(requestError.message);
+    } finally {
+      setDdlLoading(false);
+    }
+  };
+
+  const copyDdl = async () => {
+    if (!ddl) return;
+    const text = [ddl.createSql, ...(ddl.indexes ?? [])].join(";\n") + ";";
+    flash(await copyText(text) ? "DDL 已复制。" : "复制失败，请手动选择文本。");
+  };
+
   return <div className="admin-shell db-admin-shell">
     <div className="admin-heading">
       <SectionLabel>QUANTFOLD ADMIN · DATABASE BROWSER</SectionLabel>
@@ -146,7 +178,7 @@ export default function AdminDatabasePage() {
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据库浏览" />
 
     {canView && <>
-      <AdminFeedback error={error} notice={notice} />
+      <AdminFeedback error={error || ddlError} notice={notice} />
 
       <div className="db-browser-layout">
         <aside className="db-table-list">
@@ -191,6 +223,13 @@ export default function AdminDatabasePage() {
                   placeholder="搜索本表任意字段…"
                   busy={busy}
                 />
+                <button
+                  type="button"
+                  className="button button-outline db-ddl-button"
+                  onClick={viewDdl}
+                  disabled={busy || ddlLoading}
+                  title="查看当前表的建表语句与索引定义"
+                >{ddlLoading ? "加载中…" : "查看 DDL"}</button>
                 <button
                   type="button"
                   className="button button-outline db-export-button"
@@ -245,6 +284,29 @@ export default function AdminDatabasePage() {
           </> : <div className="db-panel-placeholder">从左侧选择一张数据表查看内容。</div>}
         </section>
       </div>
+
+      {ddl && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setDdl(null); }}>
+        <div className="ddl-modal" role="dialog" aria-modal="true" aria-labelledby="ddl-title">
+          <div className="offer-modal-head">
+            <div>
+              <span className="popover-label">TABLE SCHEMA</span>
+              <h2 id="ddl-title">{ddl.tableName}</h2>
+            </div>
+            <div className="modal-head-actions">
+              <button type="button" className="button button-outline" onClick={copyDdl}>复制 DDL</button>
+              <button type="button" className="modal-close" onClick={() => setDdl(null)} aria-label="关闭">×</button>
+            </div>
+          </div>
+          <div className="ddl-modal-body">
+            <pre><code>{ddl.createSql}</code></pre>
+            {ddl.indexes?.length > 0 && <>
+              <h3>索引</h3>
+              {ddl.indexes.map((sql, index) => <pre key={index}><code>{sql}</code></pre>)}
+            </>}
+            {(!ddl.indexes || ddl.indexes.length === 0) && <p className="ddl-empty">该表没有用户索引。</p>}
+          </div>
+        </div>
+      </div>}
     </>}
   </div>;
 }

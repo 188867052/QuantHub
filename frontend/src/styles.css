@@ -1631,6 +1631,15 @@ h1, h2, h3, p { margin-top: 0; }
 .db-panel-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .db-panel-tools .orders-admin-search { flex: 1 1 200px; max-width: 360px; }
 .db-export-button { padding: 9px 13px; font-size: 11px; white-space: nowrap; }
+.db-ddl-button { padding: 9px 13px; font-size: 11px; white-space: nowrap; }
+.ddl-modal { width: min(920px,100%); max-height: 82vh; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.ddl-modal-head h2 { margin: 6px 0 0; color: var(--text); font: 600 17px "DM Mono", monospace; }
+.ddl-modal-body { padding: 18px 20px; overflow: auto; }
+.ddl-modal-body h3 { margin: 4px 0 10px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.ddl-modal-body pre { margin: 0 0 12px; padding: 14px 16px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-soft); color: var(--text); font: 11.5px/1.7 "DM Mono", monospace; white-space: pre-wrap; word-break: break-word; }
+.ddl-modal-body pre:last-child { margin-bottom: 0; }
+.ddl-empty { color: var(--muted); font-size: 11px; }
+:root[data-theme="light"] .ddl-modal { box-shadow: 0 30px 80px rgba(42,59,34,.2); }
 .db-panel-title h2 { margin: 0; font-size: 15px; color: var(--text); font-family: "DM Mono", monospace; }
 .db-panel-badge { padding: 2px 8px; border-radius: 10px; font-size: 9.5px; color: var(--muted); background: var(--panel-soft); border: 1px solid var(--border); }
 .db-panel-placeholder { display: grid; place-items: center; min-height: 300px; color: var(--muted); font-size: 12px; }

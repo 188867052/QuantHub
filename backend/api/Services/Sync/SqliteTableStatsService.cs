@@ -305,6 +305,17 @@ public sealed class SqliteTableStatsService
         return result;
     }
 
+    /// <summary>
+    /// 读取当前 schema 版本，供调用方构造缓存键（DDL 变化时自动失效）。
+    /// 与列数缓存共用同一个版本信号，避免重复查询。
+    /// </summary>
+    public async Task<int> GetSchemaVersionAsync(CancellationToken ct = default)
+    {
+        await using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync(ct);
+        return await ReadSchemaVersionAsync(connection, ct);
+    }
+
     private static async Task<int> ReadSchemaVersionAsync(SqliteConnection connection, CancellationToken ct)
     {
         await using var command = connection.CreateCommand();

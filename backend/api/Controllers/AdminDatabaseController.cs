@@ -67,6 +67,55 @@ public sealed class AdminDatabaseController(
         return Ok(new DatabaseTablesDto(tables, tables.Count));
     }
 
+    /// <summary>
+    /// 读取指定表的 DDL：CREATE TABLE 语句与该表的用户索引定义（来自 sqlite_master.sql）。
+    /// 系统自动索引没有 SQL（值为 NULL），天然被过滤。
+    /// </summary>
+    [HttpGet("tables/{tableName}/ddl")]
+    public async Task<ActionResult<DatabaseDdlDto>> GetDdl(string tableName, CancellationToken ct)
+    {
+        if (!IsValidTableName(tableName))
+            return BadRequest(new { message = "无效的表名。" });
+
+        await using var connection = new SqliteConnection(ConnectionString);
+        await connection.OpenAsync(ct);
+
+        if (!await TableExistsAsync(connection, tableName, ct))
+            return NotFound(new { message = "表不存在。" });
+
+        var ddl = await ReadDdlAsync(connection, tableName, ct);
+        return Ok(new DatabaseDdlDto(tableName, ddl?.CreateSql ?? string.Empty, ddl?.Indexes ?? []));
+    }
+
+    /// <summary>从 sqlite_master 读取建表语句与用户索引 DDL，供接口与测试共用。</summary>
+    internal static async Task<(string CreateSql, List<string> Indexes)?> ReadDdlAsync(
+        SqliteConnection connection, string tableName, CancellationToken ct)
+    {
+        string? createSql = null;
+        var indexes = new List<string>();
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT type, sql FROM sqlite_master
+            WHERE tbl_name = @name AND type IN ('table', 'index') AND sql IS NOT NULL
+            ORDER BY CASE type WHEN 'table' THEN 0 ELSE 1 END, name
+            """;
+        var parameter = cmd.CreateParameter();
+        parameter.ParameterName = "@name";
+        parameter.Value = tableName;
+        cmd.Parameters.Add(parameter);
+
+        await using var reader = await cmd.ExecuteReaderAsync(ct);
+        while (await reader.ReadAsync(ct))
+        {
+            var sql = reader.GetString(1);
+            if (string.Equals(reader.GetString(0), "table", StringComparison.Ordinal))
+                createSql = sql;
+            else
+                indexes.Add(sql);
+        }
+        return createSql is null ? null : (createSql, indexes);
+    }
+
     [HttpGet("tables/{tableName}/rows")]
     public async Task<ActionResult<DatabaseRowsDto>> GetRows(
         string tableName,
@@ -479,6 +528,8 @@ public sealed class DatabaseTableDto(string name, int rowCount, int columnCount)
 }
 
 public sealed record DatabaseColumnDto(string Name, string Type);
+
+public sealed record DatabaseDdlDto(string TableName, string CreateSql, IReadOnlyList<string> Indexes);
 
 public sealed record DatabaseRowsDto(
     string TableName,

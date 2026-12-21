@@ -1,5 +1,7 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using QuantFold.Api.Data;
 using QuantFold.Api.Security;
 using QuantFold.Api.Services.Sync;
@@ -17,14 +19,17 @@ namespace QuantFold.Api.Controllers;
 public sealed class AdminDataMonitorController : ControllerBase
 {
     private const string StockBasicJobKey = "tushare.stock_basic";
+    private const string SectionsCacheKeyPrefix = "dataset.sections.v2.";
 
     private readonly AppDbContext _db;
     private readonly SqliteTableStatsService _tableStats;
+    private readonly IMemoryCache _cache;
 
-    public AdminDataMonitorController(AppDbContext db, SqliteTableStatsService tableStats)
+    public AdminDataMonitorController(AppDbContext db, SqliteTableStatsService tableStats, IMemoryCache cache)
     {
         _db = db;
         _tableStats = tableStats;
+        _cache = cache;
     }
 
     /// <summary>全部数据集的元信息（内存构建，不查库）。</summary>
@@ -159,7 +164,11 @@ public sealed class AdminDataMonitorController : ControllerBase
         var stats = await _tableStats.GetTableStatsAsync(meta.TableName, meta.DateColumn, ct);
 
         var job = await _db.SyncJobs.AsNoTracking().FirstOrDefaultAsync(j => j.JobKey == meta.JobKey, ct);
-        var sections = await BuildSectionsAsync(meta, ct);
+
+        // sections 是对整张表做 GROUP BY 的分布统计，大表（stk_managers 57 万行、
+        // stk_rewards 118 万行）全表扫描可达 1-2 秒。这些数据只在同步成功后变化，
+        // 按「schema 版本 + 物化快照」构造缓存键：DDL 变更或数据刷新后自动失效。
+        var sections = await GetSectionsCachedAsync(meta, job, ct);
         var runs = await RecentRunsAsync(meta.JobKey, 10, ct);
 
         return Ok(new DatasetDetailDto(
@@ -204,6 +213,42 @@ public sealed class AdminDataMonitorController : ControllerBase
             .OrderByDescending(c => c.Count)
             .ThenBy(c => c.Category, StringComparer.OrdinalIgnoreCase)
             .ToList();
+
+    /// <summary>
+    /// 带缓存的分布统计。缓存键 = schema 版本 + 同步物化快照（同步时间/行数/最新日期）。
+    /// 任一项变化都说明表结构或数据已更新，缓存自动失效；命中时零 GROUP BY 全表扫描。
+    /// 运行态字段（如最近运行记录）不入缓存，始终实时查询。
+    /// </summary>
+    private async Task<IReadOnlyList<MonitorSectionDto>> GetSectionsCachedAsync(
+        DatasetMeta meta, Models.SyncJob? job, CancellationToken ct)
+    {
+        var schemaVersion = await _tableStats.GetSchemaVersionAsync(ct);
+        var cacheKey = BuildSectionsCacheKey(schemaVersion, meta.Key, job);
+
+        if (_cache.TryGetValue(cacheKey, out IReadOnlyList<MonitorSectionDto>? cached) && cached is not null)
+            return cached;
+
+        var sections = await BuildSectionsAsync(meta, ct);
+        _cache.Set(cacheKey, sections, new MemoryCacheEntryOptions
+        {
+            // 分布数据只在同步后变化，缓存 12 小时足够；带 Size 以符合缓存 SizeLimit=10000。
+            Size = 1,
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(12)
+        });
+        return sections;
+    }
+
+    /// <summary>构造 sections 缓存键：schema 版本 + 数据集 key + 物化快照。任一变化即失效。</summary>
+    internal static string BuildSectionsCacheKey(int schemaVersion, string datasetKey, Models.SyncJob? job)
+    {
+        var stamp = job is null
+            ? "none"
+            : string.Join('|',
+                job.DataSyncedAtUtc?.ToString("o", CultureInfo.InvariantCulture) ?? "-",
+                job.RowCount?.ToString(CultureInfo.InvariantCulture) ?? "-",
+                job.LatestDate ?? "-");
+        return $"{SectionsCacheKeyPrefix}{schemaVersion}.{datasetKey}.{stamp}";
+    }
 
     private async Task<IReadOnlyList<MonitorSectionDto>> BuildSectionsAsync(DatasetMeta meta, CancellationToken ct)
     {
@@ -389,18 +434,23 @@ public sealed class AdminDataMonitorController : ControllerBase
         var query = _db.StockBasics.AsNoTracking();
         var total = (int)await _tableStats.GetRowCountAsync("StockBasics", ct);
 
-        DateTime? lastSyncedAtUtc = null;
-        DateTime? firstSyncedAtUtc = null;
-        string? latestListDate = null;
-        string? earliestListDate = null;
-
-        if (total > 0)
-        {
-            lastSyncedAtUtc = await query.MaxAsync(x => (DateTime?)x.SyncedAtUtc, ct);
-            firstSyncedAtUtc = await query.MinAsync(x => (DateTime?)x.SyncedAtUtc, ct);
-            latestListDate = await query.MaxAsync(x => x.ListDate, ct);
-            earliestListDate = await query.MinAsync(x => x.ListDate, ct);
-        }
+        // 4 次 Max/Min 合并为一次 GroupBy(_ => 1) 聚合，减少三次数据库往返。
+        var bounds = total > 0
+            ? await query
+                .GroupBy(_ => 1)
+                .Select(g => new
+                {
+                    LastSynced = g.Max(x => (DateTime?)x.SyncedAtUtc),
+                    FirstSynced = g.Min(x => (DateTime?)x.SyncedAtUtc),
+                    LatestList = g.Max(x => x.ListDate),
+                    EarliestList = g.Min(x => x.ListDate)
+                })
+                .FirstOrDefaultAsync(ct)
+            : null;
+        var lastSyncedAtUtc = bounds?.LastSynced;
+        var firstSyncedAtUtc = bounds?.FirstSynced;
+        var latestListDate = bounds?.LatestList;
+        var earliestListDate = bounds?.EarliestList;
 
         var byMarket = await DistributionAsync(query.GroupBy(x => x.Market), ct);
         var byExchange = await DistributionAsync(query.GroupBy(x => x.Exchange), ct);

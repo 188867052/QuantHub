@@ -16,3 +16,6 @@ CREATE TABLE IF NOT EXISTS [StockManagers] (
 );
 
 CREATE INDEX IF NOT EXISTS [IX_StockManagers_Name] ON [StockManagers] ([Name]);
+CREATE INDEX IF NOT EXISTS [IX_StockManagers_AnnDate] ON [StockManagers] ([AnnDate]);
+CREATE INDEX IF NOT EXISTS [IX_StockManagers_Lev] ON [StockManagers] ([Lev]);
+CREATE INDEX IF NOT EXISTS [IX_StockManagers_Gender] ON [StockManagers] ([Gender]);
