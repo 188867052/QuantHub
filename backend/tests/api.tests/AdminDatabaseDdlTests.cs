@@ -56,6 +56,35 @@ public class AdminDatabaseDdlTests
         Assert.Null(ddl);
     }
 
+    [Fact]
+    public async Task ReadDdl_NormalizesDoubleQuotedIdentifiersToBrackets()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        // EF Core 建表用双引号，读取时应统一为方括号，与 Tables 脚本风格一致。
+        await ExecAsync(connection,
+            "CREATE TABLE \"Users\" (\"Id\" INTEGER PRIMARY KEY, \"Email\" TEXT NOT NULL)");
+        await ExecAsync(connection, "CREATE INDEX \"IX_Users_Email\" ON \"Users\" (\"Email\")");
+
+        var ddl = await AdminDatabaseController.ReadDdlAsync(connection, "Users", default);
+
+        Assert.NotNull(ddl);
+        Assert.Contains("[Users]", ddl!.Value.CreateSql);
+        Assert.Contains("[Email]", ddl.Value.CreateSql);
+        Assert.DoesNotContain('"', ddl.Value.CreateSql);
+        Assert.Contains("[IX_Users_Email]", ddl.Value.Indexes[0]);
+        Assert.DoesNotContain('"', ddl.Value.Indexes[0]);
+    }
+
+    [Theory]
+    [InlineData("CREATE TABLE \"T\" (\"Name\" TEXT DEFAULT 'a\"b')", "CREATE TABLE [T] ([Name] TEXT DEFAULT 'a\"b')")]
+    [InlineData("CREATE TABLE [T] ([Id] INTEGER)", "CREATE TABLE [T] ([Id] INTEGER)")]
+    [InlineData("CREATE TABLE \"T\" (\"A\" TEXT, \"B\" TEXT)", "CREATE TABLE [T] ([A] TEXT, [B] TEXT)")]
+    public void NormalizeIdentifierQuotes_OnlyConvertsIdentifiers(string input, string expected)
+    {
+        Assert.Equal(expected, AdminDatabaseController.NormalizeIdentifierQuotes(input));
+    }
+
     private static async Task ExecAsync(SqliteConnection connection, string sql)
     {
         await using var cmd = connection.CreateCommand();

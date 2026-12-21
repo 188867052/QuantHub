@@ -109,11 +109,63 @@ public sealed class AdminDatabaseController(
         {
             var sql = reader.GetString(1);
             if (string.Equals(reader.GetString(0), "table", StringComparison.Ordinal))
-                createSql = sql;
+                createSql = NormalizeIdentifierQuotes(sql);
             else
-                indexes.Add(sql);
+                indexes.Add(NormalizeIdentifierQuotes(sql));
         }
         return createSql is null ? null : (createSql, indexes);
+    }
+
+    /// <summary>
+    /// 把 DDL 中的双引号标识符统一为方括号，与 Tables 脚本风格一致。
+    /// sqlite_master 里 EF Core 建的表用双引号（如 "Users"），迁移脚本建的表用方括号（如 [Users]），
+    /// 两者在 SQLite 中语义等价。仅转换双引号包裹的标识符，跳过单引号字符串字面量（如 DEFAULT 'a"b'）。
+    /// </summary>
+    internal static string NormalizeIdentifierQuotes(string sql)
+    {
+        var sb = new System.Text.StringBuilder(sql.Length);
+        for (var i = 0; i < sql.Length; i++)
+        {
+            var c = sql[i];
+            if (c == '\'')
+            {
+                // 字符串字面量：原样复制到配对的单引号（含 '' 转义）。
+                sb.Append(c);
+                i++;
+                while (i < sql.Length)
+                {
+                    sb.Append(sql[i]);
+                    if (sql[i] == '\'')
+                    {
+                        if (i + 1 < sql.Length && sql[i + 1] == '\'') { sb.Append(sql[i + 1]); i++; }
+                        else break;
+                    }
+                    i++;
+                }
+            }
+            else if (c == '"')
+            {
+                // 双引号标识符：转为方括号，内容里的 "" 转义原样保留。
+                sb.Append('[');
+                i++;
+                while (i < sql.Length)
+                {
+                    if (sql[i] == '"')
+                    {
+                        if (i + 1 < sql.Length && sql[i + 1] == '"') { sb.Append('"'); sb.Append('"'); i++; }
+                        else break;
+                    }
+                    sb.Append(sql[i]);
+                    i++;
+                }
+                sb.Append(']');
+            }
+            else
+            {
+                sb.Append(c);
+            }
+        }
+        return sb.ToString();
     }
 
     [HttpGet("tables/{tableName}/rows")]
