@@ -5,6 +5,8 @@ DataSets.sql
 Users.sql
 MarketRecords.sql
 SupportTickets.sql
+TrialRequests.sql
+ClientTokens.sql
 Orders.sql
 OrderItems.sql
 Roles.sql

@@ -467,6 +467,28 @@ h1, h2, h3, p { margin-top: 0; }
 .support-card h2 { margin: 10px 0 0; color: var(--white); font: 600 21px Manrope, "Microsoft YaHei", sans-serif; }
 .support-card-heading { margin-bottom: 22px; }
 .account-chip { max-width: 190px; overflow: hidden; padding: 7px 9px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+/* 申请试用：首页顶部入口条 */
+.trial-banner { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-bottom: 18px; padding: 8px 14px; border: 1px solid rgba(137,186,95,.45); border-radius: 999px; background: rgba(137,186,95,.10); color: var(--text); font-size: 11px; text-decoration: none; transition: border-color .15s, background .15s; }
+.trial-banner:hover { border-color: var(--lime); background: rgba(137,186,95,.18); }
+.trial-banner-tag { padding: 2px 7px; border-radius: 999px; background: var(--lime); color: #101410; font-weight: 700; font-size: 9px; }
+:root[data-theme="light"] .trial-banner { border-color: #91ca4e; background: #eef6e4; }
+:root[data-theme="light"] .trial-banner-tag { color: #1a2410; }
+
+/* 申请试用页 */
+.trial-page { max-width: 720px; }
+.trial-intro { margin: 14px 0 28px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.trial-form { display: grid; gap: 18px; padding: 26px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.trial-form label { display: grid; gap: 8px; color: var(--muted); font-size: 11px; }
+.trial-form label em { color: #e08a72; font-style: normal; }
+.trial-form input, .trial-form textarea { width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid var(--border); border-radius: 5px; outline: none; color: var(--text); background: var(--bg); font: inherit; font-size: 12px; }
+.trial-form textarea { resize: vertical; line-height: 1.7; }
+.trial-form input:focus, .trial-form textarea:focus { border-color: #789a53; }
+.trial-form .button { justify-self: start; min-width: 150px; }
+.trial-result { padding: 34px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); text-align: center; }
+.trial-result-check { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(137,186,95,.18); color: var(--lime); font-size: 24px; }
+.trial-result h2 { margin: 16px 0 8px; font-size: 18px; }
+.trial-result p { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
 .support-form { display: grid; gap: 15px; }
 .support-form label { display: grid; gap: 7px; color: var(--muted); font-size: 10px; }
 .support-form input, .support-form select, .support-form textarea { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--border); border-radius: 5px; outline: none; color: var(--text); background: var(--bg); font-size: 11px; }
@@ -1688,3 +1710,22 @@ h1, h2, h3, p { margin-top: 0; }
   .db-table-scroll { max-height: 200px; min-height: 0; }
   .db-table-scroll-wrap { max-height: 60vh; }
 }
+
+/* 客户 Token 管理 */
+.client-tokens-admin-shell { max-width: 1280px; }
+.client-tokens-admin-shell .admin-panel { margin-bottom: 16px; }
+.client-tokens-count { color: var(--muted); font-size: 10px; }
+.client-tokens-purpose { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.client-token-badge { display: inline-block; padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 9px; white-space: nowrap; }
+.client-token-badge.is-on { color: #8fca4e; border-color: rgba(143,202,78,.45); background: rgba(143,202,78,.10); }
+.client-token-badge.is-off { color: var(--muted); }
+.client-token-badge.is-expired { color: #e08a72; border-color: rgba(224,138,114,.45); }
+.client-token-prefix { color: var(--text); font: 10px "DM Mono", monospace; overflow-wrap: anywhere; }
+.detail-link-danger { color: #e08a72; }
+.detail-link:disabled { opacity: .5; cursor: default; }
+.client-tokens-admin-shell .admin-panel .admin-search-form, .client-tokens-admin-shell .admin-panel .logs-admin-toolbar { margin: 10px 0; }
+.client-token-issued-hint { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.client-token-issued-value { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--lime); font: 11px "DM Mono", monospace; overflow-wrap: anywhere; user-select: all; }
+.client-token-issued-modal .log-detail-list { margin-top: 16px; }
+:root[data-theme="light"] .client-token-badge.is-on { color: #4d7a1f; }
+:root[data-theme="light"] .client-token-prefix, :root[data-theme="light"] .client-token-issued-hint em { color: #293426; }

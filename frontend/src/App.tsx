@@ -24,6 +24,7 @@ const AdminSystemPage = lazy(() => import("./pages/AdminSystemPage"));
 const AdminSyncPage = lazy(() => import("./pages/AdminSyncPage"));
 const AdminVariablesPage = lazy(() => import("./pages/AdminVariablesPage"));
 const AdminTokensPage = lazy(() => import("./pages/AdminTokensPage"));
+const AdminClientTokensPage = lazy(() => import("./pages/AdminClientTokensPage"));
 const AdminApiTestsPage = lazy(() => import("./pages/AdminApiTestsPage"));
 const AdminDataMonitorPage = lazy(() => import("./pages/AdminDataMonitorPage"));
 const AdminDataMonitorDetailPage = lazy(() => import("./pages/AdminDataMonitorDetailPage"));
@@ -32,6 +33,7 @@ const AdminNetdiskPage = lazy(() => import("./pages/AdminNetdiskPage"));
 const AdminProductsPage = lazy(() => import("./pages/AdminProductsPage"));
 const AdminDatabasePage = lazy(() => import("./pages/AdminDatabasePage"));
 const DocsPage = lazy(() => import("./pages/DocsPage"));
+const TrialApplyPage = lazy(() => import("./pages/TrialApplyPage"));
 const LearnPage = lazy(() => import("./pages/InfoPages").then((module) => ({ default: module.LearnPage })));
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
 const OrdersPage = lazy(() => import("./pages/OrdersPage"));
@@ -184,6 +186,7 @@ export default function App() {
         <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/catalog/:slug" element={<DatasetPage />} />
         <Route path="/docs" element={<DocsPage />} />
+        <Route path="/trial" element={<TrialApplyPage />} />
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
@@ -211,6 +214,7 @@ export default function App() {
             <Route path="data-monitor/:datasetKey" element={<AdminDataMonitorDetailPage />} />
             <Route path="variables" element={<AdminVariablesPage />} />
             <Route path="tokens" element={<AdminTokensPage />} />
+            <Route path="client-tokens" element={<AdminClientTokensPage />} />
             <Route path="api-tests" element={<AdminApiTestsPage />} />
             <Route path="releases" element={<AdminReleasesPage />} />
             <Route path="netdisk" element={<AdminNetdiskPage />} />

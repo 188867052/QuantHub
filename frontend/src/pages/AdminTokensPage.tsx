@@ -137,7 +137,7 @@ export default function AdminTokensPage() {
           setLxRps(data.requestsPerSecond ?? 2);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => { active = false; };
   }, [canManage]);
 
@@ -215,7 +215,7 @@ export default function AdminTokensPage() {
         </div>
         <div className="variable-form-actions">
           <button type="button" className="button button-outline" onClick={checkToken} disabled={!status?.tokenConfigured || checking || busy}>
-            {checking ? "检测中…" : "手动检测 Token"}
+             {checking ? "检测中…" : "检测 Token"}
           </button>
           {checkResult && <span className={checkResult.status === "valid" ? "success-message" : "inline-error"}>
             {checkResult.status === "valid" ? "检测成功" : "未能验证"}：{checkResult.message}（{formatTime(checkResult.checkedAtUtc)}）
@@ -246,7 +246,7 @@ export default function AdminTokensPage() {
         </div>
         <div className="variable-form-actions">
           <button type="button" className="button button-outline" onClick={checkLixinger} disabled={!lxStatus?.tokenConfigured || lxChecking || lxBusy}>
-            {lxChecking ? "检测中…" : "检测 Token"}
+             {lxChecking ? "检测中…" : "检测 Token"}
           </button>
           {lxCheckResult && <span className={lxCheckResult.status === "valid" ? "success-message" : "inline-error"}>
             {lxCheckResult.status === "valid" ? "检测成功" : "未能验证"}：{lxCheckResult.message}（{formatTime(lxCheckResult.checkedAtUtc)}）

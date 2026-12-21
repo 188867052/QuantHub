@@ -37,6 +37,9 @@ public abstract class DataApiControllerBase : ControllerBase
     /// <summary>匿名调用（未登录）按来源 IP 统计的每日上限默认值，配置项 DataApi:AnonymousDailyLimit。</summary>
     private const int DefaultAnonymousDailyLimit = 20;
 
+    /// <summary>客户 token 的每日上限默认值，配置项 DataApi:ClientDailyLimit（远高于匿名）。</summary>
+    private const int DefaultClientDailyLimit = 5000;
+
     /// <summary>Chinese labels mirror the admin data-monitor page.</summary>
     private static readonly Dictionary<string, string> Labels = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -98,17 +101,32 @@ public abstract class DataApiControllerBase : ControllerBase
 
         var callerEmail = http.User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLowerInvariant();
         var clientIp = ClientIp.Of(http);
-        var quota = callerEmail is null
-            ? await CheckAnonymousQuotaAsync(clientIp, cancellationToken)
-            : await CheckDailyQuotaAsync(callerEmail, cancellationToken);
+
+        // 客户 token 优先于登录会话：有效 token 走更高的专属配额，并累积到 token 的调用统计。
+        // 带了 token 形态的凭据但无效（过期/停用/错误的 token）时明确拒绝，不悄悄退化为匿名。
+        var presentedToken = ClientTokenService.Extract(http);
+        ClientToken? activeToken = null;
+        if (presentedToken is not null)
+        {
+            activeToken = await ResolveClientTokenAsync(presentedToken, cancellationToken);
+            if (activeToken is null)
+                return Unauthorized(new { message = "API token 无效、已停用或已过期，请重新申请。" });
+            callerEmail = activeToken.Email; // 调用记录绑定客户邮箱，与后台统计口径一致。
+        }
+
+        var quota = activeToken is not null
+            ? await CheckClientTokenQuotaAsync(activeToken, cancellationToken)
+            : callerEmail is null
+                ? await CheckAnonymousQuotaAsync(clientIp, cancellationToken)
+                : await CheckDailyQuotaAsync(callerEmail, cancellationToken);
         if (!quota.Allowed)
         {
-            await RecordCallAsync(key, callerEmail, clientIp, StatusCodes.Status429TooManyRequests, 0);
+            await RecordCallAsync(key, callerEmail, clientIp, StatusCodes.Status429TooManyRequests, 0, activeToken);
             return StatusCode(StatusCodes.Status429TooManyRequests, new { message = quota.Message });
         }
 
         var result = await GetRecordsCoreAsync(key, limit, http, cancellationToken);
-        await RecordCallAsync(key, callerEmail, clientIp, StatusOf(result), RowsOf(result));
+        await RecordCallAsync(key, callerEmail, clientIp, StatusOf(result), RowsOf(result), activeToken);
         return result;
     }
 
@@ -515,7 +533,9 @@ public abstract class DataApiControllerBase : ControllerBase
             : (true, string.Empty);
     }
 
-    private async Task RecordCallAsync(string apiKey, string? email, string? clientIp, int statusCode, int rows)
+    private async Task RecordCallAsync(
+        string apiKey, string? email, string? clientIp, int statusCode, int rows,
+        ClientToken? token = null)
     {
         try
         {
@@ -530,6 +550,11 @@ public abstract class DataApiControllerBase : ControllerBase
                 CalledAtUtc = now,
                 CalledAtUnixMs = now.ToUnixTimeMilliseconds()
             });
+            if (token is not null)
+            {
+                token.CallCount++;
+                token.LastCalledAtUtc = now;
+            }
             await db.SaveChangesAsync();
         }
         catch (Exception exception)
@@ -537,6 +562,38 @@ public abstract class DataApiControllerBase : ControllerBase
             // Usage accounting must never change the API response.
             logger.LogWarning(exception, "无法记录数据接口调用（{Api}）。", apiKey);
         }
+    }
+
+    /// <summary>按 token 哈希查库，校验启用状态与到期时间；无效返回 null。返回跟踪实体以便累积调用次数。</summary>
+    private async Task<ClientToken?> ResolveClientTokenAsync(string plain, CancellationToken ct)
+    {
+        var hash = ClientTokenService.Hash(plain);
+        var token = await db.ClientTokens.FirstOrDefaultAsync(item => item.TokenHash == hash, ct);
+        return token is not null && token.IsEnabled && token.ExpiresAtUtc > DateTimeOffset.UtcNow
+            ? token
+            : null;
+    }
+
+    /// <summary>
+    /// 客户 token 的每日配额：走专属上限（配置项 DataApi:ClientDailyLimit，默认 5000），
+    /// 按客户邮箱在调用日志里统计；0 表示不限。
+    /// </summary>
+    private async Task<(bool Allowed, string Message)> CheckClientTokenQuotaAsync(
+        ClientToken token, CancellationToken ct)
+    {
+        var limit = configuration.GetValue("DataApi:ClientDailyLimit", DefaultClientDailyLimit);
+        if (limit <= 0)
+            return (true, string.Empty);
+
+        var todayStartMs = BeijingTime.TodayStartMs;
+        var used = await db.DataApiCallLogs.AsNoTracking().CountAsync(
+            item => item.UserEmail == token.Email
+                && item.CalledAtUnixMs >= todayStartMs
+                && item.StatusCode != StatusCodes.Status429TooManyRequests,
+            ct);
+        return used >= limit
+            ? (false, $"今日 API 调用次数已达上限（{limit} 次），请明天再试或联系管理员提升额度。")
+            : (true, string.Empty);
     }
 
     private sealed record SelectedColumn(string Column, string ApiName);

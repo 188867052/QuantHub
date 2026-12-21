@@ -110,6 +110,16 @@ public partial class Program
                         QueueLimit = 0,
                         AutoReplenishment = true
                     }));
+
+            options.AddPolicy(RateLimitPolicies.TrialRequest, http => RateLimitPartition.GetFixedWindowLimiter(
+                ClientIp.Of(http),
+                _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = RateLimitPolicies.TrialRequestPermitPerTenMinutes,
+                    Window = TimeSpan.FromMinutes(10),
+                    QueueLimit = 0,
+                    AutoReplenishment = true
+                }));
         });
     }
 

@@ -5,7 +5,8 @@
 export const ADMIN_PERMISSIONS = [
   "roles.manage", "users.manage", "tickets.manage", "orders.manage",
   "products.manage", "logs.manage", "system.monitor", "sync.manage",
-  "system.variables.manage", "releases.view", "netdisk.manage", "database.view"
+  "system.variables.manage", "releases.view", "netdisk.manage", "database.view",
+  "client-tokens.manage"
 ];
 
 export const NAV_GROUPS = [
@@ -15,7 +16,8 @@ export const NAV_GROUPS = [
     items: [
       { to: "/admin/roles", label: "角色与权限", icon: "roles", perm: "roles.manage", desc: "管理角色及其权限分配。" },
       { to: "/admin/users", label: "用户角色", icon: "users", perm: "users.manage", desc: "为用户分配或移除角色。" },
-      { to: "/admin/logins", label: "用户登录记录", icon: "logins", perm: "logs.manage", desc: "检索成功与失败的用户登录尝试。" }
+      { to: "/admin/logins", label: "用户登录记录", icon: "logins", perm: "logs.manage", desc: "检索成功与失败的用户登录尝试。" },
+      { to: "/admin/client-tokens", label: "客户 Token 管理", icon: "tokens", perm: "client-tokens.manage", desc: "审批试用申请、管理客户 API token 与调用统计。" }
     ]
   },
   {

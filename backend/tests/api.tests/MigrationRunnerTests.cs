@@ -46,6 +46,16 @@ public class MigrationRunnerTests
                     "VisitLimit", "VisitCount", "LastVisitedAtUtc", "IsInvalid", "CheckStatus",
                     "CheckMessage", "CheckHttpStatus", "LastCheckedAtUtc", "OfferId",
                     "CoverageStartYear", "CoverageStartMonth", "CoverageEndYear", "CoverageEndMonth"
+                ],
+                ["TrialRequests"] =
+                [
+                    "Id", "Email", "Company", "Purpose", "Status", "ReviewedAtUtc",
+                    "ReviewNote", "TokenId", "CreatedAtUtc"
+                ],
+                ["ClientTokens"] =
+                [
+                    "Id", "Email", "TokenHash", "TokenPrefix", "TrialRequestId", "IssuedAtUtc",
+                    "ExpiresAtUtc", "IsEnabled", "CallCount", "LastCalledAtUtc", "RevokedAtUtc"
                 ]
             };
 

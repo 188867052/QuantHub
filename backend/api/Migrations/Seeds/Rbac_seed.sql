@@ -76,6 +76,10 @@ INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
 SELECT 'database.view', '数据库浏览', '只读查看数据库各数据表的内容（分页、搜索，敏感字段脱敏）。'
 WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'database.view');
 
+INSERT INTO [Permissions] ([PermissionKey], [DisplayName], [Description])
+SELECT 'client-tokens.manage', '客户 Token 管理', '审批试用申请、管理客户 API token、查看调用统计与到期时间。'
+WHERE NOT EXISTS (SELECT 1 FROM [Permissions] WHERE [PermissionKey] = 'client-tokens.manage');
+
 -- admin 拥有全部权限（含后续新增的 orders.manage / logs.manage / system.monitor）
 INSERT INTO [RolePermissions] ([RoleKey], [PermissionKey])
 SELECT 'admin', [PermissionKey] FROM [Permissions]
