@@ -33,6 +33,10 @@ describe("左上角品牌名站点切换", () => {
     expect(jira).toHaveAttribute("href", "http://122.51.32.81:8082/");
     expect(jira).toHaveAttribute("target", "_blank");
     expect(jira).toHaveAttribute("rel", "noreferrer");
+    const sso = screen.getByText("SSO").closest("a");
+    expect(sso).toHaveAttribute("href", "http://122.51.32.81:8083/");
+    expect(sso).toHaveAttribute("target", "_blank");
+    expect(sso).toHaveAttribute("rel", "noreferrer");
   });
 
   it("点击站点后收起下拉", () => {

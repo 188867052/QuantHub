@@ -11,5 +11,6 @@ export interface SsoSite {
 
 export const SSO_SITES: SsoSite[] = [
   { id: "quant", name: "QuantFold", description: "量化数据平台", url: "/" },
-  { id: "jira", name: "Jira Lite", description: "任务与变更看板", url: "http://122.51.32.81:8082/" }
+  { id: "jira", name: "Jira Lite", description: "任务与变更看板", url: "http://122.51.32.81:8082/" },
+  { id: "sso", name: "SSO", description: "统一身份认证", url: "http://122.51.32.81:8083/" }
 ];
