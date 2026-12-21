@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../app-context";
 import { SectionLabel } from "../site-layout";
@@ -16,11 +17,34 @@ const STATUS_ICON = {
   done: "✓"
 };
 
+const PAGE_SIZE = 5;
+
 /** 会员中心「我的工单」：展示当前账户提交的全部客服/定制数据工单。 */
 export default function MyTicketsPage() {
   const { accountEmail, isAuthenticated } = useAuth();
   const query = useMyTickets(accountEmail ?? null, isAuthenticated);
   const tickets = query.data ?? [];
+  const [search, setSearch] = useState("");
+  const [requestedPage, setRequestedPage] = useState(1);
+
+  const filteredTickets = useMemo(() => {
+    const keyword = search.trim().toLowerCase();
+    if (!keyword) return tickets;
+    return tickets.filter((ticket) => [
+      `#${ticket.id}`,
+      ticket.subject,
+      ticket.message,
+      TICKET_TYPE_LABELS[ticket.type] ?? ticket.type,
+      TICKET_STATUS_LABELS[ticket.status] ?? ticket.status
+    ].some((value) => String(value ?? "").toLowerCase().includes(keyword)));
+  }, [tickets, search]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredTickets.length / PAGE_SIZE));
+  const page = Math.min(requestedPage, totalPages);
+  const pagedTickets = filteredTickets.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  useEffect(() => setRequestedPage(1), [search]);
+
   const activeCount = tickets.filter((ticket) =>
     ticket.status === TicketStatus.Submitted || ticket.status === TicketStatus.InProgress).length;
   const doneCount = tickets.length - activeCount;
@@ -73,32 +97,60 @@ export default function MyTicketsPage() {
         <h2>还没有工单</h2>
         <p>提交客服咨询或定制数据需求后，处理进度会显示在这里。</p>
         <Link className="button button-lime" to="/support">去提交工单 <span>↗</span></Link>
-      </div> : <div className="member-ticket-list">
-        {tickets.map((ticket) => {
-          const tone = statusTone(ticket.status);
-          return <article className={`member-ticket-item ticket-tone-${tone}`} key={ticket.id}>
-            <div className="ticket-card-head">
-              <div className="ticket-card-id">
-                <span className="ticket-id-hash">{`#${ticket.id}`}</span>
-                <span className="ticket-type-tag">{TICKET_TYPE_LABELS[ticket.type] ?? ticket.type}</span>
-              </div>
-              <span className={`ticket-status-badge badge-${tone}`}>
-                <span aria-hidden="true">{STATUS_ICON[tone]}</span>
-                {TICKET_STATUS_LABELS[ticket.status] ?? ticket.status}
-              </span>
+      </div> : <>
+        <div className="tickets-toolbar">
+          <label className="tickets-search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)}
+              placeholder="搜索工单号、标题、内容或状态…" aria-label="搜索工单" />
+          </label>
+          <span className="tickets-result-count" aria-live="polite">
+            共 {filteredTickets.length} 条{search.trim() ? "匹配结果" : "工单"}
+          </span>
+        </div>
+
+        {filteredTickets.length === 0 ? <div className="ticket-empty-state tickets-no-result">
+          <div className="ticket-empty-icon" aria-hidden="true">⌕</div>
+          <h2>没有匹配的工单</h2>
+          <p>试试其他关键词，或清空搜索条件查看全部工单。</p>
+          <button type="button" className="button button-outline" onClick={() => setSearch("")}>清空搜索</button>
+        </div> : <>
+          <div className="member-ticket-list">
+            {pagedTickets.map((ticket) => {
+              const tone = statusTone(ticket.status);
+              return <article className={`member-ticket-item ticket-tone-${tone}`} key={ticket.id}>
+                <div className="ticket-card-head">
+                  <div className="ticket-card-id">
+                    <span className="ticket-id-hash">{`#${ticket.id}`}</span>
+                    <span className="ticket-type-tag">{TICKET_TYPE_LABELS[ticket.type] ?? ticket.type}</span>
+                  </div>
+                  <span className={`ticket-status-badge badge-${tone}`}>
+                    <span aria-hidden="true">{STATUS_ICON[tone]}</span>
+                    {TICKET_STATUS_LABELS[ticket.status] ?? ticket.status}
+                  </span>
+                </div>
+                <h3>{ticket.subject}</h3>
+                <p className="ticket-card-message">{ticket.message}</p>
+                <div className="ticket-card-foot">
+                  <span className="ticket-card-timeline">
+                    <span className="timeline-dot" aria-hidden="true" />
+                    提交于 <time dateTime={ticket.createdAtUtc}>{formatTime(ticket.createdAtUtc)}</time>
+                  </span>
+                  <span className="ticket-card-hint">客服将通过站内消息跟进</span>
+                </div>
+              </article>;
+            })}
+          </div>
+
+          <div className="tickets-pagination">
+            <span>第 {page} / {totalPages} 页 · 每页 {PAGE_SIZE} 条</span>
+            <div className="tickets-pagination-controls">
+              <button type="button" disabled={page <= 1} onClick={() => setRequestedPage(page - 1)}>← 上一页</button>
+              <button type="button" disabled={page >= totalPages} onClick={() => setRequestedPage(page + 1)}>下一页 →</button>
             </div>
-            <h3>{ticket.subject}</h3>
-            <p className="ticket-card-message">{ticket.message}</p>
-            <div className="ticket-card-foot">
-              <span className="ticket-card-timeline">
-                <span className="timeline-dot" aria-hidden="true" />
-                提交于 <time dateTime={ticket.createdAtUtc}>{formatTime(ticket.createdAtUtc)}</time>
-              </span>
-              <span className="ticket-card-hint">客服将通过站内消息跟进</span>
-            </div>
-          </article>;
-        })}
-      </div>}
+          </div>
+        </>}
+      </>}
     </>}
   </main>;
 }

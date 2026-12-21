@@ -7,8 +7,8 @@ describe("jiraIssueUrl", () => {
     expect(jiraIssueUrl(4)).toBe("http://122.51.32.81:8082/p/QUANT/issues/36");
   });
 
-  it("QUANT-6 到 QUANT-11 均已登记，可生成链接", () => {
-    const expected = { 6: 47, 7: 75, 8: 100, 9: 150, 10: 152, 11: 154 };
+  it("QUANT-6 到 QUANT-14 均已登记，可生成链接", () => {
+    const expected = { 6: 47, 7: 75, 8: 100, 9: 150, 10: 152, 11: 154, 12: 156, 13: 157, 14: 161 };
     for (const [number, id] of Object.entries(expected)) {
       expect(jiraIssueUrl(Number(number))).toBe(`http://122.51.32.81:8082/p/QUANT/issues/${id}`);
     }
