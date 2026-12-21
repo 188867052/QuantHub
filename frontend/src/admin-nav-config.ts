@@ -42,15 +42,15 @@ export const NAV_GROUPS = [
     items: [
       { to: "/admin/logs", label: "API 日志", icon: "logs", perm: "logs.manage", desc: "查看、检索与清理 API 调用日志。" },
       { to: "/admin/performance", label: "响应速度统计", icon: "monitor", perm: "logs.manage", desc: "按接口查看 P50/P95/P99 耗时，定位需要优化的页面。" },
-      { to: "/admin/data-api-usage", label: "客户 API 统计", icon: "logs", perm: "logs.manage", desc: "查看客户调用数据 API 的次数与配额。" }
+      { to: "/admin/data-api-usage", label: "客户 API 统计", icon: "logs", perm: "logs.manage", desc: "查看客户调用数据 API 的次数与配额。" },
+      { to: "/admin/releases", label: "Release 记录", icon: "releases", perm: "releases.view", desc: "按批次查看每次发布执行的脚本与结果。" }
     ]
   },
   {
     key: "settings", label: "系统设置", icon: "system",
     items: [
       { to: "/admin/variables", label: "系统变量", icon: "variables", perm: "system.variables.manage", desc: "配置系统运行参数。" },
-      { to: "/admin/tokens", label: "Token 管理", icon: "tokens", perm: "system.variables.manage", desc: "查看并管理 API Token。" },
-      { to: "/admin/releases", label: "Release 记录", icon: "releases", perm: "releases.view", desc: "按批次查看每次发布执行的脚本与结果。" }
+      { to: "/admin/tokens", label: "Token 管理", icon: "tokens", perm: "system.variables.manage", desc: "查看并管理 API Token。" }
     ]
   }
 ];
