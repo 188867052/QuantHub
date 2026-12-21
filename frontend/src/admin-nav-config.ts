@@ -60,10 +60,17 @@ export const NAV_GROUPS = [
 /** 是否具备打开管理后台的任意权限。 */
 export const canOpenAdminConsole = (hasPermission) => ADMIN_PERMISSIONS.some((permission) => hasPermission(permission));
 
-/** 按权限过滤导航分组，返回含可见子项的分组（概览始终保留）。 */
-export const filterNavGroups = (hasPermission) => NAV_GROUPS
+// 购买功能关闭时需要隐藏的后台菜单项。
+const PURCHASE_NAV_ITEMS = new Set(["/admin/orders", "/admin/products", "/admin/prices"]);
+
+/** 按权限与购买开关过滤导航分组，返回含可见子项的分组（概览始终保留）。 */
+export const filterNavGroups = (hasPermission, purchaseEnabled = true) => NAV_GROUPS
   .map((group) => group.items
-    ? { ...group, items: group.items.filter((item) => hasPermission(item.perm)) }
+    ? {
+        ...group,
+        items: group.items.filter((item) =>
+          hasPermission(item.perm) && (purchaseEnabled || !PURCHASE_NAV_ITEMS.has(item.to)))
+      }
     : group)
   .filter((group) => !group.items || group.items.length > 0);
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../app-context";
+import { usePurchase } from "../purchase-context";
 import { SectionLabel } from "../site-layout";
 import { openPasswordDialog } from "../components/password-dialog";
 import { useMyTokens } from "../hooks/use-my-tokens";
@@ -13,6 +14,7 @@ const ROLE_LABELS = { admin: "管理员", user: "普通用户" };
 /** 会员中心「我的账户」：展示当前账号信息、我的 API Token，并提供修改密码入口。 */
 export default function AccountPage() {
   const { accountEmail, isAuthenticated, roles, profileLoaded, signOut } = useAuth();
+  const { purchaseEnabled } = usePurchase();
   const navigate = useNavigate();
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [testingTokenId, setTestingTokenId] = useState<number | null>(null);
@@ -128,7 +130,7 @@ export default function AccountPage() {
 
     <div className="account-actions">
       <button type="button" className="button button-lime" onClick={openPasswordDialog}>修改密码 <span aria-hidden="true">↗</span></button>
-      <Link className="button button-outline" to="/orders">我的订单 <span aria-hidden="true">↗</span></Link>
+      {purchaseEnabled && <Link className="button button-outline" to="/orders">我的订单 <span aria-hidden="true">↗</span></Link>}
       <button type="button" className="button button-outline account-signout" onClick={signOut}>退出登录</button>
     </div>
 

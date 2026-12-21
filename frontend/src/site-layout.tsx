@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { AuthContext, ThemeContext, useAuth } from "./app-context";
+import { usePurchase } from "./purchase-context";
 import { openPasswordDialog } from "./components/password-dialog";
 import NotificationBell from "./notification-bell";
 
@@ -24,6 +25,7 @@ function AccountMenuIcon({ name }) {
 
 function AccountMenu({ onClose }) {
   const { accountEmail, signOut, hasPermission } = useAuth();
+  const { purchaseEnabled } = usePurchase();
   const canOpenAdmin = hasPermission("roles.manage") || hasPermission("users.manage") || hasPermission("tickets.manage");
   return <div className="account-menu" role="menu" aria-label="账户菜单">
     <div className="account-menu-head">
@@ -33,13 +35,13 @@ function AccountMenu({ onClose }) {
     <Link to="/account" onClick={onClose} role="menuitem">
       <span className="account-menu-item-label"><AccountMenuIcon name="user" />会员中心</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
     </Link>
-    <Link to="/orders" onClick={onClose} role="menuitem">
+    {purchaseEnabled && <Link to="/orders" onClick={onClose} role="menuitem">
       <span className="account-menu-item-label"><AccountMenuIcon name="orders" />我的订单</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
-    </Link>
+    </Link>}
     {canOpenAdmin && <Link to="/admin" onClick={onClose} role="menuitem">
       <span className="account-menu-item-label"><AccountMenuIcon name="admin" />管理后台</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
     </Link>}
-    {hasPermission("orders.manage") && <Link to="/admin/orders" onClick={onClose} role="menuitem">
+    {purchaseEnabled && hasPermission("orders.manage") && <Link to="/admin/orders" onClick={onClose} role="menuitem">
       <span className="account-menu-item-label"><AccountMenuIcon name="orders" />订单管理</span><span className="account-menu-arrow" aria-hidden="true">↗</span>
     </Link>}
     <button type="button" role="menuitem" onClick={() => { onClose(); openPasswordDialog(); }}>
@@ -57,9 +59,10 @@ function Header() {
   const accountRef = useRef(null);
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { accountEmail, isAuthenticated } = useContext(AuthContext);
+  const { purchaseEnabled } = usePurchase();
   const nav = [
     ["/", "首页"],
-    ["/pricing", "购买"],
+    ...(purchaseEnabled ? [["/pricing", "购买"]] : []),
     ["/catalog", "数据目录"],
     ["/docs", "API 文档"],
     ["/learn", "研究指南"],

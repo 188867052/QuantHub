@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Layout } from "./site-layout";
+import { usePurchase } from "./purchase-context";
 
 const MEMBER_ICONS = {
   account: <><circle cx="12" cy="8" r="3.5" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></>,
@@ -14,15 +15,16 @@ function MemberIcon({ name }) {
 }
 
 function MemberSidebar() {
+  const { purchaseEnabled } = usePurchase();
   return <aside className="member-sidebar">
     <span className="sidebar-title">会员中心</span>
     <nav aria-label="会员中心导航">
       <NavLink to="/account" end className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
         <MemberIcon name="account" /><span>我的账户</span>
       </NavLink>
-      <NavLink to="/orders" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
+      {purchaseEnabled && <NavLink to="/orders" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
         <MemberIcon name="orders" /><span>我的订单</span>
-      </NavLink>
+      </NavLink>}
       <NavLink to="/my-data" className={({ isActive }) => isActive ? "sidebar-link active" : "sidebar-link"}>
         <MemberIcon name="data" /><span>我的数据</span>
       </NavLink>

@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useContext, useEffect, useMemo, useState } from "react";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context";
+import { PurchaseContext } from "./purchase-context";
 import { TicketType } from "./lib/enums";
 const AdminLayout = lazy(() => import("./admin-layout"));
 const MemberLayout = lazy(() => import("./member-layout"));
@@ -87,7 +88,14 @@ function NotFoundPage() {
   return <Layout><main className="page-shell not-found"><SectionLabel>404 · 页面不存在</SectionLabel><h1>这条路径没有数据。</h1><Link className="button button-lime" to="/">返回首页</Link></main></Layout>;
 }
 
+// 购买功能关闭时，隐藏相关入口并阻止直接访问对应路由。
+function PurchaseRoute({ children }) {
+  const { purchaseEnabled } = useContext(PurchaseContext);
+  return purchaseEnabled ? children : <Navigate to="/" replace />;
+}
+
 export default function App() {
+  const [purchaseEnabled, setPurchaseEnabled] = useState(true);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === "light" ? "light" : "dark");
   const [auth, setAuth] = useState(() => {
     const token = localStorage.getItem("qf_token");
@@ -153,6 +161,14 @@ export default function App() {
   }, [auth.isAuthenticated]);
 
   useEffect(() => {
+    let active = true;
+    apiRequest("/site-settings/purchase-enabled")
+      .then((result) => { if (active) setPurchaseEnabled(Boolean(result?.enabled)); })
+      .catch(() => { if (active) setPurchaseEnabled(true); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#111512" : "#ffffff");
     try {
@@ -178,8 +194,11 @@ export default function App() {
   }), [auth]);
   const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme]);
 
+  const purchaseValue = useMemo(() => ({ purchaseEnabled }), [purchaseEnabled]);
+
   return <AuthContext.Provider value={authValue}>
     <ThemeContext.Provider value={themeValue}>
+      <PurchaseContext.Provider value={purchaseValue}>
       <Suspense fallback={<div className="page-shell route-loading">页面加载中…</div>}>
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -188,12 +207,12 @@ export default function App() {
         <Route path="/docs" element={<DocsPage />} />
         <Route path="/trial" element={<TrialApplyPage />} />
         <Route path="/learn" element={<LearnPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/pricing" element={<PurchaseRoute><PricingPage /></PurchaseRoute>} />
+        <Route path="/checkout" element={<PurchaseRoute><CheckoutPage /></PurchaseRoute>} />
         <Route path="/login" element={<LoginPage />} />
         <Route element={<RequireAuth />}>
           <Route element={<MemberLayout />}>
-            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/orders" element={<PurchaseRoute><OrdersPage /></PurchaseRoute>} />
             <Route path="/my-data" element={<MyDataPage />} />
             <Route path="/account" element={<AccountPage />} />
           </Route>
@@ -202,7 +221,7 @@ export default function App() {
             <Route path="roles" element={<AdminRolesPage />} />
             <Route path="users" element={<AdminUsersPage />} />
             <Route path="tickets" element={<AdminTicketsPage />} />
-            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="orders" element={<PurchaseRoute><AdminOrdersPage /></PurchaseRoute>} />
             <Route path="logs" element={<AdminLogsPage />} />
             <Route path="performance" element={<AdminPerformancePage />} />
             <Route path="data-api-usage" element={<AdminDataApiUsagePage />} />
@@ -218,8 +237,8 @@ export default function App() {
             <Route path="api-tests" element={<AdminApiTestsPage />} />
             <Route path="releases" element={<AdminReleasesPage />} />
             <Route path="netdisk" element={<AdminNetdiskPage />} />
-            <Route path="prices" element={<AdminProductsPage />} />
-            <Route path="products" element={<AdminProductsPage />} />
+            <Route path="prices" element={<PurchaseRoute><AdminProductsPage /></PurchaseRoute>} />
+            <Route path="products" element={<PurchaseRoute><AdminProductsPage /></PurchaseRoute>} />
           </Route>
         </Route>
         <Route path="/custom-data" element={<SupportPage type={TicketType.CustomData} />} />
@@ -228,6 +247,7 @@ export default function App() {
       </Routes>
       </Suspense>
       <PasswordDialog />
+      </PurchaseContext.Provider>
     </ThemeContext.Provider>
   </AuthContext.Provider>;
 }

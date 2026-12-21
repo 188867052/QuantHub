@@ -56,6 +56,18 @@ public sealed class SystemVariableService
         return enabled;
     }
 
+    /// <summary>购买功能是否启用。未配置时默认启用，避免升级后购买入口消失。</summary>
+    public async Task<bool> IsPurchaseEnabledAsync(CancellationToken ct = default)
+    {
+        var variable = await GetAsync(SystemVariableKeys.PurchaseEnabled, ct);
+        if (variable == null)
+            return true;
+        if (!bool.TryParse(variable.VariableValue, out var enabled))
+            throw new InvalidOperationException(
+                $"System variable '{SystemVariableKeys.PurchaseEnabled}' must be 'true' or 'false'.");
+        return enabled;
+    }
+
     public async Task<Dictionary<string, string>> GetValuesAsync(IEnumerable<string> names, CancellationToken ct = default)
     {
         var keys = names.Distinct().ToArray();

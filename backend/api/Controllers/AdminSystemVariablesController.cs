@@ -41,6 +41,10 @@ public sealed class AdminSystemVariablesController : ControllerBase
     public async Task<ActionResult<bool>> GetDemoLoginStatus(CancellationToken ct)
         => Ok(await _variables.IsDemoAccountOneClickLoginEnabledAsync(ct));
 
+    [HttpGet("purchase")]
+    public async Task<ActionResult<bool>> GetPurchaseStatus(CancellationToken ct)
+        => Ok(await _variables.IsPurchaseEnabledAsync(ct));
+
     [HttpPost]
     public async Task<ActionResult<SystemVariableDto>> Upsert(
         [FromBody] UpsertSystemVariableRequest request,
@@ -56,6 +60,9 @@ public sealed class AdminSystemVariablesController : ControllerBase
         if (name == SystemVariableKeys.DemoAccountOneClickLoginEnabled
             && !bool.TryParse(request.VariableValue, out _))
             return BadRequest(new { message = "演示账户一键登录开关的值必须为 true 或 false。" });
+        if (name == SystemVariableKeys.PurchaseEnabled
+            && !bool.TryParse(request.VariableValue, out _))
+            return BadRequest(new { message = "购买功能开关的值必须为 true 或 false。" });
 
         var existing = await _variables.GetAsync(name, ct);
 
@@ -66,7 +73,7 @@ public sealed class AdminSystemVariablesController : ControllerBase
         if (existing == null && value == null)
             value = string.Empty;
 
-        var valueType = name == SystemVariableKeys.DemoAccountOneClickLoginEnabled
+        var valueType = name is SystemVariableKeys.DemoAccountOneClickLoginEnabled or SystemVariableKeys.PurchaseEnabled
             ? "bool"
             : request.ValueType;
         var saved = await _variables.SetAsync(name, value, valueType, request.Description, request.IsSecret, ct);

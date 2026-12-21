@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./app-context";
+import { usePurchase } from "./purchase-context";
 import { Layout } from "./site-layout";
 import { NAV_GROUPS, canOpenAdminConsole, filterNavGroups, isActivePath } from "./admin-nav-config";
 import { AdminNavIcon } from "./components/admin-nav-icon";
@@ -13,10 +14,11 @@ function ChevronIcon() {
 
 function AdminSidebar() {
   const { hasPermission } = useAuth();
+  const { purchaseEnabled } = usePurchase();
   const pathname = useLocation().pathname;
 
   if (!canOpenAdminConsole(hasPermission)) return null;
-  const groups = filterNavGroups(hasPermission);
+  const groups = filterNavGroups(hasPermission, purchaseEnabled);
 
   // 默认展开全部分组；用户可手动收起任意分组，切换路由时当前分组自动展开。
   const [expanded, setExpanded] = useState(() => {

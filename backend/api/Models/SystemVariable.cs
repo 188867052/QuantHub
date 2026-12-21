@@ -35,4 +35,7 @@ public static class SystemVariableKeys
     public const string LixingerRequestsPerSecond = "Lixinger.RequestsPerSecond";
 
     public const string DemoAccountOneClickLoginEnabled = "DemoAccount.OneClickLoginEnabled";
+
+    /// <summary>购买功能总开关：关闭后隐藏购买页、我的订单与后台订单/商品管理。</summary>
+    public const string PurchaseEnabled = "Purchase.Enabled";
 }

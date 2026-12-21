@@ -8,6 +8,7 @@ import { useFlashNotice } from "../hooks/use-flash-notice";
 
 const EMPTY_FORM = { variableName: "", variableValue: "", valueType: "string", description: "", isSecret: false };
 const DEMO_LOGIN_VARIABLE = "DemoAccount.OneClickLoginEnabled";
+const PURCHASE_VARIABLE = "Purchase.Enabled";
 
 export default function AdminVariablesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -16,9 +17,11 @@ export default function AdminVariablesPage() {
   const list = useAdminList({ path: "/admin/system-variables", enabled: canManage });
   const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
   const [demoLoginEnabled, setDemoLoginEnabled] = useState(true);
+  const [purchaseEnabled, setPurchaseEnabled] = useState(true);
   const [form, setForm] = useState(null);
   const [editingName, setEditingName] = useState(null);
   const [savingDemoLogin, setSavingDemoLogin] = useState(false);
+  const [savingPurchase, setSavingPurchase] = useState(false);
   const [notice, flash, setNotice] = useFlashNotice();
   const [configTick, setConfigTick] = useState(0);
 
@@ -27,6 +30,9 @@ export default function AdminVariablesPage() {
     let active = true;
     apiRequest("/admin/system-variables/demo-login")
       .then((enabled) => { if (active) setDemoLoginEnabled(Boolean(enabled)); })
+      .catch((e) => { if (active) setError(e.message); });
+    apiRequest("/admin/system-variables/purchase")
+      .then((enabled) => { if (active) setPurchaseEnabled(Boolean(enabled)); })
       .catch((e) => { if (active) setError(e.message); });
     return () => { active = false; };
   }, [canManage, configTick, setError]);
@@ -50,6 +56,27 @@ export default function AdminVariablesPage() {
       setConfigTick((t) => t + 1);
     } catch (e) { setError(e.message); }
     finally { setSavingDemoLogin(false); }
+  };
+
+  const savePurchaseEnabled = async (enabled) => {
+    setError("");
+    setSavingPurchase(true);
+    try {
+      await apiRequest("/admin/system-variables", {
+        method: "POST",
+        body: JSON.stringify({
+          variableName: PURCHASE_VARIABLE,
+          variableValue: String(enabled),
+          valueType: "bool",
+          description: "购买功能总开关（购买页、我的订单、订单管理、商品管理）",
+          isSecret: false
+        })
+      });
+      setPurchaseEnabled(enabled);
+      flash(enabled ? "购买功能已启用。" : "购买功能已关闭，相关入口已隐藏。");
+      setConfigTick((t) => t + 1);
+    } catch (e) { setError(e.message); }
+    finally { setSavingPurchase(false); }
   };
 
   const openCreate = (preset = {}) => {
@@ -119,6 +146,21 @@ export default function AdminVariablesPage() {
           允许在登录页一键登录演示账户
         </label>
         <p className="variable-hint">关闭后，登录页不显示一键登录按钮，服务端也会拒绝演示账户登录。</p>
+      </div>
+
+      <div className="admin-panel">
+        <div className="admin-panel-head"><h2>购买功能</h2></div>
+        <label className="variable-check">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={purchaseEnabled}
+            disabled={savingPurchase || busy}
+            onChange={(event) => savePurchaseEnabled(event.target.checked)}
+          />
+          启用购买功能
+        </label>
+        <p className="variable-hint">关闭后，顶部导航「购买」、会员中心「我的订单」、后台「订单管理」与「商品管理」入口都会隐藏，直接访问相关页面也会跳回首页。</p>
       </div>
 
       <div className="admin-panel">
