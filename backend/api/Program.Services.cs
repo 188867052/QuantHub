@@ -40,7 +40,10 @@ public partial class Program
                 .AddInterceptors(new SqliteConnectionPragmaInterceptor()));
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
+        // SSO 会话校验短缓存，避免每个请求都跨服务调用；5 秒后自动失效。
+        builder.Services.AddHttpClient();
         builder.Services.AddHttpClient<SsoClient>();
+        builder.Services.AddScoped<SsoSessionValidator>();
         builder.Services.AddSingleton<TokenCipher>();
         builder.Services.AddScoped<TokenTestService>();
         // 登录失败退避（账号维度）与 RateLimiter（IP 维度）互补；缓存条目有上限，避免被随机邮箱撑爆内存。
@@ -165,7 +168,19 @@ public partial class Program
                             .SingleOrDefaultAsync();
                         if (currentHash is null
                             || !string.Equals(TokenService.PasswordStamp(currentHash), stamp, StringComparison.Ordinal))
+                        {
                             context.Fail("Password has changed; please sign in again.");
+                            return;
+                        }
+
+                        // SSO-issued tokens also require an active SSO session: logging out anywhere revokes it.
+                        var ssoSession = principal?.FindFirstValue(TokenService.SsoSessionClaim);
+                        if (!string.IsNullOrWhiteSpace(ssoSession))
+                        {
+                            var validator = context.HttpContext.RequestServices.GetRequiredService<SsoSessionValidator>();
+                            if (!await validator.IsActiveAsync(ssoSession, context.HttpContext.RequestAborted))
+                                context.Fail("SSO session has ended; please sign in again.");
+                        }
                     }
                 };
             });

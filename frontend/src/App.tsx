@@ -46,6 +46,7 @@ import { Layout, SectionLabel } from "./site-layout";
 import { apiRequest } from "./api";
 import PasswordDialog from "./components/password-dialog";
 import RequireAuth from "./components/require-auth";
+import SsoLogoutPage from "./pages/SsoLogoutPage";
 
 function getEmailFromToken(token) {
   if (!token) return "";
@@ -123,12 +124,31 @@ export default function App() {
     clearCachedProfile();
     setAuth(EMPTY_AUTH);
   };
-  const signOut = clearSession;
+  // 退出走 SSO：撤销全局会话并通知其他接入系统，不能只清本站 token。
+  const signOut = async () => {
+    clearSession();
+    try {
+      const config = await apiRequest("/auth/sso/config");
+      if (!config.enabled || !config.logoutUrl) return;
+      const returnUrl = `${window.location.origin}/login`;
+      window.location.assign(`${config.logoutUrl}?returnUrl=${encodeURIComponent(returnUrl)}`);
+    } catch {
+      window.location.assign("/login");
+    }
+  };
 
   useEffect(() => {
-    const handleUnauthorized = () => signOut();
+    const handleUnauthorized = () => clearSession();
+    // SSO 退出页通过 iframe 清了本站 localStorage，其他已打开的标签页同步退出。
+    const handleStorage = (event) => {
+      if (event.key === "qf_token" && !event.newValue && localStorage.getItem("qf_token")) clearSession();
+    };
     window.addEventListener("qf:unauthorized", handleUnauthorized);
-    return () => window.removeEventListener("qf:unauthorized", handleUnauthorized);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("qf:unauthorized", handleUnauthorized);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   useEffect(() => {
@@ -212,6 +232,7 @@ export default function App() {
         <Route path="/checkout" element={<PurchaseRoute><CheckoutPage /></PurchaseRoute>} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/sso/callback" element={<SsoCallbackPage />} />
+        <Route path="/sso/logout" element={<SsoLogoutPage />} />
         <Route element={<RequireAuth />}>
           <Route element={<MemberLayout />}>
             <Route path="/orders" element={<PurchaseRoute><OrdersPage /></PurchaseRoute>} />
