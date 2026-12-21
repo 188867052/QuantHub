@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
+import { copyText } from "../lib/clipboard";
 import { formatCount, formatTime, maskToken } from "../lib/format";
 import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice";
 import { useAdminList } from "../hooks/use-admin-list";
@@ -95,10 +96,9 @@ export default function AdminClientTokensPage() {
   };
 
   const copyToken = async (value, key = "issued-token") => {
-    try {
-      await navigator.clipboard.writeText(value);
+    if (await copyText(value)) {
       markCopied(key);
-    } catch {
+    } else {
       flash("复制失败，请手动选择复制。");
     }
   };
