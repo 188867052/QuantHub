@@ -319,46 +319,52 @@ public sealed class AdminSyncController : ControllerBase
 
     // ---------- Statistics (shown above the jobs table) ----------
 
-    /// <summary>Aggregated counts for the admin sync page: jobs, runs and synced dataset rows.</summary>
+    /// <summary>
+    /// Aggregated counts for the admin sync page: jobs, runs and synced dataset rows.
+    /// 所有统计合并为少量往返：runs 的 6 次 count/sum 收敛为一次 GroupBy 聚合；
+    /// 数据集行数读 SyncJobs 的物化 RowCount（启动时/同步成功后由 SqliteTableStatsService 刷新），
+    /// 不再对 14 张数据集表逐张 COUNT(*)——其中 stk_rewards / stk_managers 百万行全表扫描曾是主要慢源。
+    /// </summary>
     [HttpGet("stats")]
     public async Task<ActionResult<SyncStatsDto>> GetStats(CancellationToken ct = default)
     {
-        var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
-        var jobEnabled = jobs.Values.Count(j => j.IsEnabled);
+        var jobs = await _db.SyncJobs.AsNoTracking().ToListAsync(ct);
+        var jobEnabled = jobs.Count(j => j.IsEnabled);
+
+        // 单次聚合替代 6 次独立 count/sum 往返。
+        var runStats = await _db.SyncRuns.AsNoTracking()
+            .GroupBy(_ => 1)
+            .Select(g => new
+            {
+                Total = g.LongCount(),
+                Success = g.LongCount(r => r.Status == SyncRunStatus.Success),
+                Failed = g.LongCount(r => r.Status == SyncRunStatus.Failed),
+                Running = g.LongCount(r => r.Status == SyncRunStatus.Running),
+                Manual = g.LongCount(r => r.TriggeredBy == SyncTriggerKind.Manual),
+                RowsAffected = g.Sum(r => (long?)r.RowsAffected) ?? 0L
+            })
+            .FirstOrDefaultAsync(ct);
         var runningJobIds = await _db.SyncRuns.AsNoTracking()
             .Where(r => r.Status == SyncRunStatus.Running)
             .Select(r => r.JobId).Distinct().ToListAsync(ct);
-        var runningJobs = jobs.Values.Count(j => runningJobIds.Contains(j.Id));
+        var lastRun = await _db.SyncRuns.AsNoTracking().Include(r => r.Job)
+            .OrderByDescending(r => r.Id).FirstOrDefaultAsync(ct);
 
-        var runs = _db.SyncRuns.AsNoTracking();
-        var runTotal = await runs.CountAsync(ct);
-        var runSuccess = await runs.CountAsync(r => r.Status == SyncRunStatus.Success, ct);
-        var runFailed = await runs.CountAsync(r => r.Status == SyncRunStatus.Failed, ct);
-        var runRunning = await runs.CountAsync(r => r.Status == SyncRunStatus.Running, ct);
-        var manualRuns = await runs.CountAsync(r => r.TriggeredBy == SyncTriggerKind.Manual, ct);
-        var totalRowsAffected = await runs.Select(r => (long?)r.RowsAffected).SumAsync(ct) ?? 0L;
-        var lastRun = await runs.Include(r => r.Job).OrderByDescending(r => r.Id).FirstOrDefaultAsync(ct);
+        // 只对 14 张基础数据集求和（与改造前口径一致，不含 Tushare 接口独立表）。
+        var datasetTotalRows = jobs
+            .Where(j => SqliteTableStatsService.DatasetTableByJobKey.ContainsKey(j.JobKey)
+                && !j.JobKey.StartsWith("tushare.api_", StringComparison.Ordinal))
+            .Sum(j => j.RowCount ?? 0);
 
-        var datasetTotalRows =
-            (long)await _db.StockBasics.CountAsync(ct) +
-            await _db.StockPremarkets.CountAsync(ct) +
-            await _db.TradeCals.CountAsync(ct) +
-            await _db.StockSts.CountAsync(ct) +
-            await _db.StRiskStocks.CountAsync(ct) +
-            await _db.HsgtStocks.CountAsync(ct) +
-            await _db.NameChanges.CountAsync(ct) +
-            await _db.StockCompanies.CountAsync(ct) +
-            await _db.StockManagers.CountAsync(ct) +
-            await _db.StockRewards.CountAsync(ct) +
-            await _db.BseMappings.CountAsync(ct) +
-            await _db.NewShares.CountAsync(ct) +
-            await _db.BakBasics.CountAsync(ct) +
-            await _db.DailyQuotes.CountAsync(ct);
+        var runTotal = runStats?.Total ?? 0;
+        var manualRuns = runStats?.Manual ?? 0;
+        var runningJobs = jobs.Count(j => runningJobIds.Contains(j.Id));
 
         return Ok(new SyncStatsDto(
             jobs.Count, jobEnabled, jobs.Count - jobEnabled, runningJobs,
-            runTotal, runSuccess, runFailed, runRunning, manualRuns, runTotal - manualRuns,
-            totalRowsAffected, lastRun?.StartedAtUtc, lastRun?.Status.ToString(), datasetTotalRows));
+            runTotal, runStats?.Success ?? 0, runStats?.Failed ?? 0, runStats?.Running ?? 0,
+            manualRuns, runTotal - manualRuns,
+            runStats?.RowsAffected ?? 0L, lastRun?.StartedAtUtc, lastRun?.Status.ToString(), datasetTotalRows));
     }
 
     // ---------- helpers ----------
