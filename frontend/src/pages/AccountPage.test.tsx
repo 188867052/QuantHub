@@ -86,4 +86,24 @@ describe("AccountPage 我的 API Token", () => {
 
     expect(await screen.findByText(/历史 token 无法查看明文/)).toBeInTheDocument();
   });
+
+  it("点击测试 token 调用 my-tokens 测试接口并展示结果", async () => {
+    apiRequestMock.mockImplementation((path) => {
+      if (path === "/my-tokens") return Promise.resolve({ email: "me@example.com", items: [activeToken] });
+      if (path === "/my-tokens/test") return Promise.resolve({
+        valid: true, message: "token 有效，今日剩余 4997 次调用额度。", email: "me@example.com",
+        tokenPrefix: "qf_abcdef12", matched: true, dailyLimit: 5000, todayCalls: 3, remainingToday: 4997
+      });
+      return Promise.resolve(null);
+    });
+    renderPage();
+
+    await screen.findByText(activeToken.token);
+    fireEvent.click(screen.getByRole("button", { name: "测试 Token" }));
+    expect(await screen.findByText("测试通过")).toBeInTheDocument();
+    expect(screen.getByText(/今日剩余 4997 次/)).toBeInTheDocument();
+    expect(apiRequestMock).toHaveBeenCalledWith("/my-tokens/test", {
+      method: "POST", body: JSON.stringify({ token: activeToken.token })
+    });
+  });
 });

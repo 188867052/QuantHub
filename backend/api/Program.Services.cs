@@ -41,6 +41,7 @@ public partial class Program
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
         builder.Services.AddSingleton<TokenCipher>();
+        builder.Services.AddScoped<TokenTestService>();
         // 登录失败退避（账号维度）与 RateLimiter（IP 维度）互补；缓存条目有上限，避免被随机邮箱撑爆内存。
         builder.Services.AddMemoryCache(options => options.SizeLimit = 10_000);
         builder.Services.AddSingleton<LoginThrottle>();

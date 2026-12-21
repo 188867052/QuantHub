@@ -11,7 +11,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Route("api/admin/client-tokens")]
 [RequirePermission("client-tokens.manage")]
-public sealed class AdminClientTokensController(AppDbContext db, TokenCipher cipher) : ControllerBase
+public sealed class AdminClientTokensController(AppDbContext db, TokenCipher cipher, TokenTestService tester) : ControllerBase
 {
     private static readonly TimeSpan TrialDuration = TimeSpan.FromDays(30);
 
@@ -111,16 +111,41 @@ public sealed class AdminClientTokensController(AppDbContext db, TokenCipher cip
         var total = await query.LongCountAsync(ct);
         page = Paging.ClampPage(page, (int)total, pageSize);
         var now = DateTimeOffset.UtcNow;
-        var items = await query
+        var rows = await query
             .OrderByDescending(item => item.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(item => new ClientTokenDto(
-                item.Id, item.Email, item.TokenPrefix, item.IssuedAtUtc, item.ExpiresAtUtc,
-                item.IsEnabled, item.CallCount, item.LastCalledAtUtc, item.RevokedAtUtc,
-                item.IsEnabled && item.ExpiresAtUtc > now))
+            .Select(item => new
+            {
+                item.Id, item.Email, item.TokenPrefix, item.TokenCipher, item.IssuedAtUtc,
+                item.ExpiresAtUtc, item.IsEnabled, item.CallCount, item.LastCalledAtUtc, item.RevokedAtUtc
+            })
             .ToListAsync(ct);
+        // 管理员可见完整明文：解密密文（历史无密文时为 null，前端回退到前缀展示）。
+        var items = rows.Select(item => new ClientTokenDto(
+            item.Id, item.Email, item.TokenPrefix, cipher.Decrypt(item.TokenCipher),
+            item.IssuedAtUtc, item.ExpiresAtUtc, item.IsEnabled, item.CallCount,
+            item.LastCalledAtUtc, item.RevokedAtUtc,
+            item.IsEnabled && item.ExpiresAtUtc > now)).ToList();
         return Ok(new ClientTokenPageDto(items, total, page, pageSize));
+    }
+
+    /// <summary>管理员测试任意 token：可直接给明文，或给 token id（服务端解密后测试）。</summary>
+    [HttpPost("test")]
+    public async Task<ActionResult<TokenTestResult>> TestToken(TestTokenRequest request, CancellationToken ct)
+    {
+        var plain = request.Token;
+        if (string.IsNullOrWhiteSpace(plain) && request.Id is int id)
+        {
+            var row = await db.ClientTokens.AsNoTracking()
+                .Where(item => item.Id == id)
+                .Select(item => item.TokenCipher)
+                .FirstOrDefaultAsync(ct);
+            plain = cipher.Decrypt(row);
+        }
+        if (string.IsNullOrWhiteSpace(plain))
+            return Ok(new TokenTestResult(false, "无法取得 token 明文（历史 token 未保存明文，请直接输入完整 token 测试）。", null));
+        return Ok(await tester.TestAsync(plain, null, ct));
     }
 
     /// <summary>启用/停用 token。停用后鉴权立即失效。</summary>
@@ -183,6 +208,8 @@ public sealed record TrialRequestDto(
     int Id, string Email, string? Company, string? Purpose, string Status,
     DateTimeOffset? ReviewedAtUtc, string? ReviewNote, int? TokenId, DateTimeOffset CreatedAtUtc);
 
+public sealed record TestTokenRequest(string? Token = null, int? Id = null);
+
 public sealed record TrialRequestPageDto(
     IReadOnlyList<TrialRequestDto> Items, long Total, int Page, int PageSize);
 
@@ -190,7 +217,7 @@ public sealed record IssuedTokenDto(
     int Id, string Email, string Token, DateTimeOffset ExpiresAtUtc);
 
 public sealed record ClientTokenDto(
-    int Id, string Email, string TokenPrefix, DateTimeOffset IssuedAtUtc, DateTimeOffset ExpiresAtUtc,
+    int Id, string Email, string TokenPrefix, string? Token, DateTimeOffset IssuedAtUtc, DateTimeOffset ExpiresAtUtc,
     bool IsEnabled, long CallCount, DateTimeOffset? LastCalledAtUtc, DateTimeOffset? RevokedAtUtc, bool IsActive);
 
 public sealed record ClientTokenPageDto(

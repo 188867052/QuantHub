@@ -11,7 +11,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/my-tokens")]
-public sealed class MyTokensController(AppDbContext db, TokenCipher cipher) : ControllerBase
+public sealed class MyTokensController(AppDbContext db, TokenCipher cipher, TokenTestService tester) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<MyTokensResponse>> GetMine(CancellationToken ct)
@@ -50,7 +50,18 @@ public sealed class MyTokensController(AppDbContext db, TokenCipher cipher) : Co
 
         return Ok(new MyTokensResponse(email, items));
     }
+
+    /// <summary>客户测试自己的 token：只在 token 属于当前登录邮箱时才承认，避免测到他人 token。</summary>
+    [HttpPost("test")]
+    public async Task<ActionResult<TokenTestResult>> TestMine(TestMyTokenRequest request, CancellationToken ct)
+    {
+        var email = User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(email)) return Unauthorized();
+        return Ok(await tester.TestAsync(request.Token, email, ct));
+    }
 }
+
+public sealed record TestMyTokenRequest(string? Token = null);
 
 public sealed record MyTokenDto(
     int Id,

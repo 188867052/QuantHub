@@ -6,6 +6,7 @@ import { openPasswordDialog } from "../components/password-dialog";
 import { useMyTokens } from "../hooks/use-my-tokens";
 import { copyText } from "../lib/clipboard";
 import { formatBeijingTime, formatCount } from "../lib/format";
+import { TokenTestResultView, useTokenTest } from "../components/token-test";
 
 const ROLE_LABELS = { admin: "管理员", user: "普通用户" };
 
@@ -14,6 +15,8 @@ export default function AccountPage() {
   const { accountEmail, isAuthenticated, roles, profileLoaded, signOut } = useAuth();
   const navigate = useNavigate();
   const [copiedId, setCopiedId] = useState<number | null>(null);
+  const [testingTokenId, setTestingTokenId] = useState<number | null>(null);
+  const tokenTest = useTokenTest();
 
   useEffect(() => {
     if (!isAuthenticated) navigate("/login?next=%2Faccount", { replace: true });
@@ -32,6 +35,12 @@ export default function AccountPage() {
       setCopiedId(id);
       window.setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 2000);
     }
+  };
+
+  const testToken = (id: number, token: string) => {
+    setTestingTokenId(id);
+    tokenTest.reset();
+    tokenTest.test("/my-tokens/test", { token });
   };
 
   return <main className="member-page account-page">
@@ -105,6 +114,13 @@ export default function AccountPage() {
               <span>调用：{formatCount(token.callCount)} 次</span>
               <span>最近调用：{formatBeijingTime(token.lastCalledAtUtc)}</span>
             </div>
+            {token.token && <div className="my-token-test">
+              <button type="button" onClick={() => testToken(token.id, token.token)}
+                disabled={tokenTest.testing && testingTokenId === token.id}>
+                {tokenTest.testing && testingTokenId === token.id ? "测试中…" : "测试 Token"}
+              </button>
+              {testingTokenId === token.id && <TokenTestResultView result={tokenTest.result} error={tokenTest.error} testing={tokenTest.testing} />}
+            </div>}
           </div>
         ))}
       </div>}

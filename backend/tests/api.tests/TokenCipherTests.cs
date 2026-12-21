@@ -18,13 +18,13 @@ namespace QuantFold.Api.Tests;
 /// </summary>
 public class TokenCipherTests
 {
-    private static TokenCipher CreateCipher(string key = "test-jwt-key-for-token-cipher-derivation-1234567890")
-    {
-        var config = new ConfigurationBuilder()
+    private static IConfiguration CreateConfig(string key = "test-jwt-key-for-token-cipher-derivation-1234567890")
+        => new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?> { ["Jwt:Key"] = key })
             .Build();
-        return new TokenCipher(config);
-    }
+
+    private static TokenCipher CreateCipher(string key = "test-jwt-key-for-token-cipher-derivation-1234567890")
+        => new TokenCipher(CreateConfig(key));
 
     [Fact]
     public void EncryptDecrypt_RoundTripsAndUsesRandomNonce()
@@ -101,7 +101,7 @@ public class TokenCipherTests
             });
         await db.SaveChangesAsync();
 
-        var controller = new MyTokensController(db, cipher);
+        var controller = new MyTokensController(db, cipher, new TokenTestService(db, CreateConfig()));
         SetUser(controller, "ME@example.com"); // 大小写不敏感
 
         var result = await controller.GetMine(CancellationToken.None);
@@ -125,7 +125,7 @@ public class TokenCipherTests
         });
         await db.SaveChangesAsync();
 
-        var controller = new MyTokensController(db, cipher);
+        var controller = new MyTokensController(db, cipher, new TokenTestService(db, CreateConfig()));
         SetUser(controller, "me@example.com");
         var result = await controller.GetMine(CancellationToken.None);
         var response = Assert.IsType<OkObjectResult>(result.Result).Value as MyTokensResponse;

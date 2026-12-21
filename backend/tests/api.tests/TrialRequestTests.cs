@@ -74,7 +74,7 @@ public class TrialRequestTests
         var cipher = new TokenCipher(new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?> { ["Jwt:Key"] = "test-key-for-trial-requests-1234567890" })
             .Build());
-        var controller = new AdminClientTokensController(db, cipher);
+        var controller = new AdminClientTokensController(db, cipher, new TokenTestService(db, new ConfigurationBuilder().Build()));
         var result = await controller.GetTokens(null, 1, 20, CancellationToken.None);
 
         Assert.IsType<OkObjectResult>(result.Result);

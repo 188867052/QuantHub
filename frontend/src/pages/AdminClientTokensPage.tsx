@@ -6,6 +6,7 @@ import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useEscapeKey } from "../hooks/use-escape-key";
 import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect } from "../components/admin-ui";
+import { TokenTestResultView, useTokenTest } from "../components/token-test";
 
 const REQUEST_STATUS = { Pending: "待审批", Approved: "已通过", Rejected: "已拒绝" };
 
@@ -22,6 +23,8 @@ export default function AdminClientTokensPage() {
   const [copiedKey, markCopied] = useCopiedKey();
   const [issued, setIssued] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [testingRow, setTestingRow] = useState(null);
+  const tokenTest = useTokenTest();
 
   const requests = useAdminList({
     path: "/admin/client-tokens/requests",
@@ -44,6 +47,7 @@ export default function AdminClientTokensPage() {
   });
 
   useEscapeKey(Boolean(issued), () => setIssued(null));
+  useEscapeKey(Boolean(testingRow), () => { setTestingRow(null); tokenTest.reset(); });
 
   const approve = async (id) => {
     setBusy(true);
@@ -90,14 +94,22 @@ export default function AdminClientTokensPage() {
     }
   };
 
-  const copyToken = async (value) => {
+  const copyToken = async (value, key = "issued-token") => {
     try {
       await navigator.clipboard.writeText(value);
-      markCopied("issued-token");
+      markCopied(key);
     } catch {
       flash("复制失败，请手动选择复制。");
     }
   };
+
+  const openTest = (row) => {
+    setTestingRow(row);
+    tokenTest.reset();
+    tokenTest.test("/admin/client-tokens/test", { id: row.id });
+  };
+
+  const closeTest = () => { setTestingRow(null); tokenTest.reset(); };
 
   return <div className="admin-shell client-tokens-admin-shell">
     <AdminHeading eyebrow="QUANTFOLD ADMIN · CLIENT TOKENS" title={<>客户 Token 管理</>}
@@ -145,14 +157,23 @@ export default function AdminClientTokensPage() {
             <tbody>
               {tokens.items.map((row) => <tr key={row.id}>
                 <td>{row.email}</td>
-                <td><code className="client-token-prefix">{row.tokenPrefix}…</code></td>
+                <td>
+                  {row.token
+                    ? <span className="client-token-value"><code title={row.token}>{row.token}</code>
+                        <button type="button" className="detail-link" onClick={() => copyToken(row.token, `token-${row.id}`)}>
+                          {copiedKey === `token-${row.id}` ? "已复制" : "复制"}</button></span>
+                    : <code className="client-token-prefix">{row.tokenPrefix}…（历史无明文）</code>}
+                </td>
                 <td>{tokenState(row)}</td>
                 <td className="order-time-cell">{formatTime(row.issuedAtUtc)}</td>
                 <td className="order-time-cell">{formatTime(row.expiresAtUtc)}</td>
                 <td>{formatCount(row.callCount)}</td>
                 <td className="order-time-cell">{row.lastCalledAtUtc ? formatTime(row.lastCalledAtUtc) : "—"}</td>
-                <td><button type="button" className="detail-link" disabled={busy}
-                  onClick={() => toggle(row.id, !row.isEnabled)}>{row.isEnabled ? "停用" : "启用"}</button></td>
+                <td>
+                  <button type="button" className="detail-link" disabled={busy} onClick={() => openTest(row)}>测试</button>
+                  <button type="button" className="detail-link" disabled={busy}
+                    onClick={() => toggle(row.id, !row.isEnabled)}>{row.isEnabled ? "停用" : "启用"}</button>
+                </td>
               </tr>)}
               {tokens.items.length === 0 && <tr><td colSpan={8} className="empty-state">暂无已签发的 token。</td></tr>}
             </tbody>
@@ -189,12 +210,17 @@ export default function AdminClientTokensPage() {
     {issued && <AdminModal className="client-token-issued-modal" title="Token 已签发" onClose={() => setIssued(null)}
       headActions={<button type="button" className="detail-link" onClick={() => copyToken(issued.token)}>
         {copiedKey === "issued-token" ? "已复制" : "复制"}</button>}>
-      <p className="client-token-issued-hint">请立即复制并保存，此 token 明文<strong>仅显示一次</strong>。客户可用它访问全部数据接口。</p>
+      <p className="client-token-issued-hint">此 token 可访问全部数据接口；管理员可在列表、客户可在「我的账户」随时查看完整明文，请提醒客户妥善保管。</p>
       <code className="client-token-issued-value">{issued.token}</code>
       <ul className="log-detail-list">
         <li><span>客户邮箱</span><em>{issued.email}</em></li>
         <li><span>到期时间</span><em>{formatTime(issued.expiresAtUtc)}</em></li>
       </ul>
+    </AdminModal>}
+
+    {testingRow && <AdminModal className="client-token-test-modal" title="测试 Token" onClose={closeTest}>
+      <p className="client-token-issued-hint">正在测试 <code className="client-token-prefix">{testingRow.tokenPrefix}…</code>（{testingRow.email}）的有效性。测试为只读，不会消耗客户调用额度。</p>
+      <TokenTestResultView result={tokenTest.result} error={tokenTest.error} testing={tokenTest.testing} />
     </AdminModal>}
   </div>;
 }

@@ -1756,3 +1756,31 @@ h1, h2, h3, p { margin-top: 0; }
 .client-token-issued-modal .log-detail-list { margin-top: 16px; }
 :root[data-theme="light"] .client-token-badge.is-on { color: #4d7a1f; }
 :root[data-theme="light"] .client-token-prefix, :root[data-theme="light"] .client-token-issued-hint em { color: #293426; }
+
+/* 后台 token 列表：完整明文 + 复制 */
+.client-token-value { display: inline-flex; align-items: center; gap: 8px; max-width: 340px; }
+.client-token-value code { overflow: hidden; color: var(--lime); font: 10px "DM Mono", monospace; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
+:root[data-theme="light"] .client-token-value code { color: #426b22; }
+
+/* token 测试结果（后台弹窗 + 会员中心共用） */
+.token-test-result { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
+.token-test-result.is-valid { border-color: rgba(143,202,78,.5); }
+.token-test-result.is-invalid { border-color: rgba(224,138,114,.5); }
+.token-test-verdict { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.token-test-badge { flex: 0 0 auto; padding: 3px 8px; border-radius: 4px; font-size: 9px; }
+.token-test-result.is-valid .token-test-badge { color: #8fca4e; background: rgba(143,202,78,.12); }
+.token-test-result.is-invalid .token-test-badge { color: #e08a72; background: rgba(224,138,114,.12); }
+.token-test-message { color: var(--text); font-size: 11px; line-height: 1.5; }
+.token-test-detail { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: var(--muted); font-size: 10px; }
+.token-test-detail strong, .token-test-detail code { color: var(--text); font-weight: 500; word-break: break-all; }
+.token-test-detail code { font: 10px "DM Mono", monospace; }
+.token-test-empty { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+.token-test-error { color: #e08a72; }
+:root[data-theme="light"] .token-test-result.is-valid .token-test-badge { color: #4d7a1f; }
+:root[data-theme="light"] .token-test-result.is-invalid .token-test-badge { color: #923e2f; }
+
+/* 会员中心 token 卡片测试入口 */
+.my-token-test { margin-top: 12px; }
+.my-token-test > button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 5px; background: transparent; color: var(--text); font-size: 10px; cursor: pointer; }
+.my-token-test > button:hover:not(:disabled) { border-color: var(--lime); color: var(--lime); }
+.my-token-test > button:disabled { opacity: .6; cursor: wait; }
