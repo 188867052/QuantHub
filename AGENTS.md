@@ -1,7 +1,7 @@
 # AGENTS.md
 
-本仓库的完整设计约定、架构规则和提交前检查清单见根目录 **[instruction.md](./instruction.md)**。
-在开始任何修改之前，请先完整阅读该文件并严格遵守。
+本仓库的设计约定按模块拆分，入口是根目录 **[指令索引 instruction.md](./instruction.md)**；具体规则见 [数据库](./instruction-database.md)、[后端](./instruction-backend.md)、[前端](./instruction-frontend.md)、[测试](./instruction-testing.md)、[部署](./instruction-deployment.md)。
+在开始任何修改之前，请先阅读索引并完整阅读对应模块的文档，严格遵守。
 
 ## 核心规则速览
 
@@ -12,4 +12,4 @@
 5. 改动后必须通过：`dotnet test`、`npm test`、`npm run typecheck`、`npm run build`。
 6. 数据 API 默认限流 2 次/秒；慢请求 Top 10 需带参数列。
 
-完整细节、执行顺序、迁移流程与检查清单以 `instruction.md` 为准。
+完整细节、执行顺序、迁移流程以 [数据库文档](./instruction-database.md) 为准；提交前检查清单见 [指令索引](./instruction.md)。

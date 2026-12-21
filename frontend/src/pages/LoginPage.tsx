@@ -21,7 +21,8 @@ export default function LoginPage() {
 
   const destination = () => {
     const next = params.get("next");
-    return next && next.startsWith("/") ? next : "/account";
+    // 只允许站内绝对路径，避免 next=//evil.com 造成开放重定向。
+    return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
   };
 
   useEffect(() => {

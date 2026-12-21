@@ -41,6 +41,7 @@ const SupportPage = lazy(() => import("./pages/SupportPage"));
 import { Layout, SectionLabel } from "./site-layout";
 import { apiRequest } from "./api";
 import PasswordDialog from "./components/password-dialog";
+import RequireAuth from "./components/require-auth";
 
 function getEmailFromToken(token) {
   if (!token) return "";
@@ -187,33 +188,35 @@ export default function App() {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route element={<MemberLayout />}>
-          <Route path="/orders" element={<OrdersPage />} />
-          <Route path="/my-data" element={<MyDataPage />} />
-          <Route path="/account" element={<AccountPage />} />
-        </Route>
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminOverviewPage />} />
-          <Route path="roles" element={<AdminRolesPage />} />
-          <Route path="users" element={<AdminUsersPage />} />
-          <Route path="tickets" element={<AdminTicketsPage />} />
-          <Route path="orders" element={<AdminOrdersPage />} />
-          <Route path="logs" element={<AdminLogsPage />} />
-          <Route path="performance" element={<AdminPerformancePage />} />
-          <Route path="data-api-usage" element={<AdminDataApiUsagePage />} />
-          <Route path="logins" element={<AdminLoginRecordsPage />} />
-          <Route path="system" element={<AdminSystemPage />} />
-          <Route path="database" element={<AdminDatabasePage />} />
-          <Route path="sync" element={<AdminSyncPage />} />
-          <Route path="data-monitor" element={<AdminDataMonitorPage />} />
-          <Route path="data-monitor/:datasetKey" element={<AdminDataMonitorDetailPage />} />
-          <Route path="variables" element={<AdminVariablesPage />} />
-          <Route path="tokens" element={<AdminTokensPage />} />
-          <Route path="api-tests" element={<AdminApiTestsPage />} />
-          <Route path="releases" element={<AdminReleasesPage />} />
-          <Route path="netdisk" element={<AdminNetdiskPage />} />
-          <Route path="prices" element={<AdminProductsPage />} />
-          <Route path="products" element={<AdminProductsPage />} />
+        <Route element={<RequireAuth />}>
+          <Route element={<MemberLayout />}>
+            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/my-data" element={<MyDataPage />} />
+            <Route path="/account" element={<AccountPage />} />
+          </Route>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminOverviewPage />} />
+            <Route path="roles" element={<AdminRolesPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
+            <Route path="tickets" element={<AdminTicketsPage />} />
+            <Route path="orders" element={<AdminOrdersPage />} />
+            <Route path="logs" element={<AdminLogsPage />} />
+            <Route path="performance" element={<AdminPerformancePage />} />
+            <Route path="data-api-usage" element={<AdminDataApiUsagePage />} />
+            <Route path="logins" element={<AdminLoginRecordsPage />} />
+            <Route path="system" element={<AdminSystemPage />} />
+            <Route path="database" element={<AdminDatabasePage />} />
+            <Route path="sync" element={<AdminSyncPage />} />
+            <Route path="data-monitor" element={<AdminDataMonitorPage />} />
+            <Route path="data-monitor/:datasetKey" element={<AdminDataMonitorDetailPage />} />
+            <Route path="variables" element={<AdminVariablesPage />} />
+            <Route path="tokens" element={<AdminTokensPage />} />
+            <Route path="api-tests" element={<AdminApiTestsPage />} />
+            <Route path="releases" element={<AdminReleasesPage />} />
+            <Route path="netdisk" element={<AdminNetdiskPage />} />
+            <Route path="prices" element={<AdminProductsPage />} />
+            <Route path="products" element={<AdminProductsPage />} />
+          </Route>
         </Route>
         <Route path="/custom-data" element={<SupportPage type={TicketType.CustomData} />} />
         <Route path="/support" element={<SupportPage type={TicketType.Support} />} />
