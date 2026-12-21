@@ -3,6 +3,7 @@ import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
 import { MigrationStatus, MigrationScriptType } from "../lib/enums";
+import { commitUrl } from "../lib/github";
 import { statusToneClass } from "../lib/status";
 import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort";
@@ -19,6 +20,16 @@ const typeLabel = (value) => TYPE_OPTIONS.find(([key]) => key === value)?.[1] ??
 const statusClass = (status) => status === MigrationStatus.Failed
   ? statusToneClass("error")
   : status === MigrationStatus.Applied ? statusToneClass("ok") : statusToneClass("warn");
+
+// 批次号就是发布时的 git ref（commit sha / tag / 分支），点击到 GitHub 看这次的代码变更。
+// 没有 git ref 的旧记录（随机批次号）没有对应提交，保持纯文本。
+const ReleaseRef = ({ value, empty = "—", className = "" }) => {
+  const text = value || empty;
+  const url = commitUrl(value);
+  return url
+    ? <a className="release-ref" href={url} target="_blank" rel="noreferrer" title={`在 GitHub 查看 ${value} 的代码变更`}><code className={className}>{text}</code></a>
+    : <code className={className}>{text}</code>;
+};
 
 export default function AdminReleasesPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -80,17 +91,17 @@ export default function AdminReleasesPage() {
           {batchId && <button type="button" className="button button-outline" onClick={() => { setBatchId(""); setPage(1); }}>全部批次</button>}
         </div>
         <div className="releases-batch-list">
-          {batches.map((batch) => <button
-            type="button"
+          {batches.map((batch) => <div
             key={batch.batchId || "legacy"}
             className={`releases-batch${batchId === batch.batchId ? " is-active" : ""}`}
-            onClick={() => { setBatchId(batch.batchId); setPage(1); }}
           >
-            <code>{batch.batchId || "(旧版导入)"}</code>
-            <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
-            <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
-            <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
-          </button>)}
+            <ReleaseRef value={batch.batchId} empty="(旧版导入)" />
+            <button type="button" className="releases-batch-pick" onClick={() => { setBatchId(batch.batchId); setPage(1); }}>
+              <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
+              <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
+              <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
+            </button>
+          </div>)}
           {batches.length === 0 && <div className="empty-state">暂无执行批次。</div>}
         </div>
       </div>
@@ -136,7 +147,7 @@ export default function AdminReleasesPage() {
             <tbody>
               {items.map((row) => <tr key={row.id}>
                 <td className="order-time-cell">{formatTime(row.appliedAt)}</td>
-                <td><code className="releases-batch-code" title={row.batchId}>{row.batchId || "—"}</code></td>
+                <td><ReleaseRef className="releases-batch-code" value={row.batchId} /></td>
                 <td><span className="releases-type-badge">{typeLabel(row.scriptType)}</span></td>
                 <td className="logs-path-cell" title={row.name}>{row.name}</td>
                 <td><span className={statusClass(row.status)}>{row.status}</span></td>
@@ -159,7 +170,7 @@ export default function AdminReleasesPage() {
               <span>{formatTime(row.appliedAt)}</span>
               <span>{formatMilliseconds(row.durationMs)}</span>
             </div>
-            <p className="log-card-meta">批次 {row.batchId || "旧版导入"}</p>
+            <p className="log-card-meta">批次 <ReleaseRef value={row.batchId} empty="旧版导入" /></p>
           </article>)}
         </div>
 
@@ -172,7 +183,7 @@ export default function AdminReleasesPage() {
       <ul className="log-detail-list">
         {[
           ["执行时间", formatTime(detail.appliedAt)],
-          ["Release 批次", detail.batchId || "—"],
+          ["Release 批次", detail.batchId ? <ReleaseRef value={detail.batchId} /> : "—"],
           ["脚本类型", typeLabel(detail.scriptType)],
           ["脚本文件", detail.name],
           ["状态", detail.status],

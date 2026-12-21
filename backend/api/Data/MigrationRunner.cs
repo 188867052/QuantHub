@@ -16,6 +16,7 @@ public static class MigrationRunner
     public static async Task ApplyAsync(
         DbConnection connection,
         string migrationsRoot,
+        string? releaseRef = null,
         CancellationToken cancellationToken = default)
     {
         var tablesDirectory = Path.Combine(migrationsRoot, "Tables");
@@ -31,7 +32,7 @@ public static class MigrationRunner
 
         try
         {
-            var batchId = Guid.NewGuid().ToString("N")[..12];
+            var batchId = ResolveBatchId(releaseRef);
             await EnsureLogTableAsync(connection, logScript, cancellationToken);
             await ImportLegacyLogAsync(connection, batchId, cancellationToken);
 
@@ -92,6 +93,16 @@ public static class MigrationRunner
             if (closeConnection)
                 await connection.CloseAsync();
         }
+    }
+
+    /// <summary>
+    /// 批次号优先使用部署时注入的 git ref（commit sha / tag / 分支名），后台发布页据此跳转 GitHub 查看代码变更。
+    /// 没有注入（如本地直接 dotnet run）时回退为随机串，并加 nogit- 前缀，避免前端把它当成可定位的 ref。
+    /// </summary>
+    private static string ResolveBatchId(string? releaseRef)
+    {
+        var trimmed = (releaseRef ?? string.Empty).Trim();
+        return GitRefPattern.IsMatch(trimmed) ? trimmed : $"nogit-{Guid.NewGuid().ToString("N")[..12]}";
     }
 
     private static async Task EnsureLogTableAsync(
@@ -250,6 +261,11 @@ public static class MigrationRunner
 
         return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
     }
+
+    /// <summary>git ref 允许的字符集：commit sha、tag、分支名（含 feature/x-1.2 这类）。</summary>
+    private static readonly Regex GitRefPattern = new(
+        @"^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$",
+        RegexOptions.Compiled);
 
     private static readonly Regex AddColumnStatement = new(
         @"(?im)^[ \t]*ALTER\s+TABLE\s+\[([^\]]+)\]\s+ADD\s+COLUMN\s+\[([^\]]+)\][^;]*;",

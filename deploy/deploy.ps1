@@ -12,6 +12,19 @@ $frontendDir = Join-Path $repoRoot "frontend"
 $apiProject = Join-Path $repoRoot "backend\api\api.csproj"
 $publishDir = Join-Path $repoRoot "artifacts\linux-x64"
 $releaseId = [DateTime]::UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'")
+# 发布页的批次号：真实 git commit，后台可据此跳转 GitHub 查看本次代码变更。
+$releaseRef = ""
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    $releaseRef = (& git -C $repoRoot rev-parse HEAD 2>$null)
+    if ($LASTEXITCODE -ne 0) { $releaseRef = "" }
+}
+if (-not $releaseRef) {
+    Write-Warning "Cannot read git HEAD; the release page will fall back to a random batch id."
+}
+elseif (-not (& git -C $repoRoot branch -r --contains $releaseRef 2>$null)) {
+    Write-Warning "HEAD $releaseRef is not pushed to any remote branch; its GitHub link will 404."
+}
+
 $archive = Join-Path $env:TEMP "qdcdata-$releaseId.tar.gz"
 $remoteTarget = "${User}@${Server}"
 $remoteArchive = "/tmp/qdcdata-$releaseId.tar.gz"
@@ -74,7 +87,7 @@ try {
     )
 
     Write-Host "Installing systemd service..."
-    $remoteCommand = "bash /tmp/install-server.sh $remoteArchive $releaseId $HttpPort"
+    $remoteCommand = "bash /tmp/install-server.sh $remoteArchive $releaseId $HttpPort $releaseRef"
     Invoke-CheckedCommand "ssh" @(
         "-p", "$SshPort", "-o", "StrictHostKeyChecking=yes",
         $remoteTarget, $remoteCommand

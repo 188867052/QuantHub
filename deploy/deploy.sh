@@ -9,6 +9,14 @@ REMOTE_USER="${DEPLOY_USER:-root}"
 SSH_PORT="${DEPLOY_SSH_PORT:-22}"
 HTTP_PORT="${DEPLOY_HTTP_PORT:-8080}"
 RELEASE_ID="$(date -u +%Y%m%dT%H%M%SZ)"
+# 发布页的批次号：真实 git commit，后台可据此跳转 GitHub 查看本次代码变更。
+RELEASE_REF="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)"
+if [ -z "$RELEASE_REF" ]; then
+  echo "Warning: cannot read git HEAD; the release page will fall back to a random batch id." >&2
+elif [ -z "$(git -C "$ROOT" branch -r --contains "$RELEASE_REF" 2>/dev/null)" ]; then
+  echo "Warning: HEAD $RELEASE_REF is not pushed to any remote branch; its GitHub link will 404." >&2
+fi
+
 ARCHIVE="/tmp/qdcdata-${RELEASE_ID}.tar.gz"
 PUBLISH_DIR="$ROOT/artifacts/linux-x64"
 DEPLOY_DIR="$ROOT/deploy"
@@ -57,7 +65,7 @@ echo "==> Upload to $TARGET"
 scp -P "$SSH_PORT" "${SSH_OPTS[@]}" "$ARCHIVE" "$DEPLOY_DIR/install-server.sh" "$DEPLOY_DIR/qdcdata.service" "$TARGET:/tmp/"
 
 echo "==> Install and restart service"
-ssh -p "$SSH_PORT" "${SSH_OPTS[@]}" "$TARGET" "bash /tmp/install-server.sh /tmp/$(basename "$ARCHIVE") $RELEASE_ID $HTTP_PORT"
+ssh -p "$SSH_PORT" "${SSH_OPTS[@]}" "$TARGET" "bash /tmp/install-server.sh /tmp/$(basename "$ARCHIVE") $RELEASE_ID $HTTP_PORT $RELEASE_REF"
 
 echo "==> Remote health check"
 curl --fail --silent "http://$SERVER:$HTTP_PORT/api/health" && echo

@@ -16,7 +16,8 @@ public partial class Program
 
         await MigrationRunner.ApplyAsync(
             db.Database.GetDbConnection(),
-            Path.Combine(AppContext.BaseDirectory, "Migrations"));
+            Path.Combine(AppContext.BaseDirectory, "Migrations"),
+            configuration["Release:Ref"]);
         // 理杏仁公司接口：按配置为 53 个接口各自建独立表，并把旧通用表数据迁移过去。
         await LixingerCompanyTableInitializer.EnsureAsync(db);
         // Tushare 积分接口：按配置为新增接口各自建独立表（幂等补列）。

@@ -131,6 +131,9 @@ export default function AdminSyncPage() {
   const [errorRunLogs, setErrorRunLogs] = useState([]);
   const [errorLogsLoading, setErrorLogsLoading] = useState(false);
 
+  // 任务列表「上次错误」弹窗：只展示该任务最近一次的错误信息。
+  const [errorJob, setErrorJob] = useState(null);
+
   const [dataJob, setDataJob] = useState(null);
   const [dataSearch, setDataSearch] = useState("");
   const [dataAppliedSearch, setDataAppliedSearch] = useState("");
@@ -521,10 +524,9 @@ export default function AdminSyncPage() {
                   {job.apiName === "stock_basic" && (
                     <button type="button" className="detail-link" onClick={() => { setDataJob(job.jobKey); setDataPage(1); setDataAppliedSearch(""); setDataSearch(""); }}>查看数据</button>
                   )}
-                  {job.lastErrorMessage && <div className="sync-last-error" title={job.lastErrorMessage}>
-                    <span>上次错误：{job.lastErrorMessage.slice(0, 60)}{job.lastErrorMessage.length > 60 ? "…" : ""}</span>
-                    <button type="button" className="detail-link" onClick={() => copyWithFeedback(job.lastErrorMessage, `job-${job.jobKey}`)}>{copiedKey === `job-${job.jobKey}` ? "已复制" : "复制"}</button>
-                  </div>}
+                  {job.lastErrorMessage && (
+                    <button type="button" className="detail-link" onClick={() => setErrorJob(job)}>错误</button>
+                  )}
                 </td>
               </tr>)}
             </tbody>
@@ -573,11 +575,11 @@ export default function AdminSyncPage() {
                 {runSort.sortHeader("attempt", "尝试")}
                 {runSort.sortHeader("duration", "耗时")}
                 {runSort.sortHeader("rows", "行数")}
-                <th>错误</th><th>操作</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody>
-              {runs.length === 0 && <tr><td colSpan={9} className="empty-state">暂无运行记录。</td></tr>}
+              {runs.length === 0 && <tr><td colSpan={8} className="empty-state">暂无运行记录。</td></tr>}
               {runs.map((run) => <tr key={run.id}>
                 <td className="order-time-cell">{formatBeijingTime(run.startedAtUtc)}</td>
                 <td>{run.jobDisplayName ?? run.jobKey ?? "—"}</td>
@@ -586,7 +588,6 @@ export default function AdminSyncPage() {
                 <td>{run.attempt}</td>
                 <td className="order-time-cell">{formatDuration(run.durationMs)}</td>
                 <td>{run.rowsAffected}</td>
-                <td className="sync-error-cell" title={run.errorMessage ?? ""}>{run.errorMessage ? run.errorMessage.slice(0, 50) + (run.errorMessage.length > 50 ? "…" : "") : "—"}</td>
                 <td>
                   {run.status === SyncRunStatus.Running && (
                     <button type="button" className="detail-link sync-stop-link" disabled={acting === `stop-run-${run.id}`}
@@ -646,6 +647,19 @@ export default function AdminSyncPage() {
           </div>
         ))}
       </div>
+    </AdminModal>}
+
+    {/* ---- Job last-error modal ---- */}
+    {errorJob && <AdminModal
+      title={<>上次错误 · {errorJob.displayName ?? errorJob.jobKey}</>}
+      className="sync-error-modal"
+      onClose={() => setErrorJob(null)}
+      headActions={<button type="button" className="button button-outline"
+        onClick={() => copyWithFeedback(errorJob.lastErrorMessage, `job-error-${errorJob.jobKey}`)}>
+        {copiedKey === `job-error-${errorJob.jobKey}` ? "已复制" : "复制"}
+      </button>}>
+      <div className="sync-error-title">错误信息</div>
+      <pre className="sync-error-text">{errorJob.lastErrorMessage || "（无错误信息）"}</pre>
     </AdminModal>}
 
     {/* ---- Logs modal ---- */}

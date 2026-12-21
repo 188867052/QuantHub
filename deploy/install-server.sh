@@ -4,6 +4,7 @@ set -Eeuo pipefail
 archive="${1:?deployment archive required}"
 release_id="${2:?release id required}"
 http_port="${3:?HTTP port required}"
+release_ref="${4:-}"
 
 if [[ "$(id -u)" -ne 0 ]]; then
     echo "Run this installer as root." >&2
@@ -17,6 +18,12 @@ fi
 
 if [[ ! "$http_port" =~ ^[0-9]{1,5}$ ]] || (( http_port < 1 || http_port > 65535 )); then
     echo "Invalid HTTP port." >&2
+    exit 1
+fi
+
+# 发布批次号（git commit sha），后台发布页据此跳转 GitHub；留空则后端回退随机串。
+if [[ -n "$release_ref" && ! "$release_ref" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$ ]]; then
+    echo "Invalid release ref." >&2
     exit 1
 fi
 
@@ -73,6 +80,12 @@ ConnectionStrings__Default=Data Source=/var/lib/qdcdata/qdcdata.db;Pooling=True;
 Jwt__Key=$jwt_key
 EOF
     chmod 0600 /etc/qdcdata/qdcdata.env
+fi
+
+# 每次部署刷新发布批次号：systemd 的 EnvironmentFile 在后文 restart 时重新读取。
+sed -i '/^Release__Ref=/d' /etc/qdcdata/qdcdata.env
+if [[ -n "$release_ref" ]]; then
+    printf 'Release__Ref=%s\n' "$release_ref" >> /etc/qdcdata/qdcdata.env
 fi
 
 install -m 0644 /tmp/qdcdata.service /etc/systemd/system/qdcdata.service

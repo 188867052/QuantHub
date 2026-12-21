@@ -139,7 +139,6 @@ export default function DocsPage() {
             onClick={() => selectApi(api.key)}>
             <span className="docs-api-item-name">{api.displayName}</span>
             <code>{api.apiName} <em className="docs-api-provider">{api.provider}</em></code>
-            <small>{api.table}</small>
           </button>)}
         </div>
       </div>}
@@ -160,8 +159,6 @@ export default function DocsPage() {
             </div>
             <p className="docs-api-description">{selected.description}</p>
             <div className="docs-api-meta">
-              <span>落表：<b>{selected.table}</b></span>
-              <span>主键：<b>{selected.primaryKey}</b></span>
               <span>{selected.provider} 标识：<b>{selected.docRef}</b></span>
             </div>
             <div className="docs-api-meta">

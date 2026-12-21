@@ -157,7 +157,7 @@ export default function AdminPerformancePage() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>接口路由</th><th>方法</th><th>调用次数</th><th>失败</th>
+                  <th>API接口</th><th>方法</th><th>调用次数</th><th>失败</th>
                   <th>平均</th><th>P50</th><th>P95</th><th>P99</th><th>最大</th><th>最近调用</th>
                 </tr>
               </thead>
@@ -203,7 +203,7 @@ export default function AdminPerformancePage() {
         {!slowCollapsed && <div className="table-scroll">
           <table className="data-table">
             <thead>
-              <tr><th>时间</th><th>方法</th><th>接口路由</th><th>参数</th><th>耗时</th><th>状态码</th><th>用户</th></tr>
+              <tr><th>时间</th><th>方法</th><th>API接口</th><th>参数</th><th>耗时</th><th>状态码</th><th>用户</th></tr>
             </thead>
             <tbody>
               {slowRequests.map((item) => <tr key={`${item.requestedAtUtc}-${item.path}-${item.durationMs}`}>
