@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
+import { formatBeijingTime, formatCount, formatMilliseconds } from "../lib/format";
 import { MigrationStatus, MigrationScriptType } from "../lib/enums";
 import { commitUrl, shortRef } from "../lib/github";
 import { parseJiraRefs } from "../lib/jira";
@@ -126,7 +126,7 @@ export default function AdminReleasesPage() {
           >
             <ReleaseRef value={batch.batchId} empty="(旧版导入)" />
             <button type="button" className="releases-batch-pick" onClick={() => { setBatchId(batch.batchId); setPage(1); }}>
-              <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
+              <span className="releases-batch-time">{formatBeijingTime(batch.lastAppliedAt)}</span>
               <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
               <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
             </button>
@@ -153,7 +153,7 @@ export default function AdminReleasesPage() {
                 <td><ReleaseRef value={commit.sha} /></td>
                 <td className="releases-commit-subject" title={commit.subject}><CommitSubject subject={commit.subject} /></td>
                 <td>{commit.author}</td>
-                <td className="order-time-cell">{formatTime(commit.date)}</td>
+                <td className="order-time-cell">{formatBeijingTime(commit.date)}</td>
               </tr>)}
               {releaseCommits.length === 0 && <tr>
                 <td colSpan={4} className="empty-state">
@@ -190,7 +190,7 @@ export default function AdminReleasesPage() {
 
       <div className="logs-admin-actions">
         <PageSizeSelect value={pageSize} onChange={setPageSize} />
-        <span className="releases-last">最近执行：{formatTime(stats.lastAppliedAt)} · 累计耗时 {formatMilliseconds(stats.totalDurationMs)}</span>
+        <span className="releases-last">最近执行：{formatBeijingTime(stats.lastAppliedAt)} · 累计耗时 {formatMilliseconds(stats.totalDurationMs)}</span>
       </div>
 
       {busy && <div className="admin-loading">正在加载执行记录…</div>}
@@ -207,7 +207,7 @@ export default function AdminReleasesPage() {
             </thead>
             <tbody>
               {items.map((row) => <tr key={row.id}>
-                <td className="order-time-cell">{formatTime(row.appliedAt)}</td>
+                <td className="order-time-cell">{formatBeijingTime(row.appliedAt)}</td>
                 <td><ReleaseRef className="releases-batch-code" value={row.batchId} /></td>
                 <td><span className="releases-type-badge">{typeLabel(row.scriptType)}</span></td>
                 <td className="logs-path-cell" title={row.name}>{row.name}</td>
@@ -228,7 +228,7 @@ export default function AdminReleasesPage() {
             </div>
             <p className="logs-path-cell">{row.name}</p>
             <div className="log-card-foot">
-              <span>{formatTime(row.appliedAt)}</span>
+              <span>{formatBeijingTime(row.appliedAt)}</span>
               <span>{formatMilliseconds(row.durationMs)}</span>
             </div>
             <p className="log-card-meta">批次 <ReleaseRef value={row.batchId} empty="旧版导入" /></p>
@@ -243,7 +243,7 @@ export default function AdminReleasesPage() {
     {detail && <AdminModal className="log-detail-modal" title={`执行记录 #${detail.id}`} onClose={() => setDetail(null)}>
       <ul className="log-detail-list">
         {[
-          ["执行时间", formatTime(detail.appliedAt)],
+          ["执行时间", formatBeijingTime(detail.appliedAt)],
           ["Release 批次", detail.batchId ? <ReleaseRef value={detail.batchId} /> : "—"],
           ["脚本类型", typeLabel(detail.scriptType)],
           ["脚本文件", detail.name],

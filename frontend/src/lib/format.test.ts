@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatDuration, formatMilliseconds, formatMoney, maskToken } from "./format";
+import { formatBeijingTime, formatCount, formatDuration, formatMilliseconds, formatMoney, maskToken } from "./format";
 
 // 缓存 formatter 后输出必须与原生 Intl/toLocaleString 完全一致，避免改动引入显示回归。
 describe("format helpers", () => {
@@ -29,6 +29,12 @@ describe("format helpers", () => {
       expect(formatDuration(value)).toBe(
         `${(value / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 2 })} s`);
     }
+  });
+
+  it("formatBeijingTime 把 UTC 时间固定显示为北京时间", () => {
+    expect(formatBeijingTime("2026-12-21T15:13:39Z")).toBe("2026/12/21 23:13:39");
+    expect(formatBeijingTime("2026-12-21T15:13:39")).toBe("2026/12/21 23:13:39");
+    expect(formatBeijingTime(null)).toBe("—");
   });
 
   it("maskToken 长 token 保留首尾、中间省略", () => {
