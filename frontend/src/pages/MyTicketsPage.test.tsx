@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiRequest } from "../api";
@@ -27,6 +27,15 @@ function renderPage() {
     </QueryClientProvider>
   );
 }
+
+const makeTickets = (count: number) => Array.from({ length: count }, (_, index) => ({
+  id: 7 - index,
+  type: index === 0 ? "Support" : "CustomData",
+  status: index === 0 ? "InProgress" : "Submitted",
+  subject: index === 0 ? "行情接口报错" : `定制需求 ${7 - index}`,
+  message: index === 0 ? "请求 daily 接口返回 500。" : `需求明细 ${7 - index}`,
+  createdAtUtc: "2026-12-21T10:00:00"
+}));
 
 describe("MyTicketsPage 我的工单", () => {
   beforeEach(() => {
@@ -65,5 +74,47 @@ describe("MyTicketsPage 我的工单", () => {
 
     expect(screen.getByText(/登录后可查看工单记录/)).toBeInTheDocument();
     expect(apiRequestMock).not.toHaveBeenCalled();
+  });
+
+  it("每页显示 5 条工单并可翻页", async () => {
+    apiRequestMock.mockResolvedValue(makeTickets(6));
+    renderPage();
+
+    expect(await screen.findByText(/第 1 \/ 2 页/)).toBeInTheDocument();
+    expect(screen.getByText(/#7/)).toBeInTheDocument();
+    expect(screen.queryByText(/#2/)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /下一页/ }));
+
+    expect(await screen.findByText(/#2/)).toBeInTheDocument();
+    expect(screen.getByText(/第 2 \/ 2 页/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /上一页/ })).not.toBeDisabled();
+  });
+
+  it("搜索按标题过滤并重置到第一页", async () => {
+    apiRequestMock.mockResolvedValue(makeTickets(6));
+    renderPage();
+    await screen.findByText(/第 1 \/ 2 页/);
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "搜索工单" }), { target: { value: "行情接口" } });
+
+    expect(await screen.findByText("共 1 条匹配结果")).toBeInTheDocument();
+    expect(screen.getByText(/#7/)).toBeInTheDocument();
+    expect(screen.queryByText(/#6/)).not.toBeInTheDocument();
+    expect(screen.getByText(/第 1 \/ 1 页/)).toBeInTheDocument();
+  });
+
+  it("搜索无结果时提示并可清空", async () => {
+    apiRequestMock.mockResolvedValue(makeTickets(6));
+    renderPage();
+    await screen.findByText(/第 1 \/ 2 页/);
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "搜索工单" }), { target: { value: "不存在" } });
+    expect(await screen.findByText("没有匹配的工单")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "清空搜索" }));
+
+    expect(await screen.findByText(/#7/)).toBeInTheDocument();
+    expect(screen.getByText(/第 1 \/ 2 页/)).toBeInTheDocument();
   });
 });

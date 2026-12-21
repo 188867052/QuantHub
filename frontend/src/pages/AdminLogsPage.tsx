@@ -14,6 +14,7 @@ const CLEAR_OPTIONS = [[30, "清理 30 天前"], [7, "清理 7 天前"], [90, "�
 const SORT_FIELDS = [["time", "请求时间"], ["duration", "耗时"], ["status", "状态码"], ["method", "方法"], ["path", "路径"], ["user", "用户"], ["ip", "来源 IP"]];
 const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "desc", method: "asc", path: "asc", user: "asc", ip: "asc" };
 const SORT_COLUMNS = [["time", "时间"], ["method", "方法"], ["path", "路径"], ["status", "状态"], ["duration", "耗时"], ["user", "用户"], ["ip", "来源 IP"]];
+const SWAGGER_URL = "http://122.51.32.81:8080/swagger/index.html";
 
 const statusClass = (statusCode) => statusCode >= 500
   ? statusToneClass("error")
@@ -134,7 +135,10 @@ export default function AdminLogsPage() {
       </div>
 
       <div className="logs-admin-actions">
-        <PageSizeSelect value={pageSize} onChange={setPageSize} />
+        <div className="logs-admin-action-left">
+          <PageSizeSelect value={pageSize} onChange={setPageSize} />
+          <a className="button button-outline logs-swagger-link" href={SWAGGER_URL} target="_blank" rel="noreferrer">Swagger API 文档 ↗</a>
+        </div>
         <div className="logs-clear">
           <select value={clearDays} onChange={(event) => setClearDays(Number(event.target.value))} aria-label="清理范围">
             {CLEAR_OPTIONS.map(([days, label]) => <option value={days} key={days}>{label}</option>)}

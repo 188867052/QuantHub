@@ -19,7 +19,12 @@ const ISSUE_ID_BY_NUMBER: Record<number, number> = {
   8: 100,
   9: 150,
   10: 152,
-  11: 154
+  11: 154,
+  12: 156,
+  13: 157,
+  14: 161,
+  15: 188,
+  16: 214
 };
 
 export interface JiraRef {

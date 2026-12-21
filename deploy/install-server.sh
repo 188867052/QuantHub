@@ -142,9 +142,9 @@ if [[ "$ready" -ne 1 ]]; then
     exit 1
 fi
 
-# 保留最近 5 个 release，删除更早的，避免历史版本累积撑满磁盘（每个约 220MB）。
-# 当前运行版本一定保留（即使它不是最近 5 个之一），防止回滚时无版本可用。
-KEEP_RELEASES=5
+# 自动清理旧 release：保留最近 5 个（KEEP_RELEASES 可覆盖），当前运行版本永不删除。
+# 自包含发布每个版本约 220MB，避免历史版本累积撑满磁盘。
+KEEP_RELEASES="${KEEP_RELEASES:-5}"
 current_release="$(basename "$(readlink -f /opt/qdcdata/current)")"
 mapfile -t all_releases < <(find /opt/qdcdata/releases -maxdepth 1 -mindepth 1 -type d \
     -name '20??????T??????Z' -printf '%f\n' | sort)
@@ -155,6 +155,11 @@ for (( i = 0; i < ${#all_releases[@]} - KEEP_RELEASES; i++ )); do
     rm -rf -- "/opt/qdcdata/releases/$old"
     removed=$((removed + 1))
 done
+# 清理残留 staging 目录。
+find /opt/qdcdata/releases -maxdepth 1 -mindepth 1 -type d -name '.*.staging' -exec rm -rf -- {} + 2>/dev/null || true
+# 清理远端上传的历史归档包（每次部署一个，约 95MB），安装完成后即无用。
+find /tmp -maxdepth 1 -type f -name 'qdcdata-20??????T??????Z.tar.gz' -mmin +5 -delete 2>/dev/null || true
+rm -f -- "$archive" 2>/dev/null || true
 if (( removed > 0 )); then
     echo "Pruned $removed old release(s), kept the latest $KEEP_RELEASES."
 fi

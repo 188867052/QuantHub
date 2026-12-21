@@ -188,7 +188,7 @@ export default function AdminTokensPage() {
   const usage = status?.usage;
 
   return <div className="admin-shell sync-admin-shell">
-    <AdminHeading eyebrow="QUANTFOLD ADMIN · TOKEN MANAGEMENT" title={<>Token 管理</>} description={<>管理 Tushare 与理杏仁开放平台凭据，查看 Tushare 接口调用次数与配额消耗。</>} backTo="/admin" />
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · TOKEN MANAGEMENT" title={<>Token 管理</>} description={<>第三方Token管理</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="Token 管理"
       deniedText="当前账户没有 Token 管理权限。" />
