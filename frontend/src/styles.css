@@ -1374,8 +1374,6 @@ h1, h2, h3, p { margin-top: 0; }
 .releases-batch:hover { border-color: #789a53; }
 .releases-batch.is-active { border-color: var(--lime); background: rgba(137,186,95,.10); }
 .releases-batch code { color: var(--text); font: 10px "DM Mono", monospace; overflow-wrap: anywhere; }
-.releases-batch-subject { color: var(--text); font-size: 11px; line-height: 1.4; min-height: 30px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.releases-batch-subject code { font: inherit; overflow-wrap: anywhere; }
 .releases-batch-pick { display: grid; gap: 5px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .release-ref { color: inherit; text-decoration: none; }
 .release-ref code { border-bottom: 1px dotted currentColor; }

@@ -4,7 +4,7 @@ import { useAuth } from "../app-context";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
 import { MigrationStatus, MigrationScriptType } from "../lib/enums";
 import { commitUrl, shortRef } from "../lib/github";
-import { commitsBetween, loadGitHistory, resolveCommit, type GitHistory } from "../lib/git-history";
+import { commitsBetween, loadGitHistory, type GitHistory } from "../lib/git-history";
 import { statusToneClass } from "../lib/status";
 import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort";
@@ -23,17 +23,13 @@ const statusClass = (status) => status === MigrationStatus.Failed
   : status === MigrationStatus.Applied ? statusToneClass("ok") : statusToneClass("warn");
 
 // 批次号就是发布时的 git ref（commit sha / tag / 分支），点击到 GitHub 看这次的代码变更。
-// label 传提交说明时优先显示说明，短 sha 放进 title，既能看懂改了什么又能查到版本。
 // 没有 git ref 的旧记录（随机批次号）没有对应提交，保持纯文本。
-const ReleaseRef = ({ value, empty = "—", className = "", label = null }) => {
-  const text = label || (value ? shortRef(value) : empty);
+const ReleaseRef = ({ value, empty = "—", className = "" }) => {
+  const text = value ? shortRef(value) : empty;
   const url = commitUrl(value);
-  const title = label && value
-    ? `${shortRef(value)} · ${value} · 在 GitHub 查看代码变更`
-    : `在 GitHub 查看 ${value} 的代码变更`;
   return url
-    ? <a className="release-ref" href={url} target="_blank" rel="noreferrer" title={title}><code className={className}>{text}</code></a>
-    : <code className={className} title={label && value ? `${shortRef(value)} · ${value}` : undefined}>{text}</code>;
+    ? <a className="release-ref" href={url} target="_blank" rel="noreferrer" title={`在 GitHub 查看 ${value} 的代码变更`}><code className={className}>{text}</code></a>
+    : <code className={className}>{text}</code>;
 };
 
 export default function AdminReleasesPage() {
@@ -116,22 +112,17 @@ export default function AdminReleasesPage() {
           {batchId && <button type="button" className="button button-outline" onClick={() => { setBatchId(""); setPage(1); }}>全部批次</button>}
         </div>
         <div className="releases-batch-list">
-          {batches.map((batch) => {
-            const subject = resolveCommit(gitHistory, batch.batchId)?.subject;
-            return <div
-              key={batch.batchId || "legacy"}
-              className={`releases-batch${batchId === batch.batchId ? " is-active" : ""}`}
-            >
-              <div className="releases-batch-subject" title={subject || batch.batchId}>
-                <ReleaseRef value={batch.batchId} empty="(旧版导入)" label={subject} />
-              </div>
-              <button type="button" className="releases-batch-pick" onClick={() => { setBatchId(batch.batchId); setPage(1); }}>
-                <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
-                <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
-                <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
-              </button>
-            </div>;
-          })}
+          {batches.map((batch) => <div
+            key={batch.batchId || "legacy"}
+            className={`releases-batch${batchId === batch.batchId ? " is-active" : ""}`}
+          >
+            <ReleaseRef value={batch.batchId} empty="(旧版导入)" />
+            <button type="button" className="releases-batch-pick" onClick={() => { setBatchId(batch.batchId); setPage(1); }}>
+              <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
+              <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
+              <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
+            </button>
+          </div>)}
           {batches.length === 0 && <div className="empty-state">暂无执行批次。</div>}
         </div>
       </div>
