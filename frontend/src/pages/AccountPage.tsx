@@ -6,7 +6,7 @@ import { SectionLabel } from "../site-layout";
 import { openPasswordDialog } from "../components/password-dialog";
 import { useMyTokens } from "../hooks/use-my-tokens";
 import { copyText } from "../lib/clipboard";
-import { formatBeijingTime, formatCount } from "../lib/format";
+import { formatBeijingTime, formatCount, maskToken } from "../lib/format";
 import { TokenTestResultView, useTokenTest } from "../components/token-test";
 
 const ROLE_LABELS = { admin: "管理员", user: "普通用户" };
@@ -102,7 +102,7 @@ export default function AccountPage() {
             </div>
             {token.token ? (
               <div className="my-token-value">
-                <code title={token.token}>{token.token}</code>
+                <code title={token.token}>{maskToken(token.token)}</code>
                 <button type="button" onClick={() => copyToken(token.id, token.token)}>
                   {copiedId === token.id ? "已复制" : "复制"}
                 </button>

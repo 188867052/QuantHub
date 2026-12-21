@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatDuration, formatMilliseconds, formatMoney } from "./format";
+import { formatCount, formatDuration, formatMilliseconds, formatMoney, maskToken } from "./format";
 
 // 缓存 formatter 后输出必须与原生 Intl/toLocaleString 完全一致，避免改动引入显示回归。
 describe("format helpers", () => {
@@ -29,5 +29,15 @@ describe("format helpers", () => {
       expect(formatDuration(value)).toBe(
         `${(value / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 2 })} s`);
     }
+  });
+
+  it("maskToken 长 token 保留首尾、中间省略", () => {
+    expect(maskToken("qf_59b8dd9b6ec1b7b8959d8dddd4fcaaae7d05386130ce6"))
+      .toBe("qf_59b8dd9b6…0ce6");
+  });
+
+  it("maskToken 短 token 原样返回", () => {
+    expect(maskToken("qf_abc")).toBe("qf_abc");
+    expect(maskToken(null)).toBe("");
   });
 });

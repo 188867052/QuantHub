@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
 import { copyText } from "../lib/clipboard";
+import { maskToken } from "../lib/format";
 import AccountPage from "./AccountPage";
 
 vi.mock("../api", async (importOriginal) => {
@@ -49,11 +50,12 @@ describe("AccountPage 我的 API Token", () => {
     } as any);
   });
 
-  it("拉取本人 token 并展示完整明文与调用次数", async () => {
+  it("拉取本人 token 并展示脱敏明文与调用次数", async () => {
     apiRequestMock.mockResolvedValue({ email: "me@example.com", items: [activeToken] });
     renderPage();
 
-    expect(await screen.findByText(activeToken.token)).toBeInTheDocument();
+    const code = await screen.findByText(maskToken(activeToken.token));
+    expect(code).toHaveAttribute("title", activeToken.token);
     expect(apiRequestMock).toHaveBeenCalledWith("/my-tokens");
     expect(screen.getByText(/12 次/)).toBeInTheDocument();
     expect(screen.getByText("生效中")).toBeInTheDocument();
@@ -64,7 +66,7 @@ describe("AccountPage 我的 API Token", () => {
     copyTextMock.mockResolvedValue(true);
     renderPage();
 
-    await screen.findByText(activeToken.token);
+    await screen.findByText(maskToken(activeToken.token));
     fireEvent.click(screen.getByRole("button", { name: "复制" }));
     await waitFor(() => expect(copyTextMock).toHaveBeenCalledWith(activeToken.token));
     expect(await screen.findByText("已复制")).toBeInTheDocument();
@@ -98,7 +100,7 @@ describe("AccountPage 我的 API Token", () => {
     });
     renderPage();
 
-    await screen.findByText(activeToken.token);
+    await screen.findByText(maskToken(activeToken.token));
     fireEvent.click(screen.getByRole("button", { name: "测试 Token" }));
     expect(await screen.findByText("测试通过")).toBeInTheDocument();
     expect(screen.getByText(/今日剩余 4997 次/)).toBeInTheDocument();

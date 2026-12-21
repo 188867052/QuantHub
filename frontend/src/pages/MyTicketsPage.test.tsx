@@ -34,7 +34,7 @@ describe("MyTicketsPage 我的工单", () => {
     useAuthMock.mockReturnValue({ accountEmail: "me@example.com", isAuthenticated: true } as any);
   });
 
-  it("拉取并展示当前账户的工单列表", async () => {
+  it("拉取并展示当前账户的工单列表与统计", async () => {
     apiRequestMock.mockResolvedValue([
       {
         id: 7, type: "Support", status: "InProgress", subject: "行情接口报错",
@@ -43,8 +43,10 @@ describe("MyTicketsPage 我的工单", () => {
     ]);
     renderPage();
 
-    expect(await screen.findByText(/#7 · 行情接口报错/)).toBeInTheDocument();
-    expect(screen.getByText("处理中")).toBeInTheDocument();
+    expect(await screen.findByText(/#7/)).toBeInTheDocument();
+    expect(screen.getByText("行情接口报错")).toBeInTheDocument();
+    expect(screen.getByText("请求 daily 接口返回 500。")).toBeInTheDocument();
+    expect(screen.getAllByText("处理中").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("客服咨询")).toBeInTheDocument();
     expect(apiRequestMock).toHaveBeenCalledWith("/support-tickets/mine");
   });
@@ -53,6 +55,15 @@ describe("MyTicketsPage 我的工单", () => {
     apiRequestMock.mockResolvedValue([]);
     renderPage();
 
-    expect(await screen.findByText(/还没有工单/)).toBeInTheDocument();
+    expect(await screen.findByText("还没有工单")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /去提交工单/ })).toHaveAttribute("href", "/support");
+  });
+
+  it("未登录时提示登录", () => {
+    useAuthMock.mockReturnValue({ accountEmail: null, isAuthenticated: false } as any);
+    renderPage();
+
+    expect(screen.getByText(/登录后可查看工单记录/)).toBeInTheDocument();
+    expect(apiRequestMock).not.toHaveBeenCalled();
   });
 });

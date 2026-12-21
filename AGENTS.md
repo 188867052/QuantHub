@@ -11,6 +11,6 @@
 4. 前端统一 **TypeScript/TSX + TanStack Query**，非首屏页面懒加载；服务端状态不要用手写 `useAdminList`。
 5. 改动后必须通过：`dotnet test`、`npm test`、`npm run typecheck`、`npm run build`。
 6. 数据 API 默认限流 2 次/秒；慢请求 Top 10 需带参数列。
-7. **每次有新的改动，都要在 Jira 看板 SSO（`http://122.51.32.81:8082/p/SSO/board`）创建 issue 记录变更内容、范围与验证结果**，写入方式与模板见 [指令索引](./instruction.md) 的「变更记录（Jira）」章节。
+7. **每次有新的改动，都要在 Jira 看板 QUANT（`http://122.51.32.81:8082/p/QUANT/board`）创建 issue 记录变更内容、范围与验证结果**；commit title 必须以 `QUANT-N` 开头（如 `QUANT-5 迁移 Jira 看板`），新建 issue 后在 `frontend/src/lib/jira.ts` 追加编号→Id 映射。历史 `SSO-N` 也识别，统一指向 QUANT 项目。写入方式与模板见 [指令索引](./instruction.md) 的「变更记录（Jira）」章节。
 
 完整细节、执行顺序、迁移流程以 [数据库文档](./instruction-database.md) 为准；提交前检查清单见 [指令索引](./instruction.md)。

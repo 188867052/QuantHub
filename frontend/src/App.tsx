@@ -39,7 +39,6 @@ const TrialApplyPage = lazy(() => import("./pages/TrialApplyPage"));
 const LearnPage = lazy(() => import("./pages/InfoPages").then((module) => ({ default: module.LearnPage })));
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
 const OrdersPage = lazy(() => import("./pages/OrdersPage"));
-const MyDataPage = lazy(() => import("./pages/MyDataPage"));
 const MyTicketsPage = lazy(() => import("./pages/MyTicketsPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const SupportPage = lazy(() => import("./pages/SupportPage"));
@@ -216,7 +215,6 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route element={<MemberLayout />}>
             <Route path="/orders" element={<PurchaseRoute><OrdersPage /></PurchaseRoute>} />
-            <Route path="/my-data" element={<MyDataPage />} />
             <Route path="/my-tickets" element={<MyTicketsPage />} />
             <Route path="/account" element={<AccountPage />} />
           </Route>
