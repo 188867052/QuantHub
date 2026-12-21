@@ -15,3 +15,12 @@ export const commitUrl = (ref) => {
   const path = value.split("/").map(encodeURIComponent).join("/");
   return `https://github.com/${REPO}/commit/${path}`;
 };
+
+// 完整的 40 位 commit sha 在列表里只显示前 7 位（git 默认短 sha 长度）；
+// tag、分支名等非 sha 的 ref 保持原样。
+const SHA_PATTERN = /^[0-9a-fA-F]{40}$/;
+
+export const shortRef = (ref) => {
+  const value = (ref ?? "").trim();
+  return SHA_PATTERN.test(value) ? value.slice(0, 7) : value;
+};

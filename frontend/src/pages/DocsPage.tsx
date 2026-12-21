@@ -166,26 +166,24 @@ export default function DocsPage() {
               <span>同步策略：<b>{selected.strategy}</b></span>
             </div>
 
-            <div className="docs-section-head">
-              <h3 className="docs-api-title">输入参数</h3>
-              <CollapseToggle collapsed={collapsed.inputs} onToggle={() => toggleCollapse("inputs")} label="输入参数" />
-            </div>
-            {!collapsed.inputs && <div className="table-scroll"><table className="data-table docs-api-table">
-              <thead><tr><th>名称</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
-              <tbody>
+            <h3 className="docs-api-title">输入参数</h3>
+            <div className="table-scroll"><table className="data-table docs-api-table">
+              <thead><tr><th>名称</th><th>类型</th><th>必填</th><th>说明</th>
+                <th className="docs-collapse-th"><CollapseToggle collapsed={collapsed.inputs} onToggle={() => toggleCollapse("inputs")} label="输入参数" /></th>
+              </tr></thead>
+              {!collapsed.inputs && <tbody>
                 {selected.inputs.map((f) => <tr key={f.name}><td><code>{f.name}</code></td><td>{f.type}</td><td>{f.required}</td><td>{f.description}</td></tr>)}
                 <tr><td><code>limit</code></td><td>int</td><td>N</td><td>返回行数，1–200，默认 20</td></tr>
-              </tbody>
-            </table></div>}
+              </tbody>}
+            </table></div>
 
-            <div className="docs-section-head">
-              <h3 className="docs-api-title">输出字段 <small>（共 {selected.outputs.length} 个）</small></h3>
-              <CollapseToggle collapsed={collapsed.outputs} onToggle={() => toggleCollapse("outputs")} label="输出字段" />
-            </div>
-            {!collapsed.outputs && <div className="table-scroll"><table className="data-table docs-api-table">
-              <thead><tr><th>名称</th><th>类型</th><th>说明</th></tr></thead>
-              <tbody>{selected.outputs.map((f) => <tr key={f.name}><td><code>{f.name}</code></td><td>{f.type}</td><td>{f.description}</td></tr>)}</tbody>
-            </table></div>}
+            <h3 className="docs-api-title">输出字段 <small>（共 {selected.outputs.length} 个）</small></h3>
+            <div className="table-scroll"><table className="data-table docs-api-table">
+              <thead><tr><th>名称</th><th>类型</th><th>说明</th>
+                <th className="docs-collapse-th"><CollapseToggle collapsed={collapsed.outputs} onToggle={() => toggleCollapse("outputs")} label="输出字段" /></th>
+              </tr></thead>
+              {!collapsed.outputs && <tbody>{selected.outputs.map((f) => <tr key={f.name}><td><code>{f.name}</code></td><td>{f.type}</td><td>{f.description}</td></tr>)}</tbody>}
+            </table></div>
 
             <div id="console" className="docs-console">
               <div className="docs-console-head">

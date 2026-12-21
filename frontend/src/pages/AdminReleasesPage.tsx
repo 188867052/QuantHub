@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
 import { MigrationStatus, MigrationScriptType } from "../lib/enums";
-import { commitUrl } from "../lib/github";
+import { commitUrl, shortRef } from "../lib/github";
+import { commitsBetween, loadGitHistory, resolveCommit, type GitHistory } from "../lib/git-history";
 import { statusToneClass } from "../lib/status";
 import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort";
@@ -22,13 +23,17 @@ const statusClass = (status) => status === MigrationStatus.Failed
   : status === MigrationStatus.Applied ? statusToneClass("ok") : statusToneClass("warn");
 
 // 批次号就是发布时的 git ref（commit sha / tag / 分支），点击到 GitHub 看这次的代码变更。
+// label 传提交说明时优先显示说明，短 sha 放进 title，既能看懂改了什么又能查到版本。
 // 没有 git ref 的旧记录（随机批次号）没有对应提交，保持纯文本。
-const ReleaseRef = ({ value, empty = "—", className = "" }) => {
-  const text = value || empty;
+const ReleaseRef = ({ value, empty = "—", className = "", label = null }) => {
+  const text = label || (value ? shortRef(value) : empty);
   const url = commitUrl(value);
+  const title = label && value
+    ? `${shortRef(value)} · ${value} · 在 GitHub 查看代码变更`
+    : `在 GitHub 查看 ${value} 的代码变更`;
   return url
-    ? <a className="release-ref" href={url} target="_blank" rel="noreferrer" title={`在 GitHub 查看 ${value} 的代码变更`}><code className={className}>{text}</code></a>
-    : <code className={className}>{text}</code>;
+    ? <a className="release-ref" href={url} target="_blank" rel="noreferrer" title={title}><code className={className}>{text}</code></a>
+    : <code className={className} title={label && value ? `${shortRef(value)} · ${value}` : undefined}>{text}</code>;
 };
 
 export default function AdminReleasesPage() {
@@ -38,6 +43,17 @@ export default function AdminReleasesPage() {
   const [scriptType, setScriptType] = useState("");
   const [status, setStatus] = useState("");
   const [detail, setDetail] = useState(null);
+  const [gitHistory, setGitHistory] = useState<GitHistory | null>(null);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    loadGitHistory().then((history) => {
+      if (active) { setGitHistory(history); setHistoryLoaded(true); }
+    });
+    return () => { active = false; };
+  }, []);
+
   const { sortBy, sortDir, sortLabel, sortHeader, changeField, changeDirection, bindPageReset } = useAdminSort({
     fields: SORT_FIELDS,
     defaultDirections: DEFAULT_SORT_DIR
@@ -56,6 +72,15 @@ export default function AdminReleasesPage() {
   const stats = list.data?.stats ?? { totalRuns: 0, appliedRuns: 0, failedRuns: 0, batchCount: 0, averageDurationMs: 0, totalDurationMs: 0, lastAppliedAt: null, typeCounts: [] };
   const batches = list.data?.batches ?? [];
 
+  // 选中批次与「上次 release」之间的提交。batches 按时间倒序，选中项的下一条即上一次发布。
+  const selectedBatchIndex = batches.findIndex((batch) => batch.batchId === batchId);
+  const previousBatch = selectedBatchIndex >= 0
+    ? batches.slice(selectedBatchIndex + 1).find((batch) => batch.batchId && !batch.batchId.startsWith("nogit-"))
+    : null;
+  const releaseCommits = batchId && gitHistory
+    ? commitsBetween(gitHistory, previousBatch?.batchId ?? null, batchId)
+    : [];
+
   const resetFilters = () => {
     setBatchId(""); setScriptType(""); setStatus(""); setSearch(""); submitSearch("");
     setPage(1);
@@ -70,7 +95,7 @@ export default function AdminReleasesPage() {
   };
 
   return <div className="admin-shell releases-admin-shell">
-    <AdminHeading eyebrow="QUANTFOLD ADMIN · RELEASES" title={<>Release SQL 执行记录</>} description={<>每次发布或重启执行的 SQL 脚本都会记录在 __MigrationLogs，可按批次查看执行结果、耗时与校验和。</>} backTo="/admin" />
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · RELEASES" title={<>Release 记录</>} description={<>每次发布或重启执行的 SQL 脚本都会记录在 __MigrationLogs，可按批次查看执行结果、耗时与校验和。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="Release 执行记录" />
 
@@ -91,20 +116,57 @@ export default function AdminReleasesPage() {
           {batchId && <button type="button" className="button button-outline" onClick={() => { setBatchId(""); setPage(1); }}>全部批次</button>}
         </div>
         <div className="releases-batch-list">
-          {batches.map((batch) => <div
-            key={batch.batchId || "legacy"}
-            className={`releases-batch${batchId === batch.batchId ? " is-active" : ""}`}
-          >
-            <ReleaseRef value={batch.batchId} empty="(旧版导入)" />
-            <button type="button" className="releases-batch-pick" onClick={() => { setBatchId(batch.batchId); setPage(1); }}>
-              <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
-              <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
-              <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
-            </button>
-          </div>)}
+          {batches.map((batch) => {
+            const subject = resolveCommit(gitHistory, batch.batchId)?.subject;
+            return <div
+              key={batch.batchId || "legacy"}
+              className={`releases-batch${batchId === batch.batchId ? " is-active" : ""}`}
+            >
+              <div className="releases-batch-subject" title={subject || batch.batchId}>
+                <ReleaseRef value={batch.batchId} empty="(旧版导入)" label={subject} />
+              </div>
+              <button type="button" className="releases-batch-pick" onClick={() => { setBatchId(batch.batchId); setPage(1); }}>
+                <span className="releases-batch-time">{formatTime(batch.lastAppliedAt)}</span>
+                <span className="releases-batch-meta">{batch.runCount} 个脚本 · {batch.failedCount > 0 ? `${batch.failedCount} 失败` : "全部成功"} · {formatMilliseconds(batch.totalDurationMs)}</span>
+                <span className="releases-batch-types">{batch.types.map((type) => <em key={type}>{type}</em>)}</span>
+              </button>
+            </div>;
+          })}
           {batches.length === 0 && <div className="empty-state">暂无执行批次。</div>}
         </div>
       </div>
+
+      {batchId && <div className="releases-commits">
+        <div className="releases-commits-head">
+          <strong>本次发布包含的提交</strong>
+          <span>
+            {previousBatch
+              ? <><ReleaseRef value={previousBatch.batchId} /> → <ReleaseRef value={batchId} /></>
+              : <ReleaseRef value={batchId} />}
+            {' · '}{releaseCommits.length} 个提交
+          </span>
+        </div>
+        <div className="table-scroll">
+          <table className="data-table releases-commits-table">
+            <thead><tr><th>Commit</th><th>提交说明</th><th>作者</th><th>时间</th></tr></thead>
+            <tbody>
+              {releaseCommits.map((commit) => <tr key={commit.sha}>
+                <td><ReleaseRef value={commit.sha} /></td>
+                <td className="releases-commit-subject" title={commit.subject}>{commit.subject}</td>
+                <td>{commit.author}</td>
+                <td className="order-time-cell">{formatTime(commit.date)}</td>
+              </tr>)}
+              {releaseCommits.length === 0 && <tr>
+                <td colSpan={4} className="empty-state">
+                  {!historyLoaded ? "提交历史加载中…"
+                    : !gitHistory ? "提交历史不可用（构建时未打包 git 历史）。"
+                    : "该批次与上次发布之间没有可定位的提交（可能是旧版导入）。"}
+                </td>
+              </tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>}
 
       <div className="logs-admin-toolbar">
         <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
