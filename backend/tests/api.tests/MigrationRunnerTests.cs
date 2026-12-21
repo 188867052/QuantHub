@@ -54,7 +54,7 @@ public class MigrationRunnerTests
                 ],
                 ["ClientTokens"] =
                 [
-                    "Id", "Email", "TokenHash", "TokenPrefix", "TrialRequestId", "IssuedAtUtc",
+                    "Id", "Email", "TokenHash", "TokenPrefix", "TokenCipher", "TrialRequestId", "IssuedAtUtc",
                     "ExpiresAtUtc", "IsEnabled", "CallCount", "LastCalledAtUtc", "RevokedAtUtc"
                 ]
             };

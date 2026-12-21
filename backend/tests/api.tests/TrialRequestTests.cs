@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using QuantFold.Api.Controllers;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using Xunit;
 
@@ -69,7 +71,10 @@ public class TrialRequestTests
         });
         await db.SaveChangesAsync();
 
-        var controller = new AdminClientTokensController(db);
+        var cipher = new TokenCipher(new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Jwt:Key"] = "test-key-for-trial-requests-1234567890" })
+            .Build());
+        var controller = new AdminClientTokensController(db, cipher);
         var result = await controller.GetTokens(null, 1, 20, CancellationToken.None);
 
         Assert.IsType<OkObjectResult>(result.Result);

@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS [ClientTokens] (
     [Email] TEXT NOT NULL,
     [TokenHash] TEXT NOT NULL,
     [TokenPrefix] TEXT NOT NULL,
+    [TokenCipher] TEXT NULL,
     [TrialRequestId] INTEGER NULL,
     [IssuedAtUtc] TEXT NOT NULL,
     [ExpiresAtUtc] TEXT NOT NULL,

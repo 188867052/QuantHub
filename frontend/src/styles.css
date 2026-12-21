@@ -553,6 +553,33 @@ h1, h2, h3, p { margin-top: 0; }
 .account-signout { margin-left: auto; }
 .account-page-note { margin: 20px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
 
+/* 会员中心 · 我的 API Token */
+.my-tokens-section { margin: 0 0 24px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.my-tokens-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.my-tokens-head h2 { margin: 0; color: var(--white); font: 600 16px Manrope, "Microsoft YaHei", sans-serif; }
+.my-tokens-apply { color: var(--lime); font-size: 11px; text-decoration: none; white-space: nowrap; }
+.my-tokens-apply:hover { text-decoration: underline; }
+.my-tokens-hint { margin: 8px 0 16px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.my-tokens-empty { margin: 0; padding: 16px; color: var(--muted); font-size: 11px; }
+.my-tokens-empty a { color: var(--lime); }
+.my-tokens-error { color: #e08a72; }
+.my-tokens-grid { display: grid; gap: 12px; }
+.my-token-card { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.my-token-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.my-token-status { display: inline-block; padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 9px; white-space: nowrap; }
+.my-token-status.active { color: #8fca4e; border-color: rgba(143,202,78,.45); background: rgba(143,202,78,.10); }
+.my-token-status.inactive { color: var(--muted); }
+.my-token-prefix { color: var(--muted); font: 10px "DM Mono", monospace; }
+.my-token-value { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.my-token-value code { flex: 1; min-width: 0; color: var(--lime); font: 11px "DM Mono", monospace; overflow-wrap: anywhere; user-select: all; }
+.my-token-value button { flex: 0 0 auto; padding: 5px 10px; border: 1px solid var(--border); border-radius: 4px; background: transparent; color: var(--text); font-size: 10px; cursor: pointer; }
+.my-token-value button:hover { border-color: var(--lime); color: var(--lime); }
+.my-token-legacy { margin: 0; color: var(--muted); font-size: 10px; }
+.my-token-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-top: 12px; color: var(--muted); font-size: 10px; }
+:root[data-theme="light"] .my-token-status.active { color: #4d7a1f; }
+:root[data-theme="light"] .my-token-value code { color: #426b22; }
+:root[data-theme="light"] .my-tokens-head h2 { color: #293426; }
+
 .my-data-heading h1 { margin: 12px 0 8px; color: var(--white); font: 600 30px Manrope, "Microsoft YaHei", sans-serif; }
 .my-data-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .my-data-notice { margin: 18px 0; padding: 11px 14px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); background: var(--panel); font-size: 10px; line-height: 1.7; }

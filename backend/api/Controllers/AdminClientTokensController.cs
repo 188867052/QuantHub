@@ -11,7 +11,7 @@ namespace QuantFold.Api.Controllers;
 [ApiController]
 [Route("api/admin/client-tokens")]
 [RequirePermission("client-tokens.manage")]
-public sealed class AdminClientTokensController(AppDbContext db) : ControllerBase
+public sealed class AdminClientTokensController(AppDbContext db, TokenCipher cipher) : ControllerBase
 {
     private static readonly TimeSpan TrialDuration = TimeSpan.FromDays(30);
 
@@ -60,6 +60,7 @@ public sealed class AdminClientTokensController(AppDbContext db) : ControllerBas
             Email = trial.Email,
             TokenHash = hash,
             TokenPrefix = prefix,
+            TokenCipher = cipher.Encrypt(plain),
             TrialRequestId = trial.Id,
             IssuedAtUtc = now,
             ExpiresAtUtc = now.Add(TrialDuration),

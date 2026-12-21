@@ -32,6 +32,9 @@ public sealed class ClientToken
     /// <summary>明文前缀（如 qf_xxxxxxxx），仅用于后台展示识别，不泄露完整 token。</summary>
     public required string TokenPrefix { get; set; }
 
+    /// <summary>完整明文 token 的可逆密文（AES-GCM），用于「我的账户」页展示。历史数据可能为空。</summary>
+    public string? TokenCipher { get; set; }
+
     public int? TrialRequestId { get; set; }
     public DateTimeOffset IssuedAtUtc { get; set; }
     public DateTimeOffset ExpiresAtUtc { get; set; }
