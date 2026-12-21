@@ -60,7 +60,6 @@ function Header() {
   const nav = [
     ["/", "首页"],
     ["/pricing", "购买"],
-    ["/custom-data", "定制数据"],
     ["/catalog", "数据目录"],
     ["/docs", "API 文档"],
     ["/learn", "研究指南"],
