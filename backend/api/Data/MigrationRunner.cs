@@ -42,6 +42,15 @@ public static class MigrationRunner
                 await ExecuteAsync(connection, MigrationScriptType.Init.ToString(), name, file, batchId, cancellationToken);
             }
 
+            // 以表脚本为唯一 schema 来源，自动对齐线上库：新增列、索引增删/重建。
+            // 表的 rename/delete 无法安全推断，仅告警提示手写 once 脚本。
+            await SchemaSynchronizer.SynchronizeAsync(
+                connection, tablesDirectory,
+                (conn, batch, type, name, reason, ct) =>
+                    InsertLogAsync(conn, batch, type, name, string.Empty, MigrationStatus.Applied.ToString(),
+                        0, reason, null, ct),
+                batchId, cancellationToken);
+
             // Seeds run on every boot (like Tables) with no checksum lock, so each script
             // must be idempotent — typically "DELETE the rows it owns, then INSERT".
             var seedsDirectory = Path.Combine(migrationsRoot, "Seeds");

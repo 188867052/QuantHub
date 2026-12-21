@@ -5,11 +5,12 @@
 # DemoAccountRole / OrdersManagePermission / MarketRecords_demo_data）已合并迁移到
 # 上级 Seeds/ 目录，改为每次启动“先清理再插入”重复执行；对应 once 文件已删除
 # （均已执行过，删除不会触发校验和校验）。
-ApiLogs_add_requested_at_unix_ms.sql
-BaiduPanLinks_add_visit_quota.sql
-BaiduPanLinks_add_check_status.sql
+#
+# 补列 / 建索引类脚本已删除：表结构与索引的唯一来源是 ../Tables/*.sql，
+# 由 SchemaSynchronizer 在启动时自动对齐（见 instruction.md）。这些脚本均已执行过，
+# 删除不会触发校验和校验；全新库由表脚本建表后自动补齐列与索引。
+# 此处仅保留无法由表脚本自动完成的“数据迁移”脚本：
+# - Offers_init.sql：商品方案与分类的数据种子。
+# - SyncJobs_stagger_daily_run_at.sql：旧任务调度时间的错峰 UPDATE。
 Offers_init.sql
-BaiduPanLinks_add_offer_coverage.sql
 SyncJobs_stagger_daily_run_at.sql
-SyncJobs_add_monitor_stats.sql
-SyncJobs_add_earliest_date.sql

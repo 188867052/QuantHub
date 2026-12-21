@@ -12,3 +12,5 @@ CREATE TABLE IF NOT EXISTS [DataApiCallLogs] (
 CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_CalledAtUnixMs] ON [DataApiCallLogs] ([CalledAtUnixMs]);
 CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_UserEmail] ON [DataApiCallLogs] ([UserEmail]);
 CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_ApiKey] ON [DataApiCallLogs] ([ApiKey]);
+CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_UserEmail_CalledAtUnixMs]
+    ON [DataApiCallLogs] ([UserEmail], [CalledAtUnixMs]);

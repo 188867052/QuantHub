@@ -82,7 +82,8 @@ npm test
 
 - `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表，`BaiduPanLinks.sql` 创建百度网盘分享链接表。
 - `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `_Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
-- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，适合一次性数据或结构迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。例如 `ApiLogs_add_requested_at_unix_ms.sql` 为已存在的日志表补充 `RequestedAtUnixMs` 列并回填历史数据（SQLite 不能直接比较 `DateTimeOffset`，时间范围筛选与统计使用该整数列）；`BaiduPanLinks_add_visit_quota.sql` 为链接表补充 `VisitLimit` / `VisitCount` / `LastVisitedAtUtc` 访问配额列（旧版 `CopyCount` / `LastCopiedAtUtc` 列保留但不再使用）；`BaiduPanLinks_add_check_status.sql` 补充 `IsInvalid` / `CheckStatus` / `CheckMessage` / `CheckHttpStatus` / `LastCheckedAtUtc` 手动检测结果列。
+- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，仅用于无法由表脚本自动完成的一次性数据迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。当前保留 `Offers_init.sql`（商品方案与分类数据种子）和 `SyncJobs_stagger_daily_run_at.sql`（旧任务调度时间错峰）。
+- `SchemaSynchronizer` 以 `Tables/*.sql` 为唯一 schema 来源，在表脚本执行后自动把线上库对齐到脚本定义：新增列、创建/重建/删除索引。列的 rename/delete 不做自动推断，需手写 once 脚本。所有 DDL 以 `ScriptType=Schema` 记入日志。设计约定见根目录 `instruction.md`。
 - `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
 - 旧版 `QdcDataScriptLog` 中的执行记录会导入新日志表，旧表保留。脚本失败会记录失败状态并使 API 启动失败。
 

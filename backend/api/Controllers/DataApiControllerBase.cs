@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
 using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
+using QuantFold.Api.Security;
 using QuantFold.Api.Services.Sync;
 
 namespace QuantFold.Api.Controllers;
@@ -21,14 +22,19 @@ public abstract class DataApiControllerBase : ControllerBase
 {
     private readonly AppDbContext db;
     private readonly ILogger logger;
+    private readonly IConfiguration configuration;
 
-    protected DataApiControllerBase(AppDbContext db, ILogger logger)
+    protected DataApiControllerBase(AppDbContext db, ILogger logger, IConfiguration configuration)
     {
         this.db = db;
         this.logger = logger;
+        this.configuration = configuration;
     }
 
     private const int MaxLimit = 200;
+
+    /// <summary>匿名调用（未登录）按来源 IP 统计的每日上限默认值，配置项 DataApi:AnonymousDailyLimit。</summary>
+    private const int DefaultAnonymousDailyLimit = 20;
 
     /// <summary>Chinese labels mirror the admin data-monitor page.</summary>
     private static readonly Dictionary<string, string> Labels = new(StringComparer.OrdinalIgnoreCase)
@@ -84,15 +90,16 @@ public abstract class DataApiControllerBase : ControllerBase
         HttpContext http,
         CancellationToken cancellationToken = default)
     {
-        // 一键测试探测请求（X-Probe-Request）：跳过配额检查与调用记录，避免测试流量污染统计、
-        // 消耗客户额度并产生每次请求的 SQLite 写事务（几百并发时是主要的写锁竞争来源）。
-        var isProbe = http.Request.Headers.ContainsKey("X-Probe-Request");
-        if (isProbe)
+        // 探测请求（服务端可验证：内部 token / 本机来源 / 管理员会话）：跳过配额检查与调用记录，
+        // 避免测试流量污染统计、消耗客户额度并产生每次请求的 SQLite 写事务。
+        if (ProbeRequest.IsProbe(http))
             return await GetRecordsCoreAsync(key, limit, http, cancellationToken);
 
         var callerEmail = http.User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLowerInvariant();
-        var clientIp = ResolveClientIp(http);
-        var quota = await CheckDailyQuotaAsync(callerEmail, cancellationToken);
+        var clientIp = ClientIp.Of(http);
+        var quota = callerEmail is null
+            ? await CheckAnonymousQuotaAsync(clientIp, cancellationToken)
+            : await CheckDailyQuotaAsync(callerEmail, cancellationToken);
         if (!quota.Allowed)
         {
             await RecordCallAsync(key, callerEmail, clientIp, StatusCodes.Status429TooManyRequests, 0);
@@ -428,20 +435,6 @@ public abstract class DataApiControllerBase : ControllerBase
         return Convert.ToInt64(await countCommand.ExecuteScalarAsync(ct), CultureInfo.InvariantCulture);
     }
 
-    private static string? ResolveClientIp(HttpContext http)
-    {
-        var forwarded = http.Request.Headers["X-Forwarded-For"].ToString();
-        if (!string.IsNullOrWhiteSpace(forwarded))
-        {
-            var first = forwarded.Split(
-                    ',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault();
-            if (!string.IsNullOrWhiteSpace(first))
-                return first.Truncate(64);
-        }
-        return http.Connection.RemoteIpAddress?.ToString().Truncate(64);
-    }
-
     /// <summary>Daily quota lookup; customers without a row (or with 0) are unlimited.</summary>
     private async Task<(bool Allowed, string Message)> CheckDailyQuotaAsync(string? email, CancellationToken ct)
     {
@@ -462,6 +455,26 @@ public abstract class DataApiControllerBase : ControllerBase
 
         return used >= quota.DailyLimit
             ? (false, $"今日 API 调用次数已达上限（{quota.DailyLimit} 次），请明天再试或联系管理员提升额度。")
+            : (true, string.Empty);
+    }
+
+    /// <summary>匿名（未登录）调用按来源 IP 的每日配额：额度远低于付费客户，防止整库抓取。</summary>
+    private async Task<(bool Allowed, string Message)> CheckAnonymousQuotaAsync(string clientIp, CancellationToken ct)
+    {
+        var limit = configuration.GetValue("DataApi:AnonymousDailyLimit", DefaultAnonymousDailyLimit);
+        if (limit <= 0)
+            return (true, string.Empty);
+
+        var todayStartMs = BeijingTime.TodayStartMs;
+        var used = await db.DataApiCallLogs.AsNoTracking().CountAsync(
+            item => item.ClientIp == clientIp
+                && item.UserEmail == null
+                && item.CalledAtUnixMs >= todayStartMs
+                && item.StatusCode != StatusCodes.Status429TooManyRequests,
+            ct);
+
+        return used >= limit
+            ? (false, $"未登录调用的今日额度已用完（{limit} 次），请登录后继续调用。")
             : (true, string.Empty);
     }
 

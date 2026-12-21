@@ -10,6 +10,10 @@ public partial class Program
         await using var scope = app.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
+        // 先把库切到 WAL（库级持久设置）：读写可以并发，避免同步任务与接口互相阻塞。
+        var journalMode = await SqlitePragmas.EnableWalAsync(db);
+        Console.WriteLine($"[sqlite] journal_mode={journalMode}");
+
         await MigrationRunner.ApplyAsync(
             db.Database.GetDbConnection(),
             Path.Combine(AppContext.BaseDirectory, "Migrations"));

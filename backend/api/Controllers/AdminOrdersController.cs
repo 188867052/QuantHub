@@ -32,11 +32,15 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
 
         var total = await query.CountAsync(cancellationToken);
         page = Paging.ClampPage(page, total, pageSize);
+        // SQLite 把 decimal 存成 TEXT，服务端 SUM 无法翻译（与 OrdersController 一致：取列后在内存求和）。
+        var amounts = await query
+            .Select(x => new { x.Order.TotalAmount, x.Order.CreditAmount })
+            .ToListAsync(cancellationToken);
         var stats = new ManagedOrderStats(
             total,
             total == 0 ? 0 : await query.Select(x => x.Order.UserId).Distinct().CountAsync(cancellationToken),
-            total == 0 ? 0 : await query.SumAsync(x => x.Order.TotalAmount, cancellationToken),
-            total == 0 ? 0 : await query.SumAsync(x => x.Order.CreditAmount, cancellationToken));
+            amounts.Sum(x => x.TotalAmount),
+            amounts.Sum(x => x.CreditAmount));
 
         var rows = await query
             .OrderByDescending(x => x.Order.Id)

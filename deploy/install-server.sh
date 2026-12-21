@@ -69,7 +69,7 @@ if [[ ! -f /etc/qdcdata/qdcdata.env ]]; then
     cat > /etc/qdcdata/qdcdata.env <<EOF
 ASPNETCORE_ENVIRONMENT=Production
 Database__Provider=Sqlite
-ConnectionStrings__Default=Data Source=/var/lib/qdcdata/qdcdata.db
+ConnectionStrings__Default=Data Source=/var/lib/qdcdata/qdcdata.db;Pooling=True;Default Timeout=30
 Jwt__Key=$jwt_key
 EOF
     chmod 0600 /etc/qdcdata/qdcdata.env

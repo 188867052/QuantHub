@@ -35,3 +35,4 @@ CREATE TABLE IF NOT EXISTS [BaiduPanLinks] (
 CREATE INDEX IF NOT EXISTS [IX_BaiduPanLinks_Enabled_Sort] ON [BaiduPanLinks] ([IsEnabled], [SortOrder], [Id]);
 CREATE INDEX IF NOT EXISTS [IX_BaiduPanLinks_Category] ON [BaiduPanLinks] ([Category]);
 CREATE INDEX IF NOT EXISTS [IX_BaiduPanLinks_UpdatedAtUtc] ON [BaiduPanLinks] ([UpdatedAtUtc]);
+CREATE INDEX IF NOT EXISTS [IX_BaiduPanLinks_OfferId] ON [BaiduPanLinks] ([OfferId]);

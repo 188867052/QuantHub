@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Mapping;
 using QuantFold.Api.Middleware;
@@ -15,6 +17,7 @@ using QuantFold.Api.Services.Sync.Jobs;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 
 public partial class Program
 {
@@ -22,6 +25,7 @@ public partial class Program
     private static void ConfigureServices(WebApplicationBuilder builder)
     {
         AddCoreServices(builder);
+        AddRateLimiting(builder);
         AddAuthentication(builder);
         AddAuthorizationPolicies(builder);
         AddHttpClients(builder);
@@ -31,9 +35,14 @@ public partial class Program
     private static void AddCoreServices(WebApplicationBuilder builder)
     {
         builder.Services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+            options.UseSqlite(builder.Configuration.GetConnectionString("Default"))
+                // SQLite 的 busy_timeout / synchronous 是连接级设置，靠拦截器在每个新连接上执行。
+                .AddInterceptors(new SqliteConnectionPragmaInterceptor()));
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
+        // 登录失败退避（账号维度）与 RateLimiter（IP 维度）互补；缓存条目有上限，避免被随机邮箱撑爆内存。
+        builder.Services.AddMemoryCache(options => options.SizeLimit = 10_000);
+        builder.Services.AddSingleton<LoginThrottle>();
 
         builder.Services.AddControllers().AddJsonOptions(options =>
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
@@ -51,6 +60,57 @@ public partial class Program
             policy.WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
                 .AllowAnyHeader()
                 .AllowAnyMethod()));
+    }
+
+    /// <summary>
+    /// 按 TCP 对端 IP 分区的限流：登录 / 注册防爆破，数据接口防整库抓取。
+    /// 服务端可验证的探测请求（见 ProbeRequest）不进限流，避免一键测试页被自己的限流打断。
+    /// </summary>
+    private static void AddRateLimiting(WebApplicationBuilder builder)
+    {
+        builder.Services.AddRateLimiter(options =>
+        {
+            options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            options.OnRejected = async (context, cancellationToken) =>
+            {
+                context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                context.HttpContext.Response.ContentType = "application/json; charset=utf-8";
+                await context.HttpContext.Response.WriteAsync(
+                    """{"message":"请求过于频繁，请稍后再试。"}""", cancellationToken);
+            };
+
+            options.AddPolicy(RateLimitPolicies.Login, http => RateLimitPartition.GetFixedWindowLimiter(
+                ClientIp.Of(http),
+                _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = RateLimitPolicies.LoginPermitPerMinute,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0,
+                    AutoReplenishment = true
+                }));
+
+            options.AddPolicy(RateLimitPolicies.Register, http => RateLimitPartition.GetFixedWindowLimiter(
+                ClientIp.Of(http),
+                _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = RateLimitPolicies.RegisterPermitPerTenMinutes,
+                    Window = TimeSpan.FromMinutes(10),
+                    QueueLimit = 0,
+                    AutoReplenishment = true
+                }));
+
+            options.AddPolicy(RateLimitPolicies.DataApi, http => ProbeRequest.IsProbe(http)
+                ? RateLimitPartition.GetNoLimiter("probe")
+                : RateLimitPartition.GetFixedWindowLimiter(
+                    ClientIp.Of(http),
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = RateLimitPolicies.DataApiPermitPerMinute,
+                        Window = TimeSpan.FromMinutes(1),
+                        QueueLimit = 0,
+                        AutoReplenishment = true
+                    }));
+        });
     }
 
     private static void AddAuthentication(WebApplicationBuilder builder)

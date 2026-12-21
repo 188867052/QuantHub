@@ -2,10 +2,13 @@ using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
+using QuantFold.Api.Security;
 using QuantFold.Api.Services.Sync;
 
 namespace QuantFold.Api.Controllers;
@@ -16,12 +19,13 @@ public sealed class AuthController(
     AppDbContext db,
     IPasswordHasher<SiteUser> passwordHasher,
     TokenService tokens,
-    IConfiguration configuration,
-    SystemVariableService variables) : ControllerBase
+    SystemVariableService variables,
+    LoginThrottle loginThrottle) : ControllerBase
 {
     private const string DemoAccountEmail = "demo@quantfold.dev";
 
     [HttpPost("register")]
+    [EnableRateLimiting(RateLimitPolicies.Register)]
     public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
@@ -42,12 +46,15 @@ public sealed class AuthController(
 
         db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "user" });
         await db.SaveChangesAsync(cancellationToken);
-        await AdminBootstrapper.ProvisionAsync(db, configuration["Bootstrap:AdminEmail"], cancellationToken);
+
+        // 注意：注册流程不能触发管理员引导，否则任何人只要先注册 Bootstrap:AdminEmail 就能拿到 admin。
+        // 引导只在启动时对“已存在”的账户执行，见 AdminBootstrapper.ProvisionAsync。
 
         return Ok(new AuthResponse(tokens.Create(user), user.Email));
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting(RateLimitPolicies.Login)]
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken cancellationToken)
     {
         var email = request.Email.Trim().ToLowerInvariant();
@@ -55,10 +62,21 @@ public sealed class AuthController(
             && !await variables.IsDemoAccountOneClickLoginEnabledAsync(cancellationToken))
             return StatusCode(StatusCodes.Status403Forbidden, new { message = "演示账户一键登录已关闭。" });
 
+        // 账号维度退避：连续失败后锁定一段时间，避免 PBKDF2 重计算被当成 CPU DoS。
+        if (!loginThrottle.TryAcquire(email, out var retryAfter))
+        {
+            Response.Headers.RetryAfter = ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString();
+            return StatusCode(StatusCodes.Status429TooManyRequests, new { message = "登录失败次数过多，请稍后再试。" });
+        }
+
         var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email, cancellationToken);
         if (user is null || !passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password))
+        {
+            loginThrottle.RegisterFailure(email);
             return Unauthorized(new { message = "邮箱或密码不正确。" });
+        }
 
+        loginThrottle.RegisterSuccess(email);
         return Ok(new AuthResponse(tokens.Create(user), user.Email));
     }
 

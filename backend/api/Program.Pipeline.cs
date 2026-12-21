@@ -21,6 +21,9 @@ public partial class Program
         });
         app.UseAuthentication();
         app.UseAuthorization();
+        // 探测请求只判定一次（内部 token / 本机 / 管理员会话），日志与限流共用该结论。
+        app.UseProbeDetection();
+        app.UseRateLimiter();
         app.UseApiLogging();
 
         app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();

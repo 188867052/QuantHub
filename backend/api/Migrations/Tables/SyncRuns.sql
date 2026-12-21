@@ -14,3 +14,4 @@ CREATE TABLE IF NOT EXISTS [SyncRuns] (
 
 CREATE INDEX IF NOT EXISTS [IX_SyncRuns_JobId_Id] ON [SyncRuns] ([JobId], [Id]);
 CREATE INDEX IF NOT EXISTS [IX_SyncRuns_StartedAtUtc] ON [SyncRuns] ([StartedAtUtc]);
+CREATE INDEX IF NOT EXISTS [IX_SyncRuns_JobId_Status] ON [SyncRuns] ([JobId], [Status]);

@@ -84,5 +84,7 @@ public enum MigrationScriptType
     Init,
     Seed,
     Once,
-    Legacy
+    Legacy,
+    /// <summary>声明式 schema 同步自动生成的 DDL（新增列/索引增删）。</summary>
+    Schema
 }

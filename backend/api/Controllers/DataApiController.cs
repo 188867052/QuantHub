@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using QuantFold.Api.Data;
+using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Services.Sync;
 
 namespace QuantFold.Api.Controllers;
@@ -9,13 +11,16 @@ namespace QuantFold.Api.Controllers;
 /// Public, read-only data API. 唯一动态入口 /api/data/{key}/records 覆盖全部数据集
 /// （基础表 + Tushare 积分接口 + 理杏仁接口）。key 由 catalog 白名单校验，命中即按
 /// 数据集元数据走通用表或独立 JSON 表读取；未知 key 返回 404。
+/// 匿名可用，但受按 IP 的限流与很低的匿名每日配额约束（见 DataApiControllerBase）。
 /// </summary>
 [ApiController]
 [Route("api")]
 [AllowAnonymous]
+[EnableRateLimiting(RateLimitPolicies.DataApi)]
 public sealed class DataApiController : DataApiControllerBase
 {
-    public DataApiController(AppDbContext db, ILogger<DataApiController> logger) : base(db, logger)
+    public DataApiController(AppDbContext db, ILogger<DataApiController> logger, IConfiguration configuration)
+        : base(db, logger, configuration)
     {
     }
 

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.Controllers;
 using QuantFold.Api.Infrastructure;
 using QuantFold.Api.Models;
 using QuantFold.Api.Monitoring;
+using QuantFold.Api.Security;
 
 namespace QuantFold.Api.Middleware;
 
@@ -33,9 +34,9 @@ public sealed class ApiLoggingMiddleware(
             return;
         }
 
-        // 一键测试页的探测请求带 X-Probe-Request 标识：不写 ApiLog，避免几百个并发探测
-        // 污染性能统计并产生 SQLite 写锁竞争。测试流量本身不代表真实用户访问。
-        if (context.Request.Headers.ContainsKey("X-Probe-Request"))
+        // 一键测试页的探测请求：不写 ApiLog，避免几百个并发探测污染性能统计并产生 SQLite 写锁竞争。
+        // 判定必须是服务端可验证的（内部 token / 本机来源 / 管理员会话），见 ProbeRequest。
+        if (ProbeRequest.IsProbe(context))
         {
             await next(context);
             return;

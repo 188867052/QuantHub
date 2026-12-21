@@ -22,3 +22,4 @@ CREATE INDEX IF NOT EXISTS [IX_ApiLogs_RequestedAtUtc] ON [ApiLogs] ([RequestedA
 CREATE INDEX IF NOT EXISTS [IX_ApiLogs_StatusCode] ON [ApiLogs] ([StatusCode]);
 CREATE INDEX IF NOT EXISTS [IX_ApiLogs_Path] ON [ApiLogs] ([Path]);
 CREATE INDEX IF NOT EXISTS [IX_ApiLogs_UserEmail] ON [ApiLogs] ([UserEmail]);
+CREATE INDEX IF NOT EXISTS [IX_ApiLogs_RequestedAtUnixMs] ON [ApiLogs] ([RequestedAtUnixMs]);
