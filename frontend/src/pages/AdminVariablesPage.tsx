@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatTime } from "../lib/format";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, AdminHeading } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useFlashNotice } from "../hooks/use-flash-notice";
 
@@ -101,12 +99,7 @@ export default function AdminVariablesPage() {
   };
 
   return <div className="admin-shell sync-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · SYSTEM VARIABLES</SectionLabel>
-      <h1>系统变量</h1>
-      <p>集中维护运行时开关与参数。Token 凭据请在独立的 Token 管理模块维护。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · SYSTEM VARIABLES" title={<>系统变量</>} description={<>集中维护运行时开关与参数。Token 凭据请在独立的 Token 管理模块维护。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="系统变量" />
 

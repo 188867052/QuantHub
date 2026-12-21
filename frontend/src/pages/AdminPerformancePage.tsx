@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatBeijingTime, formatCount, formatMilliseconds } from "../lib/format";
-import { AdminConfirmDialog, AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle, StatCards } from "../components/admin-ui";
+import { AdminConfirmDialog, AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle, StatCards, AdminHeading } from "../components/admin-ui";
 import { useEscapeKey } from "../hooks/use-escape-key";
 
 const RANGES = [
@@ -103,12 +101,7 @@ export default function AdminPerformancePage() {
   const totalPages = data?.totalPages ?? 1;
 
   return <div className="admin-shell logs-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · RESPONSE PERFORMANCE</SectionLabel>
-      <h1>页面响应速度统计</h1>
-      <p>按后端接口路由统计调用次数与耗时分布（P50 / P95 / P99 / 最大值），用于定位哪些页面或接口需要优化。页面数据均来自这些接口，静态资源不在统计范围内。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · RESPONSE PERFORMANCE" title={<>页面响应速度统计</>} description={<>按后端接口路由统计调用次数与耗时分布（P50 / P95 / P99 / 最大值），用于定位哪些页面或接口需要优化。页面数据均来自这些接口，静态资源不在统计范围内。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="响应速度统计"
       deniedText="当前账户没有 API 日志管理权限。如需开通，请联系管理员。" />

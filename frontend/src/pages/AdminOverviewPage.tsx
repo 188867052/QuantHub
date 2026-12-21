@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
-import { AdminPermissionNotice } from "../components/admin-ui";
+import { AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
 import { AdminNavIcon } from "../components/admin-nav-icon";
 import { canOpenAdminConsole, filterNavGroups } from "../admin-nav-config";
 
@@ -12,11 +11,7 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="admin-shell">
-      <div className="admin-heading">
-        <SectionLabel>QUANTFOLD ADMIN</SectionLabel>
-        <h1>管理后台</h1>
-        <p>按模块选择要管理的功能。</p>
-      </div>
+      <AdminHeading eyebrow="QUANTFOLD ADMIN" title={<>管理后台</>} description={<>按模块选择要管理的功能。</>} backTo={null} />
       <AdminPermissionNotice signedIn={isAuthenticated} allowed={canOpenAdmin} feature="管理后台" deniedText="当前账户没有管理权限。如需开通，请联系管理员。" />
       {canOpenAdmin && (
         <div className="admin-overview-sections">

@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
-import { AdminFeedback, AdminPermissionNotice, AdminPagination, StatCards } from "../components/admin-ui";
+import { AdminFeedback, AdminPermissionNotice, AdminPagination, StatCards, AdminHeading } from "../components/admin-ui";
 
 const endpointKey = (endpoint) => `${endpoint.method} ${endpoint.route}`;
 const RESULT_LABELS = {
@@ -170,12 +168,7 @@ export default function AdminApiTestsPage() {
   );
 
   return <div className="admin-shell api-tests-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · API DIAGNOSTICS</SectionLabel>
-      <h1>API 一键测试</h1>
-      <p>枚举后端已注册 API，并逐个请求无副作用的 GET 接口。写操作和需要路径参数的接口只列出，不会自动执行。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · API DIAGNOSTICS" title={<>API 一键测试</>} description={<>枚举后端已注册 API，并逐个请求无副作用的 GET 接口。写操作和需要路径参数的接口只列出，不会自动执行。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canTest} feature="API 测试" deniedText="当前账户没有系统监控权限。" />
 

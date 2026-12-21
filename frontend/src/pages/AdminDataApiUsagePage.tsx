@@ -1,10 +1,8 @@
 import { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { LARGE_PAGE_SIZE_OPTIONS, formatCount, formatTime } from "../lib/format";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards, AdminHeading } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 
 export default function AdminDataApiUsagePage() {
@@ -61,12 +59,7 @@ export default function AdminDataApiUsagePage() {
   const apis = data?.apis ?? [];
 
   return <div className="admin-shell logs-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · CUSTOMER API USAGE</SectionLabel>
-      <h1>客户 API 统计</h1>
-      <p>统计 API 文档页「在线调用测试」（/api/data/{'{key}'}/records）的调用次数，可按客户设置每日上限，超限返回 429。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · CUSTOMER API USAGE" title={<>客户 API 统计</>} description={<>统计 API 文档页「在线调用测试」（/api/data/{'{key}'}/records）的调用次数，可按客户设置每日上限，超限返回 429。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="客户 API 统计"
       deniedText="当前账户没有 API 日志管理权限。如需开通，请联系管理员。" />

@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
 import { MigrationStatus, MigrationScriptType } from "../lib/enums";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
+import { statusToneClass } from "../lib/status";
+import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useEscapeKey } from "../hooks/use-escape-key";
@@ -18,8 +17,8 @@ const SORT_COLUMNS = [["time", "时间"], ["batch", "批次"], ["type", "类型"
 
 const typeLabel = (value) => TYPE_OPTIONS.find(([key]) => key === value)?.[1] ?? value;
 const statusClass = (status) => status === MigrationStatus.Failed
-  ? "log-status log-status-error"
-  : status === MigrationStatus.Applied ? "log-status log-status-ok" : "log-status log-status-warn";
+  ? statusToneClass("error")
+  : status === MigrationStatus.Applied ? statusToneClass("ok") : statusToneClass("warn");
 
 export default function AdminReleasesPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -60,12 +59,7 @@ export default function AdminReleasesPage() {
   };
 
   return <div className="admin-shell releases-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · RELEASES</SectionLabel>
-      <h1>Release SQL 执行记录</h1>
-      <p>每次发布或重启执行的 SQL 脚本都会记录在 __MigrationLogs，可按批次查看执行结果、耗时与校验和。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · RELEASES" title={<>Release SQL 执行记录</>} description={<>每次发布或重启执行的 SQL 脚本都会记录在 __MigrationLogs，可按批次查看执行结果、耗时与校验和。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="Release 执行记录" />
 

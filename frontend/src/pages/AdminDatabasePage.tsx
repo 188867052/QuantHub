@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { apiDownload, apiRequest, saveBlob, toQuery } from "../api";
+import { apiRequest, toQuery } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount } from "../lib/format";
 import { copyText } from "../lib/clipboard";
 import { SqlCode } from "../lib/sql-highlight";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm } from "../components/admin-ui";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, AdminHeading } from "../components/admin-ui";
 import { useFlashNotice } from "../hooks/use-flash-notice";
+import { useExcelExport } from "../hooks/use-excel-export";
 
 const TABLE_PATH = "/admin/database/tables";
 
@@ -31,7 +30,7 @@ export default function AdminDatabasePage() {
   const [sortBy, setSortBy] = useState("");
   const [sortDir, setSortDir] = useState("asc");
   const [busy, setBusy] = useState(false);
-  const [exporting, setExporting] = useState(false);
+  const { exporting, exportFile } = useExcelExport();
   const [ddl, setDdl] = useState(null);
   const [ddlLoading, setDdlLoading] = useState(false);
   const [ddlError, setDdlError] = useState("");
@@ -115,30 +114,28 @@ export default function AdminDatabasePage() {
   };
 
   // 导出当前表：沿用当前搜索词与排序列，导出全部匹配行（不受分页限制，超出单次上限时截断并提示）。
-  const exportExcel = async () => {
-    if (!selected || exporting) return;
+  const startExport = () => {
+    if (!selected) return;
     setError("");
-    setExporting(true);
-    try {
-      const query = toQuery({ search: appliedSearch, sortBy, sortDir: sortBy ? sortDir : "" });
-      const { blob, fileName, headers } = await apiDownload(
-        `${TABLE_PATH}/${encodeURIComponent(selected)}/export${query ? `?${query}` : ""}`
-      );
-      saveBlob(blob, fileName || `${selected}.xlsx`);
-      const exported = Number(headers.get("X-Export-Rows") ?? total);
-      const matched = Number(headers.get("X-Export-Total") ?? total);
-      const truncated = headers.get("X-Export-Truncated") === "true";
-      if (truncated) {
-        const limit = Number(headers.get("X-Export-Limit") ?? exported);
-        flash(`已导出前 ${formatCount(exported)} 行（共匹配 ${formatCount(matched)} 行，单次上限 ${formatCount(limit)} 行），可用搜索缩小范围后再导出。`);
-      } else {
-        flash(`已导出 ${formatCount(exported)} 行数据。`);
+    const query = toQuery({ search: appliedSearch, sortBy, sortDir: sortBy ? sortDir : "" });
+    void exportFile(
+      `${TABLE_PATH}/${encodeURIComponent(selected)}/export${query ? `?${query}` : ""}`,
+      {
+        fallbackFileName: `${selected}.xlsx`,
+        onSuccess: (headers) => {
+          const exported = Number(headers.get("X-Export-Rows") ?? total);
+          const matched = Number(headers.get("X-Export-Total") ?? total);
+          const truncated = headers.get("X-Export-Truncated") === "true";
+          if (truncated) {
+            const limit = Number(headers.get("X-Export-Limit") ?? exported);
+            flash(`已导出前 ${formatCount(exported)} 行（共匹配 ${formatCount(matched)} 行，单次上限 ${formatCount(limit)} 行），可用搜索缩小范围后再导出。`);
+          } else {
+            flash(`已导出 ${formatCount(exported)} 行数据。`);
+          }
+        },
+        onError: (requestError) => setError(requestError.message)
       }
-    } catch (requestError) {
-      setError(requestError.message);
-    } finally {
-      setExporting(false);
-    }
+    );
   };
 
   // 弹窗打开时支持 Esc 关闭。
@@ -169,12 +166,7 @@ export default function AdminDatabasePage() {
   };
 
   return <div className="admin-shell db-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · DATABASE BROWSER</SectionLabel>
-      <h1>数据库浏览</h1>
-      <p>只读查看数据库各数据表的内容，支持表名搜索、字段搜索、分页与任意列排序。密码、Token 等敏感字段已自动脱敏。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · DATABASE BROWSER" title={<>数据库浏览</>} description={<>只读查看数据库各数据表的内容，支持表名搜索、字段搜索、分页与任意列排序。密码、Token 等敏感字段已自动脱敏。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据库浏览" />
 
@@ -234,7 +226,7 @@ export default function AdminDatabasePage() {
                 <button
                   type="button"
                   className="button button-outline db-export-button"
-                  onClick={exportExcel}
+                  onClick={startExport}
                   disabled={busy || exporting || total === 0}
                   title="按当前搜索与排序导出整张表（不受分页限制，单次最多 50,000 行）为 Excel"
                 >{exporting ? "导出中…" : "导出 Excel"}</button>

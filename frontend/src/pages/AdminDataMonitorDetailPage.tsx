@@ -2,10 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatTime } from "../lib/format";
 import { formatDuration, formatTradeDate } from "../lib/data-monitor";
-import { AdminFeedback, StatCards, AdminPermissionNotice } from "../components/admin-ui";
+import { AdminFeedback, StatCards, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
 import { StatusBadge } from "../components/status-badge";
 
 function BarList({ items, emptyText }) {
@@ -44,12 +43,7 @@ export default function AdminDataMonitorDetailPage() {
   }, [canView, datasetKey, reloadTick]);
 
   return <div className="admin-shell sync-admin-shell monitor-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · DATA MONITOR</SectionLabel>
-      <h1>{data?.displayName ?? "数据集监控"}</h1>
-      <p>分类 {data?.category ?? "—"} · 数据表 {data?.tableName ?? "—"} · 同步任务 {data?.jobKey ?? "—"} · 数据来源 Tushare {data?.key ?? ""}</p>
-      <p className="orders-admin-back"><Link to="/admin/data-monitor">← 返回数据监控</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · DATA MONITOR" title={<>{data?.displayName ?? "数据集监控"}</>} description={<>分类 {data?.category ?? "—"} · 数据表 {data?.tableName ?? "—"} · 同步任务 {data?.jobKey ?? "—"} · 数据来源 Tushare {data?.key ?? ""}</>} backTo="/admin/data-monitor" backLabel="返回数据监控" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" deniedText="当前账户没有数据监控权限。如需开通，请联系管理员。" />
 

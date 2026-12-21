@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { apiDownload, saveBlob, toQuery } from "../api";
+import { toQuery } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatMoney, formatTime } from "../lib/format";
 import { orderStatusClass, orderStatusLabel } from "../lib/orders";
 import { OrderStatus } from "../lib/enums";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards, AdminHeading } from "../components/admin-ui";
 import { OrderAmounts } from "../components/order-history";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useFlashNotice } from "../hooks/use-flash-notice";
+import { useExcelExport } from "../hooks/use-excel-export";
 
 const STATUS_OPTIONS = [
   ["", "全部"],
@@ -22,7 +21,7 @@ export default function AdminOrdersPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
   const canManage = isAuthenticated && hasPermission("orders.manage");
   const [status, setStatus] = useState("");
-  const [exporting, setExporting] = useState(false);
+  const { exporting, exportFile } = useExcelExport();
   const [notice, flash] = useFlashNotice();
   const list = useAdminList({
     path: "/admin/orders",
@@ -34,30 +33,21 @@ export default function AdminOrdersPage() {
   const stats = list.data?.stats ?? { count: 0, customers: 0, revenue: 0, credit: 0 };
 
   // 导出全部符合当前搜索与状态筛选的订单（不只当前页），与列表筛选口径保持一致。
-  const exportExcel = async () => {
-    if (exporting) return;
+  const startExport = () => {
     setError("");
-    setExporting(true);
-    try {
-      const query = toQuery({ status, search: appliedSearch });
-      const { blob, fileName } = await apiDownload(`/admin/orders/export${query ? `?${query}` : ""}`);
-      saveBlob(blob, fileName || "订单.xlsx");
-      flash(`已导出 ${formatCount(total)} 条订单。`);
-    } catch (requestError) {
-      if (requestError.status === 401) signOut();
-      else setError(requestError.message);
-    } finally {
-      setExporting(false);
-    }
+    const query = toQuery({ status, search: appliedSearch });
+    void exportFile(`/admin/orders/export${query ? `?${query}` : ""}`, {
+      fallbackFileName: "订单.xlsx",
+      onSuccess: () => flash(`已导出 ${formatCount(total)} 条订单。`),
+      onError: (requestError) => {
+        if (requestError.status === 401) signOut();
+        else setError(requestError.message);
+      }
+    });
   };
 
   return <div className="admin-shell orders-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · ORDERS</SectionLabel>
-      <h1>订单管理</h1>
-      <p>查看全部客户的演示订单，按订单号或邮箱检索。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · ORDERS" title={<>订单管理</>} description={<>查看全部客户的演示订单，按订单号或邮箱检索。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="订单管理" />
 
@@ -92,7 +82,7 @@ export default function AdminOrdersPage() {
           <button
             type="button"
             className="button button-outline orders-admin-export"
-            onClick={exportExcel}
+            onClick={startExport}
             disabled={busy || exporting || total === 0}
             title="按当前搜索与状态筛选导出全部订单（不限于当前页）为 Excel"
           >{exporting ? "导出中…" : "导出 Excel"}</button>

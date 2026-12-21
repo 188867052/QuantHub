@@ -1,11 +1,9 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatTime } from "../lib/format";
-import { AdminFeedback, AdminPermissionNotice } from "../components/admin-ui";
+import { AdminFeedback, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
 
 const REFRESH_OPTIONS = [[0, "暂停"], [3, "3 秒"], [5, "5 秒"], [10, "10 秒"], [30, "30 秒"]];
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"];
@@ -154,12 +152,7 @@ export default function AdminSystemPage() {
   const networkPeak = useMemo(() => Math.max(0, ...rxHistory, ...txHistory, 1), [rxHistory, txHistory]);
 
   return <div className="admin-shell system-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · SYSTEM MONITOR</SectionLabel>
-      <h1>系统监控</h1>
-      <p>实时查看服务器 CPU、内存、网络吞吐以及 SQLite 数据库文件大小，数据每 {data?.sampleIntervalSeconds ?? 2} 秒采样一次。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · SYSTEM MONITOR" title={<>系统监控</>} description={<>实时查看服务器 CPU、内存、网络吞吐以及 SQLite 数据库文件大小，数据每 {data?.sampleIntervalSeconds ?? 2} 秒采样一次。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="系统监控" />
 

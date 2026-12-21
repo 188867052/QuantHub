@@ -39,4 +39,12 @@ public sealed class DataApiController : DataApiControllerBase
         [FromQuery] string? limit = null,
         CancellationToken cancellationToken = default)
         => await ExecuteAsync(key, limit, HttpContext, cancellationToken);
+
+    /// <summary>Export the same query result to Excel, with the same quota and rate limit as records.</summary>
+    [HttpGet("data/{key}/export")]
+    public async Task<IActionResult> Export(
+        string key,
+        [FromQuery] string? limit = null,
+        CancellationToken cancellationToken = default)
+        => await ExportAsync(key, limit, HttpContext, cancellationToken);
 }

@@ -4,7 +4,7 @@ namespace QuantFold.Api.Infrastructure;
 
 /// <summary>
 /// Excel 导出共用的工作表版式：深绿表头、冻结首行、自动筛选、细边框与浅色斑马底。
-/// 订单导出与数据库浏览导出都走这里，避免两处各写一套样式。
+/// 由 ExcelExport 统一套用，所有导出接口共享同一套样式。
 /// </summary>
 public static class ExcelTableStyle
 {

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Security.Claims;
 using System.Data.Common;
+using ClosedXML.Excel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -283,6 +284,42 @@ public abstract class DataApiControllerBase : ControllerBase
             }
         }
         return Ok(BuildResult(doc, effectiveLimit, fields, items, total, watch));
+    }
+
+    /// <summary>
+    /// 把读取结果写成 Excel：复用 ExecuteAsync 的配额/限流/读数据/调用记录，
+    /// 仅把结果转成 xlsx。所有单元格值在 ReadCell 中已字符串化，按文本写入以保留股票代码前导零。
+    /// </summary>
+    protected async Task<IActionResult> ExportAsync(
+        string key,
+        string? limit,
+        HttpContext http,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await ExecuteAsync(key, limit, http, cancellationToken);
+        if (result.Result is not null)
+            return result.Result; // 配额拒绝 / 404 等错误原样透传。
+
+        var data = result.Value?.Data;
+        if (data is null)
+            return NotFound(new { message = "没有找到该数据集。" });
+
+        var stream = BuildExcelStream(key, data);
+        Response.Headers["X-Export-Rows"] = data.Items.Count.ToString(CultureInfo.InvariantCulture);
+        Response.Headers["X-Export-Total"] = data.Total.ToString(CultureInfo.InvariantCulture);
+        var fileName = $"{key}-{BeijingTime.FileNameStamp}.xlsx";
+        return File(stream, ExcelExport.ContentType, fileName);
+    }
+
+    /// <summary>把读取结果写成 xlsx 流，供导出接口与测试共用。单元格按文本写入以保留前导零与原始精度。</summary>
+    internal static MemoryStream BuildExcelStream(string key, DataApiResultData data)
+    {
+        using var workbook = new XLWorkbook();
+        var (sheet, widths) = ExcelExport.AddSheet(workbook, key, data.Fields);
+        var lastRow = 1;
+        foreach (var item in data.Items)
+            ExcelExport.WriteTextRow(sheet, ++lastRow, item, widths);
+        return ExcelExport.Save(workbook, sheet, data.Fields.Length, widths, lastRow);
     }
 
     protected static DataApiDocResponse ToDoc(TushareApiDoc doc) => new(

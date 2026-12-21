@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { apiDownload, apiRequest, saveBlob } from "../api";
+import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
-import { PAGE_SIZE_OPTIONS, formatTime, shorten, toLocalInput } from "../lib/format";
+import { formatTime, shorten, toLocalInput } from "../lib/format";
 import { copyText } from "../lib/clipboard";
 import { LinkCheckStatus, OfferKind } from "../lib/enums";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui";
+import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { useAdminSort } from "../components/admin-sort";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useFlashNotice } from "../hooks/use-flash-notice";
 import { useEscapeKey } from "../hooks/use-escape-key";
+import { useExcelExport } from "../hooks/use-excel-export";
 
 const STATUS_OPTIONS = [["", "全部状态"], ["enabled", "已启用"], ["disabled", "已停用"], ["expired", "已过期"], ["full", "已达上限"], ["invalid", "已失效"]];
 const SORT_FIELDS = [
@@ -78,6 +77,7 @@ export default function AdminNetdiskPage() {
   const [checkingId, setCheckingId] = useState(null);
   const [checkingAll, setCheckingAll] = useState(false);
   const [notice, flash, setNotice] = useFlashNotice();
+  const { exportFile } = useExcelExport();
   const [importing, setImporting] = useState(false);
   const [importErrors, setImportErrors] = useState([]);
   const fileInputRef = useRef(null);
@@ -230,13 +230,13 @@ export default function AdminNetdiskPage() {
     finally { setCheckingAll(false); }
   };
 
-  const exportCsv = async () => {
+  const exportCsv = () => {
     setError(""); setImportErrors([]);
-    try {
-      const { blob, fileName } = await apiDownload("/admin/netdisk-links/export");
-      saveBlob(blob, fileName || "网盘链接.csv");
-      flash("已导出全部链接，可用 Excel 编辑后再导入。");
-    } catch (requestError) { setError(requestError.message); }
+    void exportFile("/admin/netdisk-links/export", {
+      fallbackFileName: "网盘链接.csv",
+      onSuccess: () => flash("已导出全部链接，可用 Excel 编辑后再导入。"),
+      onError: (requestError) => setError(requestError.message)
+    });
   };
 
   const onImportFile = async (event) => {
@@ -283,12 +283,7 @@ export default function AdminNetdiskPage() {
   </>;
 
   return <div className="admin-shell sync-admin-shell netdisk-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · NETDISK LINKS</SectionLabel>
-      <h1>网盘链接管理</h1>
-      <p>维护商品对应的网盘分享链接与提取码：一个商品可以挂多条链接，每条链接都要标注数据时间范围（年份必填、月份可留空）；支持按商品筛选，并按过期时间、访问人数上限和上下架状态管理，可手动检测链接是否可以打开并标记是否已失效。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · NETDISK LINKS" title={<>网盘链接管理</>} description={<>维护商品对应的网盘分享链接与提取码：一个商品可以挂多条链接，每条链接都要标注数据时间范围（年份必填、月份可留空）；支持按商品筛选，并按过期时间、访问人数上限和上下架状态管理，可手动检测链接是否可以打开并标记是否已失效。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="网盘链接管理" />
 
@@ -345,11 +340,7 @@ export default function AdminNetdiskPage() {
                 {SORT_FIELDS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
-            <label className="logs-filter">每页
-              <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))}>
-                {PAGE_SIZE_OPTIONS.map((value) => <option key={value} value={value}>{value} 条</option>)}
-              </select>
-            </label>
+            <PageSizeSelect className="logs-filter" value={pageSize} onChange={setPageSize} suffix=" 条" />
             <button type="button" className="button button-outline" onClick={toggleDirection}>
               {sortDir === "asc" ? "升序 ↑" : "降序 ↓"}
             </button>

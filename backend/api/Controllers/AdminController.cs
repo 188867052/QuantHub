@@ -78,15 +78,9 @@ public sealed class AdminController(AppDbContext db, IMapper mapper) : Controlle
         if (role is null)
             return NotFound();
 
-        var permissionKeys = request.PermissionKeys
-            .Select(key => key.Trim())
-            .Distinct(StringComparer.Ordinal)
-            .ToArray();
-        var knownKeys = await db.Permissions
-            .Where(permission => permissionKeys.Contains(permission.PermissionKey))
-            .Select(permission => permission.PermissionKey)
-            .ToListAsync(cancellationToken);
-        if (knownKeys.Count != permissionKeys.Length)
+        var permissionKeys = NormalizeKeys(request.PermissionKeys);
+        if (!await AllKeysKnownAsync(
+                db.Permissions.Select(permission => permission.PermissionKey), permissionKeys, cancellationToken))
             return BadRequest(new { message = "权限列表中包含无效权限。" });
 
         if (!permissionKeys.Contains("roles.manage", StringComparer.Ordinal) &&
@@ -155,15 +149,9 @@ public sealed class AdminController(AppDbContext db, IMapper mapper) : Controlle
         if (!await db.Users.AnyAsync(user => user.Id == userId, cancellationToken))
             return NotFound();
 
-        var roleKeys = request.RoleKeys
-            .Select(key => key.Trim())
-            .Distinct(StringComparer.Ordinal)
-            .ToArray();
-        var knownRoleKeys = await db.Roles
-            .Where(role => roleKeys.Contains(role.RoleKey))
-            .Select(role => role.RoleKey)
-            .ToListAsync(cancellationToken);
-        if (knownRoleKeys.Count != roleKeys.Length)
+        var roleKeys = NormalizeKeys(request.RoleKeys);
+        if (!await AllKeysKnownAsync(
+                db.Roles.Select(role => role.RoleKey), roleKeys, cancellationToken))
             return BadRequest(new { message = "角色列表中包含无效角色。" });
 
         var adminRoleKeys = await db.RolePermissions.AsNoTracking()
@@ -189,6 +177,21 @@ public sealed class AdminController(AppDbContext db, IMapper mapper) : Controlle
         db.UserRoles.AddRange(roleKeys.Select(key => new UserRole { UserId = userId, RoleKey = key }));
         await db.SaveChangesAsync(cancellationToken);
         return NoContent();
+    }
+
+    /// <summary>外部传入的键统一去首尾空格、按大小写敏感去重。</summary>
+    private static string[] NormalizeKeys(IEnumerable<string> keys)
+        => keys.Select(key => key.Trim()).Distinct(StringComparer.Ordinal).ToArray();
+
+    /// <summary>校验传入的键是否全部存在；空集合视为合法（等价于清空分配）。</summary>
+    private static async Task<bool> AllKeysKnownAsync(
+        IQueryable<string> knownKeys,
+        string[] keys,
+        CancellationToken cancellationToken)
+    {
+        if (keys.Length == 0) return true;
+        var count = await knownKeys.CountAsync(key => keys.Contains(key), cancellationToken);
+        return count == keys.Length;
     }
 
     private async Task<bool> WouldRemoveLastAdministratorFromRoleAsync(

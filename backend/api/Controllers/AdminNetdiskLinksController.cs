@@ -149,48 +149,34 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
             .ToListAsync(cancellationToken);
         var offerNames = await LoadOfferNamesAsync(cancellationToken);
 
-        // 之前先拼完整 CSV 字符串再 JSON 返回，前端还要再复制一份 Blob；
-        // 现在服务端直接写文件流，响应体和浏览器内存都少一份拷贝。
-        var stream = new MemoryStream();
-        try
+        // 服务端直接写文件流，响应体和浏览器内存都少一份拷贝；BOM 与 CSV 转义由 CsvExport 统一处理。
+        var rows = links.Select(link =>
         {
-            using (var writer = new StreamWriter(stream, new UTF8Encoding(true), 4096, leaveOpen: true))
+            var offerName = link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "";
+            return new[]
             {
-                writer.WriteLine(string.Join(",", CsvHeaders));
-                foreach (var link in links)
-                {
-                    var offerName = link.OfferId is not null && offerNames.TryGetValue(link.OfferId, out var name) ? name : "";
-                    writer.WriteLine(string.Join(",", new[]
-                    {
-                        Csv(link.Id.ToString(CultureInfo.InvariantCulture)),
-                        Csv(link.OfferId ?? ""),
-                        Csv(offerName),
-                        Csv(link.Title),
-                        Csv(link.ShareUrl),
-                        Csv(link.ExtractCode ?? ""),
-                        Csv(link.CoverageStartYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                        Csv(link.CoverageStartMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                        Csv(link.CoverageEndYear?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                        Csv(link.CoverageEndMonth?.ToString(CultureInfo.InvariantCulture) ?? ""),
-                        Csv(link.FileSize ?? ""),
-                        Csv(link.Description ?? ""),
-                        Csv(link.Remark ?? ""),
-                        Csv(link.IsEnabled ? "是" : "否"),
-                        Csv(link.VisitLimit.ToString(CultureInfo.InvariantCulture)),
-                        Csv(link.SortOrder.ToString(CultureInfo.InvariantCulture)),
-                        Csv(FormatDate(link.ExpireAtUtc) ?? "")
-                    }));
-                }
-            }
-            stream.Position = 0;
-        }
-        catch
-        {
-            stream.Dispose();
-            throw;
-        }
+                link.Id.ToString(CultureInfo.InvariantCulture),
+                link.OfferId ?? "",
+                offerName,
+                link.Title,
+                link.ShareUrl,
+                link.ExtractCode ?? "",
+                link.CoverageStartYear?.ToString(CultureInfo.InvariantCulture) ?? "",
+                link.CoverageStartMonth?.ToString(CultureInfo.InvariantCulture) ?? "",
+                link.CoverageEndYear?.ToString(CultureInfo.InvariantCulture) ?? "",
+                link.CoverageEndMonth?.ToString(CultureInfo.InvariantCulture) ?? "",
+                link.FileSize ?? "",
+                link.Description ?? "",
+                link.Remark ?? "",
+                link.IsEnabled ? "是" : "否",
+                link.VisitLimit.ToString(CultureInfo.InvariantCulture),
+                link.SortOrder.ToString(CultureInfo.InvariantCulture),
+                FormatDate(link.ExpireAtUtc) ?? ""
+            };
+        });
+        var stream = CsvExport.BuildStream(CsvHeaders, rows);
 
-        return File(stream, "text/csv; charset=utf-8", $"网盘链接-{DateTime.Now:yyyyMMdd-HHmm}.csv");
+        return File(stream, CsvExport.ContentType, $"网盘链接-{BeijingTime.FileNameStamp}.csv");
     }
 
     /// <summary>
@@ -340,14 +326,6 @@ public sealed class AdminNetdiskLinksController(AppDbContext db, IHttpClientFact
 
         await db.SaveChangesAsync(cancellationToken);
         return Ok(new NetdiskImportResponse(created, updated, errors.Count, errors));
-    }
-
-    private static string Csv(string value)
-    {
-        if (value.Length == 0) return "";
-        if (value.Contains(',') || value.Contains('"') || value.Contains('\n') || value.Contains('\r'))
-            return "\"" + value.Replace("\"", "\"\"") + "\"";
-        return value;
     }
 
     private static bool ParseEnabled(string value)

@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
-import { AdminFeedback, AdminPermissionNotice } from "../components/admin-ui";
+import { AdminFeedback, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
 
 export default function AdminRolesPage() {
   const { isAuthenticated, hasPermission } = useAuth();
@@ -107,11 +106,7 @@ export default function AdminRolesPage() {
 
   return (
     <div className="admin-shell">
-      <div className="admin-heading">
-        <SectionLabel>QUANTFOLD ADMIN · ROLES</SectionLabel>
-        <h1>角色与权限</h1>
-        <p>配置角色及其权限分配。</p>
-      </div>
+      <AdminHeading eyebrow="QUANTFOLD ADMIN · ROLES" title={<>角色与权限</>} description={<>配置角色及其权限分配。</>} backTo={null} />
       <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageRoles} deniedText="当前账户没有角色与权限管理权限。" />
       {canManageRoles && <>
         <AdminFeedback error={error} notice={notice} />

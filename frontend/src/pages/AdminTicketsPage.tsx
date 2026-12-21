@@ -1,10 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatTime } from "../lib/format";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice } from "../components/admin-ui";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 import { TICKET_STATUSES, TICKET_TYPE_LABELS } from "../lib/tickets";
 
@@ -35,11 +33,7 @@ export default function AdminTicketsPage() {
 
   return (
     <div className="admin-shell">
-      <div className="admin-heading">
-        <SectionLabel>QUANTFOLD ADMIN · TICKETS</SectionLabel>
-        <h1>客户工单</h1>
-        <p>查看并处理客户工单。</p>
-      </div>
+      <AdminHeading eyebrow="QUANTFOLD ADMIN · TICKETS" title={<>客户工单</>} description={<>查看并处理客户工单。</>} backTo={null} />
       <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageTickets} deniedText="当前账户没有工单管理权限。" />
       {canManageTickets && <>
         <AdminFeedback error={error} notice={notice} />

@@ -281,13 +281,8 @@ public sealed class AdminDatabaseController(
         var exportRows = Math.Min(total, MaxExportRows);
 
         using var workbook = new XLWorkbook();
-        var sheet = workbook.Worksheets.Add(SafeSheetName(tableName));
-        var widths = new int[columns.Count];
-        for (var i = 0; i < columns.Count; i++)
-        {
-            sheet.Cell(1, i + 1).Value = columns[i].Name;
-            widths[i] = Math.Clamp(DisplayWidth(columns[i].Name) + 4, 10, 48);
-        }
+        var (sheet, widths) = ExcelExport.AddSheet(
+            workbook, tableName, columns.Select(c => c.Name).ToArray());
 
         var isSystemVariables = tableName.Equals("SystemVariables", StringComparison.OrdinalIgnoreCase);
         var secretFlagIndex = isSystemVariables
@@ -338,29 +333,17 @@ public sealed class AdminDatabaseController(
             }
         }
 
-        ExcelTableStyle.Apply(sheet, columns.Count, widths, lastRow);
-
         // 直接把流交给 FileStreamResult，避免 ToArray() 再复制一份完整工作簿；
         // 流由框架在响应结束后释放，这里只负责在异常时回收。
-        var stream = new MemoryStream();
-        try
-        {
-            workbook.SaveAs(stream);
-            stream.Position = 0;
-        }
-        catch
-        {
-            stream.Dispose();
-            throw;
-        }
+        var stream = ExcelExport.Save(workbook, sheet, columns.Count, widths, lastRow);
 
         Response.Headers["X-Export-Rows"] = exportRows.ToString(CultureInfo.InvariantCulture);
         Response.Headers["X-Export-Total"] = total.ToString(CultureInfo.InvariantCulture);
         Response.Headers["X-Export-Limit"] = MaxExportRows.ToString(CultureInfo.InvariantCulture);
         Response.Headers["X-Export-Truncated"] = (total > exportRows).ToString().ToLowerInvariant();
 
-        var fileName = $"{tableName}-{DateTime.UtcNow.Add(BeijingTime.Offset):yyyyMMdd-HHmm}.xlsx";
-        return File(stream, ExcelTableStyle.ContentType, fileName);
+        var fileName = $"{tableName}-{BeijingTime.FileNameStamp}.xlsx";
+        return File(stream, ExcelExport.ContentType, fileName);
     }
 
     private static async Task<List<ColumnInfo>> LoadColumnsAsync(SqliteConnection connection, string tableName, CancellationToken ct)
@@ -427,7 +410,7 @@ public sealed class AdminDatabaseController(
                 return 0;
             case string text:
                 cell.Value = text;
-                return DisplayWidth(text);
+                return ExcelExport.DisplayWidth(text);
             case bool flag:
                 cell.Value = flag;
                 return 5;
@@ -447,32 +430,9 @@ public sealed class AdminDatabaseController(
             default:
                 var fallback = Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
                 cell.Value = fallback;
-                return DisplayWidth(fallback);
+                return ExcelExport.DisplayWidth(fallback);
         }
     }
-
-    // 估算 Excel 列宽：中文等全角字符按 2 个字符计，换行后的内容按最长一行计。
-    private static int DisplayWidth(string text)
-    {
-        var best = 0;
-        var current = 0;
-        foreach (var ch in text)
-        {
-            if (ch == '\n' || ch == '\r')
-            {
-                best = Math.Max(best, current);
-                current = 0;
-                continue;
-            }
-            current += ch > 0x2E7F ? 2 : 1;
-            if (current > 48) return 48;
-        }
-        return Math.Max(best, current);
-    }
-
-    // 工作表名不能包含 \ / ? * [ ] : 且最长 31 个字符；表名已经过白名单校验，这里仅截断兜底。
-    private static string SafeSheetName(string tableName)
-        => tableName.Length <= 31 ? tableName : tableName[..31];
 
     // 日期类字段统一显示：*AtUtc 从 UTC 转北京时间；其他 ISO 时间戳只保留日期部分。
     private static string FormatDisplayValue(string key, string text)

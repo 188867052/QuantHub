@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
-import { AdminFeedback, AdminPagination, PageSizeSelect, AdminPermissionNotice } from "../components/admin-ui";
+import { AdminFeedback, AdminPagination, PageSizeSelect, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 
 export default function AdminUsersPage() {
@@ -59,11 +57,7 @@ export default function AdminUsersPage() {
 
   return (
     <div className="admin-shell">
-      <div className="admin-heading">
-        <SectionLabel>QUANTFOLD ADMIN · USERS</SectionLabel>
-        <h1>用户角色</h1>
-        <p>为用户分配或移除角色。</p>
-      </div>
+      <AdminHeading eyebrow="QUANTFOLD ADMIN · USERS" title={<>用户角色</>} description={<>为用户分配或移除角色。</>} backTo={null} />
       <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageUsers} deniedText="当前账户没有用户角色管理权限。" />
       {canManageUsers && <>
         <AdminFeedback error={error} notice={notice} />

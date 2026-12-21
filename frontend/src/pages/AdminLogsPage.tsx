@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
-import { AdminConfirmDialog, AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
+import { statusToneClass } from "../lib/status";
+import { AdminConfirmDialog, AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { AdminSortSelects, useAdminSort } from "../components/admin-sort";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useEscapeKey } from "../hooks/use-escape-key";
@@ -17,8 +16,8 @@ const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "desc", metho
 const SORT_COLUMNS = [["time", "时间"], ["method", "方法"], ["path", "路径"], ["status", "状态"], ["duration", "耗时"], ["user", "用户"], ["ip", "来源 IP"]];
 
 const statusClass = (statusCode) => statusCode >= 500
-  ? "log-status log-status-error"
-  : statusCode >= 400 ? "log-status log-status-warn" : "log-status log-status-ok";
+  ? statusToneClass("error")
+  : statusCode >= 400 ? statusToneClass("warn") : statusToneClass("ok");
 
 export default function AdminLogsPage() {
   const { isAuthenticated, hasPermission, signOut } = useAuth();
@@ -86,12 +85,7 @@ export default function AdminLogsPage() {
   };
 
   return <div className="admin-shell logs-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · API LOGS</SectionLabel>
-      <h1>API 日志管理</h1>
-      <p>所有 /api 请求都会自动写入日志表，可按方法、结果、路径、用户与时间检索。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · API LOGS" title={<>API 日志管理</>} description={<>所有 /api 请求都会自动写入日志表，可按方法、结果、路径、用户与时间检索。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="API 日志管理" />
 

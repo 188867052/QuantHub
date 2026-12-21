@@ -2,6 +2,7 @@
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { PAGE_SIZE_OPTIONS } from "../lib/format";
+import { SectionLabel } from "../site-layout";
 
 export interface PageSizeSelectProps {
   value: number;
@@ -9,10 +10,11 @@ export interface PageSizeSelectProps {
   options?: number[];
   disabled?: boolean;
   suffix?: string;
+  className?: string;
 }
 
-export function PageSizeSelect({ value, onChange, options = PAGE_SIZE_OPTIONS, disabled = false, suffix = "" }: PageSizeSelectProps) {
-  return <label className="admin-page-size">每页
+export function PageSizeSelect({ value, onChange, options = PAGE_SIZE_OPTIONS, disabled = false, suffix = "", className = "admin-page-size" }: PageSizeSelectProps) {
+  return <label className={className}>每页
     <select value={value} disabled={disabled} onChange={(event: ChangeEvent<HTMLSelectElement>) => onChange(Number(event.target.value))}>
       {options.map((size) => <option value={size} key={size}>{size}{suffix}</option>)}
     </select>
@@ -113,6 +115,23 @@ export function PriceSwitch({ checked, onChange, disabled = false }: {
     <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={onChange} />
     <span>{checked ? "上架" : "下架"}</span>
   </label>;
+}
+
+/** 后台页面统一的标题区：眉标 + 标题 + 说明 + 可选返回链接。 */
+export function AdminHeading({ eyebrow, title, description, backTo = "/admin", backLabel = "返回管理后台", className = "admin-heading" }: {
+  eyebrow: ReactNode;
+  title: ReactNode;
+  description: ReactNode;
+  backTo?: string | null;
+  backLabel?: string;
+  className?: string;
+}) {
+  return <div className={className}>
+    <SectionLabel>{eyebrow}</SectionLabel>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    {backTo && <p className="orders-admin-back"><Link to={backTo}>← {backLabel}</Link></p>}
+  </div>;
 }
 
 export function AdminFeedback({ error, notice, children }: {

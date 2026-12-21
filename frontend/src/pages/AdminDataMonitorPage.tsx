@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { AdminHeading } from "../components/admin-ui";
 import { apiRequest, toQuery } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatTime } from "../lib/format";
 import { formatTradeDate } from "../lib/data-monitor";
 import {
@@ -74,12 +74,7 @@ export default function AdminDataMonitorPage() {
   };
 
   return <div className="admin-shell sync-admin-shell monitor-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · DATA MONITOR</SectionLabel>
-      <h1>数据监控</h1>
-      <p>查看各数据集的条数、最新数据日期与同步状态，点击数据集名称进入详情页。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · DATA MONITOR" title={<>数据监控</>} description={<>查看各数据集的条数、最新数据日期与同步状态，点击数据集名称进入详情页。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" />
 

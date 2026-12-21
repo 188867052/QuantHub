@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { LARGE_PAGE_SIZE_OPTIONS, formatCount, formatTime } from "../lib/format";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, StatCards } from "../components/admin-ui";
+import { AdminFeedback, AdminHeading, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 
 export default function AdminLoginRecordsPage() {
@@ -29,11 +28,7 @@ export default function AdminLoginRecordsPage() {
   };
 
   return <div className="admin-shell login-records-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · LOGIN HISTORY</SectionLabel>
-      <h1>用户登录记录</h1>
-      <p>查看成功和失败的登录尝试，可按邮箱、IP、客户端或时间筛选。</p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · LOGIN HISTORY" title={<>用户登录记录</>} description={<>查看成功和失败的登录尝试，可按邮箱、IP、客户端或时间筛选。</>} backTo={null} />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="登录记录"
       deniedText="当前账户没有日志管理权限。" />
@@ -60,11 +55,7 @@ export default function AdminLoginRecordsPage() {
 
       <div className="login-records-summary">
         <span>匹配 <strong>{formatCount(total)}</strong> 条登录记录</span>
-        <label>每页
-          <select value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))} disabled={busy}>
-            {LARGE_PAGE_SIZE_OPTIONS.map((size) => <option value={size} key={size}>{size}</option>)}
-          </select>
-        </label>
+        <PageSizeSelect value={pageSize} onChange={setPageSize} options={LARGE_PAGE_SIZE_OPTIONS} disabled={busy} />
       </div>
 
       {busy && records.length === 0 && <div className="admin-loading">正在加载登录记录…</div>}

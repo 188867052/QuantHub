@@ -19,6 +19,9 @@ public static class BeijingTime
     /// <summary>yyyyMMdd 格式的北京日期，用于 Tushare 的 start_date / end_date 参数。</summary>
     public static string TodayStamp => DateTime.UtcNow.Add(Offset).ToString("yyyyMMdd", CultureInfo.InvariantCulture);
 
+    /// <summary>yyyyMMdd-HHmm 格式的北京时间戳，用于导出文件名。</summary>
+    public static string FileNameStamp => DateTime.UtcNow.Add(Offset).ToString("yyyyMMdd-HHmm", CultureInfo.InvariantCulture);
+
     /// <summary>把 UTC 时间换算成北京时间，仅用于展示。</summary>
     public static DateTime FromUtc(DateTime utc) => utc.Add(Offset);
 

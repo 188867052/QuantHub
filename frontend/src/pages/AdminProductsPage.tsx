@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatMoney, formatTime, splitLines } from "../lib/format";
 import { OfferKind, OfferChannel } from "../lib/enums";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PriceSwitch } from "../components/admin-ui";
+import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PriceSwitch } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 
 const emptyForm = () => ({
@@ -199,12 +197,8 @@ export default function AdminProductsPage() {
   </tr>);
 
   return <div className="admin-prices">
-    <div className="page-intro">
-      <SectionLabel>管理后台 · 商品管理</SectionLabel>
-      <h1>商品管理</h1>
-      <p>维护定价页展示的全部商品：新增、编辑、删除，以及上架下架。前台展示与下单计价均以这里的数据为准，保存后立即生效。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading className="page-intro" eyebrow="管理后台 · 商品管理" title={<>商品管理</>}
+      description={<>维护定价页展示的全部商品：新增、编辑、删除，以及上架下架。前台展示与下单计价均以这里的数据为准，保存后立即生效。</>} />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="商品管理" />
 

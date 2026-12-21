@@ -135,20 +135,10 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
         BuildItemSheet(workbook, orders, items);
 
         // 直接流式返回，省掉 ToArray() 产生的整份工作簿副本；流由框架在响应结束后释放。
-        var stream = new MemoryStream();
-        try
-        {
-            workbook.SaveAs(stream);
-            stream.Position = 0;
-        }
-        catch
-        {
-            stream.Dispose();
-            throw;
-        }
+        var stream = ExcelExport.SaveToStream(workbook);
 
-        var fileName = $"订单-{DateTime.UtcNow.Add(BeijingTime.Offset):yyyyMMdd-HHmm}.xlsx";
-        return File(stream, ExcelTableStyle.ContentType, fileName);
+        var fileName = $"订单-{BeijingTime.FileNameStamp}.xlsx";
+        return File(stream, ExcelExport.ContentType, fileName);
     }
 
     private IQueryable<OrderWithCustomer> BuildQuery(string? status, string? search)
@@ -209,7 +199,7 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
             row++;
         }
 
-        ExcelTableStyle.Apply(sheet, headers.Length, widths, row - 1);
+        ExcelExport.ApplyStyle(sheet, headers.Length, widths, row - 1);
         sheet.Column(4).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
     }
 
@@ -240,7 +230,7 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
             row++;
         }
 
-        ExcelTableStyle.Apply(sheet, headers.Length, widths, row - 1);
+        ExcelExport.ApplyStyle(sheet, headers.Length, widths, row - 1);
         sheet.Column(6).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
     }
 

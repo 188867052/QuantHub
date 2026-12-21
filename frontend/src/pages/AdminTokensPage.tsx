@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import { formatCount, formatMilliseconds, formatTime, toLocalInput } from "../lib/format";
-import { AdminFeedback, AdminPagination, AdminPermissionNotice, PageSizeSelect, StatCards } from "../components/admin-ui";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, PageSizeSelect, StatCards, AdminHeading } from "../components/admin-ui";
 import { useAdminList } from "../hooks/use-admin-list";
 
 /** Quota line: shows the configured limit and what is left, or how to configure it. */
@@ -190,12 +188,7 @@ export default function AdminTokensPage() {
   const usage = status?.usage;
 
   return <div className="admin-shell sync-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · TOKEN MANAGEMENT</SectionLabel>
-      <h1>Token 管理</h1>
-      <p>管理 Tushare 与理杏仁开放平台凭据，查看 Tushare 接口调用次数与配额消耗。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · TOKEN MANAGEMENT" title={<>Token 管理</>} description={<>管理 Tushare 与理杏仁开放平台凭据，查看 Tushare 接口调用次数与配额消耗。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="Token 管理"
       deniedText="当前账户没有 Token 管理权限。" />

@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
-import { SectionLabel } from "../site-layout";
 import {
   formatBeijingTime, formatCompactBeijingTime, formatCount, formatDuration
 } from "../lib/format";
@@ -11,7 +10,7 @@ import { SyncRunStatus } from "../lib/enums";
 import { copyText } from "../lib/clipboard";
 import { useAdminList } from "../hooks/use-admin-list";
 import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice";
-import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle } from "../components/admin-ui";
+import { AdminFeedback, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle, AdminHeading } from "../components/admin-ui";
 import { useAdminSort } from "../components/admin-sort";
 import { StatusBadge } from "../components/status-badge";
 
@@ -377,12 +376,7 @@ export default function AdminSyncPage() {
   };
 
   return <div className="admin-shell sync-admin-shell">
-    <div className="admin-heading">
-      <SectionLabel>QUANTFOLD ADMIN · DATA SYNC</SectionLabel>
-      <h1>数据同步管理</h1>
-      <p>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、运行中立即停止、失败重试、启停与调整调度时间；时间均按北京时间显示和编辑。</p>
-      <p className="orders-admin-back"><Link to="/admin">← 返回管理后台</Link></p>
-    </div>
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · DATA SYNC" title={<>数据同步管理</>} description={<>集中管理 Tushare 等外部接口的定时同步任务：查看执行状态与日志、手动触发、运行中立即停止、失败重试、启停与调整调度时间；时间均按北京时间显示和编辑。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="数据同步" deniedText="当前账户没有数据同步管理权限。如需开通，请联系管理员。" />
 
