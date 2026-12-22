@@ -1,31 +1,15 @@
 // Release 记录页把 commit title 里的 Jira 编号（如 QUANT-5）渲染成可点击链接。
-// Jira Lite 详情页按数据库 Id 定位（/p/QUANT/issues/{id}），不是展示编号 QUANT-N，
-// 所以这里维护一份「展示编号 → Issues.Id」映射；每次在 QUANT 看板新建 issue 后【必须】追加一行，
-// 否则该编号在 Release 页只会显示为纯文本（不可点击）。漏登记过的编号见下方映射。
+// Jira Lite 新版详情页按全局唯一的 issue key 定位（/p/issues/QUANT-5），
+// 不再按数据库 Id 定位，也不需要维护「编号 → Id」映射：新 issue 无需登记即可点击。
 // 历史 commit 曾使用 SSO-N 前缀（当时记录已迁到 QUANT 项目），parseJiraRefs 同时兼容两种前缀。
-// 注：SSO-1 / SSO-2 两条记录已迁回 SSO 看板（/p/SSO/issues/41、42），此处不再登记，避免指向已删除的 QUANT issue 造成死链。
-// 映射随前端构建打包，不依赖运行时访问 Jira，构建机无需 Jira 凭据。
+// 注：SSO-1 / SSO-2 已迁回 SSO 看板，QUANT 项目编号从 3 开始，这两个编号保留为纯文本避免死链。
+// 链接规则随前端构建打包，不依赖运行时访问 Jira，构建机无需 Jira 凭据。
 
 const JIRA_BASE_URL = "http://122.51.32.81:8082";
 const JIRA_PROJECT_KEY = "QUANT";
 
-/** QUANT-N 展示编号 → Jira Issues.Id（数据库主键）。新增 issue 时把编号和 Id 追加到这里。 */
-const ISSUE_ID_BY_NUMBER: Record<number, number> = {
-  3: 32,
-  4: 36,
-  5: 39,
-  6: 47,
-  7: 75,
-  8: 100,
-  9: 150,
-  10: 152,
-  11: 154,
-  12: 156,
-  13: 157,
-  14: 161,
-  15: 188,
-  16: 214
-};
+// 已从 QUANT 项目迁出或不存在的历史编号，按 key 会指向不存在 issue，降级为纯文本。
+const MIGRATED_OUT_NUMBERS = new Set([1, 2]);
 
 export interface JiraRef {
   kind: "text" | "issue";
@@ -34,15 +18,15 @@ export interface JiraRef {
   url?: string;
 }
 
-/** 编号 → Jira 详情页 URL；未登记的编号返回 null，调用方降级为纯文本。 */
+/** 编号 → Jira 详情页 URL；迁出的历史编号或非法编号返回 null，调用方降级为纯文本。 */
 export function jiraIssueUrl(number: number): string | null {
-  const id = ISSUE_ID_BY_NUMBER[number];
-  return id ? `${JIRA_BASE_URL}/p/${JIRA_PROJECT_KEY}/issues/${id}` : null;
+  if (!Number.isInteger(number) || number <= 0 || MIGRATED_OUT_NUMBERS.has(number)) return null;
+  return `${JIRA_BASE_URL}/p/issues/${JIRA_PROJECT_KEY}-${number}`;
 }
 
 /**
  * 把 commit subject 按 QUANT-N / SSO-N 切成文本 / 链接片段，供 React 渲染成可点击链接。
- * 未登记的编号（映射里没有）保留为纯文本，不会生成死链。
+ * 新版按 issue key 生成 URL，无需在映射表里登记；只有迁出的历史编号会保留为纯文本。
  */
 export function parseJiraRefs(subject: string): JiraRef[] {
   const parts: JiraRef[] = [];

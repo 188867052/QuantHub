@@ -2,50 +2,48 @@ import { describe, expect, it } from "vitest";
 import { jiraIssueUrl, parseJiraRefs } from "./jira";
 
 describe("jiraIssueUrl", () => {
-  it("已登记编号生成 QUANT 项目 Jira 详情页链接", () => {
-    expect(jiraIssueUrl(5)).toBe("http://122.51.32.81:8082/p/QUANT/issues/39");
-    expect(jiraIssueUrl(4)).toBe("http://122.51.32.81:8082/p/QUANT/issues/36");
+  it("按 issue key 生成 Jira 详情页链接（新版 /p/issues/QUANT-N）", () => {
+    expect(jiraIssueUrl(5)).toBe("http://122.51.32.81:8082/p/issues/QUANT-5");
+    expect(jiraIssueUrl(4)).toBe("http://122.51.32.81:8082/p/issues/QUANT-4");
+    expect(jiraIssueUrl(16)).toBe("http://122.51.32.81:8082/p/issues/QUANT-16");
   });
 
-  it("QUANT-6 到 QUANT-16 均已登记，可生成链接", () => {
-    const expected = { 6: 47, 7: 75, 8: 100, 9: 150, 10: 152, 11: 154, 12: 156, 13: 157, 14: 161, 15: 188, 16: 214 };
-    for (const [number, id] of Object.entries(expected)) {
-      expect(jiraIssueUrl(Number(number))).toBe(`http://122.51.32.81:8082/p/QUANT/issues/${id}`);
-    }
+  it("任意新编号无需登记即可生成链接", () => {
+    expect(jiraIssueUrl(999)).toBe("http://122.51.32.81:8082/p/issues/QUANT-999");
   });
 
-  it("未登记编号返回 null", () => {
-    expect(jiraIssueUrl(999)).toBeNull();
+  it("迁出 QUANT 的历史编号返回 null，不生成死链", () => {
+    expect(jiraIssueUrl(1)).toBeNull();
+    expect(jiraIssueUrl(2)).toBeNull();
+    expect(jiraIssueUrl(0)).toBeNull();
+    expect(jiraIssueUrl(NaN)).toBeNull();
   });
 });
 
 describe("parseJiraRefs", () => {
-  it("把 commit subject 里的 QUANT-N 解析成链接片段", () => {
+  it("把 commit subject 里的 QUANT-N 按 key 解析成链接片段", () => {
     expect(parseJiraRefs("QUANT-5 迁移 Jira 看板")).toEqual([
-      { kind: "issue", text: "QUANT-5", number: 5, url: "http://122.51.32.81:8082/p/QUANT/issues/39" },
+      { kind: "issue", text: "QUANT-5", number: 5, url: "http://122.51.32.81:8082/p/issues/QUANT-5" },
       { kind: "text", text: " 迁移 Jira 看板" }
     ]);
   });
 
-  it("QUANT-8 提交说明解析为可点击链接（此前漏登记为纯文本）", () => {
+  it("QUANT-8 提交说明解析为可点击链接（无需登记映射）", () => {
     expect(parseJiraRefs("QUANT-8 左上角品牌名加站点切换下拉")).toEqual([
-      { kind: "issue", text: "QUANT-8", number: 8, url: "http://122.51.32.81:8082/p/QUANT/issues/100" },
+      { kind: "issue", text: "QUANT-8", number: 8, url: "http://122.51.32.81:8082/p/issues/QUANT-8" },
       { kind: "text", text: " 左上角品牌名加站点切换下拉" }
     ]);
   });
 
   it("兼容历史 commit 里的 SSO-N 前缀，链接指向 QUANT 项目", () => {
     expect(parseJiraRefs("SSO-4 美化我的工单页")).toEqual([
-      { kind: "issue", text: "SSO-4", number: 4, url: "http://122.51.32.81:8082/p/QUANT/issues/36" },
+      { kind: "issue", text: "SSO-4", number: 4, url: "http://122.51.32.81:8082/p/issues/QUANT-4" },
       { kind: "text", text: " 美化我的工单页" }
     ]);
   });
 
-  it("未登记编号保留为纯文本，不生成死链", () => {
-    expect(parseJiraRefs("SSO-999 未知")).toEqual([
-      { kind: "text", text: "SSO-999" },
-      { kind: "text", text: " 未知" }
-    ]);
+  it("未登记编号也能生成链接；迁出编号保留为纯文本，不生成死链", () => {
+    expect(parseJiraRefs("SSO-999 未知")[0]).toMatchObject({ kind: "issue", url: "http://122.51.32.81:8082/p/issues/QUANT-999" });
     // SSO-1 / SSO-2 已迁回 SSO 看板，QUANT 项目无对应 issue
     const parts = parseJiraRefs("SSO-1 与 SSO-2 不在 QUANT 项目");
     expect(parts.every((part) => part.kind === "text")).toBe(true);
