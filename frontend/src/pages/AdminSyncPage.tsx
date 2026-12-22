@@ -145,7 +145,7 @@ export default function AdminSyncPage() {
   const [reloadTick, setReloadTick] = useState(0);
   const [acting, setActing] = useState("");
   const [copiedKey, markCopied] = useCopiedKey(2000);
-  // 批量启停：范围（当前搜索结果 / 当前页）与进行中的动作
+  // 批量启停：范围（搜索结果 / 当前页 / 已启用 / 未启用）与进行中的动作
   const [bulkScope, setBulkScope] = useState("all");
   const [bulkActing, setBulkActing] = useState("");
 
@@ -340,9 +340,19 @@ export default function AdminSyncPage() {
     finally { setActing(""); }
   };
 
-  // 批量启停：范围「搜索结果」用当前搜索过滤后的 filteredJobs，「当前页」用当前分页显示的 pagedJobs。
-  const bulkTargetJobs = bulkScope === "page" ? pagedJobs : filteredJobs;
-  const bulkScopeLabel = bulkScope === "page" ? "当前页" : "搜索结果";
+  // 批量启停范围：搜索结果 / 当前页 / 已启用 / 未启用（启用状态按当前搜索结果统计）。
+  const enabledCounts = useMemo(() => ({
+    enabled: filteredJobs.filter((j) => j.isEnabled).length,
+    disabled: filteredJobs.filter((j) => !j.isEnabled).length
+  }), [filteredJobs]);
+  const bulkTargetJobs = bulkScope === "page" ? pagedJobs
+    : bulkScope === "enabled" ? filteredJobs.filter((j) => j.isEnabled)
+    : bulkScope === "disabled" ? filteredJobs.filter((j) => !j.isEnabled)
+    : filteredJobs;
+  const bulkScopeLabel = bulkScope === "page" ? "当前页"
+    : bulkScope === "enabled" ? "已启用"
+    : bulkScope === "disabled" ? "未启用"
+    : "搜索结果";
   const bulkSetEnabled = async (isEnabled) => {
     if (bulkTargetJobs.length === 0) return;
     const label = bulkScopeLabel;
@@ -445,6 +455,8 @@ export default function AdminSyncPage() {
               <select value={bulkScope} onChange={(e) => setBulkScope(e.target.value)} aria-label="批量操作范围">
                 <option value="all">搜索结果（{filteredJobs.length}）</option>
                 <option value="page">当前页（{pagedJobs.length}）</option>
+                <option value="enabled">已启用（{enabledCounts.enabled}）</option>
+                <option value="disabled">未启用（{enabledCounts.disabled}）</option>
               </select>
             </label>
             <button type="button" className="button button-outline sync-bulk-enable"
