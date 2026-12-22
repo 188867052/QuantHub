@@ -17,13 +17,15 @@
 
 ## 0. 最高优先级规则（TL;DR）
 
+0. **顺序铁律（适用于所有项目：JIRA / QUANT / SSO / WORKSPACE 等）：先提交代码 → 建 PR 并 merge → 部署成功 → `/api/health` 返回 ok → 线上校验通过，最后才更新 Jira（补 comment + 置 `Done`）。绝不允许先更新 Jira 再部署/改代码，否则 Jira 记录与线上真实状态不符会被打回；若部署/校验尚未完成，宁可先不动 Jira。**
+
 1. **数据库表结构（列 + 索引）的唯一来源是 `backend/api/Migrations/Tables/*.sql`**。任何表结构变更先改这里。
 2. **新增列、索引的创建 / 删除 / 重建由 `SchemaSynchronizer` 在启动时自动对齐**，无需手写 DDL。
 3. **列的 rename / delete 不能自动推断**：只会在启动日志告警，必须新建 `backend/api/Migrations/once/` 一次性脚本处理。
 4. **一次性脚本执行后严禁修改**（校验和锁定，改动会导致启动失败）；要改就新增脚本。
 5. 前端使用 **TypeScript / TSX + TanStack Query**，非首屏页面懒加载；所有改动必须通过 `dotnet test`、`npm test`、`npm run typecheck`、`npm run build`。
 6. **每次有新的改动，都必须同步到 Jira 看板 QUANT**（`http://122.51.32.81:8082/p/QUANT/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track。**description 只在创建时写一次；后续验证结果、PR/merge、部署结果、补充说明一律追加 comment，不要反复修改 description。**详见下方「变更记录（Jira）」章节。
-7. **git commit title 必须以 Jira 编号开头**（如 `QUANT-5 迁移看板`）。Release 记录页会把标题里的 `QUANT-N` 渲染成可点击链接直达看板 issue；新建 issue 后需在 `frontend/src/lib/jira.ts` 的 `ISSUE_ID_BY_NUMBER` 追加「编号 → 数据库 Id」映射，否则链接降级为纯文本。历史 commit 里的 `SSO-N` 也会识别，链接同样指向 QUANT 项目。
+7. **git commit title 必须带 Jira 编号**，统一格式：`<type>: QUANT-<编号> <简短描述>`（例如 `fix: QUANT-21 收尾 comment 作者改回 Agent + 幂等 seed`）。`<type>` 取 `feat` / `fix` / `chore` / `docs` / `refactor` 等；编号必须来自本仓库 issue 所对应的 `QUANT` 看板 issue；描述跟在编号后、简明扼要。没有对应 issue 的改动先在 `QUANT` 看板建 issue 再提交。Release 记录页会把标题里的 `QUANT-N` 渲染成可点击链接直达看板 issue（正则扫描整个标题，type 在前不影响识别）。Jira Lite 新版按 issue key 定位（`/p/issues/QUANT-N`），`frontend/src/lib/jira.ts` 直接按 key 生成链接，新建 issue 无需登记映射。历史 commit 里的 `SSO-N` 也会识别，链接同样指向 QUANT 项目；SSO-1/SSO-2 已迁回 SSO 看板，保留为纯文本避免死链。squash merge 的 `commit_title` 同样遵守此格式。
 8. **代码提交必须走 Pull Request：提交代码 → 建 PR → merge，禁止直接 push 到 `main`**。流程见下方「代码提交流程（PR）」章节。
 
 完整细节、执行顺序、迁移流程与检查清单以各模块文档为准。
@@ -47,9 +49,9 @@ TOKEN=$(printf "protocol=https\nhost=github.com\n\n" | git credential fill | gre
 # 1) 同步 main（若有本地未推提交先 git push origin main）
 git checkout main && git pull origin main
 
-# 2) 建分支并提交（commit title 以 Jira 编号开头，如 QUANT-5 xxx）
+# 2) 建分支并提交（commit title 格式：<type>: QUANT-N <描述>，如 fix: QUANT-5 xxx）
 git checkout -b feature/<简短描述>
-git add -A && git commit -m "QUANT-N 改动说明"
+git add -A && git commit -m "feat: QUANT-N 改动说明"
 
 # 3) push 分支
 git push -u origin feature/<简短描述>
@@ -57,13 +59,13 @@ git push -u origin feature/<简短描述>
 # 4) 创建 PR（head=分支，base=main）
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
   -H "Content-Type: application/json" \
-  -d '{"title":"QUANT-N 改动说明","head":"feature/<简短描述>","base":"main","body":"变更内容/验证结果"}' \
+  -d '{"title":"feat: QUANT-N 改动说明","head":"feature/<简短描述>","base":"main","body":"变更内容/验证结果"}' \
   https://api.github.com/repos/188867052/quant/pulls
 
 # 5) squash merge（<PR号> 为上一步返回的 number）
 curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
   -H "Content-Type: application/json" \
-  -d '{"commit_title":"QUANT-N 改动说明 (#<PR号>)","merge_method":"squash"}' \
+  -d '{"commit_title":"feat: QUANT-N 改动说明 (#<PR号>)","merge_method":"squash"}' \
   https://api.github.com/repos/188867052/quant/pulls/<PR号>/merge
 
 # 6) 本地同步并清理分支
@@ -108,7 +110,7 @@ SELECT
 
 > 注意：描述里的单引号需转义为 `''`；换行用 `\n` 或直接写在同一行。不要把密码、token 等敏感信息写进 issue。
 
-**追加 comment（后续补充一律走这里）**：`IssueId` 用详情页 URL `/p/QUANT/issues/{id}` 里的数字，不是 QUANT-N 展示编号。
+**追加 comment（后续补充一律走这里）**：`IssueId` 用数据库 `Issues.Id`，不是 QUANT-N 展示编号。新版详情页 URL 是 `/p/issues/QUANT-N`（不含 Id），可用 `sqlite3 /var/lib/jira/jira.db "SELECT Id FROM Issues WHERE ProjectId=3 AND Number=N;"` 查到。
 
 ```bash
 ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (IssueId, AuthorId, Body, CreatedAtUtc, UpdatedAtUtc) VALUES (156, 6, '验证补充：npm test 90 passed；已建 PR；部署 health ok', datetime('now'), datetime('now'));\""
@@ -116,10 +118,7 @@ ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (Iss
 
 > 注意：Body 里的单引号同样需转义为 `''`；一条 comment 只记录一次补充，不要把多次更新堆到 description。
 
-**commit title 与可点击链接**：提交的 title 必须以 `QUANT-N` 开头（N 即上面的 Number），例如 `QUANT-5 迁移 Jira 看板`。Release 记录页的「提交说明」列把 `QUANT-N` 渲染成 Jira 链接（历史 `SSO-N` 也识别，统一指向 QUANT 项目）。Jira Lite 详情页按数据库 `Id` 定位（`/p/QUANT/issues/{id}`），不是展示编号，所以每建一条 issue 都要在 `frontend/src/lib/jira.ts`：
-1. 在 `ISSUE_ID_BY_NUMBER` 追加 `N: Id`（如 `5: 39`）；
-2. 若新增了映射，`lib/jira.test.ts` 的用例按需补充。
-未登记的编号会降级为纯文本，不会产生死链。
+**commit title 与可点击链接**：提交的 title 必须带 `QUANT-N`（N 即上面的 Number），格式为 `<type>: QUANT-N <描述>`，例如 `fix: QUANT-5 迁移 Jira 看板`。Release 记录页的「提交说明」列用正则扫描整个标题、把 `QUANT-N` 渲染成 Jira 链接（历史 `SSO-N` 也识别，统一指向 QUANT 项目），因此 type 前缀不影响链接识别。Jira Lite 新版详情页按 issue key 定位（`/p/issues/QUANT-N`），`frontend/src/lib/jira.ts` 直接按 key 生成链接，**新建 issue 无需登记映射、无需改 jira.ts**；只有迁出 QUANT 的历史编号（SSO-1/SSO-2）在 `MIGRATED_OUT_NUMBERS` 中保留为纯文本避免死链。链接规则变更时同步更新 `lib/jira.test.ts`。
 
 ---
 
