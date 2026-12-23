@@ -12,6 +12,8 @@ export default function AdminDataApiUsagePage() {
   const [draftLimits, setDraftLimits] = useState({});
   const [savingEmail, setSavingEmail] = useState("");
   const [notice, setNotice] = useState("");
+  const [apiPage, setApiPage] = useState(1);
+  const [apiPageSize, setApiPageSize] = useState(20);
   // 该接口把客户分页数据包在 customers 里，用 select 统一成 items/total/page。
   const list = useAdminList({
     path: "/admin/data-api-usage",
@@ -57,6 +59,10 @@ export default function AdminDataApiUsagePage() {
   const overview = data?.overview;
   const customers = data?.customers;
   const apis = data?.apis ?? [];
+  const apiTotalPages = Math.max(1, Math.ceil(apis.length / apiPageSize));
+  const currentApiPage = Math.min(apiPage, apiTotalPages);
+  const pageApis = apis.slice((currentApiPage - 1) * apiPageSize, currentApiPage * apiPageSize);
+  const changeApiPageSize = (size) => { setApiPageSize(size); setApiPage(1); };
 
   return <div className="admin-shell logs-admin-shell">
     <AdminHeading eyebrow="QUANTHUB ADMIN · CUSTOMER API USAGE" title={<>用户API统计</>} description={<>统计 API 文档页「在线调用测试」（/api/data/{'{key}'}/records）的调用次数，可按客户设置每日上限，超限返回 429。</>} backTo="/admin" />
@@ -135,20 +141,26 @@ export default function AdminDataApiUsagePage() {
           <span className="admin-count">{apis.length} 个接口</span>
         </div>
         {apis.length === 0 && <p className="admin-empty">暂无接口调用记录。</p>}
-        {apis.length > 0 && <div className="table-scroll">
-          <table className="data-table">
-            <thead><tr><th>接口</th><th>今日调用</th><th>累计调用</th><th>今日超限</th><th>最近调用</th></tr></thead>
-            <tbody>
-              {apis.map((item) => <tr key={item.key}>
-                <td><code>{item.key}</code></td>
-                <td>{formatCount(item.todayCalls)}</td>
-                <td>{formatCount(item.totalCalls)}</td>
-                <td>{formatCount(item.rejectedToday)}</td>
-                <td className="order-time-cell">{formatTime(item.lastCalledAtUtc)}</td>
-              </tr>)}
-            </tbody>
-          </table>
-        </div>}
+        {apis.length > 0 && <>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead><tr><th>接口</th><th>今日调用</th><th>累计调用</th><th>今日超限</th><th>最近调用</th></tr></thead>
+              <tbody>
+                {pageApis.map((item) => <tr key={item.key}>
+                  <td><code>{item.key}</code></td>
+                  <td>{formatCount(item.todayCalls)}</td>
+                  <td>{formatCount(item.totalCalls)}</td>
+                  <td>{formatCount(item.rejectedToday)}</td>
+                  <td className="order-time-cell">{formatTime(item.lastCalledAtUtc)}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+          <AdminPagination info={`第 ${currentApiPage} / ${apiTotalPages} 页 · 共 ${apis.length} 个接口`}
+            page={currentApiPage} totalPages={apiTotalPages} onPageChange={setApiPage}
+            pageSize={apiPageSize} onPageSizeChange={changeApiPageSize}
+            pageSizeOptions={LARGE_PAGE_SIZE_OPTIONS} />
+        </>}
       </section>
     </>}
   </div>;
