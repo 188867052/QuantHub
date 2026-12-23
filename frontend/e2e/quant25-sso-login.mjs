@@ -133,6 +133,7 @@ async function main() {
     const shotHome = await cdp.screenshot("home-login-button.png");
     await cdp.eval("document.querySelector('button.nav-login[aria-label=\"登录\"]').click()");
     await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "直达 SSO 登录页");
+    await cdp.waitFor("document.querySelector('.sso-form, .sso-confirm') !== null", "SSO 登录页渲染完成");
     const ssoParams = await cdp.eval(`(() => {
       const q = new URLSearchParams(location.search);
       return { clientId: q.get('clientId'), redirectUri: q.get('redirectUri'), state: q.get('state'), next: q.get('next') };
@@ -174,14 +175,28 @@ async function main() {
     await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "受保护路由守卫直达 SSO");
     record("未登录守卫直达 SSO", "访问 /admin/sync 直接跳转 SSO，未出现本站登录页");
 
-    // 5) 退出登录回到首页
-    await cdp.navigate(`${BASE}/api/auth/sso/callback?ticket=${encodeURIComponent(ticket)}&state=e2e-quant-25&next=%2F`);
+    // 5) 退出登录回到首页（ticket 一次性，需重新签发）
+    const relogin = await fetch(`${SSO}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: EMAIL, password: PASSWORD, clientId: "quant",
+        redirectUri: `${BASE}/api/auth/sso/callback`, state: "e2e-quant-25-logout", next: "/"
+      })
+    }).then((r) => r.json());
+    assert(relogin.redirectUrl, "SSO 重新登录未返回 redirectUrl");
+    const freshTicket = new URL(relogin.redirectUrl).searchParams.get("ticket");
+    await cdp.navigate(`${BASE}/api/auth/sso/callback?ticket=${encodeURIComponent(freshTicket)}&state=e2e-quant-25-logout&next=%2F`);
     await cdp.waitFor("!!localStorage.getItem('qf_token')", "重新建立登录态");
     await cdp.navigate(`${SSO}/logout?returnUrl=${encodeURIComponent(`${BASE}/`)}`);
-    await cdp.waitFor(`location.origin === ${JSON.stringify(BASE)} && location.pathname === '/'`, "退出后回到首页");
-    await cdp.waitFor("!localStorage.getItem('qf_token')", "退出后本地登录态清空");
+    // SSO 的 safeReturnUrl 只保留已登记站点的 pathname，因此退出后落在 SSO 站点；
+    // 同时通过 iframe 通知 QuantFold 的 /sso/logout 清除本站 localStorage。
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)}`, "SSO 全局登出完成");
+    await cdp.navigate(`${BASE}/`);
+    await cdp.waitFor("!localStorage.getItem('qf_token')", "退出后本站登录态已清");
+    await cdp.waitFor("document.querySelector('button.nav-login[aria-label=\"登录\"]') !== null", "退出后恢复登录入口");
     const shotLogout = await cdp.screenshot("logout-home.png");
-    record("SSO 退出回首页", `退出后回到 ${BASE}/ 且登录态已清，截图 ${shotLogout}`);
+    record("SSO 全局登出", `退出后 QuantFold 登录态已清、顶栏恢复 SSO 登录入口，截图 ${shotLogout}`);
   } finally {
     cdp?.close();
     chrome.kill();

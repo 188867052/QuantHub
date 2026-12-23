@@ -17,16 +17,17 @@
 
 ## 0. 最高优先级规则（TL;DR）
 
-0. **顺序铁律（适用于所有项目：JIRA / QUANT / SSO / WORKSPACE 等）：先提交代码 → 建 PR 并 merge → 部署成功 → `/api/health` 返回 ok → 线上校验通过，最后才更新 Jira（补 comment + 置 `Done`）。绝不允许先更新 Jira 再部署/改代码，否则 Jira 记录与线上真实状态不符会被打回；若部署/校验尚未完成，宁可先不动 Jira。**
+0. **顺序铁律（适用于所有项目：JIRA / QUANT / SSO / WORKSPACE 等）：开工即置 `In Progress` → 提交代码 → 建 PR 并 merge → 部署成功 → `/api/health` 返回 ok → 线上校验通过，最后才更新 Jira（补 comment + 置 `Done`）。绝不允许先更新 Jira 为 `Done` 再部署/改代码，否则 Jira 记录与线上真实状态不符会被打回；若部署/校验尚未完成，宁可停在 `In Progress`。`Close` 只能人工验收后关闭，Agent 不得自置 `Close`；每次状态变更必须同时追加 comment 说明原因（见「issue 状态流转」）。**
 
 1. **数据库表结构（列 + 索引）的唯一来源是 `backend/api/Migrations/Tables/*.sql`**。任何表结构变更先改这里。
 2. **新增列、索引的创建 / 删除 / 重建由 `SchemaSynchronizer` 在启动时自动对齐**，无需手写 DDL。
 3. **列的 rename / delete 不能自动推断**：只会在启动日志告警，必须新建 `backend/api/Migrations/once/` 一次性脚本处理。
 4. **一次性脚本执行后严禁修改**（校验和锁定，改动会导致启动失败）；要改就新增脚本。
 5. 前端使用 **TypeScript / TSX + TanStack Query**，非首屏页面懒加载；所有改动必须通过 `dotnet test`、`npm test`、`npm run typecheck`、`npm run build`。
-6. **每次有新的改动，都必须同步到 Jira 看板 QUANT**（`http://122.51.32.81:8082/p/QUANT/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track。**description 只在创建时写一次；后续验证结果、PR/merge、部署结果、补充说明一律追加 comment，不要反复修改 description。**详见下方「变更记录（Jira）」章节。
+6. **每次有新的改动，都必须同步到 Jira 看板 QUANT**（`http://122.51.32.81:8082/p/QUANT/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track；**用户已报的 issue 直接复用，不要为同一修复另建 issue**。**禁止改动用户已在 Jira 添加的描述（description）**：任何 agent、脚本、seed 或批量数据修复都不得覆盖、精简、清空或改写已有 description（「先备份到 comment 再精简」同样禁止）；description 只在创建时写一次，后续验证结果、PR/merge、部署结果、补充说明一律追加 comment。发现被误改时须立即恢复原描述并停用导致覆盖的脚本/seed。详见下方「变更记录（Jira）」章节。
 7. **git commit title 必须带 Jira 编号**，统一格式：`<type>: QUANT-<编号> <简短描述>`（例如 `fix: QUANT-21 收尾 comment 作者改回 Agent + 幂等 seed`）。`<type>` 取 `feat` / `fix` / `chore` / `docs` / `refactor` 等；编号必须来自本仓库 issue 所对应的 `QUANT` 看板 issue；描述跟在编号后、简明扼要。没有对应 issue 的改动先在 `QUANT` 看板建 issue 再提交。Release 记录页会把标题里的 `QUANT-N` 渲染成可点击链接直达看板 issue（正则扫描整个标题，type 在前不影响识别）。Jira Lite 新版按 issue key 定位（`/p/issues/QUANT-N`），`frontend/src/lib/jira.ts` 直接按 key 生成链接，新建 issue 无需登记映射。历史 commit 里的 `SSO-N` 也会识别，链接同样指向 QUANT 项目；SSO-1/SSO-2 已迁回 SSO 看板，保留为纯文本避免死链。squash merge 的 `commit_title` 同样遵守此格式。
 8. **代码提交必须走 Pull Request：提交代码 → 建 PR → merge，禁止直接 push 到 `main`**。流程见下方「代码提交流程（PR）」章节。
+9. **涉及前端 / UI 的改动必须执行自动 UI 测试，并在 Jira comment 附 test evidence（截图或可复现测试流程）**；未通过或无证据不得置 `Done`。详见 [测试](./instruction-testing.md) 第 3 节。
 
 完整细节、执行顺序、迁移流程与检查清单以各模块文档为准。
 
@@ -80,11 +81,14 @@ git branch -d feature/<简短描述> && git push origin --delete feature/<简短
 
 ## 变更记录（Jira）
 
-**规则**：每次对仓库有实质改动（代码、配置、文档、部署），都要在 Jira 项目 **QUANT** 创建一条 issue。即使是小改动也要记录，方便追溯。
+**规则**：每次对仓库有实质改动（代码、配置、文档、部署），都要在 Jira 项目 **QUANT** 创建一条 issue。即使是小改动也要记录，方便追溯。**用户已报的 bug / 需求 issue 直接复用，不要为同一修复另建 issue。**
 
 - 看板：`http://122.51.32.81:8082/p/QUANT/board`（Jira Lite，自建 SPA，项目 Key `QUANT`，ProjectId = 3）
+- 列 Id：Draft=121、To Do=8、In Progress=9、Done=122、Close=123（旧 Done=10 已废弃，勿再使用）。
+- 类型建议：新功能 `Story`、界面/配置调整 `Task`、缺陷修复 `Bug`；优先级一般 `Medium`，重要修复 `High`。
 - issue 内容至少包含：变更时间、涉及文件/范围、改动内容、验证结果（测试结果 / 部署结果）、commit hash（若有）。
 - **description 只在创建时写一次**：作为本次变更的原始快照。创建后新增的验证结果、PR 链接、merge commit、部署结果、截图说明、后续决策等，**必须追加 comment**，禁止反复覆盖 description。
+- **最高优先级：禁止改动用户已在 Jira 添加的描述（description）**：纯文本、HTML、含附件引用的内容均不可覆盖、精简、清空或改写；「先备份到 comment 再精简」同样禁止。发现被误改时须立即从 comment 备份或历史记录恢复原描述，并停用导致覆盖的脚本/seed。
 - 写入方式：Jira Lite 的创建接口需 SSO 登录 token，自动化不可靠；**约定直接写服务端 SQLite 库**（`root@122.51.32.81:/var/lib/jira/jira.db`），这是本项目已采用的写法。
 
 写入模板（在服务器上执行，需先查出 `Number` 与 `Rank` 的下一个值）：
@@ -113,10 +117,37 @@ SELECT
 **追加 comment（后续补充一律走这里）**：`IssueId` 用数据库 `Issues.Id`，不是 QUANT-N 展示编号。新版详情页 URL 是 `/p/issues/QUANT-N`（不含 Id），可用 `sqlite3 /var/lib/jira/jira.db "SELECT Id FROM Issues WHERE ProjectId=3 AND Number=N;"` 查到。
 
 ```bash
-ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (IssueId, AuthorId, Body, CreatedAtUtc, UpdatedAtUtc) VALUES (156, 6, '验证补充：npm test 90 passed；已建 PR；部署 health ok', datetime('now'), datetime('now'));\""
+ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (IssueId, AuthorId, Body, CreatedAtUtc, UpdatedAtUtc) VALUES (156, 9, '<p><strong>需求</strong>：...</p><p><strong>改动</strong>：...</p>', datetime('now'), datetime('now'));\""
 ```
 
-> 注意：Body 里的单引号同样需转义为 `''`；一条 comment 只记录一次补充，不要把多次更新堆到 description。
+> 注意：Body 里的单引号同样需转义为 `''`；一条 comment 只记录一次补充，不要把多次更新堆到 description。AuthorId=9 为 Agent。
+
+**comment 格式规范（Agent 追加的 comment 必须遵守）**：
+
+- 使用 HTML 富文本（Jira Lite 支持 `<p>` `<strong>` `<ul>` `<li>` `<code>` `<a>` `<br>`），**禁止一整段无换行的纯文本堆砌**；每个类目独立成段，条目分行或列成列表。
+- 类目名统一加粗，固定顺序：**需求** → **改动** → **验证** → **关联**（可选 **附注**）。**以需求为主，着重讲改了什么、用户可见效果**；根因与过程信息点到为止，不要写成技术流水账。
+- 裸 URL 后留空格/换行，或用 `<a href="...">...</a>` 显式链接，避免 URL 紧挨中文被吞进 href。
+- 收尾 comment 模板：
+
+```html
+<p><strong>需求</strong>：一句话说清用户要解决的问题与预期效果。</p>
+<p><strong>改动</strong>：</p>
+<ul><li>改了什么 1（用户可见行为优先，必要时附关键实现）。</li><li>改了什么 2。</li></ul>
+<p><strong>验证</strong>：</p>
+<ul><li>dotnet test / npm test / typecheck / build 结果。</li><li>部署批次、/api/health、线上校验结果；涉及 UI 的改动附 test evidence。</li></ul>
+<p><strong>关联</strong>：<a href="https://github.com/188867052/quant/pull/N">PR #N</a>（Merged）；merge commit <code>&lt;sha&gt;</code>。</p>
+<p><strong>附注</strong>：（可选）补充说明，例如描述恢复、遗留事项。</p>
+```
+
+### issue 状态流转（Agent 必须按进度更新，参考 `jira/instruction.md` 0.1 / 0.2）
+
+工作流顺序：`Draft`(121) → `To Do`(8) → `In Progress`(9) → `Done`(122) → `Close`(123)。**这是硬性要求，不要忘记更新状态**：
+
+- **一开始处理 issue（动手改代码）就立刻把 `ColumnId` 改成 `In Progress`(9)**；`To Do` 只表示已排期未开工。
+- **部署完成、`/api/health` 返回 ok 且线上校验（含 test evidence）通过后，把 `ColumnId` 改成 `Done`(122)**，同时按上述格式追加收尾 comment。
+- **不要自己改成 `Close`(123)**：`Close` 只能由人工验收通过后关闭（参考 `jira/instruction.md` 0.1）。
+- **每次变更 issue 状态都必须同时追加一条 comment 说明状态变更原因与当前处理策略**，评论作者必须为 Agent（`AuthorId=9` / `agent@sso.com`）；不要只改状态不留记录。
+- 状态更新可用 `PUT /api/issues/<IssueId>`（带完整字段快照，避免覆盖丢失）或直接写服务端 SQLite（本项目约定）；`IssueHistories` 会记录流转。
 
 **commit title 与可点击链接**：提交的 title 必须带 `QUANT-N`（N 即上面的 Number），格式为 `<type>: QUANT-N <描述>`，例如 `fix: QUANT-5 迁移 Jira 看板`。Release 记录页的「提交说明」列用正则扫描整个标题、把 `QUANT-N` 渲染成 Jira 链接（历史 `SSO-N` 也识别，统一指向 QUANT 项目），因此 type 前缀不影响链接识别。Jira Lite 新版详情页按 issue key 定位（`/p/issues/QUANT-N`），`frontend/src/lib/jira.ts` 直接按 key 生成链接，**新建 issue 无需登记映射、无需改 jira.ts**；只有迁出 QUANT 的历史编号（SSO-1/SSO-2）在 `MIGRATED_OUT_NUMBERS` 中保留为纯文本避免死链。链接规则变更时同步更新 `lib/jira.test.ts`。
 
@@ -148,5 +179,6 @@ QuantFold 数据平台：面向量化研究的数据产品网站 MVP。React 前
 - [ ] 新增脚本已加入对应 `_Order.txt`
 - [ ] 前端使用 TS/TSX，无手写 `useAdminList`
 - [ ] `dotnet test` / `npm test` / `npm run typecheck` / `npm run build` 全通过
+- [ ] **涉及 UI 的改动已执行自动 UI 测试，并在 Jira comment 附 test evidence（截图或测试流程）**（见 `instruction-testing.md` 第 3 节）
 - [ ] 数据库与脚本零漂移（列、索引一致）
-- [ ] 本次改动已同步到 Jira 看板 QUANT（`http://122.51.32.81:8082/p/QUANT/board`）创建 issue；后续补充已追加 comment，未反复改 description
+- [ ] 本次改动已同步到 Jira 看板 QUANT（`http://122.51.32.81:8082/p/QUANT/board`）创建/复用 issue；开工已置 `In Progress`，部署校验通过后已置 `Done`(122) 并追加格式化 comment（附 test evidence），未反复改 description，未自置 `Close`(123)
