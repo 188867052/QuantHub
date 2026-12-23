@@ -97,7 +97,7 @@ a.notification-item, button.notification-item { cursor: pointer; transition: bac
 .eyebrow, .section-label { display: inline-flex; align-items: center; gap: 9px; color: #aab4a5; font: 500 13px "DM Mono", monospace; letter-spacing: 1.35px; text-transform: uppercase; }
 .live-dot, .section-label > span { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(182,243,107,.45); }
 h1, h2, h3, p { margin-top: 0; }
-.hero h1 { margin: 24px 0 19px; color: var(--white); font: 700 clamp(50px,6.1vw,80px)/1.1 Manrope, "Microsoft YaHei", sans-serif; letter-spacing: -4px; }
+.hero h1 { margin: 24px 0 19px; color: var(--white); font: 700 clamp(46px,6.1vw,76px)/1.1 Manrope, "Microsoft YaHei", sans-serif; letter-spacing: -4px; }
 .hero h1 span { color: var(--lime); }
 .hero-description { max-width: 470px; margin-bottom: 30px; color: #a4aca0; font-size: 17px; line-height: 1.9; }
 .hero-actions { display: flex; align-items: center; gap: 12px; }
