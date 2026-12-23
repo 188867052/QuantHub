@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../app-context";
 import { usePurchase } from "../purchase-context";
 import { SectionLabel } from "../site-layout";
-import { openPasswordDialog } from "../components/password-dialog";
 import { useMyTokens } from "../hooks/use-my-tokens";
 import { useMyTrialRequests } from "../hooks/use-my-trial-requests";
 import { copyText } from "../lib/clipboard";
@@ -18,9 +17,9 @@ const TRIAL_STATUS_LABELS: Record<string, string> = {
   Rejected: "已拒绝"
 };
 
-/** 会员中心「我的账户」：展示当前账号信息、我的 API Token，并提供修改密码入口。 */
+/** 会员中心「我的账户」：展示当前账号信息、我的试用申请与 API Token。 */
 export default function AccountPage() {
-  const { accountEmail, isAuthenticated, roles, profileLoaded, signOut } = useAuth();
+  const { accountEmail, isAuthenticated, roles, profileLoaded } = useAuth();
   const { purchaseEnabled } = usePurchase();
   const navigate = useNavigate();
   const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -58,7 +57,7 @@ export default function AccountPage() {
   return <main className="member-page account-page">
     <SectionLabel>MEMBER CENTER · ACCOUNT</SectionLabel>
     <h1>我的账户</h1>
-    <p className="account-page-lead">查看当前登录的账号信息，并管理账户安全设置。</p>
+    <p className="account-page-lead">查看当前登录的账号信息、试用申请与 API Token。</p>
 
     <section className="account-info-card">
       <div className="account-info-icon">q</div>
@@ -171,12 +170,8 @@ export default function AccountPage() {
       </div>}
     </section>
 
-    <div className="account-actions">
-      <button type="button" className="button button-lime" onClick={openPasswordDialog}>修改密码 <span aria-hidden="true">↗</span></button>
-      {purchaseEnabled && <Link className="button button-outline" to="/orders">我的订单 <span aria-hidden="true">↗</span></Link>}
-      <button type="button" className="button button-outline account-signout" onClick={signOut}>退出登录</button>
-    </div>
-
-    <p className="account-page-note">修改密码后，当前会话会刷新，其他设备需重新登录。演示项目未集成邮箱验证与找回密码能力。</p>
+    {purchaseEnabled && <div className="account-actions">
+      <Link className="button button-outline" to="/orders">我的订单 <span aria-hidden="true">↗</span></Link>
+    </div>}
   </main>;
 }
