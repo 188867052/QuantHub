@@ -18,7 +18,6 @@ vi.mock("../site-layout", () => ({
   Layout: ({ children }) => <div>{children}</div>,
   SectionLabel: ({ children }) => <div>{children}</div>
 }));
-vi.mock("../components/password-dialog", () => ({ openPasswordDialog: vi.fn() }));
 vi.mock("../lib/clipboard", () => ({ copyText: vi.fn() }));
 
 const apiRequestMock = vi.mocked(apiRequest);
@@ -143,5 +142,15 @@ describe("AccountPage 我的 API Token", () => {
     expect(screen.getByText(/已开通 30 天试用/)).toBeInTheDocument();
     expect(screen.getByText(maskToken(activeToken.token))).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /申请试用/ })).not.toBeInTheDocument();
+  });
+
+  it("账户页不再展示修改密码与退出登录按钮", async () => {
+    mockAccountData([]);
+    renderPage();
+
+    expect(await screen.findByText("我的账户")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /修改密码/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /退出登录/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/修改密码后，当前会话会刷新/)).not.toBeInTheDocument();
   });
 });
