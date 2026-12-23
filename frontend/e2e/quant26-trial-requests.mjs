@@ -164,7 +164,8 @@ async function main() {
       return {
         status: card?.querySelector('.my-trial-status')?.textContent?.trim(),
         company: card?.textContent?.includes('QUANT-26 E2E') || card?.textContent?.includes('示例科技'),
-        trialLinks: document.querySelectorAll('a[href="/trial"]').length,
+        trialLinks: document.querySelectorAll('.account-page a[href="/trial"]').length,
+        trialLinkHtml: Array.from(document.querySelectorAll('.account-page a[href="/trial"]')).map((a) => a.outerHTML),
         heading: document.querySelector('.my-trials-head h2')?.textContent?.trim()
       };
     })()`);
