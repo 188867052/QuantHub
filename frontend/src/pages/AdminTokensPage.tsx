@@ -188,10 +188,10 @@ export default function AdminTokensPage() {
   const usage = status?.usage;
 
   return <div className="admin-shell sync-admin-shell">
-    <AdminHeading eyebrow="QUANTFOLD ADMIN · TOKEN MANAGEMENT" title={<>Token 管理</>} description={<>第三方Token管理</>} backTo="/admin" />
+    <AdminHeading eyebrow="QUANTFOLD ADMIN · TOKEN MANAGEMENT" title={<>第三方Token管理</>} description={<>查看并管理第三方 API Token 的配置与调用状态。</>} backTo="/admin" />
 
-    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="Token 管理"
-      deniedText="当前账户没有 Token 管理权限。" />
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="第三方Token管理"
+      deniedText="当前账户没有第三方Token管理权限。" />
 
     {canManage && <>
       <AdminFeedback error={error || callsError} notice={notice} />
