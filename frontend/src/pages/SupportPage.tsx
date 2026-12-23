@@ -4,6 +4,7 @@ import { apiRequest } from "../api";
 import { useAuth } from "../app-context";
 import { Layout, SectionLabel } from "../site-layout";
 import { TicketType } from "../lib/enums";
+import { SsoLoginLink } from "../components/sso-login-link";
 
 const emptyForm = {
   subject: "",
@@ -77,7 +78,7 @@ export default function SupportPage({ type }) {
 
         {!isAuthenticated ? <div className="support-login">
           <p>登录后即可提交工单，并到会员中心查看处理状态。</p>
-          <Link className="button button-lime" to="/login">登录或注册 <span>↗</span></Link>
+          <SsoLoginLink className="button button-lime" next={type === TicketType.CustomData ? "/custom-data" : "/support"}>登录或注册 <span>↗</span></SsoLoginLink>
         </div> : <form className="support-form" onSubmit={submit}>
           <label>工单主题
             <input name="subject" required minLength={3} maxLength={120} value={form.subject} onChange={updateForm} placeholder={isCustomData ? "例如：申请港股分钟行情数据" : "简要描述你遇到的问题"} />

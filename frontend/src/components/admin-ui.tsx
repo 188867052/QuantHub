@@ -3,6 +3,7 @@ import type { ChangeEvent, FormEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { PAGE_SIZE_OPTIONS } from "../lib/format";
 import { SectionLabel } from "../site-layout";
+import { SsoLoginLink } from "./sso-login-link";
 
 export interface PageSizeSelectProps {
   value: number;
@@ -153,7 +154,7 @@ export function AdminPermissionNotice({ signedIn, allowed, feature = "", deniedT
   deniedText?: ReactNode;
   signInText?: ReactNode;
 }) {
-  if (!signedIn) return <div className="admin-message">{signInText ?? <>请先<Link to="/login">登录</Link>后访问{feature}。</>}</div>;
+  if (!signedIn) return <div className="admin-message">{signInText ?? <>请先<SsoLoginLink className="sso-link-button">登录</SsoLoginLink>后访问{feature}。</>}</div>;
   if (!allowed) return <div className="admin-message">{deniedText ?? `当前账户没有${feature}权限。如需开通，请联系管理员。`}</div>;
   return null;
 }

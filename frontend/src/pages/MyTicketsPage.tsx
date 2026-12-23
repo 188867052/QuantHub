@@ -6,6 +6,7 @@ import { useMyTickets } from "../hooks/use-my-tickets";
 import { formatTime } from "../lib/format";
 import { TicketStatus } from "../lib/enums";
 import { TICKET_STATUS_LABELS, TICKET_TYPE_LABELS } from "../lib/tickets";
+import { SsoLoginLink } from "../components/sso-login-link";
 
 const statusTone = (status: string) => status === TicketStatus.Resolved || status === TicketStatus.Closed
   ? "done"
@@ -53,7 +54,7 @@ export default function MyTicketsPage() {
     return <main className="member-page tickets-page">
       <SectionLabel>MEMBER CENTER · TICKETS</SectionLabel>
       <h1>我的工单</h1>
-      <div className="empty-state orders-guest">登录后可查看工单记录。<Link to="/login?next=%2Fmy-tickets">去登录 ↗</Link></div>
+      <div className="empty-state orders-guest">登录后可查看工单记录。<SsoLoginLink className="sso-link-button" next="/my-tickets">去登录 ↗</SsoLoginLink></div>
     </main>;
   }
 

@@ -6,6 +6,7 @@ import { SectionLabel } from "../site-layout";
 import { openPasswordDialog } from "../components/password-dialog";
 import { useMyTokens } from "../hooks/use-my-tokens";
 import { copyText } from "../lib/clipboard";
+import { redirectToSsoLogin } from "../lib/sso-login";
 import { formatBeijingTime, formatCount, maskToken } from "../lib/format";
 import { TokenTestResultView, useTokenTest } from "../components/token-test";
 
@@ -21,7 +22,7 @@ export default function AccountPage() {
   const tokenTest = useTokenTest();
 
   useEffect(() => {
-    if (!isAuthenticated) navigate("/login?next=%2Faccount", { replace: true });
+    if (!isAuthenticated) void redirectToSsoLogin("/account");
   }, [isAuthenticated, navigate]);
 
   const tokensQuery = useMyTokens(accountEmail ?? null, isAuthenticated);

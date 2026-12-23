@@ -1,0 +1,194 @@
+/**
+ * QUANT-25 自动 UI 端到端测试（Chrome + CDP，无需额外 npm 依赖）。
+ *
+ * 运行：npm run test:e2e
+ * 环境变量：E2E_BASE / E2E_SSO / E2E_EMAIL / E2E_PASSWORD / E2E_EVIDENCE_DIR / E2E_CHROME
+ * 覆盖：首页点击登录直达 SSO → 旧 /login 书签直达 SSO → SSO 回调建立登录态 → 全局登出回首页。
+ * 关键步骤截图保存在 artifacts/ui-evidence/QUANT-25/（不提交 git）。
+ */
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = fileURLToPath(new URL(".", import.meta.url));
+const REPO_ROOT = resolve(HERE, "../..");
+const BASE = (process.env.E2E_BASE ?? "http://122.51.32.81:8080").replace(/\/$/, "");
+const SSO = (process.env.E2E_SSO ?? "http://122.51.32.81:8083").replace(/\/$/, "");
+const EMAIL = process.env.E2E_EMAIL ?? "agent@sso.com";
+const PASSWORD = process.env.E2E_PASSWORD ?? "123";
+const EVIDENCE_DIR = process.env.E2E_EVIDENCE_DIR ?? join(REPO_ROOT, "artifacts/ui-evidence/QUANT-25");
+
+const CHROME_CANDIDATES = [
+  process.env.E2E_CHROME,
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium"
+].filter(Boolean);
+const chromePath = CHROME_CANDIDATES.find((candidate) => existsSync(candidate));
+if (!chromePath) throw new Error("未找到 Chrome，请设置 E2E_CHROME");
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const record = (name, detail) => console.log(`[PASS] ${name}: ${detail}`);
+
+async function jsonGet(url) {
+  const res = await fetch(url);
+  assert(res.ok, `${url} 返回 ${res.status}`);
+  return res.json();
+}
+
+async function waitForCdp(port) {
+  for (let i = 0; i < 40; i++) {
+    try {
+      await jsonGet(`http://127.0.0.1:${port}/json/version`);
+      return;
+    } catch {
+      await sleep(250);
+    }
+  }
+  throw new Error("Chrome CDP 端口未就绪");
+}
+
+class Cdp {
+  constructor(ws) {
+    this.ws = ws;
+    this.id = 0;
+    this.pending = new Map();
+    ws.addEventListener("message", (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.id && this.pending.has(msg.id)) {
+        this.pending.get(msg.id)(msg);
+        this.pending.delete(msg.id);
+      }
+    });
+  }
+  static async connect(port) {
+    const targets = await jsonGet(`http://127.0.0.1:${port}/json`);
+    const page = targets.find((t) => t.type === "page");
+    assert(page, "未找到 Chrome page target");
+    const ws = new WebSocket(page.webSocketDebuggerUrl);
+    await new Promise((resolveReady, rejectReady) => {
+      ws.addEventListener("open", resolveReady, { once: true });
+      ws.addEventListener("error", rejectReady, { once: true });
+    });
+    const cdp = new Cdp(ws);
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    return cdp;
+  }
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((resolveSend) => {
+      this.pending.set(id, resolveSend);
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async eval(expression) {
+    const res = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    if (res.result?.exceptionDetails) throw new Error(`页面脚本异常：${JSON.stringify(res.result.exceptionDetails)}`);
+    return res.result?.result?.value;
+  }
+  async waitFor(expression, label, timeoutMs = 20000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      try { if (await this.eval(expression)) return; } catch { /* 页面切换中 */ }
+      await sleep(250);
+    }
+    throw new Error(`等待超时：${label}`);
+  }
+  async navigate(url) {
+    await this.send("Page.navigate", { url });
+    await sleep(700);
+  }
+  async screenshot(name) {
+    mkdirSync(EVIDENCE_DIR, { recursive: true });
+    const shot = await this.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+    const path = join(EVIDENCE_DIR, name);
+    writeFileSync(path, Buffer.from(shot.result.data, "base64"));
+    return path;
+  }
+  close() { this.ws.close(); }
+}
+
+async function main() {
+  const port = 9600 + Math.floor(Math.random() * 400);
+  const profileDir = join(tmpdir(), `quant-e2e-${Date.now()}-${port}`);
+  const chrome = spawn(chromePath, [
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+    "--window-size=1440,900", `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profileDir}`, "about:blank"
+  ], { stdio: "ignore" });
+
+  let cdp;
+  try {
+    await waitForCdp(port);
+    cdp = await Cdp.connect(port);
+
+    // 1) 首页点击「登录」应直达 SSO 站点，不经过本站登录表单
+    await cdp.navigate(`${BASE}/`);
+    await cdp.waitFor("document.querySelector('button.nav-login[aria-label=\"登录\"]') !== null", "首页登录按钮");
+    const shotHome = await cdp.screenshot("home-login-button.png");
+    await cdp.eval("document.querySelector('button.nav-login[aria-label=\"登录\"]').click()");
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "直达 SSO 登录页");
+    const ssoParams = await cdp.eval(`(() => {
+      const q = new URLSearchParams(location.search);
+      return { clientId: q.get('clientId'), redirectUri: q.get('redirectUri'), state: q.get('state'), next: q.get('next') };
+    })()`);
+    assert(ssoParams.clientId === "quant", `clientId 不为 quant：${JSON.stringify(ssoParams)}`);
+    assert(ssoParams.redirectUri === `${BASE}/api/auth/sso/callback`, `redirectUri 错误：${JSON.stringify(ssoParams)}`);
+    assert(ssoParams.state, "缺少 state");
+    const shotSso = await cdp.screenshot("sso-login.png");
+    record("首页点击登录直达 SSO", `${SSO}/login?clientId=${ssoParams.clientId}，state=${ssoParams.state}，截图 ${shotHome} / ${shotSso}`);
+
+    // 2) 旧书签 /login?next=... 也应直接跳转 SSO，并保留 next
+    await cdp.navigate(`${BASE}/login?next=%2Fadmin%2Fsync`);
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "旧 /login 转跳 SSO");
+    const oldNext = await cdp.eval("new URLSearchParams(location.search).get('next')");
+    assert(oldNext === "/admin/sync", `旧书签 next 丢失：${oldNext}`);
+    record("旧 /login 书签兼容", `已带 next=${oldNext} 直达 SSO，未展示本站登录表单`);
+
+    // 3) SSO 登录 → 回调 QuantFold → 进入受保护页面
+    const login = await fetch(`${SSO}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: EMAIL, password: PASSWORD, clientId: "quant",
+        redirectUri: `${BASE}/api/auth/sso/callback`, state: "e2e-quant-25", next: "/admin/sync"
+      })
+    }).then((r) => r.json());
+    assert(login.redirectUrl, "SSO 登录未返回 redirectUrl");
+    const ticket = new URL(login.redirectUrl).searchParams.get("ticket");
+    assert(ticket, "SSO 登录未返回 ticket");
+    await cdp.navigate(`${BASE}/api/auth/sso/callback?ticket=${encodeURIComponent(ticket)}&state=e2e-quant-25&next=%2Fadmin%2Fsync`);
+    await cdp.waitFor("!!localStorage.getItem('qf_token')", "SSO 回调建立 QuantFold 登录态");
+    await cdp.waitFor("location.pathname === '/admin/sync'", "回跳到 next 指定页面");
+    const shotAdmin = await cdp.screenshot("admin-sync.png");
+    record("SSO 回调登录", `账号 ${EMAIL} 成功登录并回跳 /admin/sync，截图 ${shotAdmin}`);
+
+    // 4) 未登录访问受保护页面直接跳 SSO
+    await cdp.eval("localStorage.removeItem('qf_token'); localStorage.removeItem('qf_email')");
+    await cdp.navigate(`${BASE}/admin/sync`);
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "受保护路由守卫直达 SSO");
+    record("未登录守卫直达 SSO", "访问 /admin/sync 直接跳转 SSO，未出现本站登录页");
+
+    // 5) 退出登录回到首页
+    await cdp.navigate(`${BASE}/api/auth/sso/callback?ticket=${encodeURIComponent(ticket)}&state=e2e-quant-25&next=%2F`);
+    await cdp.waitFor("!!localStorage.getItem('qf_token')", "重新建立登录态");
+    await cdp.navigate(`${SSO}/logout?returnUrl=${encodeURIComponent(`${BASE}/`)}`);
+    await cdp.waitFor(`location.origin === ${JSON.stringify(BASE)} && location.pathname === '/'`, "退出后回到首页");
+    await cdp.waitFor("!localStorage.getItem('qf_token')", "退出后本地登录态清空");
+    const shotLogout = await cdp.screenshot("logout-home.png");
+    record("SSO 退出回首页", `退出后回到 ${BASE}/ 且登录态已清，截图 ${shotLogout}`);
+  } finally {
+    cdp?.close();
+    chrome.kill();
+  }
+}
+
+main().catch((error) => {
+  console.error(`[FAIL] ${error.message}`);
+  process.exit(1);
+});

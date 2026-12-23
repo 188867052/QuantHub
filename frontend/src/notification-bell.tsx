@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "./api";
 import { useAuth } from "./app-context";
+import { SsoLoginLink } from "./components/sso-login-link";
 
 const kindLabels = { Support: "工单", Order: "订单", OrderAdmin: "新订单", System: "系统" };
 
@@ -129,7 +130,7 @@ const NotificationBell = memo(function NotificationBell() {
         <span>通知{unreadCount > 0 ? ` · ${unreadCount} 条未读` : ""}</span>
         {isAuthenticated && unreadCount > 0 && <button type="button" onClick={markAllRead}>全部已读</button>}
       </div>
-      {!isAuthenticated ? <p className="notification-empty">登录后可以在这里收到工单与订单通知。<Link to="/login" onClick={() => setOpen(false)}>去登录 ↗</Link></p> :
+      {!isAuthenticated ? <p className="notification-empty">登录后可以在这里收到工单与订单通知。<SsoLoginLink className="sso-link-button" onClick={() => setOpen(false)}>去登录 ↗</SsoLoginLink></p> :
         error ? <p className="notification-empty">{error}</p> :
           loading && items.length === 0 ? <p className="notification-empty">正在加载…</p> :
             items.length === 0 ? <p className="notification-empty">暂时没有通知。</p> :

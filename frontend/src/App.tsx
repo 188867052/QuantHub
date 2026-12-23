@@ -1,5 +1,5 @@
 import { lazy, Suspense, useContext, useEffect, useMemo, useState } from "react";
-import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context";
 import { PurchaseContext } from "./purchase-context";
 import { TicketType } from "./lib/enums";
@@ -8,7 +8,6 @@ const MemberLayout = lazy(() => import("./member-layout"));
 
 // 所有页面按路由拆分，避免页面代码进入入口包。
 const HomePage = lazy(() => import("./pages/HomePage"));
-const LoginPage = lazy(() => import("./pages/LoginPage"));
 const SsoCallbackPage = lazy(() => import("./pages/SsoCallbackPage"));
 const AccountPage = lazy(() => import("./pages/AccountPage"));
 const CatalogPage = lazy(() => import("./pages/CatalogPages").then((module) => ({ default: module.CatalogPage })));
@@ -47,6 +46,7 @@ import { apiRequest } from "./api";
 import PasswordDialog from "./components/password-dialog";
 import RequireAuth from "./components/require-auth";
 import SsoLogoutPage from "./pages/SsoLogoutPage";
+import { redirectToSsoLogin } from "./lib/sso-login";
 
 function getEmailFromToken(token) {
   if (!token) return "";
@@ -90,6 +90,16 @@ function NotFoundPage() {
   return <Layout><main className="page-shell not-found"><SectionLabel>404 · 页面不存在</SectionLabel><h1>这条路径没有数据。</h1><Link className="button button-lime" to="/">返回首页</Link></main></Layout>;
 }
 
+/** 兼容旧书签与 SSO 退出回跳：/login 不再展示本站登录表单，直接转跳 SSO。 */
+function SsoLoginRedirect() {
+  const location = useLocation();
+  useEffect(() => {
+    const next = new URLSearchParams(location.search).get("next");
+    void redirectToSsoLogin(next);
+  }, [location.search]);
+  return <Layout><main className="page-shell"><SectionLabel>SSO · 单点登录</SectionLabel><h1>正在跳转到统一身份认证…</h1></main></Layout>;
+}
+
 // 购买功能关闭时，隐藏相关入口并阻止直接访问对应路由。
 function PurchaseRoute({ children }) {
   const { purchaseEnabled } = useContext(PurchaseContext);
@@ -130,10 +140,10 @@ export default function App() {
     try {
       const config = await apiRequest("/auth/sso/config");
       if (!config.enabled || !config.logoutUrl) return;
-      const returnUrl = `${window.location.origin}/login`;
+      const returnUrl = `${window.location.origin}/`;
       window.location.assign(`${config.logoutUrl}?returnUrl=${encodeURIComponent(returnUrl)}`);
     } catch {
-      window.location.assign("/login");
+      window.location.assign("/");
     }
   };
 
@@ -230,7 +240,7 @@ export default function App() {
         <Route path="/learn" element={<LearnPage />} />
         <Route path="/pricing" element={<PurchaseRoute><PricingPage /></PurchaseRoute>} />
         <Route path="/checkout" element={<PurchaseRoute><CheckoutPage /></PurchaseRoute>} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={<SsoLoginRedirect />} />
         <Route path="/sso/callback" element={<SsoCallbackPage />} />
         <Route path="/sso/logout" element={<SsoLogoutPage />} />
         <Route element={<RequireAuth />}>
