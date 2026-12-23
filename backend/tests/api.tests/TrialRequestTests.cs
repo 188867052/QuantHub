@@ -1,1 +1,134 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNsYWltczsNCnVzaW5nIE1pY3Jvc29mdC5Bc3BOZXRDb3JlLkh0dHA7DQp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5NdmM7DQp1c2luZyBNaWNyb3NvZnQuRGF0YS5TcWxpdGU7DQp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsNCnVzaW5nIE1pY3Jvc29mdC5FeHRlbnNpb25zLkNvbmZpZ3VyYXRpb247DQp1c2luZyBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7DQp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsNCnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsNCnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7DQp1c2luZyBYdW5pdDsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsNCg0KLy8vIDxzdW1tYXJ5Pg0KLy8vIOivleeUqOeUs+ivt+eahOerr+WIsOerr+WbnuW9ku+8muebtOaOpeeUqCBTUUxpdGUg6LeRIENvbnRyb2xsZXIuU3VibWl077yM6ZSB5a6a5p+l6K+i6IO96KKrIEVGIOe/u+ivke+8jA0KLy8vIOS7peWPiuWQjOmCrueuseWOu+mHjeivreS5ieOAguWOhuWPsiBidWfvvJpMSU5RIOmHjOebtOaOpeeUqCBEYXRlVGltZU9mZnNldC5VdGNOb3cg5a+86Ie0IDUwMOOAgg0KLy8vIDwvc3VtbWFyeT4NCnB1YmxpYyBjbGFzcyBUcmlhbFJlcXVlc3RUZXN0cw0Kew0KICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8QXBwRGJDb250ZXh0PiBDcmVhdGVEYkFzeW5jKCkNCiAgICB7DQogICAgICAgIHZhciBkaXJlY3RvcnkgPSBQYXRoLkNvbWJpbmUoUGF0aC5HZXRUZW1wUGF0aCgpLCAkInF1YW50LXRyaWFsLXtHdWlkLk5ld0d1aWQoKTpOfSIpOw0KICAgICAgICBEaXJlY3RvcnkuQ3JlYXRlRGlyZWN0b3J5KGRpcmVjdG9yeSk7DQogICAgICAgIHZhciBjb25uZWN0aW9uU3RyaW5nID0gJCJEYXRhIFNvdXJjZT17UGF0aC5Db21iaW5lKGRpcmVjdG9yeSwgInRyaWFsLmRiIil9O1Bvb2xpbmc9RmFsc2UiOw0KICAgICAgICB2YXIgY29ubmVjdGlvbiA9IG5ldyBTcWxpdGVDb25uZWN0aW9uKGNvbm5lY3Rpb25TdHJpbmcpOw0KICAgICAgICBhd2FpdCBjb25uZWN0aW9uLk9wZW5Bc3luYygpOw0KICAgICAgICB2YXIgbWlncmF0aW9ucyA9IFBhdGguQ29tYmluZShBcHBDb250ZXh0LkJhc2VEaXJlY3RvcnksICJNaWdyYXRpb25zIik7DQogICAgICAgIGF3YWl0IE1pZ3JhdGlvblJ1bm5lci5BcHBseUFzeW5jKGNvbm5lY3Rpb24sIG1pZ3JhdGlvbnMpOw0KDQogICAgICAgIHZhciBvcHRpb25zID0gbmV3IERiQ29udGV4dE9wdGlvbnNCdWlsZGVyPEFwcERiQ29udGV4dD4oKS5Vc2VTcWxpdGUoY29ubmVjdGlvblN0cmluZykuT3B0aW9uczsNCiAgICAgICAgcmV0dXJuIG5ldyBBcHBEYkNvbnRleHQob3B0aW9ucyk7DQogICAgfQ0KDQogICAgW0ZhY3RdDQogICAgcHVibGljIGFzeW5jIFRhc2sgU3VibWl0X05ld0VtYWlsX1BlcnNpc3RzUGVuZGluZ1JlcXVlc3QoKQ0KICAgIHsNCiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOw0KICAgICAgICB2YXIgY29udHJvbGxlciA9IG5ldyBUcmlhbFJlcXVlc3RzQ29udHJvbGxlcihkYik7DQoNCiAgICAgICAgdmFyIHJlc3VsdCA9IGF3YWl0IGNvbnRyb2xsZXIuU3VibWl0KA0KICAgICAgICAgICAgbmV3IFN1Ym1pdFRyaWFsUmVxdWVzdCgiZGVtb0BxdWFudGZvbGQuZGV2IiwgIuWboumYnyIsICLmjqXlhaXmlbDmja4iKSwgQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7DQoNCiAgICAgICAgQXNzZXJ0LklzVHlwZTxPa09iamVjdFJlc3VsdD4ocmVzdWx0KTsNCiAgICAgICAgQXNzZXJ0LkVxdWFsKDEsIGF3YWl0IGRiLlRyaWFsUmVxdWVzdHMuQ291bnRBc3luYygpKTsNCiAgICB9DQoNCiAgICBbRmFjdF0NCiAgICBwdWJsaWMgYXN5bmMgVGFzayBTdWJtaXRfRHVwbGljYXRlUGVuZGluZ0VtYWlsX1JldHVybnNDb25mbGljdCgpDQogICAgew0KICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7DQogICAgICAgIHZhciBjb250cm9sbGVyID0gbmV3IFRyaWFsUmVxdWVzdHNDb250cm9sbGVyKGRiKTsNCiAgICAgICAgdmFyIHJlcXVlc3QgPSBuZXcgU3VibWl0VHJpYWxSZXF1ZXN0KCJkZW1vQHF1YW50Zm9sZC5kZXYiKTsNCg0KICAgICAgICBhd2FpdCBjb250cm9sbGVyLlN1Ym1pdChyZXF1ZXN0LCBDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsNCiAgICAgICAgdmFyIHJlc3VsdCA9IGF3YWl0IGNvbnRyb2xsZXIuU3VibWl0KHJlcXVlc3QsIENhbmNlbGxhdGlvblRva2VuLk5vbmUpOw0KDQogICAgICAgIEFzc2VydC5Jc1R5cGU8Q29uZmxpY3RPYmplY3RSZXN1bHQ+KHJlc3VsdCk7DQogICAgICAgIEFzc2VydC5FcXVhbCgxLCBhd2FpdCBkYi5UcmlhbFJlcXVlc3RzLkNvdW50QXN5bmMoKSk7DQogICAgfQ0KDQogICAgW0ZhY3RdDQogICAgcHVibGljIGFzeW5jIFRhc2sgQWRtaW5DbGllbnRUb2tlbkxpc3RfV2l0aFRva2Vuc19UcmFuc2xhdGVzT25TcWxpdGUoKQ0KICAgIHsNCiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOw0KICAgICAgICBkYi5DbGllbnRUb2tlbnMuQWRkKG5ldyBDbGllbnRUb2tlbg0KICAgICAgICB7DQogICAgICAgICAgICBFbWFpbCA9ICJkZW1vQHF1YW50Zm9sZC5kZXYiLA0KICAgICAgICAgICAgVG9rZW5IYXNoID0gbmV3IHN0cmluZygnYScsIDY0KSwNCiAgICAgICAgICAgIFRva2VuUHJlZml4ID0gInFmX2FiY2RlZjEyIiwNCiAgICAgICAgICAgIElzc3VlZEF0VXRjID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93LA0KICAgICAgICAgICAgRXhwaXJlc0F0VXRjID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93LkFkZERheXMoMzApDQogICAgICAgIH0pOw0KICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKCk7DQoNCiAgICAgICAgdmFyIGNpcGhlciA9IG5ldyBUb2tlbkNpcGhlcihuZXcgQ29uZmlndXJhdGlvbkJ1aWxkZXIoKQ0KICAgICAgICAgICAgLkFkZEluTWVtb3J5Q29sbGVjdGlvbihuZXcgRGljdGlvbmFyeTxzdHJpbmcsIHN0cmluZz8+IHsgWyJKd3Q6S2V5Il0gPSAidGVzdC1rZXktZm9yLXRyaWFsLXJlcXVlc3RzLTEyMzQ1Njc4OTAiIH0pDQogICAgICAgICAgICAuQnVpbGQoKSk7DQogICAgICAgIHZhciBjb250cm9sbGVyID0gbmV3IEFkbWluQ2xpZW50VG9rZW5zQ29udHJvbGxlcihkYiwgY2lwaGVyLCBuZXcgVG9rZW5UZXN0U2VydmljZShkYiwgbmV3IENvbmZpZ3VyYXRpb25CdWlsZGVyKCkuQnVpbGQoKSkpOw0KICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgY29udHJvbGxlci5HZXRUb2tlbnMobnVsbCwgMSwgMjAsIENhbmNlbGxhdGlvblRva2VuLk5vbmUpOw0KDQogICAgICAgIEFzc2VydC5Jc1R5cGU8T2tPYmplY3RSZXN1bHQ+KHJlc3VsdC5SZXN1bHQpOw0KICAgIH0NCg0KICAgIFtGYWN0XQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrIEdldE1pbmVfUmV0dXJuc09ubHlDdXJyZW50RW1haWxSZXF1ZXN0cygpDQogICAgew0KICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7DQogICAgICAgIHZhciBub3cgPSBEYXRlVGltZU9mZnNldC5VdGNOb3c7DQogICAgICAgIGRiLlRyaWFsUmVxdWVzdHMuQWRkUmFuZ2UoDQogICAgICAgICAgICBuZXcgVHJpYWxSZXF1ZXN0IHsgRW1haWwgPSAibWVAZXhhbXBsZS5jb20iLCBDb21wYW55ID0gIuekuuS+i+enkeaKgCIsIFB1cnBvc2UgPSAi5o6l5YWl6KGM5oOFIiwgU3RhdHVzID0gIlBlbmRpbmciLCBDcmVhdGVkQXRVdGMgPSBub3cgfSwNCiAgICAgICAgICAgIG5ldyBUcmlhbFJlcXVlc3QgeyBFbWFpbCA9ICJtZUBleGFtcGxlLmNvbSIsIFN0YXR1cyA9ICJBcHByb3ZlZCIsIFJldmlld05vdGUgPSAi5bey5byA6YCaIiwgUmV2aWV3ZWRBdFV0YyA9IG5vdywgQ3JlYXRlZEF0VXRjID0gbm93LkFkZE1pbnV0ZXMoLTEwKSB9LA0KICAgICAgICAgICAgbmV3IFRyaWFsUmVxdWVzdCB7IEVtYWlsID0gIm90aGVyQGV4YW1wbGUuY29tIiwgU3RhdHVzID0gIlBlbmRpbmciLCBDcmVhdGVkQXRVdGMgPSBub3cgfSk7DQogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoKTsNCg0KICAgICAgICB2YXIgY29udHJvbGxlciA9IG5ldyBUcmlhbFJlcXVlc3RzQ29udHJvbGxlcihkYikNCiAgICAgICAgew0KICAgICAgICAgICAgQ29udHJvbGxlckNvbnRleHQgPSBuZXcgQ29udHJvbGxlckNvbnRleHQNCiAgICAgICAgICAgIHsNCiAgICAgICAgICAgICAgICBIdHRwQ29udGV4dCA9IG5ldyBEZWZhdWx0SHR0cENvbnRleHQNCiAgICAgICAgICAgICAgICB7DQogICAgICAgICAgICAgICAgICAgIFVzZXIgPSBuZXcgQ2xhaW1zUHJpbmNpcGFsKG5ldyBDbGFpbXNJZGVudGl0eShbbmV3IENsYWltKENsYWltVHlwZXMuRW1haWwsICJNRUBFeGFtcGxlLmNvbSIpXSwgIlRlc3QiKSkNCiAgICAgICAgICAgICAgICB9DQogICAgICAgICAgICB9DQogICAgICAgIH07DQoNCiAgICAgICAgdmFyIHJlc3VsdCA9IGF3YWl0IGNvbnRyb2xsZXIuR2V0TWluZShDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsNCg0KICAgICAgICB2YXIgb2sgPSBBc3NlcnQuSXNUeXBlPE9rT2JqZWN0UmVzdWx0PihyZXN1bHQuUmVzdWx0KTsNCiAgICAgICAgdmFyIGJvZHkgPSBBc3NlcnQuSXNUeXBlPE15VHJpYWxSZXF1ZXN0c1Jlc3BvbnNlPihvay5WYWx1ZSk7DQogICAgICAgIEFzc2VydC5FcXVhbCgibWVAZXhhbXBsZS5jb20iLCBib2R5LkVtYWlsKTsNCiAgICAgICAgQXNzZXJ0LkVxdWFsKDIsIGJvZHkuSXRlbXMuQ291bnQpOw0KICAgICAgICBBc3NlcnQuQ29udGFpbnMoYm9keS5JdGVtcywgaXRlbSA9PiBpdGVtLlN0YXR1cyA9PSAiUGVuZGluZyIgJiYgaXRlbS5Db21wYW55ID09ICLnpLrkvovnp5HmioAiICYmIGl0ZW0uUHVycG9zZSA9PSAi5o6l5YWl6KGM5oOFIik7DQogICAgICAgIEFzc2VydC5Db250YWlucyhib2R5Lkl0ZW1zLCBpdGVtID0+IGl0ZW0uU3RhdHVzID09ICJBcHByb3ZlZCIgJiYgaXRlbS5SZXZpZXdOb3RlID09ICLlt7LlvIDpgJoiKTsNCiAgICAgICAgQXNzZXJ0LkRvZXNOb3RDb250YWluKGJvZHkuSXRlbXMsIGl0ZW0gPT4gaXRlbS5TdGF0dXMgPT0gIlBlbmRpbmciICYmIGl0ZW0uQ29tcGFueSA9PSBudWxsKTsNCiAgICB9DQoNCiAgICBbRmFjdF0NCiAgICBwdWJsaWMgYXN5bmMgVGFzayBHZXRNaW5lX1dpdGhvdXRFbWFpbENsYWltX1JldHVybnNVbmF1dGhvcml6ZWQoKQ0KICAgIHsNCiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOw0KICAgICAgICB2YXIgY29udHJvbGxlciA9IG5ldyBUcmlhbFJlcXVlc3RzQ29udHJvbGxlcihkYikNCiAgICAgICAgew0KICAgICAgICAgICAgQ29udHJvbGxlckNvbnRleHQgPSBuZXcgQ29udHJvbGxlckNvbnRleHQNCiAgICAgICAgICAgIHsNCiAgICAgICAgICAgICAgICBIdHRwQ29udGV4dCA9IG5ldyBEZWZhdWx0SHR0cENvbnRleHQgeyBVc2VyID0gbmV3IENsYWltc1ByaW5jaXBhbChuZXcgQ2xhaW1zSWRlbnRpdHkoKSkgfQ0KICAgICAgICAgICAgfQ0KICAgICAgICB9Ow0KDQogICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBjb250cm9sbGVyLkdldE1pbmUoQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7DQoNCiAgICAgICAgQXNzZXJ0LklzVHlwZTxVbmF1dGhvcml6ZWRSZXN1bHQ+KHJlc3VsdC5SZXN1bHQpOw0KICAgIH0NCn0NCg==
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using QuantHub.Api.Controllers;
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// 试用申请的端到端回归：直接用 SQLite 跑 Controller.Submit，锁定查询能被 EF 翻译，
+/// 以及同邮箱去重语义。历史 bug：LINQ 里直接用 DateTimeOffset.UtcNow 导致 500。
+/// </summary>
+public class TrialRequestTests
+{
+    private static async Task<AppDbContext> CreateDbAsync()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"quant-trial-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        var connectionString = $"Data Source={Path.Combine(directory, "trial.db")};Pooling=False";
+        var connection = new SqliteConnection(connectionString);
+        await connection.OpenAsync();
+        var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
+        await MigrationRunner.ApplyAsync(connection, migrations);
+
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        return new AppDbContext(options);
+    }
+
+    [Fact]
+    public async Task Submit_NewEmail_PersistsPendingRequest()
+    {
+        await using var db = await CreateDbAsync();
+        var controller = new TrialRequestsController(db);
+
+        var result = await controller.Submit(
+            new SubmitTrialRequest("demo@quantfold.dev", "团队", "接入数据"), CancellationToken.None);
+
+        Assert.IsType<OkObjectResult>(result);
+        Assert.Equal(1, await db.TrialRequests.CountAsync());
+    }
+
+    [Fact]
+    public async Task Submit_DuplicatePendingEmail_ReturnsConflict()
+    {
+        await using var db = await CreateDbAsync();
+        var controller = new TrialRequestsController(db);
+        var request = new SubmitTrialRequest("demo@quantfold.dev");
+
+        await controller.Submit(request, CancellationToken.None);
+        var result = await controller.Submit(request, CancellationToken.None);
+
+        Assert.IsType<ConflictObjectResult>(result);
+        Assert.Equal(1, await db.TrialRequests.CountAsync());
+    }
+
+    [Fact]
+    public async Task AdminClientTokenList_WithTokens_TranslatesOnSqlite()
+    {
+        await using var db = await CreateDbAsync();
+        db.ClientTokens.Add(new ClientToken
+        {
+            Email = "demo@quantfold.dev",
+            TokenHash = new string('a', 64),
+            TokenPrefix = "qf_abcdef12",
+            IssuedAtUtc = DateTimeOffset.UtcNow,
+            ExpiresAtUtc = DateTimeOffset.UtcNow.AddDays(30)
+        });
+        await db.SaveChangesAsync();
+
+        var cipher = new TokenCipher(new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["Jwt:Key"] = "test-key-for-trial-requests-1234567890" })
+            .Build());
+        var controller = new AdminClientTokensController(db, cipher, new TokenTestService(db, new ConfigurationBuilder().Build()));
+        var result = await controller.GetTokens(null, 1, 20, CancellationToken.None);
+
+        Assert.IsType<OkObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task GetMine_ReturnsOnlyCurrentEmailRequests()
+    {
+        await using var db = await CreateDbAsync();
+        var now = DateTimeOffset.UtcNow;
+        db.TrialRequests.AddRange(
+            new TrialRequest { Email = "me@example.com", Company = "示例科技", Purpose = "接入行情", Status = "Pending", CreatedAtUtc = now },
+            new TrialRequest { Email = "me@example.com", Status = "Approved", ReviewNote = "已开通", ReviewedAtUtc = now, CreatedAtUtc = now.AddMinutes(-10) },
+            new TrialRequest { Email = "other@example.com", Status = "Pending", CreatedAtUtc = now });
+        await db.SaveChangesAsync();
+
+        var controller = new TrialRequestsController(db)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Email, "ME@Example.com")], "Test"))
+                }
+            }
+        };
+
+        var result = await controller.GetMine(CancellationToken.None);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var body = Assert.IsType<MyTrialRequestsResponse>(ok.Value);
+        Assert.Equal("me@example.com", body.Email);
+        Assert.Equal(2, body.Items.Count);
+        Assert.Contains(body.Items, item => item.Status == "Pending" && item.Company == "示例科技" && item.Purpose == "接入行情");
+        Assert.Contains(body.Items, item => item.Status == "Approved" && item.ReviewNote == "已开通");
+        Assert.DoesNotContain(body.Items, item => item.Status == "Pending" && item.Company == null);
+    }
+
+    [Fact]
+    public async Task GetMine_WithoutEmailClaim_ReturnsUnauthorized()
+    {
+        await using var db = await CreateDbAsync();
+        var controller = new TrialRequestsController(db)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(new ClaimsIdentity()) }
+            }
+        };
+
+        var result = await controller.GetMine(CancellationToken.None);
+
+        Assert.IsType<UnauthorizedResult>(result.Result);
+    }
+}

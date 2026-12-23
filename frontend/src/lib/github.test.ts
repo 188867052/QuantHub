@@ -1,1 +1,39 @@
-aW1wb3J0IHsgZGVzY3JpYmUsIGV4cGVjdCwgaXQgfSBmcm9tICJ2aXRlc3QiOwppbXBvcnQgeyBjb21taXRVcmwsIHNob3J0UmVmIH0gZnJvbSAiLi9naXRodWIiOwoKZGVzY3JpYmUoImNvbW1pdFVybCIsICgpID0+IHsKICBpdCgi5oqKIGNvbW1pdCBzaGEg6L2s5oiQIEdpdEh1YiDmj5DkuqTpk77mjqUiLCAoKSA9PiB7CiAgICBleHBlY3QoY29tbWl0VXJsKCIwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3IikpCiAgICAgIC50b0JlKCJodHRwczovL2dpdGh1Yi5jb20vMTg4ODY3MDUyL1F1YW50SHViL2NvbW1pdC8wMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3Iik7CiAgfSk7CgogIGl0KCLliIbmlK/lkI3ph4znmoTmlpzmnaDmjInot6/lvoTmrrXkv53nlZkiLCAoKSA9PiB7CiAgICBleHBlY3QoY29tbWl0VXJsKCJmZWF0dXJlL2FkbWluLXJlbGVhc2VzIikpLnRvQmUoImh0dHBzOi8vZ2l0aHViLmNvbS8xODg4NjcwNTIvUXVhbnRIdWIvY29tbWl0L2ZlYXR1cmUvYWRtaW4tcmVsZWFzZXMiKTsKICB9KTsKCiAgaXQoIuayoeaciSBnaXQgcmVmIOeahOmaj+acuuaJueasoeWPt+S4jeeUn+aIkOmTvuaOpSIsICgpID0+IHsKICAgIGV4cGVjdChjb21taXRVcmwoIm5vZ2l0LTk4ZGM5MzBmY2FlYyIpKS50b0JlTnVsbCgpOwogIH0pOwoKICBpdCgi56m65YC85oiW6Z2e5rOV5a2X56ym5LiN55Sf5oiQ6ZO+5o6lIiwgKCkgPT4gewogICAgZXhwZWN0KGNvbW1pdFVybCgiIikpLnRvQmVOdWxsKCk7CiAgICBleHBlY3QoY29tbWl0VXJsKG51bGwpKS50b0JlTnVsbCgpOwogICAgZXhwZWN0KGNvbW1pdFVybCgiYmFkIHJlZi8uLi94IikpLnRvQmVOdWxsKCk7CiAgfSk7Cn0pOwoKZGVzY3JpYmUoInNob3J0UmVmIiwgKCkgPT4gewogIGl0KCI0MCDkvY0gY29tbWl0IHNoYSDlj6rmmL7npLrliY0gNyDkvY0iLCAoKSA9PiB7CiAgICBleHBlY3Qoc2hvcnRSZWYoIjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1NjciKSkudG9CZSgiMDEyMzQ1NiIpOwogIH0pOwoKICBpdCgidGFnIC8g5YiG5pSv5ZCN5L+d5oyB5Y6f5qC3IiwgKCkgPT4gewogICAgZXhwZWN0KHNob3J0UmVmKCJ2MS4yLjMiKSkudG9CZSgidjEuMi4zIik7CiAgICBleHBlY3Qoc2hvcnRSZWYoImZlYXR1cmUvYWRtaW4tcmVsZWFzZXMiKSkudG9CZSgiZmVhdHVyZS9hZG1pbi1yZWxlYXNlcyIpOwogIH0pOwoKICBpdCgi56m65YC86L+U5Zue56m65LiyIiwgKCkgPT4gewogICAgZXhwZWN0KHNob3J0UmVmKCIiKSkudG9CZSgiIik7CiAgICBleHBlY3Qoc2hvcnRSZWYobnVsbCkpLnRvQmUoIiIpOwogIH0pOwp9KTsK
+import { describe, expect, it } from "vitest";
+import { commitUrl, shortRef } from "./github";
+
+describe("commitUrl", () => {
+  it("把 commit sha 转成 GitHub 提交链接", () => {
+    expect(commitUrl("0123456789abcdef0123456789abcdef01234567"))
+      .toBe("https://github.com/188867052/QuantHub/commit/0123456789abcdef0123456789abcdef01234567");
+  });
+
+  it("分支名里的斜杠按路径段保留", () => {
+    expect(commitUrl("feature/admin-releases")).toBe("https://github.com/188867052/QuantHub/commit/feature/admin-releases");
+  });
+
+  it("没有 git ref 的随机批次号不生成链接", () => {
+    expect(commitUrl("nogit-98dc930fcaec")).toBeNull();
+  });
+
+  it("空值或非法字符不生成链接", () => {
+    expect(commitUrl("")).toBeNull();
+    expect(commitUrl(null)).toBeNull();
+    expect(commitUrl("bad ref/../x")).toBeNull();
+  });
+});
+
+describe("shortRef", () => {
+  it("40 位 commit sha 只显示前 7 位", () => {
+    expect(shortRef("0123456789abcdef0123456789abcdef01234567")).toBe("0123456");
+  });
+
+  it("tag / 分支名保持原样", () => {
+    expect(shortRef("v1.2.3")).toBe("v1.2.3");
+    expect(shortRef("feature/admin-releases")).toBe("feature/admin-releases");
+  });
+
+  it("空值返回空串", () => {
+    expect(shortRef("")).toBe("");
+    expect(shortRef(null)).toBe("");
+  });
+});

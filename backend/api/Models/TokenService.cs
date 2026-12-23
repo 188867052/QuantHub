@@ -1,1 +1,41 @@
-dXNpbmcgU3lzdGVtLklkZW50aXR5TW9kZWwuVG9rZW5zLkp3dDsNCnVzaW5nIFN5c3RlbS5TZWN1cml0eS5DbGFpbXM7DQp1c2luZyBTeXN0ZW0uU2VjdXJpdHkuQ3J5cHRvZ3JhcGh5Ow0KdXNpbmcgU3lzdGVtLlRleHQ7DQp1c2luZyBNaWNyb3NvZnQuSWRlbnRpdHlNb2RlbC5Ub2tlbnM7DQoNCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuTW9kZWxzOw0KDQpwdWJsaWMgc2VhbGVkIGNsYXNzIFRva2VuU2VydmljZShJQ29uZmlndXJhdGlvbiBjb25maWd1cmF0aW9uKQ0Kew0KICAgIC8vLyA8c3VtbWFyeT5DbGFpbSBob2xkaW5nIGEgZmluZ2VycHJpbnQgb2YgdGhlIHBhc3N3b3JkIGhhc2g7IGNoYW5nZXMgd2hlbiB0aGUgcGFzc3dvcmQgY2hhbmdlcy48L3N1bW1hcnk+DQogICAgcHVibGljIGNvbnN0IHN0cmluZyBQYXNzd29yZFN0YW1wQ2xhaW0gPSAicHdkX3N0YW1wIjsNCg0KICAgIC8vLyA8c3VtbWFyeT5TU08gc2Vzc2lvbiBoYXNoOyBTU08taXNzdWVkIHRva2VucyBhcmUgcmV2b2tlZCB0b2dldGhlciBvbiBnbG9iYWwgbG9nb3V0Ljwvc3VtbWFyeT4NCiAgICBwdWJsaWMgY29uc3Qgc3RyaW5nIFNzb1Nlc3Npb25DbGFpbSA9ICJzc29fc2lkIjsNCg0KICAgIC8vLyA8c3VtbWFyeT5TaG9ydCwgc3RhYmxlIGZpbmdlcnByaW50IG9mIGEgcGFzc3dvcmQgaGFzaCB1c2VkIHRvIGludmFsaWRhdGUgdG9rZW5zIGFmdGVyIGEgcGFzc3dvcmQgY2hhbmdlLjwvc3VtbWFyeT4NCiAgICBwdWJsaWMgc3RhdGljIHN0cmluZyBQYXNzd29yZFN0YW1wKHN0cmluZyBwYXNzd29yZEhhc2gpDQogICAgICAgID0+IENvbnZlcnQuVG9IZXhTdHJpbmcoU0hBMjU2Lkhhc2hEYXRhKEVuY29kaW5nLlVURjguR2V0Qnl0ZXMocGFzc3dvcmRIYXNoKSkpWy4uMzJdLlRvTG93ZXJJbnZhcmlhbnQoKTsNCg0KICAgIHB1YmxpYyBzdHJpbmcgQ3JlYXRlKFNpdGVVc2VyIHVzZXIsIHN0cmluZz8gc3NvU2Vzc2lvbkhhc2ggPSBudWxsKQ0KICAgIHsNCiAgICAgICAgdmFyIGNsYWltcyA9IG5ldyBMaXN0PENsYWltPg0KICAgICAgICB7DQogICAgICAgICAgICBuZXcoQ2xhaW1UeXBlcy5OYW1lSWRlbnRpZmllciwgdXNlci5JZC5Ub1N0cmluZygpKSwNCiAgICAgICAgICAgIG5ldyhDbGFpbVR5cGVzLkVtYWlsLCB1c2VyLkVtYWlsKSwNCiAgICAgICAgICAgIG5ldyhQYXNzd29yZFN0YW1wQ2xhaW0sIFBhc3N3b3JkU3RhbXAodXNlci5QYXNzd29yZEhhc2gpKQ0KICAgICAgICB9Ow0KICAgICAgICBpZiAoIXN0cmluZy5Jc051bGxPcldoaXRlU3BhY2Uoc3NvU2Vzc2lvbkhhc2gpKQ0KICAgICAgICAgICAgY2xhaW1zLkFkZChuZXcgQ2xhaW0oU3NvU2Vzc2lvbkNsYWltLCBzc29TZXNzaW9uSGFzaCkpOw0KICAgICAgICB2YXIga2V5ID0gbmV3IFN5bW1ldHJpY1NlY3VyaXR5S2V5KEVuY29kaW5nLlVURjguR2V0Qnl0ZXMoY29uZmlndXJhdGlvblsiSnd0OktleSJdISkpOw0KICAgICAgICB2YXIgY3JlZGVudGlhbHMgPSBuZXcgU2lnbmluZ0NyZWRlbnRpYWxzKGtleSwgU2VjdXJpdHlBbGdvcml0aG1zLkhtYWNTaGEyNTYpOw0KICAgICAgICB2YXIgdG9rZW4gPSBuZXcgSnd0U2VjdXJpdHlUb2tlbigNCiAgICAgICAgICAgIGlzc3VlcjogY29uZmlndXJhdGlvblsiSnd0Oklzc3VlciJdLA0KICAgICAgICAgICAgYXVkaWVuY2U6IGNvbmZpZ3VyYXRpb25bIkp3dDpBdWRpZW5jZSJdLA0KICAgICAgICAgICAgY2xhaW1zOiBjbGFpbXMsDQogICAgICAgICAgICBleHBpcmVzOiBEYXRlVGltZS5VdGNOb3cuQWRkSG91cnMoOCksDQogICAgICAgICAgICBzaWduaW5nQ3JlZGVudGlhbHM6IGNyZWRlbnRpYWxzKTsNCiAgICAgICAgcmV0dXJuIG5ldyBKd3RTZWN1cml0eVRva2VuSGFuZGxlcigpLldyaXRlVG9rZW4odG9rZW4pOw0KICAgIH0NCn0NCg==
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.IdentityModel.Tokens;
+
+namespace QuantHub.Api.Models;
+
+public sealed class TokenService(IConfiguration configuration)
+{
+    /// <summary>Claim holding a fingerprint of the password hash; changes when the password changes.</summary>
+    public const string PasswordStampClaim = "pwd_stamp";
+
+    /// <summary>SSO session hash; SSO-issued tokens are revoked together on global logout.</summary>
+    public const string SsoSessionClaim = "sso_sid";
+
+    /// <summary>Short, stable fingerprint of a password hash used to invalidate tokens after a password change.</summary>
+    public static string PasswordStamp(string passwordHash)
+        => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(passwordHash)))[..32].ToLowerInvariant();
+
+    public string Create(SiteUser user, string? ssoSessionHash = null)
+    {
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Email, user.Email),
+            new(PasswordStampClaim, PasswordStamp(user.PasswordHash))
+        };
+        if (!string.IsNullOrWhiteSpace(ssoSessionHash))
+            claims.Add(new Claim(SsoSessionClaim, ssoSessionHash));
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!));
+        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var token = new JwtSecurityToken(
+            issuer: configuration["Jwt:Issuer"],
+            audience: configuration["Jwt:Audience"],
+            claims: claims,
+            expires: DateTime.UtcNow.AddHours(8),
+            signingCredentials: credentials);
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+}

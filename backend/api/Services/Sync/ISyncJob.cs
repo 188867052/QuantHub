@@ -1,1 +1,37 @@
-dXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmM7CgovLy8gPHN1bW1hcnk+Ci8vLyBBIHBsdWdnYWJsZSBzeW5jIHVuaXQsIGtleWVkIGJ5IDxzZWUgY3JlZj0iSm9iS2V5Ii8+LiBSZWdpc3RlcmVkIGltcGxlbWVudGF0aW9ucyBhcmUKLy8vIGRpc2NvdmVyZWQgYnkgPHNlZSBjcmVmPSJTeW5jSm9iUmVnaXN0cnkiLz4gYW5kIGV4ZWN1dGVkIGJ5IDxzZWUgY3JlZj0iU3luY1J1blNlcnZpY2UiLz4uCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBpbnRlcmZhY2UgSVN5bmNKb2IKewogICAgc3RyaW5nIEpvYktleSB7IGdldDsgfQogICAgc3RyaW5nIEFwaU5hbWUgeyBnZXQ7IH0KICAgIHN0cmluZyBEaXNwbGF5TmFtZSB7IGdldDsgfQoKICAgIC8vLyA8c3VtbWFyeT5JbXBsZW1lbnRhdGlvbiBydW50aW1lIHNob3duIGluIHRoZSBhZG1pbiBzeW5jIHBhZ2UgKCJkb3RuZXQiIG9yICJweXRob24iKS48L3N1bW1hcnk+CiAgICBzdHJpbmcgUnVudGltZSA9PiAiZG90bmV0IjsKCiAgICAvLy8gPHN1bW1hcnk+UnVuIHRoZSBzeW5jLiBSZXR1cm4gdGhlIG51bWJlciBvZiByb3dzIHdyaXR0ZW4uPC9zdW1tYXJ5PgogICAgVGFzazxpbnQ+IEV4ZWN1dGVBc3luYyhTeW5jUnVuQ29udGV4dCBjb250ZXh0LCBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbik7Cn0KCi8vLyA8c3VtbWFyeT4KLy8vIFBlci1ydW4gZXhlY3V0aW9uIGNvbnRleHQgaGFuZGVkIHRvIGFuIDxzZWUgY3JlZj0iSVN5bmNKb2IiLz4uIEdpdmVzIGFjY2VzcyB0byB0aGUKLy8vIGFtYmllbnQgPHNlZSBjcmVmPSJBcHBEYkNvbnRleHQiLz4gYW5kIGEgbG9nZ2VyIHRoYXQgcGVyc2lzdHMgZW50cmllcyB0byBTeW5jUnVuTG9ncy4KLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBTeW5jUnVuQ29udGV4dAp7CiAgICBwdWJsaWMgcmVxdWlyZWQgQXBwRGJDb250ZXh0IERiIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgcmVxdWlyZWQgU3lzdGVtVmFyaWFibGVTZXJ2aWNlIFZhcmlhYmxlcyB7IGdldDsgaW5pdDsgfQogICAgcHVibGljIGxvbmcgUnVuSWQgeyBnZXQ7IGluaXQ7IH0KICAgIHB1YmxpYyByZXF1aXJlZCBGdW5jPHN0cmluZywgc3RyaW5nLCBUYXNrPiBXcml0ZUxvZ0FzeW5jIHsgZ2V0OyBpbml0OyB9CgogICAgcHVibGljIFRhc2sgSW5mb0FzeW5jKHN0cmluZyBtZXNzYWdlKSA9PiBXcml0ZUxvZ0FzeW5jKFN5bmNMb2dMZXZlbC5JTkZPLlRvU3RyaW5nKCksIG1lc3NhZ2UpOwogICAgcHVibGljIFRhc2sgV2FybkFzeW5jKHN0cmluZyBtZXNzYWdlKSA9PiBXcml0ZUxvZ0FzeW5jKFN5bmNMb2dMZXZlbC5XQVJOLlRvU3RyaW5nKCksIG1lc3NhZ2UpOwogICAgcHVibGljIFRhc2sgRXJyb3JBc3luYyhzdHJpbmcgbWVzc2FnZSkgPT4gV3JpdGVMb2dBc3luYyhTeW5jTG9nTGV2ZWwuRVJST1IuVG9TdHJpbmcoKSwgbWVzc2FnZSk7Cn0K
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>
+/// A pluggable sync unit, keyed by <see cref="JobKey"/>. Registered implementations are
+/// discovered by <see cref="SyncJobRegistry"/> and executed by <see cref="SyncRunService"/>.
+/// </summary>
+public interface ISyncJob
+{
+    string JobKey { get; }
+    string ApiName { get; }
+    string DisplayName { get; }
+
+    /// <summary>Implementation runtime shown in the admin sync page ("dotnet" or "python").</summary>
+    string Runtime => "dotnet";
+
+    /// <summary>Run the sync. Return the number of rows written.</summary>
+    Task<int> ExecuteAsync(SyncRunContext context, CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// Per-run execution context handed to an <see cref="ISyncJob"/>. Gives access to the
+/// ambient <see cref="AppDbContext"/> and a logger that persists entries to SyncRunLogs.
+/// </summary>
+public sealed class SyncRunContext
+{
+    public required AppDbContext Db { get; init; }
+    public required SystemVariableService Variables { get; init; }
+    public long RunId { get; init; }
+    public required Func<string, string, Task> WriteLogAsync { get; init; }
+
+    public Task InfoAsync(string message) => WriteLogAsync(SyncLogLevel.INFO.ToString(), message);
+    public Task WarnAsync(string message) => WriteLogAsync(SyncLogLevel.WARN.ToString(), message);
+    public Task ErrorAsync(string message) => WriteLogAsync(SyncLogLevel.ERROR.ToString(), message);
+}

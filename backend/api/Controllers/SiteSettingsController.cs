@@ -1,1 +1,18 @@
-dXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBRdWFudEh1Yi5BcGkuU2VydmljZXMuU3luYzsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7CgovLy8gPHN1bW1hcnk+Ci8vLyDpnaLlkJHliY3lj7DnmoTlhazlvIDphY3nva7mjqXlj6PvvIjml6DpnIDnmbvlvZXvvInvvIznlKjkuo7mjInns7vnu5/lj5jph4/pmpDol48v5pi+56S66LSt5Lmw55u45YWz5Yqf6IO944CCCi8vLyA8L3N1bW1hcnk+CltBcGlDb250cm9sbGVyXQpbUm91dGUoImFwaS9zaXRlLXNldHRpbmdzIildCnB1YmxpYyBzZWFsZWQgY2xhc3MgU2l0ZVNldHRpbmdzQ29udHJvbGxlcihTeXN0ZW1WYXJpYWJsZVNlcnZpY2UgdmFyaWFibGVzKSA6IENvbnRyb2xsZXJCYXNlCnsKICAgIFtIdHRwR2V0KCJwdXJjaGFzZS1lbmFibGVkIildCiAgICBwdWJsaWMgYXN5bmMgVGFzazxBY3Rpb25SZXN1bHQ8U2l0ZVNldHRpbmdzUmVzcG9uc2U+PiBHZXRQdXJjaGFzZUVuYWJsZWQoQ2FuY2VsbGF0aW9uVG9rZW4gY3QpCiAgICAgICAgPT4gT2sobmV3IFNpdGVTZXR0aW5nc1Jlc3BvbnNlKGF3YWl0IHZhcmlhYmxlcy5Jc1B1cmNoYXNlRW5hYmxlZEFzeW5jKGN0KSkpOwp9CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBTaXRlU2V0dGluZ3NSZXNwb25zZShib29sIEVuYWJsZWQpOwo=
+using Microsoft.AspNetCore.Mvc;
+using QuantHub.Api.Services.Sync;
+
+namespace QuantHub.Api.Controllers;
+
+/// <summary>
+/// 面向前台的公开配置接口（无需登录），用于按系统变量隐藏/显示购买相关功能。
+/// </summary>
+[ApiController]
+[Route("api/site-settings")]
+public sealed class SiteSettingsController(SystemVariableService variables) : ControllerBase
+{
+    [HttpGet("purchase-enabled")]
+    public async Task<ActionResult<SiteSettingsResponse>> GetPurchaseEnabled(CancellationToken ct)
+        => Ok(new SiteSettingsResponse(await variables.IsPurchaseEnabledAsync(ct)));
+}
+
+public sealed record SiteSettingsResponse(bool Enabled);

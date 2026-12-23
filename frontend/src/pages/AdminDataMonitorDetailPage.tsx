@@ -1,1 +1,172 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsNCmltcG9ydCB7IExpbmssIHVzZVBhcmFtcyB9IGZyb20gInJlYWN0LXJvdXRlci1kb20iOw0KaW1wb3J0IHsgYXBpUmVxdWVzdCB9IGZyb20gIi4uL2FwaSI7DQppbXBvcnQgeyB1c2VBdXRoIH0gZnJvbSAiLi4vYXBwLWNvbnRleHQiOw0KaW1wb3J0IHsgZm9ybWF0Q291bnQsIGZvcm1hdFRpbWUgfSBmcm9tICIuLi9saWIvZm9ybWF0IjsNCmltcG9ydCB7IGZvcm1hdER1cmF0aW9uLCBmb3JtYXRUcmFkZURhdGUgfSBmcm9tICIuLi9saWIvZGF0YS1tb25pdG9yIjsNCmltcG9ydCB7IEFkbWluRmVlZGJhY2ssIFN0YXRDYXJkcywgQWRtaW5QZXJtaXNzaW9uTm90aWNlLCBBZG1pbkhlYWRpbmcgfSBmcm9tICIuLi9jb21wb25lbnRzL2FkbWluLXVpIjsNCmltcG9ydCB7IFN0YXR1c0JhZGdlIH0gZnJvbSAiLi4vY29tcG9uZW50cy9zdGF0dXMtYmFkZ2UiOw0KDQpmdW5jdGlvbiBCYXJMaXN0KHsgaXRlbXMsIGVtcHR5VGV4dCB9KSB7DQogIGlmICghaXRlbXMgfHwgaXRlbXMubGVuZ3RoID09PSAwKSByZXR1cm4gPGRpdiBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj57ZW1wdHlUZXh0fTwvZGl2PjsNCiAgY29uc3QgbWF4ID0gTWF0aC5tYXgoLi4uaXRlbXMubWFwKChpdGVtKSA9PiBpdGVtLmNvdW50KSwgMSk7DQogIHJldHVybiA8dWwgY2xhc3NOYW1lPSJtb25pdG9yLWJhcnMiPg0KICAgIHtpdGVtcy5tYXAoKGl0ZW0pID0+IDxsaSBrZXk9e2l0ZW0ubmFtZX0+DQogICAgICA8c3BhbiBjbGFzc05hbWU9Im1vbml0b3ItYmFyLWxhYmVsIiB0aXRsZT17aXRlbS5uYW1lfT57aXRlbS5uYW1lfTwvc3Bhbj4NCiAgICAgIDxzcGFuIGNsYXNzTmFtZT0ibW9uaXRvci1iYXItdHJhY2siPg0KICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im1vbml0b3ItYmFyLWZpbGwiIHN0eWxlPXt7IHdpZHRoOiBgJHtNYXRoLm1heCgyLCBNYXRoLnJvdW5kKChpdGVtLmNvdW50IC8gbWF4KSAqIDEwMCkpfSVgIH19IC8+DQogICAgICA8L3NwYW4+DQogICAgICA8c3BhbiBjbGFzc05hbWU9Im1vbml0b3ItYmFyLWNvdW50Ij57Zm9ybWF0Q291bnQoaXRlbS5jb3VudCl9PC9zcGFuPg0KICAgIDwvbGk+KX0NCiAgPC91bD47DQp9DQoNCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFkbWluRGF0YU1vbml0b3JEZXRhaWxQYWdlKCkgew0KICBjb25zdCB7IGRhdGFzZXRLZXkgfSA9IHVzZVBhcmFtcygpOw0KICBjb25zdCB7IGlzQXV0aGVudGljYXRlZCwgaGFzUGVybWlzc2lvbiB9ID0gdXNlQXV0aCgpOw0KICBjb25zdCBjYW5WaWV3ID0gaXNBdXRoZW50aWNhdGVkICYmIGhhc1Blcm1pc3Npb24oInN5bmMubWFuYWdlIik7DQoNCiAgY29uc3QgW2RhdGEsIHNldERhdGFdID0gdXNlU3RhdGUobnVsbCk7DQogIGNvbnN0IFtsb2FkaW5nLCBzZXRMb2FkaW5nXSA9IHVzZVN0YXRlKGZhbHNlKTsNCiAgY29uc3QgW2Vycm9yLCBzZXRFcnJvcl0gPSB1c2VTdGF0ZSgiIik7DQogIGNvbnN0IFtyZWxvYWRUaWNrLCBzZXRSZWxvYWRUaWNrXSA9IHVzZVN0YXRlKDApOw0KDQogIHVzZUVmZmVjdCgoKSA9PiB7DQogICAgaWYgKCFjYW5WaWV3KSByZXR1cm4gdW5kZWZpbmVkOw0KICAgIGxldCBhY3RpdmUgPSB0cnVlOw0KICAgIHNldExvYWRpbmcodHJ1ZSk7DQogICAgYXBpUmVxdWVzdChgL2FkbWluL2RhdGEtbW9uaXRvci9kYXRhc2V0cy8ke2RhdGFzZXRLZXl9YCkNCiAgICAgIC50aGVuKChyZXN1bHQpID0+IHsgaWYgKGFjdGl2ZSkgeyBzZXREYXRhKHJlc3VsdCk7IHNldEVycm9yKCIiKTsgfSB9KQ0KICAgICAgLmNhdGNoKChlKSA9PiB7IGlmIChhY3RpdmUpIHsgc2V0RXJyb3IoZS5tZXNzYWdlKTsgc2V0RGF0YShudWxsKTsgfSB9KQ0KICAgICAgLmZpbmFsbHkoKCkgPT4geyBpZiAoYWN0aXZlKSBzZXRMb2FkaW5nKGZhbHNlKTsgfSk7DQogICAgcmV0dXJuICgpID0+IHsgYWN0aXZlID0gZmFsc2U7IH07DQogIH0sIFtjYW5WaWV3LCBkYXRhc2V0S2V5LCByZWxvYWRUaWNrXSk7DQoNCiAgcmV0dXJuIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1zaGVsbCBzeW5jLWFkbWluLXNoZWxsIG1vbml0b3Itc2hlbGwiPg0KICAgIDxBZG1pbkhlYWRpbmcgZXllYnJvdz0iUVVBTlRIVUIgQURNSU4gwrcgREFUQSBNT05JVE9SIiB0aXRsZT17PD57ZGF0YT8uZGlzcGxheU5hbWUgPz8gIuaVsOaNrumbhuebkeaOpyJ9PC8+fSBkZXNjcmlwdGlvbj17PD7liIbnsbsge2RhdGE/LmNhdGVnb3J5ID8/ICLigJQifSDCtyDmlbDmja7ooagge2RhdGE/LnRhYmxlTmFtZSA/PyAi4oCUIn0gwrcg5ZCM5q2l5Lu75YqhIHtkYXRhPy5qb2JLZXkgPz8gIuKAlCJ9IMK3IOaVsOaNruadpea6kCBUdXNoYXJlIHtkYXRhPy5rZXkgPz8gIiJ9PC8+fSBiYWNrVG89Ii9hZG1pbi9kYXRhLW1vbml0b3IiIGJhY2tMYWJlbD0i6L+U5Zue5pWw5o2u55uR5o6nIiAvPg0KDQogICAgPEFkbWluUGVybWlzc2lvbk5vdGljZSBzaWduZWRJbj17aXNBdXRoZW50aWNhdGVkfSBhbGxvd2VkPXtjYW5WaWV3fSBmZWF0dXJlPSLmlbDmja7nm5HmjqciIGRlbmllZFRleHQ9IuW9k+WJjei0puaIt+ayoeacieaVsOaNruebkeaOp+adg+mZkOOAguWmgumcgOW8gOmAmu+8jOivt+iBlOezu+euoeeQhuWRmOOAgiIgLz4NCg0KICAgIHtjYW5WaWV3ICYmIDw+DQogICAgICA8QWRtaW5GZWVkYmFjayBlcnJvcj17ZXJyb3J9IC8+DQoNCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1wYW5lbC1oZWFkIG1vbml0b3ItdG9vbGJhciI+DQogICAgICAgIDxoMj7lkIzmraXmpoLlhrU8L2gyPg0KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibW9uaXRvci1hY3Rpb25zIj4NCiAgICAgICAgICB7ZGF0YT8ubGFzdFN0YXR1cyAmJiA8U3RhdHVzQmFkZ2Ugc3RhdHVzPXtkYXRhLmxhc3RTdGF0dXN9IHByZWZpeD0i5pyA6L+R6L+Q6KGM77yaIiAvPn0NCiAgICAgICAgICB7ZGF0YSAmJiAhZGF0YS5pc0VuYWJsZWQgJiYgPHNwYW4gY2xhc3NOYW1lPSJzeW5jLWJhZGdlIHN5bmMtYmFkZ2UtZmFpbGVkIj7ku7vliqHlt7LlgZznlKg8L3NwYW4+fQ0KICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ1dHRvbiBidXR0b24tb3V0bGluZSIgZGlzYWJsZWQ9e2xvYWRpbmd9IG9uQ2xpY2s9eygpID0+IHNldFJlbG9hZFRpY2soKHQpID0+IHQgKyAxKX0+DQogICAgICAgICAgICB7bG9hZGluZyA/ICLliLfmlrDkuK3igKYiIDogIuWIt+aWsCJ9DQogICAgICAgICAgPC9idXR0b24+DQogICAgICAgICAgPExpbmsgY2xhc3NOYW1lPSJidXR0b24gYnV0dG9uLW91dGxpbmUiDQogICAgICAgICAgICB0bz17YC9hZG1pbi9zeW5jJHtkYXRhPy5qb2JLZXkgPyBgP2pvYj0ke2VuY29kZVVSSUNvbXBvbmVudChkYXRhLmpvYktleSl9YCA6ICIifWB9PuWOu+WQjOatpTwvTGluaz4NCiAgICAgICAgPC9kaXY+DQogICAgICA8L2Rpdj4NCg0KICAgICAge2xvYWRpbmcgJiYgIWRhdGEgJiYgPGRpdiBjbGFzc05hbWU9ImFkbWluLWxvYWRpbmciPuato+WcqOWKoOi9veebkeaOp+aVsOaNruKApjwvZGl2Pn0NCg0KICAgICAge2RhdGEgJiYgPD4NCiAgICAgICAgPFN0YXRDYXJkcyBjbGFzc05hbWU9Im1vbml0b3Itc3RhdHMiIGl0ZW1zPXtbDQogICAgICAgICAgeyBsYWJlbDogIuaAu+adoeaVsCIsIHZhbHVlOiBmb3JtYXRDb3VudChkYXRhLnRvdGFsQ291bnQpIH0sDQogICAgICAgICAgeyBsYWJlbDogIuWIl+aVsCIsIHZhbHVlOiBmb3JtYXRDb3VudChkYXRhLmNvbHVtbkNvdW50KSB9LA0KICAgICAgICAgIHsgbGFiZWw6IGRhdGEubGF0ZXN0RGF0ZUxhYmVsICYmIGRhdGEubGF0ZXN0RGF0ZUxhYmVsICE9PSAi4oCUIiA/IGRhdGEubGF0ZXN0RGF0ZUxhYmVsIDogIuacgOaWsOaVsOaNruaXpeacnyIsIHZhbHVlOiBmb3JtYXRUcmFkZURhdGUoZGF0YS5sYXRlc3REYXRlKSwgdmFsdWVDbGFzc05hbWU6ICJtb25pdG9yLXRpbWUiIH0sDQogICAgICAgICAgeyBsYWJlbDogIuacgOiAgeaVsOaNruaXpeacnyIsIHZhbHVlOiBmb3JtYXRUcmFkZURhdGUoZGF0YS5lYXJsaWVzdERhdGUpLCB2YWx1ZUNsYXNzTmFtZTogIm1vbml0b3ItdGltZSIgfSwNCiAgICAgICAgICB7IGxhYmVsOiAi5pyA6L+R5ZCM5q2lIiwgdmFsdWU6IGZvcm1hdFRpbWUoZGF0YS5sYXN0U3luY2VkQXRVdGMpLCB2YWx1ZUNsYXNzTmFtZTogIm1vbml0b3ItdGltZSIgfSwNCiAgICAgICAgICB7IGxhYmVsOiAi5pyA6L+R6L+Q6KGMIiwgdmFsdWU6IGZvcm1hdFRpbWUoZGF0YS5sYXN0UnVuQXRVdGMpLCB2YWx1ZUNsYXNzTmFtZTogIm1vbml0b3ItdGltZSIgfQ0KICAgICAgICBdfSAvPg0KDQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtb25pdG9yLW1ldGEiPg0KICAgICAgICAgIDxzcGFuPuacgOi/keWGmeWFpe+8mjxiPntmb3JtYXRDb3VudChkYXRhLmxhc3RSb3dzQWZmZWN0ZWQpfTwvYj4g6KGMPC9zcGFuPg0KICAgICAgICAgIDxzcGFuPuS7u+WKoeeKtuaAge+8mjxiPntkYXRhLmlzRW5hYmxlZCA/ICLlt7LlkK/nlKgiIDogIuW3suWBnOeUqCJ9PC9iPjwvc3Bhbj4NCiAgICAgICAgICA8c3Bhbj7mlbDmja7pm4bmoIfor4bvvJo8Yj57ZGF0YS5rZXl9PC9iPjwvc3Bhbj4NCiAgICAgICAgPC9kaXY+DQoNCiAgICAgICAge2RhdGEudG90YWxDb3VudCA9PT0gMCAmJiA8ZGl2IGNsYXNzTmFtZT0iZW1wdHktc3RhdGUiPuaaguaXoOaVsOaNruOAguivt+WIsOOAjOaVsOaNruWQjOatpeOAjeaJp+ihjOivpeaVsOaNrumbhueahOWQjOatpeS7u+WKoeOAgjwvZGl2Pn0NCg0KICAgICAgICB7ZGF0YS5zZWN0aW9ucyAmJiBkYXRhLnNlY3Rpb25zLmxlbmd0aCA+IDAgJiYgPGRpdiBjbGFzc05hbWU9Im1vbml0b3ItZ3JpZCI+DQogICAgICAgICAge2RhdGEuc2VjdGlvbnMubWFwKChzZWN0aW9uKSA9PiA8c2VjdGlvbiBjbGFzc05hbWU9ImFkbWluLXBhbmVsIG1vbml0b3ItcGFuZWwiIGtleT17c2VjdGlvbi50aXRsZX0+DQogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tcGFuZWwtaGVhZCI+PGgyPntzZWN0aW9uLnRpdGxlfTwvaDI+PC9kaXY+DQogICAgICAgICAgICA8QmFyTGlzdCBpdGVtcz17c2VjdGlvbi5pdGVtc30gZW1wdHlUZXh0PSLmmoLml6DmlbDmja4iIC8+DQogICAgICAgICAgPC9zZWN0aW9uPil9DQogICAgICAgIDwvZGl2Pn0NCg0KICAgICAgICB7ZGF0YS5kb2N1bWVudGF0aW9uICYmIDxzZWN0aW9uIGNsYXNzTmFtZT0iYWRtaW4tcGFuZWwiPg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1wYW5lbC1oZWFkIj4NCiAgICAgICAgICAgIDxoMj5BUEkg5paH5qGjPC9oMj4NCiAgICAgICAgICAgIDxhIGNsYXNzTmFtZT0iZGV0YWlsLWxpbmsiIGhyZWY9e2RhdGEuZG9jdW1lbnRhdGlvbi5kb2NVcmx9IHRhcmdldD0iX2JsYW5rIiByZWw9Im5vcmVmZXJyZXIiPg0KICAgICAgICAgICAgICBUdXNoYXJlIOWumOaWueaWh+aho++8iGRvY19pZD17ZGF0YS5kb2N1bWVudGF0aW9uLmRvY0lkfe+8ieKGkg0KICAgICAgICAgICAgPC9hPg0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtb25pdG9yLW1ldGEiPg0KICAgICAgICAgICAgPHNwYW4+5o6l5Y+j77yaPGI+e2RhdGEuZG9jdW1lbnRhdGlvbi5hcGlOYW1lfTwvYj48L3NwYW4+DQogICAgICAgICAgICA8c3Bhbj7okL3ooajvvJo8Yj57ZGF0YS5kb2N1bWVudGF0aW9uLnRhYmxlfTwvYj48L3NwYW4+DQogICAgICAgICAgICA8c3Bhbj7kuLvplK7vvJo8Yj57ZGF0YS5kb2N1bWVudGF0aW9uLnByaW1hcnlLZXl9PC9iPjwvc3Bhbj4NCiAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICA8cCBjbGFzc05hbWU9Im1vbml0b3ItZG9jLXRleHQiPntkYXRhLmRvY3VtZW50YXRpb24uZGVzY3JpcHRpb259PC9wPg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtb25pdG9yLW1ldGEiPg0KICAgICAgICAgICAgPHNwYW4+5p2D6ZmQL+mZkOmHj++8mjxiPntkYXRhLmRvY3VtZW50YXRpb24ucGVybWlzc2lvbn08L2I+PC9zcGFuPg0KICAgICAgICAgICAgPHNwYW4+5ZCM5q2l562W55Wl77yaPGI+e2RhdGEuZG9jdW1lbnRhdGlvbi5zdHJhdGVneX08L2I+PC9zcGFuPg0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtb25pdG9yLWRvYy1ncmlkIj4NCiAgICAgICAgICAgIDxkaXY+DQogICAgICAgICAgICAgIDxoMyBjbGFzc05hbWU9Im1vbml0b3ItZG9jLXRpdGxlIj7ovpPlhaXlj4LmlbA8L2gzPg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGFibGUtc2Nyb2xsIj4NCiAgICAgICAgICAgICAgICA8dGFibGUgY2xhc3NOYW1lPSJkYXRhLXRhYmxlIj4NCiAgICAgICAgICAgICAgICAgIDx0aGVhZD48dHI+PHRoPuWQjeensDwvdGg+PHRoPuexu+WeizwvdGg+PHRoPuW/heWhqzwvdGg+PHRoPuivtOaYjjwvdGg+PC90cj48L3RoZWFkPg0KICAgICAgICAgICAgICAgICAgPHRib2R5Pg0KICAgICAgICAgICAgICAgICAgICB7KGRhdGEuZG9jdW1lbnRhdGlvbi5pbnB1dHMgPz8gW10pLm1hcCgoZmllbGQpID0+IDx0ciBrZXk9e2ZpZWxkLm5hbWV9Pg0KICAgICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9Im1vbml0b3ItdGFibGUtbmFtZSI+e2ZpZWxkLm5hbWV9PC90ZD4NCiAgICAgICAgICAgICAgICAgICAgICA8dGQ+e2ZpZWxkLnR5cGV9PC90ZD4NCiAgICAgICAgICAgICAgICAgICAgICA8dGQ+e2ZpZWxkLnJlcXVpcmVkfTwvdGQ+DQogICAgICAgICAgICAgICAgICAgICAgPHRkPntmaWVsZC5kZXNjcmlwdGlvbn08L3RkPg0KICAgICAgICAgICAgICAgICAgICA8L3RyPil9DQogICAgICAgICAgICAgICAgICA8L3Rib2R5Pg0KICAgICAgICAgICAgICAgIDwvdGFibGU+DQogICAgICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgICA8ZGl2Pg0KICAgICAgICAgICAgICA8aDMgY2xhc3NOYW1lPSJtb25pdG9yLWRvYy10aXRsZSI+6L6T5Ye65a2X5q61PC9oMz4NCiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRhYmxlLXNjcm9sbCI+DQogICAgICAgICAgICAgICAgPHRhYmxlIGNsYXNzTmFtZT0iZGF0YS10YWJsZSI+DQogICAgICAgICAgICAgICAgICA8dGhlYWQ+PHRyPjx0aD7lkI3np7A8L3RoPjx0aD7nsbvlnos8L3RoPjx0aD7or7TmmI48L3RoPjwvdHI+PC90aGVhZD4NCiAgICAgICAgICAgICAgICAgIDx0Ym9keT4NCiAgICAgICAgICAgICAgICAgICAgeyhkYXRhLmRvY3VtZW50YXRpb24ub3V0cHV0cyA/PyBbXSkubWFwKChmaWVsZCkgPT4gPHRyIGtleT17ZmllbGQubmFtZX0+DQogICAgICAgICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ibW9uaXRvci10YWJsZS1uYW1lIj57ZmllbGQubmFtZX08L3RkPg0KICAgICAgICAgICAgICAgICAgICAgIDx0ZD57ZmllbGQudHlwZX08L3RkPg0KICAgICAgICAgICAgICAgICAgICAgIDx0ZD57ZmllbGQuZGVzY3JpcHRpb259PC90ZD4NCiAgICAgICAgICAgICAgICAgICAgPC90cj4pfQ0KICAgICAgICAgICAgICAgICAgPC90Ym9keT4NCiAgICAgICAgICAgICAgICA8L3RhYmxlPg0KICAgICAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICA8L3NlY3Rpb24+fQ0KDQogICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0iYWRtaW4tcGFuZWwiPg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1wYW5lbC1oZWFkIj4NCiAgICAgICAgICAgIDxoMj7mnIDov5HlkIzmraXorrDlvZU8L2gyPg0KICAgICAgICAgICAgPExpbmsgY2xhc3NOYW1lPSJkZXRhaWwtbGluayIgdG89Ii9hZG1pbi9zeW5jIj7mn6XnnIvlhajpg6jov5DooYzljoblj7Ig4oaSPC9MaW5rPg0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0YWJsZS1zY3JvbGwiPg0KICAgICAgICAgICAgPHRhYmxlIGNsYXNzTmFtZT0iZGF0YS10YWJsZSI+DQogICAgICAgICAgICAgIDx0aGVhZD4NCiAgICAgICAgICAgICAgICA8dHI+PHRoPuW8gOWni+aXtumXtDwvdGg+PHRoPueKtuaAgTwvdGg+PHRoPuWwneivlTwvdGg+PHRoPuiAl+aXtjwvdGg+PHRoPuWGmeWFpeihjOaVsDwvdGg+PHRoPue7k+adn+aXtumXtDwvdGg+PC90cj4NCiAgICAgICAgICAgICAgPC90aGVhZD4NCiAgICAgICAgICAgICAgPHRib2R5Pg0KICAgICAgICAgICAgICAgIHsoIWRhdGEucmVjZW50UnVucyB8fCBkYXRhLnJlY2VudFJ1bnMubGVuZ3RoID09PSAwKSAmJiA8dHI+PHRkIGNvbFNwYW49ezZ9IGNsYXNzTmFtZT0iZW1wdHktc3RhdGUiPuaaguaXoOi/kOihjOiusOW9leOAgjwvdGQ+PC90cj59DQogICAgICAgICAgICAgICAgeyhkYXRhLnJlY2VudFJ1bnMgPz8gW10pLm1hcCgocnVuKSA9PiA8dHIga2V5PXtydW4uaWR9IHRpdGxlPXtydW4uZXJyb3JNZXNzYWdlID8/ICIifT4NCiAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9Im9yZGVyLXRpbWUtY2VsbCI+e2Zvcm1hdFRpbWUocnVuLnN0YXJ0ZWRBdFV0Yyl9PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZD48U3RhdHVzQmFkZ2Ugc3RhdHVzPXtydW4uc3RhdHVzfSAvPjwvdGQ+DQogICAgICAgICAgICAgICAgICA8dGQ+e3J1bi5hdHRlbXB0fTwvdGQ+DQogICAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPSJvcmRlci10aW1lLWNlbGwiPntmb3JtYXREdXJhdGlvbihydW4uZHVyYXRpb25Ncyl9PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZD57Zm9ybWF0Q291bnQocnVuLnJvd3NBZmZlY3RlZCl9PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9Im9yZGVyLXRpbWUtY2VsbCI+e2Zvcm1hdFRpbWUocnVuLmZpbmlzaGVkQXRVdGMpfTwvdGQ+DQogICAgICAgICAgICAgICAgPC90cj4pfQ0KICAgICAgICAgICAgICA8L3Rib2R5Pg0KICAgICAgICAgICAgPC90YWJsZT4NCiAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgPC9zZWN0aW9uPg0KICAgICAgPC8+fQ0KICAgIDwvPn0NCiAgPC9kaXY+Ow0KfQ0K
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { apiRequest } from "../api";
+import { useAuth } from "../app-context";
+import { formatCount, formatTime } from "../lib/format";
+import { formatDuration, formatTradeDate } from "../lib/data-monitor";
+import { AdminFeedback, StatCards, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
+import { StatusBadge } from "../components/status-badge";
+
+function BarList({ items, emptyText }) {
+  if (!items || items.length === 0) return <div className="empty-state">{emptyText}</div>;
+  const max = Math.max(...items.map((item) => item.count), 1);
+  return <ul className="monitor-bars">
+    {items.map((item) => <li key={item.name}>
+      <span className="monitor-bar-label" title={item.name}>{item.name}</span>
+      <span className="monitor-bar-track">
+        <span className="monitor-bar-fill" style={{ width: `${Math.max(2, Math.round((item.count / max) * 100))}%` }} />
+      </span>
+      <span className="monitor-bar-count">{formatCount(item.count)}</span>
+    </li>)}
+  </ul>;
+}
+
+export default function AdminDataMonitorDetailPage() {
+  const { datasetKey } = useParams();
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canView = isAuthenticated && hasPermission("sync.manage");
+
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    if (!canView) return undefined;
+    let active = true;
+    setLoading(true);
+    apiRequest(`/admin/data-monitor/datasets/${datasetKey}`)
+      .then((result) => { if (active) { setData(result); setError(""); } })
+      .catch((e) => { if (active) { setError(e.message); setData(null); } })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [canView, datasetKey, reloadTick]);
+
+  return <div className="admin-shell sync-admin-shell monitor-shell">
+    <AdminHeading eyebrow="QUANTHUB ADMIN · DATA MONITOR" title={<>{data?.displayName ?? "数据集监控"}</>} description={<>分类 {data?.category ?? "—"} · 数据表 {data?.tableName ?? "—"} · 同步任务 {data?.jobKey ?? "—"} · 数据来源 Tushare {data?.key ?? ""}</>} backTo="/admin/data-monitor" backLabel="返回数据监控" />
+
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据监控" deniedText="当前账户没有数据监控权限。如需开通，请联系管理员。" />
+
+    {canView && <>
+      <AdminFeedback error={error} />
+
+      <div className="admin-panel-head monitor-toolbar">
+        <h2>同步概况</h2>
+        <div className="monitor-actions">
+          {data?.lastStatus && <StatusBadge status={data.lastStatus} prefix="最近运行：" />}
+          {data && !data.isEnabled && <span className="sync-badge sync-badge-failed">任务已停用</span>}
+          <button type="button" className="button button-outline" disabled={loading} onClick={() => setReloadTick((t) => t + 1)}>
+            {loading ? "刷新中…" : "刷新"}
+          </button>
+          <Link className="button button-outline"
+            to={`/admin/sync${data?.jobKey ? `?job=${encodeURIComponent(data.jobKey)}` : ""}`}>去同步</Link>
+        </div>
+      </div>
+
+      {loading && !data && <div className="admin-loading">正在加载监控数据…</div>}
+
+      {data && <>
+        <StatCards className="monitor-stats" items={[
+          { label: "总条数", value: formatCount(data.totalCount) },
+          { label: "列数", value: formatCount(data.columnCount) },
+          { label: data.latestDateLabel && data.latestDateLabel !== "—" ? data.latestDateLabel : "最新数据日期", value: formatTradeDate(data.latestDate), valueClassName: "monitor-time" },
+          { label: "最老数据日期", value: formatTradeDate(data.earliestDate), valueClassName: "monitor-time" },
+          { label: "最近同步", value: formatTime(data.lastSyncedAtUtc), valueClassName: "monitor-time" },
+          { label: "最近运行", value: formatTime(data.lastRunAtUtc), valueClassName: "monitor-time" }
+        ]} />
+
+        <div className="monitor-meta">
+          <span>最近写入：<b>{formatCount(data.lastRowsAffected)}</b> 行</span>
+          <span>任务状态：<b>{data.isEnabled ? "已启用" : "已停用"}</b></span>
+          <span>数据集标识：<b>{data.key}</b></span>
+        </div>
+
+        {data.totalCount === 0 && <div className="empty-state">暂无数据。请到「数据同步」执行该数据集的同步任务。</div>}
+
+        {data.sections && data.sections.length > 0 && <div className="monitor-grid">
+          {data.sections.map((section) => <section className="admin-panel monitor-panel" key={section.title}>
+            <div className="admin-panel-head"><h2>{section.title}</h2></div>
+            <BarList items={section.items} emptyText="暂无数据" />
+          </section>)}
+        </div>}
+
+        {data.documentation && <section className="admin-panel">
+          <div className="admin-panel-head">
+            <h2>API 文档</h2>
+            <a className="detail-link" href={data.documentation.docUrl} target="_blank" rel="noreferrer">
+              Tushare 官方文档（doc_id={data.documentation.docId}）→
+            </a>
+          </div>
+          <div className="monitor-meta">
+            <span>接口：<b>{data.documentation.apiName}</b></span>
+            <span>落表：<b>{data.documentation.table}</b></span>
+            <span>主键：<b>{data.documentation.primaryKey}</b></span>
+          </div>
+          <p className="monitor-doc-text">{data.documentation.description}</p>
+          <div className="monitor-meta">
+            <span>权限/限量：<b>{data.documentation.permission}</b></span>
+            <span>同步策略：<b>{data.documentation.strategy}</b></span>
+          </div>
+          <div className="monitor-doc-grid">
+            <div>
+              <h3 className="monitor-doc-title">输入参数</h3>
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead><tr><th>名称</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+                  <tbody>
+                    {(data.documentation.inputs ?? []).map((field) => <tr key={field.name}>
+                      <td className="monitor-table-name">{field.name}</td>
+                      <td>{field.type}</td>
+                      <td>{field.required}</td>
+                      <td>{field.description}</td>
+                    </tr>)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3 className="monitor-doc-title">输出字段</h3>
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead><tr><th>名称</th><th>类型</th><th>说明</th></tr></thead>
+                  <tbody>
+                    {(data.documentation.outputs ?? []).map((field) => <tr key={field.name}>
+                      <td className="monitor-table-name">{field.name}</td>
+                      <td>{field.type}</td>
+                      <td>{field.description}</td>
+                    </tr>)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>}
+
+        <section className="admin-panel">
+          <div className="admin-panel-head">
+            <h2>最近同步记录</h2>
+            <Link className="detail-link" to="/admin/sync">查看全部运行历史 →</Link>
+          </div>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr><th>开始时间</th><th>状态</th><th>尝试</th><th>耗时</th><th>写入行数</th><th>结束时间</th></tr>
+              </thead>
+              <tbody>
+                {(!data.recentRuns || data.recentRuns.length === 0) && <tr><td colSpan={6} className="empty-state">暂无运行记录。</td></tr>}
+                {(data.recentRuns ?? []).map((run) => <tr key={run.id} title={run.errorMessage ?? ""}>
+                  <td className="order-time-cell">{formatTime(run.startedAtUtc)}</td>
+                  <td><StatusBadge status={run.status} /></td>
+                  <td>{run.attempt}</td>
+                  <td className="order-time-cell">{formatDuration(run.durationMs)}</td>
+                  <td>{formatCount(run.rowsAffected)}</td>
+                  <td className="order-time-cell">{formatTime(run.finishedAtUtc)}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </>}
+    </>}
+  </div>;
+}

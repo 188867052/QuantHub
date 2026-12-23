@@ -1,1 +1,67 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNyeXB0b2dyYXBoeTsKdXNpbmcgU3lzdGVtLlRleHQ7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLkluZnJhc3RydWN0dXJlOwoKLy8vIDxzdW1tYXJ5PgovLy8g5a6i5oi3IHRva2VuIOaYjuaWh+eahOWPr+mAhuWKoOWvhu+8jOeUqOS6juOAjOaIkeeahOi0puaIt+OAjemhteWxleekuuWujOaVtCB0b2tlbuOAggovLy8g5a+G6ZKl55SxIEp3dDpLZXkg5rS+55Sf77yI56iz5a6a77yM6YeN5ZCv5ZCO5LuN5Y+v6Kej5a+G77yJ77ybQUVTLUdDTSDovpPlh7ogYmFzZTY0KG5vbmNl4oCWdGFn4oCWY2lwaGVydGV4dCnjgIIKLy8vIOmJtOadg+S7jei1sCBTSEEtMjU2IOWTiOW4jO+8jOacrOacjeWKoeWPqui0n+i0o+WxleekuueUqOeahOWvhuaWh+WtmOWPluOAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIGNsYXNzIFRva2VuQ2lwaGVyKElDb25maWd1cmF0aW9uIGNvbmZpZ3VyYXRpb24pCnsKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IGludCBOb25jZVNpemUgPSBBZXNHY20uTm9uY2VCeXRlU2l6ZXMuTWF4U2l6ZTsgLy8gMTIKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IGludCBUYWdTaXplID0gQWVzR2NtLlRhZ0J5dGVTaXplcy5NYXhTaXplOyAgICAgLy8gMTYKICAgIHByaXZhdGUgcmVhZG9ubHkgYnl0ZVtdIF9rZXkgPSBEZXJpdmVLZXkoY29uZmlndXJhdGlvblsiSnd0OktleSJdKTsKCiAgICBwcml2YXRlIHN0YXRpYyBieXRlW10gRGVyaXZlS2V5KHN0cmluZz8gand0S2V5KQogICAgewogICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKGp3dEtleSkpCiAgICAgICAgICAgIHRocm93IG5ldyBJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uKCJKd3Q6S2V5IGlzIHJlcXVpcmVkIHRvIGRlcml2ZSB0aGUgdG9rZW4gY2lwaGVyIGtleS4iKTsKICAgICAgICAvLyBITUFDIOa0vueUn++8jOmBv+WFjeebtOaOpeS9v+eUqCBKV1Qg562+5ZCN5a+G6ZKl5pys5L2T5L2c5Li6IEFFUyDlr4bpkqXjgIIKICAgICAgICByZXR1cm4gSE1BQ1NIQTI1Ni5IYXNoRGF0YShFbmNvZGluZy5VVEY4LkdldEJ5dGVzKGp3dEtleSksIEVuY29kaW5nLlVURjguR2V0Qnl0ZXMoInFmLWNsaWVudC10b2tlbi1jaXBoZXIiKSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWKoOWvhuaYjuaWhyB0b2tlbu+8jOi/lOWbniBiYXNlNjQg5a2X56ym5Liy44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0cmluZyBFbmNyeXB0KHN0cmluZyBwbGFpbikKICAgIHsKICAgICAgICB2YXIgbm9uY2UgPSBSYW5kb21OdW1iZXJHZW5lcmF0b3IuR2V0Qnl0ZXMoTm9uY2VTaXplKTsKICAgICAgICB2YXIgcGxhaW50ZXh0ID0gRW5jb2RpbmcuVVRGOC5HZXRCeXRlcyhwbGFpbik7CiAgICAgICAgdmFyIGNpcGhlcnRleHQgPSBuZXcgYnl0ZVtwbGFpbnRleHQuTGVuZ3RoXTsKICAgICAgICB2YXIgdGFnID0gbmV3IGJ5dGVbVGFnU2l6ZV07CiAgICAgICAgdXNpbmcgdmFyIGFlcyA9IG5ldyBBZXNHY20oX2tleSwgVGFnU2l6ZSk7CiAgICAgICAgYWVzLkVuY3J5cHQobm9uY2UsIHBsYWludGV4dCwgY2lwaGVydGV4dCwgdGFnKTsKCiAgICAgICAgdmFyIHBhY2tlZCA9IG5ldyBieXRlW05vbmNlU2l6ZSArIFRhZ1NpemUgKyBjaXBoZXJ0ZXh0Lkxlbmd0aF07CiAgICAgICAgbm9uY2UuQ29weVRvKHBhY2tlZCwgMCk7CiAgICAgICAgdGFnLkNvcHlUbyhwYWNrZWQsIE5vbmNlU2l6ZSk7CiAgICAgICAgY2lwaGVydGV4dC5Db3B5VG8ocGFja2VkLCBOb25jZVNpemUgKyBUYWdTaXplKTsKICAgICAgICByZXR1cm4gQ29udmVydC5Ub0Jhc2U2NFN0cmluZyhwYWNrZWQpOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7op6Plr4blr4bmlofvvJvlr4bmlofkuLrnqbrmiJbpnZ7ms5Xml7bov5Tlm54gbnVsbO+8iOWFvOWuueWOhuWPsuaXoOWvhuaWh+eahCB0b2tlbu+8ieOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdHJpbmc/IERlY3J5cHQoc3RyaW5nPyBjaXBoZXIpCiAgICB7CiAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UoY2lwaGVyKSkgcmV0dXJuIG51bGw7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICB2YXIgcGFja2VkID0gQ29udmVydC5Gcm9tQmFzZTY0U3RyaW5nKGNpcGhlcik7CiAgICAgICAgICAgIGlmIChwYWNrZWQuTGVuZ3RoIDwgTm9uY2VTaXplICsgVGFnU2l6ZSkgcmV0dXJuIG51bGw7CiAgICAgICAgICAgIHZhciBub25jZSA9IHBhY2tlZFsuLk5vbmNlU2l6ZV07CiAgICAgICAgICAgIHZhciB0YWcgPSBwYWNrZWRbTm9uY2VTaXplLi4oTm9uY2VTaXplICsgVGFnU2l6ZSldOwogICAgICAgICAgICB2YXIgY2lwaGVydGV4dCA9IHBhY2tlZFsoTm9uY2VTaXplICsgVGFnU2l6ZSkuLl07CiAgICAgICAgICAgIHZhciBwbGFpbnRleHQgPSBuZXcgYnl0ZVtjaXBoZXJ0ZXh0Lkxlbmd0aF07CiAgICAgICAgICAgIHVzaW5nIHZhciBhZXMgPSBuZXcgQWVzR2NtKF9rZXksIFRhZ1NpemUpOwogICAgICAgICAgICBhZXMuRGVjcnlwdChub25jZSwgY2lwaGVydGV4dCwgdGFnLCBwbGFpbnRleHQpOwogICAgICAgICAgICByZXR1cm4gRW5jb2RpbmcuVVRGOC5HZXRTdHJpbmcocGxhaW50ZXh0KTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKENyeXB0b2dyYXBoaWNFeGNlcHRpb24pCiAgICAgICAgewogICAgICAgICAgICByZXR1cm4gbnVsbDsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEZvcm1hdEV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIHJldHVybiBudWxsOwogICAgICAgIH0KICAgIH0KfQo=
+using System.Security.Cryptography;
+using System.Text;
+
+namespace QuantHub.Api.Infrastructure;
+
+/// <summary>
+/// 客户 token 明文的可逆加密，用于「我的账户」页展示完整 token。
+/// 密钥由 Jwt:Key 派生（稳定，重启后仍可解密）；AES-GCM 输出 base64(nonce‖tag‖ciphertext)。
+/// 鉴权仍走 SHA-256 哈希，本服务只负责展示用的密文存取。
+/// </summary>
+public sealed class TokenCipher(IConfiguration configuration)
+{
+    private static readonly int NonceSize = AesGcm.NonceByteSizes.MaxSize; // 12
+    private static readonly int TagSize = AesGcm.TagByteSizes.MaxSize;     // 16
+    private readonly byte[] _key = DeriveKey(configuration["Jwt:Key"]);
+
+    private static byte[] DeriveKey(string? jwtKey)
+    {
+        if (string.IsNullOrWhiteSpace(jwtKey))
+            throw new InvalidOperationException("Jwt:Key is required to derive the token cipher key.");
+        // HMAC 派生，避免直接使用 JWT 签名密钥本体作为 AES 密钥。
+        return HMACSHA256.HashData(Encoding.UTF8.GetBytes(jwtKey), Encoding.UTF8.GetBytes("qf-client-token-cipher"));
+    }
+
+    /// <summary>加密明文 token，返回 base64 字符串。</summary>
+    public string Encrypt(string plain)
+    {
+        var nonce = RandomNumberGenerator.GetBytes(NonceSize);
+        var plaintext = Encoding.UTF8.GetBytes(plain);
+        var ciphertext = new byte[plaintext.Length];
+        var tag = new byte[TagSize];
+        using var aes = new AesGcm(_key, TagSize);
+        aes.Encrypt(nonce, plaintext, ciphertext, tag);
+
+        var packed = new byte[NonceSize + TagSize + ciphertext.Length];
+        nonce.CopyTo(packed, 0);
+        tag.CopyTo(packed, NonceSize);
+        ciphertext.CopyTo(packed, NonceSize + TagSize);
+        return Convert.ToBase64String(packed);
+    }
+
+    /// <summary>解密密文；密文为空或非法时返回 null（兼容历史无密文的 token）。</summary>
+    public string? Decrypt(string? cipher)
+    {
+        if (string.IsNullOrWhiteSpace(cipher)) return null;
+        try
+        {
+            var packed = Convert.FromBase64String(cipher);
+            if (packed.Length < NonceSize + TagSize) return null;
+            var nonce = packed[..NonceSize];
+            var tag = packed[NonceSize..(NonceSize + TagSize)];
+            var ciphertext = packed[(NonceSize + TagSize)..];
+            var plaintext = new byte[ciphertext.Length];
+            using var aes = new AesGcm(_key, TagSize);
+            aes.Decrypt(nonce, ciphertext, tag, plaintext);
+            return Encoding.UTF8.GetString(plaintext);
+        }
+        catch (CryptographicException)
+        {
+            return null;
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
+    }
+}

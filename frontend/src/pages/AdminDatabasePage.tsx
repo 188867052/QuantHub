@@ -1,1 +1,300 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VNZW1vLCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsNCmltcG9ydCB7IGFwaVJlcXVlc3QsIHRvUXVlcnkgfSBmcm9tICIuLi9hcGkiOw0KaW1wb3J0IHsgdXNlQXV0aCB9IGZyb20gIi4uL2FwcC1jb250ZXh0IjsNCmltcG9ydCB7IGZvcm1hdENvdW50IH0gZnJvbSAiLi4vbGliL2Zvcm1hdCI7DQppbXBvcnQgeyBjb3B5VGV4dCB9IGZyb20gIi4uL2xpYi9jbGlwYm9hcmQiOw0KaW1wb3J0IHsgU3FsQ29kZSB9IGZyb20gIi4uL2xpYi9zcWwtaGlnaGxpZ2h0IjsNCmltcG9ydCB7IEFkbWluRmVlZGJhY2ssIEFkbWluUGFnaW5hdGlvbiwgQWRtaW5QZXJtaXNzaW9uTm90aWNlLCBBZG1pblNlYXJjaEZvcm0sIEFkbWluSGVhZGluZyB9IGZyb20gIi4uL2NvbXBvbmVudHMvYWRtaW4tdWkiOw0KaW1wb3J0IHsgdXNlRmxhc2hOb3RpY2UgfSBmcm9tICIuLi9ob29rcy91c2UtZmxhc2gtbm90aWNlIjsNCmltcG9ydCB7IHVzZUV4Y2VsRXhwb3J0IH0gZnJvbSAiLi4vaG9va3MvdXNlLWV4Y2VsLWV4cG9ydCI7DQoNCmNvbnN0IFRBQkxFX1BBVEggPSAiL2FkbWluL2RhdGFiYXNlL3RhYmxlcyI7DQoNCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFkbWluRGF0YWJhc2VQYWdlKCkgew0KICBjb25zdCB7IGlzQXV0aGVudGljYXRlZCwgaGFzUGVybWlzc2lvbiB9ID0gdXNlQXV0aCgpOw0KICBjb25zdCBjYW5WaWV3ID0gaXNBdXRoZW50aWNhdGVkICYmIGhhc1Blcm1pc3Npb24oImRhdGFiYXNlLnZpZXciKTsNCg0KICBjb25zdCBbdGFibGVzLCBzZXRUYWJsZXNdID0gdXNlU3RhdGUoW10pOw0KICBjb25zdCBbc2VsZWN0ZWQsIHNldFNlbGVjdGVkXSA9IHVzZVN0YXRlKG51bGwpOw0KICBjb25zdCBbdGFibGVTZWFyY2gsIHNldFRhYmxlU2VhcmNoXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgW2xvYWRpbmdUYWJsZXMsIHNldExvYWRpbmdUYWJsZXNdID0gdXNlU3RhdGUoZmFsc2UpOw0KICBjb25zdCBbZXJyb3IsIHNldEVycm9yXSA9IHVzZVN0YXRlKCIiKTsNCg0KICBjb25zdCBbY29sdW1ucywgc2V0Q29sdW1uc10gPSB1c2VTdGF0ZShbXSk7DQogIGNvbnN0IFtyb3dzLCBzZXRSb3dzXSA9IHVzZVN0YXRlKFtdKTsNCiAgY29uc3QgW3RvdGFsLCBzZXRUb3RhbF0gPSB1c2VTdGF0ZSgwKTsNCiAgY29uc3QgW3BhZ2UsIHNldFBhZ2VdID0gdXNlU3RhdGUoMSk7DQogIGNvbnN0IFtwYWdlU2l6ZSwgc2V0UGFnZVNpemVdID0gdXNlU3RhdGUoMjApOw0KICBjb25zdCBbc2VhcmNoLCBzZXRTZWFyY2hdID0gdXNlU3RhdGUoIiIpOw0KICBjb25zdCBbYXBwbGllZFNlYXJjaCwgc2V0QXBwbGllZFNlYXJjaF0gPSB1c2VTdGF0ZSgiIik7DQogIGNvbnN0IFtzb3J0QnksIHNldFNvcnRCeV0gPSB1c2VTdGF0ZSgiIik7DQogIGNvbnN0IFtzb3J0RGlyLCBzZXRTb3J0RGlyXSA9IHVzZVN0YXRlKCJhc2MiKTsNCiAgY29uc3QgW2J1c3ksIHNldEJ1c3ldID0gdXNlU3RhdGUoZmFsc2UpOw0KICBjb25zdCB7IGV4cG9ydGluZywgZXhwb3J0RmlsZSB9ID0gdXNlRXhjZWxFeHBvcnQoKTsNCiAgY29uc3QgW2RkbCwgc2V0RGRsXSA9IHVzZVN0YXRlKG51bGwpOw0KICBjb25zdCBbZGRsTG9hZGluZywgc2V0RGRsTG9hZGluZ10gPSB1c2VTdGF0ZShmYWxzZSk7DQogIGNvbnN0IFtkZGxFcnJvciwgc2V0RGRsRXJyb3JdID0gdXNlU3RhdGUoIiIpOw0KICBjb25zdCBbbm90aWNlLCBmbGFzaF0gPSB1c2VGbGFzaE5vdGljZSgpOw0KDQogIGNvbnN0IHRvdGFsUGFnZXMgPSBNYXRoLm1heCgxLCBNYXRoLmNlaWwodG90YWwgLyBwYWdlU2l6ZSkpOw0KDQogIGNvbnN0IGZpbHRlcmVkVGFibGVzID0gdXNlTWVtbygoKSA9PiB7DQogICAgY29uc3Qga2V5d29yZCA9IHRhYmxlU2VhcmNoLnRyaW0oKS50b0xvd2VyQ2FzZSgpOw0KICAgIHJldHVybiBrZXl3b3JkID8gdGFibGVzLmZpbHRlcigodGFibGUpID0+IHRhYmxlLm5hbWUudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhrZXl3b3JkKSkgOiB0YWJsZXM7DQogIH0sIFt0YWJsZXMsIHRhYmxlU2VhcmNoXSk7DQoNCiAgLy8g5Yqg6L296KGo5riF5Y2V77yI5LiA5qyh5oCn77yM5LiN5YiG6aG177yJ44CCDQogIHVzZUVmZmVjdCgoKSA9PiB7DQogICAgaWYgKCFjYW5WaWV3KSByZXR1cm4gdW5kZWZpbmVkOw0KICAgIGxldCBhY3RpdmUgPSB0cnVlOw0KICAgIHNldExvYWRpbmdUYWJsZXModHJ1ZSk7DQogICAgYXBpUmVxdWVzdChUQUJMRV9QQVRIKQ0KICAgICAgLnRoZW4oKHJlc3BvbnNlKSA9PiB7DQogICAgICAgIGlmICghYWN0aXZlKSByZXR1cm47DQogICAgICAgIGNvbnN0IGxpc3QgPSByZXNwb25zZT8udGFibGVzID8/IFtdOw0KICAgICAgICBzZXRUYWJsZXMobGlzdCk7DQogICAgICAgIHNldFNlbGVjdGVkKChjdXJyZW50KSA9PiBjdXJyZW50ID8/IGxpc3RbMF0/Lm5hbWUgPz8gbnVsbCk7DQogICAgICAgIHNldEVycm9yKCIiKTsNCiAgICAgIH0pDQogICAgICAuY2F0Y2goKHJlcXVlc3RFcnJvcikgPT4geyBpZiAoYWN0aXZlKSBzZXRFcnJvcihyZXF1ZXN0RXJyb3IubWVzc2FnZSk7IH0pDQogICAgICAuZmluYWxseSgoKSA9PiB7IGlmIChhY3RpdmUpIHNldExvYWRpbmdUYWJsZXMoZmFsc2UpOyB9KTsNCiAgICByZXR1cm4gKCkgPT4geyBhY3RpdmUgPSBmYWxzZTsgfTsNCiAgfSwgW2NhblZpZXddKTsNCg0KICAvLyDliqDovb3lvZPliY3ooajnmoTmlbDmja7vvJvliIfmjaLooagv5pCc57SiL+e/u+mhteaXtumHjee9rumhteeggeW5tumHjeaWsOivt+axguOAgg0KICB1c2VFZmZlY3QoKCkgPT4gew0KICAgIGlmICghY2FuVmlldyB8fCAhc2VsZWN0ZWQpIHJldHVybiB1bmRlZmluZWQ7DQogICAgbGV0IGFjdGl2ZSA9IHRydWU7DQogICAgc2V0QnVzeSh0cnVlKTsNCiAgICBjb25zdCBxdWVyeSA9IG5ldyBVUkxTZWFyY2hQYXJhbXMoeyBwYWdlOiBTdHJpbmcocGFnZSksIHBhZ2VTaXplOiBTdHJpbmcocGFnZVNpemUpIH0pOw0KICAgIGlmIChhcHBsaWVkU2VhcmNoKSBxdWVyeS5zZXQoInNlYXJjaCIsIGFwcGxpZWRTZWFyY2gpOw0KICAgIGlmIChzb3J0QnkpIHsgcXVlcnkuc2V0KCJzb3J0QnkiLCBzb3J0QnkpOyBxdWVyeS5zZXQoInNvcnREaXIiLCBzb3J0RGlyKTsgfQ0KICAgIGFwaVJlcXVlc3QoYCR7VEFCTEVfUEFUSH0vJHtlbmNvZGVVUklDb21wb25lbnQoc2VsZWN0ZWQpfS9yb3dzPyR7cXVlcnl9YCkNCiAgICAgIC50aGVuKChyZXNwb25zZSkgPT4gew0KICAgICAgICBpZiAoIWFjdGl2ZSkgcmV0dXJuOw0KICAgICAgICBzZXRDb2x1bW5zKHJlc3BvbnNlPy5jb2x1bW5zID8/IFtdKTsNCiAgICAgICAgc2V0Um93cyhyZXNwb25zZT8ucm93cyA/PyBbXSk7DQogICAgICAgIHNldFRvdGFsKHJlc3BvbnNlPy50b3RhbCA/PyAwKTsNCiAgICAgICAgaWYgKHJlc3BvbnNlPy5wYWdlICYmIHJlc3BvbnNlLnBhZ2UgIT09IHBhZ2UpIHNldFBhZ2UocmVzcG9uc2UucGFnZSk7DQogICAgICAgIHNldEVycm9yKCIiKTsNCiAgICAgIH0pDQogICAgICAuY2F0Y2goKHJlcXVlc3RFcnJvcikgPT4geyBpZiAoYWN0aXZlKSBzZXRFcnJvcihyZXF1ZXN0RXJyb3IubWVzc2FnZSk7IH0pDQogICAgICAuZmluYWxseSgoKSA9PiB7IGlmIChhY3RpdmUpIHNldEJ1c3koZmFsc2UpOyB9KTsNCiAgICByZXR1cm4gKCkgPT4geyBhY3RpdmUgPSBmYWxzZTsgfTsNCiAgfSwgW2NhblZpZXcsIHNlbGVjdGVkLCBwYWdlLCBwYWdlU2l6ZSwgYXBwbGllZFNlYXJjaCwgc29ydEJ5LCBzb3J0RGlyXSk7DQoNCiAgY29uc3Qgc2VsZWN0VGFibGUgPSAobmFtZSkgPT4gew0KICAgIHNldERkbChudWxsKTsNCiAgICBzZXRTZWxlY3RlZChuYW1lKTsNCiAgICBzZXRQYWdlKDEpOw0KICAgIHNldFNlYXJjaCgiIik7DQogICAgc2V0QXBwbGllZFNlYXJjaCgiIik7DQogICAgc2V0U29ydEJ5KCIiKTsNCiAgICBzZXRTb3J0RGlyKCJhc2MiKTsNCiAgfTsNCg0KICBjb25zdCB0b2dnbGVTb3J0ID0gKGNvbHVtbk5hbWUpID0+IHsNCiAgICBpZiAoc29ydEJ5ID09PSBjb2x1bW5OYW1lKSB7DQogICAgICBzZXRTb3J0RGlyKChjdXJyZW50KSA9PiAoY3VycmVudCA9PT0gImFzYyIgPyAiZGVzYyIgOiAiYXNjIikpOw0KICAgIH0gZWxzZSB7DQogICAgICBzZXRTb3J0QnkoY29sdW1uTmFtZSk7DQogICAgICBzZXRTb3J0RGlyKCJhc2MiKTsNCiAgICB9DQogICAgc2V0UGFnZSgxKTsNCiAgfTsNCg0KICBjb25zdCBzdWJtaXRTZWFyY2ggPSAodmFsdWUpID0+IHsNCiAgICBzZXRBcHBsaWVkU2VhcmNoKCh2YWx1ZSA/PyAiIikudHJpbSgpKTsNCiAgICBzZXRQYWdlKDEpOw0KICB9Ow0KDQogIGNvbnN0IGNoYW5nZVBhZ2VTaXplID0gKHNpemUpID0+IHsNCiAgICBzZXRQYWdlU2l6ZShzaXplKTsNCiAgICBzZXRQYWdlKDEpOw0KICB9Ow0KDQogIC8vIOWvvOWHuuW9k+WJjeihqO+8muayv+eUqOW9k+WJjeaQnOe0ouivjeS4juaOkuW6j+WIl++8jOWvvOWHuuWFqOmDqOWMuemFjeihjO+8iOS4jeWPl+WIhumhtemZkOWItu+8jOi2heWHuuWNleasoeS4iumZkOaXtuaIquaWreW5tuaPkOekuu+8ieOAgg0KICBjb25zdCBzdGFydEV4cG9ydCA9ICgpID0+IHsNCiAgICBpZiAoIXNlbGVjdGVkKSByZXR1cm47DQogICAgc2V0RXJyb3IoIiIpOw0KICAgIGNvbnN0IHF1ZXJ5ID0gdG9RdWVyeSh7IHNlYXJjaDogYXBwbGllZFNlYXJjaCwgc29ydEJ5LCBzb3J0RGlyOiBzb3J0QnkgPyBzb3J0RGlyIDogIiIgfSk7DQogICAgdm9pZCBleHBvcnRGaWxlKA0KICAgICAgYCR7VEFCTEVfUEFUSH0vJHtlbmNvZGVVUklDb21wb25lbnQoc2VsZWN0ZWQpfS9leHBvcnQke3F1ZXJ5ID8gYD8ke3F1ZXJ5fWAgOiAiIn1gLA0KICAgICAgew0KICAgICAgICBmYWxsYmFja0ZpbGVOYW1lOiBgJHtzZWxlY3RlZH0ueGxzeGAsDQogICAgICAgIG9uU3VjY2VzczogKGhlYWRlcnMpID0+IHsNCiAgICAgICAgICBjb25zdCBleHBvcnRlZCA9IE51bWJlcihoZWFkZXJzLmdldCgiWC1FeHBvcnQtUm93cyIpID8/IHRvdGFsKTsNCiAgICAgICAgICBjb25zdCBtYXRjaGVkID0gTnVtYmVyKGhlYWRlcnMuZ2V0KCJYLUV4cG9ydC1Ub3RhbCIpID8/IHRvdGFsKTsNCiAgICAgICAgICBjb25zdCB0cnVuY2F0ZWQgPSBoZWFkZXJzLmdldCgiWC1FeHBvcnQtVHJ1bmNhdGVkIikgPT09ICJ0cnVlIjsNCiAgICAgICAgICBpZiAodHJ1bmNhdGVkKSB7DQogICAgICAgICAgICBjb25zdCBsaW1pdCA9IE51bWJlcihoZWFkZXJzLmdldCgiWC1FeHBvcnQtTGltaXQiKSA/PyBleHBvcnRlZCk7DQogICAgICAgICAgICBmbGFzaChg5bey5a+85Ye65YmNICR7Zm9ybWF0Q291bnQoZXhwb3J0ZWQpfSDooYzvvIjlhbHljLnphY0gJHtmb3JtYXRDb3VudChtYXRjaGVkKX0g6KGM77yM5Y2V5qyh5LiK6ZmQICR7Zm9ybWF0Q291bnQobGltaXQpfSDooYzvvInvvIzlj6/nlKjmkJzntKLnvKnlsI/ojIPlm7TlkI7lho3lr7zlh7rjgIJgKTsNCiAgICAgICAgICB9IGVsc2Ugew0KICAgICAgICAgICAgZmxhc2goYOW3suWvvOWHuiAke2Zvcm1hdENvdW50KGV4cG9ydGVkKX0g6KGM5pWw5o2u44CCYCk7DQogICAgICAgICAgfQ0KICAgICAgICB9LA0KICAgICAgICBvbkVycm9yOiAocmVxdWVzdEVycm9yKSA9PiBzZXRFcnJvcihyZXF1ZXN0RXJyb3IubWVzc2FnZSkNCiAgICAgIH0NCiAgICApOw0KICB9Ow0KDQogIC8vIOW8ueeql+aJk+W8gOaXtuaUr+aMgSBFc2Mg5YWz6Zet44CCDQogIHVzZUVmZmVjdCgoKSA9PiB7DQogICAgaWYgKCFkZGwpIHJldHVybiB1bmRlZmluZWQ7DQogICAgY29uc3Qgb25LZXkgPSAoZXZlbnQpID0+IHsgaWYgKGV2ZW50LmtleSA9PT0gIkVzY2FwZSIpIHNldERkbChudWxsKTsgfTsNCiAgICB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigia2V5ZG93biIsIG9uS2V5KTsNCiAgICByZXR1cm4gKCkgPT4gd2luZG93LnJlbW92ZUV2ZW50TGlzdGVuZXIoImtleWRvd24iLCBvbktleSk7DQogIH0sIFtkZGxdKTsNCg0KICBjb25zdCB2aWV3RGRsID0gYXN5bmMgKCkgPT4gew0KICAgIGlmICghc2VsZWN0ZWQgfHwgZGRsTG9hZGluZykgcmV0dXJuOw0KICAgIHNldERkbEVycm9yKCIiKTsNCiAgICBzZXREZGxMb2FkaW5nKHRydWUpOw0KICAgIHRyeSB7DQogICAgICBzZXREZGwoYXdhaXQgYXBpUmVxdWVzdChgJHtUQUJMRV9QQVRIfS8ke2VuY29kZVVSSUNvbXBvbmVudChzZWxlY3RlZCl9L2RkbGApKTsNCiAgICB9IGNhdGNoIChyZXF1ZXN0RXJyb3IpIHsNCiAgICAgIHNldERkbEVycm9yKHJlcXVlc3RFcnJvci5tZXNzYWdlKTsNCiAgICB9IGZpbmFsbHkgew0KICAgICAgc2V0RGRsTG9hZGluZyhmYWxzZSk7DQogICAgfQ0KICB9Ow0KDQogIGNvbnN0IGNvcHlEZGwgPSBhc3luYyAoKSA9PiB7DQogICAgaWYgKCFkZGwpIHJldHVybjsNCiAgICBjb25zdCB0ZXh0ID0gW2RkbC5jcmVhdGVTcWwsIC4uLihkZGwuaW5kZXhlcyA/PyBbXSldLmpvaW4oIjtcbiIpICsgIjsiOw0KICAgIGZsYXNoKGF3YWl0IGNvcHlUZXh0KHRleHQpID8gIkRETCDlt7LlpI3liLbjgIIiIDogIuWkjeWItuWksei0pe+8jOivt+aJi+WKqOmAieaLqeaWh+acrOOAgiIpOw0KICB9Ow0KDQogIHJldHVybiA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tc2hlbGwgZGItYWRtaW4tc2hlbGwiPg0KICAgIDxBZG1pbkhlYWRpbmcgZXllYnJvdz0iUVVBTlRIVUIgQURNSU4gwrcgREFUQUJBU0UgQlJPV1NFUiIgdGl0bGU9ezw+5pWw5o2u5bqT5rWP6KeIPC8+fSBkZXNjcmlwdGlvbj17PD7lj6ror7vmn6XnnIvmlbDmja7lupPlkITmlbDmja7ooajnmoTlhoXlrrnvvIzmlK/mjIHooajlkI3mkJzntKLjgIHlrZfmrrXmkJzntKLjgIHliIbpobXkuI7ku7vmhI/liJfmjpLluo/jgILlr4bnoIHjgIFUb2tlbiDnrYnmlY/mhJ/lrZfmrrXlt7Loh6rliqjohLHmlY/jgII8Lz59IGJhY2tUbz0iL2FkbWluIiAvPg0KDQogICAgPEFkbWluUGVybWlzc2lvbk5vdGljZSBzaWduZWRJbj17aXNBdXRoZW50aWNhdGVkfSBhbGxvd2VkPXtjYW5WaWV3fSBmZWF0dXJlPSLmlbDmja7lupPmtY/op4giIC8+DQoNCiAgICB7Y2FuVmlldyAmJiA8Pg0KICAgICAgPEFkbWluRmVlZGJhY2sgZXJyb3I9e2Vycm9yIHx8IGRkbEVycm9yfSBub3RpY2U9e25vdGljZX0gLz4NCg0KICAgICAgPGRpdiBjbGFzc05hbWU9ImRiLWJyb3dzZXItbGF5b3V0Ij4NCiAgICAgICAgPGFzaWRlIGNsYXNzTmFtZT0iZGItdGFibGUtbGlzdCI+DQogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImRiLXRhYmxlLWxpc3QtaGVhZCI+DQogICAgICAgICAgICA8c3Ryb25nPuaVsOaNruihqDwvc3Ryb25nPg0KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJkYi10YWJsZS1jb3VudCI+DQogICAgICAgICAgICAgIHt0YWJsZVNlYXJjaC50cmltKCkgPyBgJHtmaWx0ZXJlZFRhYmxlcy5sZW5ndGh9IC8gJHt0YWJsZXMubGVuZ3RofWAgOiBg5YWxICR7dGFibGVzLmxlbmd0aH1gfSDlvKANCiAgICAgICAgICAgIDwvc3Bhbj4NCiAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZGItdGFibGUtbGlzdC1maWx0ZXIiPg0KICAgICAgICAgICAgPGlucHV0IHR5cGU9InNlYXJjaCIgdmFsdWU9e3RhYmxlU2VhcmNofSBvbkNoYW5nZT17KGV2ZW50KSA9PiBzZXRUYWJsZVNlYXJjaChldmVudC50YXJnZXQudmFsdWUpfQ0KICAgICAgICAgICAgICBwbGFjZWhvbGRlcj0i5pCc57Si6KGo5ZCN4oCmIiBhcmlhLWxhYmVsPSLmkJzntKLooajlkI0iIC8+DQogICAgICAgICAgPC9kaXY+DQogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImRiLXRhYmxlLXNjcm9sbCI+DQogICAgICAgICAgICB7bG9hZGluZ1RhYmxlcyAmJiA8ZGl2IGNsYXNzTmFtZT0iZGItdGFibGUtZW1wdHkiPuato+WcqOWKoOi9veKApjwvZGl2Pn0NCiAgICAgICAgICAgIHshbG9hZGluZ1RhYmxlcyAmJiB0YWJsZXMubGVuZ3RoID09PSAwICYmIDxkaXYgY2xhc3NOYW1lPSJkYi10YWJsZS1lbXB0eSI+5pqC5peg5pWw5o2u6KGoPC9kaXY+fQ0KICAgICAgICAgICAgeyFsb2FkaW5nVGFibGVzICYmIHRhYmxlcy5sZW5ndGggPiAwICYmIGZpbHRlcmVkVGFibGVzLmxlbmd0aCA9PT0gMCAmJiA8ZGl2IGNsYXNzTmFtZT0iZGItdGFibGUtZW1wdHkiPuayoeacieWMuemFjeeahOaVsOaNruihqDwvZGl2Pn0NCiAgICAgICAgICAgIHtmaWx0ZXJlZFRhYmxlcy5tYXAoKHRhYmxlKSA9PiA8YnV0dG9uDQogICAgICAgICAgICAgIGtleT17dGFibGUubmFtZX0NCiAgICAgICAgICAgICAgdHlwZT0iYnV0dG9uIg0KICAgICAgICAgICAgICBjbGFzc05hbWU9e2BkYi10YWJsZS1pdGVtJHtzZWxlY3RlZCA9PT0gdGFibGUubmFtZSA/ICIgYWN0aXZlIiA6ICIifWB9DQogICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNlbGVjdFRhYmxlKHRhYmxlLm5hbWUpfQ0KICAgICAgICAgICAgPg0KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImRiLXRhYmxlLW5hbWUiPnt0YWJsZS5uYW1lfTwvc3Bhbj4NCiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJkYi10YWJsZS1tZXRhIj57Zm9ybWF0Q291bnQodGFibGUucm93Q291bnQpfSDooYwgwrcge3RhYmxlLmNvbHVtbkNvdW50fSDliJc8L3NwYW4+DQogICAgICAgICAgICA8L2J1dHRvbj4pfQ0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICA8L2FzaWRlPg0KDQogICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0iZGItdGFibGUtcGFuZWwiPg0KICAgICAgICAgIHtzZWxlY3RlZCA/IDw+DQogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZGItcGFuZWwtaGVhZCI+DQogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJkYi1wYW5lbC10aXRsZSI+DQogICAgICAgICAgICAgICAgPGgyPntzZWxlY3RlZH08L2gyPg0KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iZGItcGFuZWwtYmFkZ2UiPntmb3JtYXRDb3VudCh0b3RhbCl9IOihjDwvc3Bhbj4NCiAgICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJkYi1wYW5lbC10b29scyI+DQogICAgICAgICAgICAgICAgPEFkbWluU2VhcmNoRm9ybQ0KICAgICAgICAgICAgICAgICAgdmFsdWU9e3NlYXJjaH0NCiAgICAgICAgICAgICAgICAgIG9uQ2hhbmdlPXtzZXRTZWFyY2h9DQogICAgICAgICAgICAgICAgICBvblN1Ym1pdD17c3VibWl0U2VhcmNofQ0KICAgICAgICAgICAgICAgICAgcGxhY2Vob2xkZXI9IuaQnOe0ouacrOihqOS7u+aEj+Wtl+auteKApiINCiAgICAgICAgICAgICAgICAgIGJ1c3k9e2J1c3l9DQogICAgICAgICAgICAgICAgLz4NCiAgICAgICAgICAgICAgICA8YnV0dG9uDQogICAgICAgICAgICAgICAgICB0eXBlPSJidXR0b24iDQogICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImJ1dHRvbiBidXR0b24tb3V0bGluZSBkYi1kZGwtYnV0dG9uIg0KICAgICAgICAgICAgICAgICAgb25DbGljaz17dmlld0RkbH0NCiAgICAgICAgICAgICAgICAgIGRpc2FibGVkPXtidXN5IHx8IGRkbExvYWRpbmd9DQogICAgICAgICAgICAgICAgICB0aXRsZT0i5p+l55yL5b2T5YmN6KGo55qE5bu66KGo6K+t5Y+l5LiO57Si5byV5a6a5LmJIg0KICAgICAgICAgICAgICAgID57ZGRsTG9hZGluZyA/ICLliqDovb3kuK3igKYiIDogIuafpeeciyBEREwifTwvYnV0dG9uPg0KICAgICAgICAgICAgICAgIDxidXR0b24NCiAgICAgICAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiINCiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIGRiLWV4cG9ydC1idXR0b24iDQogICAgICAgICAgICAgICAgICBvbkNsaWNrPXtzdGFydEV4cG9ydH0NCiAgICAgICAgICAgICAgICAgIGRpc2FibGVkPXtidXN5IHx8IGV4cG9ydGluZyB8fCB0b3RhbCA9PT0gMH0NCiAgICAgICAgICAgICAgICAgIHRpdGxlPSLmjInlvZPliY3mkJzntKLkuI7mjpLluo/lr7zlh7rmlbTlvKDooajvvIjkuI3lj5fliIbpobXpmZDliLbvvIzljZXmrKHmnIDlpJogNTAsMDAwIOihjO+8ieS4uiBFeGNlbCINCiAgICAgICAgICAgICAgICA+e2V4cG9ydGluZyA/ICLlr7zlh7rkuK3igKYiIDogIuWvvOWHuiBFeGNlbCJ9PC9idXR0b24+DQogICAgICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgICAgPC9kaXY+DQoNCiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0YWJsZS1zY3JvbGwgZGItdGFibGUtc2Nyb2xsLXdyYXAiPg0KICAgICAgICAgICAgICA8dGFibGUgY2xhc3NOYW1lPSJkYXRhLXRhYmxlIGRiLWRhdGEtdGFibGUiPg0KICAgICAgICAgICAgICAgIDx0aGVhZD4NCiAgICAgICAgICAgICAgICAgIDx0cj4NCiAgICAgICAgICAgICAgICAgICAgPHRoIGNsYXNzTmFtZT0iZGItcm93LWluZGV4Ij4jPC90aD4NCiAgICAgICAgICAgICAgICAgICAge2NvbHVtbnMubWFwKChjb2x1bW4pID0+IHsNCiAgICAgICAgICAgICAgICAgICAgICBjb25zdCBhY3RpdmUgPSBzb3J0QnkgPT09IGNvbHVtbi5uYW1lOw0KICAgICAgICAgICAgICAgICAgICAgIGNvbnN0IG1hcmtlciA9IGFjdGl2ZSA/IChzb3J0RGlyID09PSAiYXNjIiA/ICLihpEiIDogIuKGkyIpIDogIuKGlSI7DQogICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIDx0aCBrZXk9e2NvbHVtbi5uYW1lfSB0aXRsZT17YCR7Y29sdW1uLnR5cGUgfHwgY29sdW1uLm5hbWV9IMK3IOeCueWHu+aOkuW6j2B9Pg0KICAgICAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT17YGRiLXNvcnQtYnV0dG9uJHthY3RpdmUgPyAiIGFjdGl2ZSIgOiAiIn1gfQ0KICAgICAgICAgICAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiB0b2dnbGVTb3J0KGNvbHVtbi5uYW1lKX0gZGlzYWJsZWQ9e2J1c3l9Pg0KICAgICAgICAgICAgICAgICAgICAgICAgICA8c3Bhbj57Y29sdW1uLm5hbWV9PC9zcGFuPjxzcGFuIGNsYXNzTmFtZT0iZGItc29ydC1tYXJrZXIiPnttYXJrZXJ9PC9zcGFuPg0KICAgICAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+DQogICAgICAgICAgICAgICAgICAgICAgPC90aD47DQogICAgICAgICAgICAgICAgICAgIH0pfQ0KICAgICAgICAgICAgICAgICAgPC90cj4NCiAgICAgICAgICAgICAgICA8L3RoZWFkPg0KICAgICAgICAgICAgICAgIDx0Ym9keT4NCiAgICAgICAgICAgICAgICAgIHtidXN5ICYmIHJvd3MubGVuZ3RoID09PSAwICYmIDx0cj48dGQgY29sU3Bhbj17Y29sdW1ucy5sZW5ndGggKyAxfSBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj7mraPlnKjliqDovb3igKY8L3RkPjwvdHI+fQ0KICAgICAgICAgICAgICAgICAgeyFidXN5ICYmIHJvd3MubGVuZ3RoID09PSAwICYmIDx0cj48dGQgY29sU3Bhbj17Y29sdW1ucy5sZW5ndGggKyAxfSBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj7mmoLml6DmlbDmja7jgII8L3RkPjwvdHI+fQ0KICAgICAgICAgICAgICAgICAge3Jvd3MubWFwKChyb3csIGluZGV4KSA9PiA8dHIga2V5PXtpbmRleH0+DQogICAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9ImRiLXJvdy1pbmRleCI+eyhwYWdlIC0gMSkgKiBwYWdlU2l6ZSArIGluZGV4ICsgMX08L3RkPg0KICAgICAgICAgICAgICAgICAgICB7Y29sdW1ucy5tYXAoKGNvbHVtbikgPT4gew0KICAgICAgICAgICAgICAgICAgICAgIGNvbnN0IHZhbHVlID0gcm93W2NvbHVtbi5uYW1lXTsNCiAgICAgICAgICAgICAgICAgICAgICBjb25zdCB0ZXh0ID0gdmFsdWUgPT0gbnVsbCA/ICJOVUxMIiA6IFN0cmluZyh2YWx1ZSk7DQogICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIDx0ZCBrZXk9e2NvbHVtbi5uYW1lfSB0aXRsZT17dGV4dH0gY2xhc3NOYW1lPXt2YWx1ZSA9PSBudWxsID8gImRiLWNlbGwtbnVsbCIgOiAiIn0+e3RleHR9PC90ZD47DQogICAgICAgICAgICAgICAgICAgIH0pfQ0KICAgICAgICAgICAgICAgICAgPC90cj4pfQ0KICAgICAgICAgICAgICAgIDwvdGJvZHk+DQogICAgICAgICAgICAgIDwvdGFibGU+DQogICAgICAgICAgICA8L2Rpdj4NCg0KICAgICAgICAgICAge3RvdGFsID4gMCAmJiA8QWRtaW5QYWdpbmF0aW9uDQogICAgICAgICAgICAgIGluZm89e2DnrKwgJHtwYWdlfSAvICR7dG90YWxQYWdlc30g6aG1IMK3IOWFsSAke2Zvcm1hdENvdW50KHRvdGFsKX0g6KGMYH0NCiAgICAgICAgICAgICAgcGFnZT17cGFnZX0NCiAgICAgICAgICAgICAgdG90YWxQYWdlcz17dG90YWxQYWdlc30NCiAgICAgICAgICAgICAgYnVzeT17YnVzeX0NCiAgICAgICAgICAgICAgb25QYWdlQ2hhbmdlPXtzZXRQYWdlfQ0KICAgICAgICAgICAgICBwYWdlU2l6ZT17cGFnZVNpemV9DQogICAgICAgICAgICAgIG9uUGFnZVNpemVDaGFuZ2U9e2NoYW5nZVBhZ2VTaXplfQ0KICAgICAgICAgICAgLz59DQogICAgICAgICAgPC8+IDogPGRpdiBjbGFzc05hbWU9ImRiLXBhbmVsLXBsYWNlaG9sZGVyIj7ku47lt6bkvqfpgInmi6nkuIDlvKDmlbDmja7ooajmn6XnnIvlhoXlrrnjgII8L2Rpdj59DQogICAgICAgIDwvc2VjdGlvbj4NCiAgICAgIDwvZGl2Pg0KDQogICAgICB7ZGRsICYmIDxkaXYgY2xhc3NOYW1lPSJtb2RhbC1iYWNrZHJvcCIgb25Nb3VzZURvd249eyhldmVudCkgPT4geyBpZiAoZXZlbnQudGFyZ2V0ID09PSBldmVudC5jdXJyZW50VGFyZ2V0KSBzZXREZGwobnVsbCk7IH19Pg0KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZGRsLW1vZGFsIiByb2xlPSJkaWFsb2ciIGFyaWEtbW9kYWw9InRydWUiIGFyaWEtbGFiZWxsZWRieT0iZGRsLXRpdGxlIj4NCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ib2ZmZXItbW9kYWwtaGVhZCI+DQogICAgICAgICAgICA8ZGl2Pg0KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InBvcG92ZXItbGFiZWwiPlRBQkxFIFNDSEVNQTwvc3Bhbj4NCiAgICAgICAgICAgICAgPGgyIGlkPSJkZGwtdGl0bGUiPntkZGwudGFibGVOYW1lfTwvaDI+DQogICAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtb2RhbC1oZWFkLWFjdGlvbnMiPg0KICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidXR0b24gYnV0dG9uLW91dGxpbmUiIG9uQ2xpY2s9e2NvcHlEZGx9PuWkjeWItiBEREw8L2J1dHRvbj4NCiAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0ibW9kYWwtY2xvc2UiIG9uQ2xpY2s9eygpID0+IHNldERkbChudWxsKX0gYXJpYS1sYWJlbD0i5YWz6ZetIj7DlzwvYnV0dG9uPg0KICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgPC9kaXY+DQogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImRkbC1tb2RhbC1ib2R5Ij4NCiAgICAgICAgICAgIDxTcWxDb2RlIHNxbD17W2RkbC5jcmVhdGVTcWwsIC4uLihkZGwuaW5kZXhlcyA/PyBbXSldLmpvaW4oIjtcbiIpICsgIjsifSAvPg0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICA8L2Rpdj4NCiAgICAgIDwvZGl2Pn0NCiAgICA8Lz59DQogIDwvZGl2PjsNCn0NCg==
+import { useEffect, useMemo, useState } from "react";
+import { apiRequest, toQuery } from "../api";
+import { useAuth } from "../app-context";
+import { formatCount } from "../lib/format";
+import { copyText } from "../lib/clipboard";
+import { SqlCode } from "../lib/sql-highlight";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, AdminHeading } from "../components/admin-ui";
+import { useFlashNotice } from "../hooks/use-flash-notice";
+import { useExcelExport } from "../hooks/use-excel-export";
+
+const TABLE_PATH = "/admin/database/tables";
+
+export default function AdminDatabasePage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canView = isAuthenticated && hasPermission("database.view");
+
+  const [tables, setTables] = useState([]);
+  const [selected, setSelected] = useState(null);
+  const [tableSearch, setTableSearch] = useState("");
+  const [loadingTables, setLoadingTables] = useState(false);
+  const [error, setError] = useState("");
+
+  const [columns, setColumns] = useState([]);
+  const [rows, setRows] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [sortBy, setSortBy] = useState("");
+  const [sortDir, setSortDir] = useState("asc");
+  const [busy, setBusy] = useState(false);
+  const { exporting, exportFile } = useExcelExport();
+  const [ddl, setDdl] = useState(null);
+  const [ddlLoading, setDdlLoading] = useState(false);
+  const [ddlError, setDdlError] = useState("");
+  const [notice, flash] = useFlashNotice();
+
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+
+  const filteredTables = useMemo(() => {
+    const keyword = tableSearch.trim().toLowerCase();
+    return keyword ? tables.filter((table) => table.name.toLowerCase().includes(keyword)) : tables;
+  }, [tables, tableSearch]);
+
+  // 加载表清单（一次性，不分页）。
+  useEffect(() => {
+    if (!canView) return undefined;
+    let active = true;
+    setLoadingTables(true);
+    apiRequest(TABLE_PATH)
+      .then((response) => {
+        if (!active) return;
+        const list = response?.tables ?? [];
+        setTables(list);
+        setSelected((current) => current ?? list[0]?.name ?? null);
+        setError("");
+      })
+      .catch((requestError) => { if (active) setError(requestError.message); })
+      .finally(() => { if (active) setLoadingTables(false); });
+    return () => { active = false; };
+  }, [canView]);
+
+  // 加载当前表的数据；切换表/搜索/翻页时重置页码并重新请求。
+  useEffect(() => {
+    if (!canView || !selected) return undefined;
+    let active = true;
+    setBusy(true);
+    const query = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+    if (appliedSearch) query.set("search", appliedSearch);
+    if (sortBy) { query.set("sortBy", sortBy); query.set("sortDir", sortDir); }
+    apiRequest(`${TABLE_PATH}/${encodeURIComponent(selected)}/rows?${query}`)
+      .then((response) => {
+        if (!active) return;
+        setColumns(response?.columns ?? []);
+        setRows(response?.rows ?? []);
+        setTotal(response?.total ?? 0);
+        if (response?.page && response.page !== page) setPage(response.page);
+        setError("");
+      })
+      .catch((requestError) => { if (active) setError(requestError.message); })
+      .finally(() => { if (active) setBusy(false); });
+    return () => { active = false; };
+  }, [canView, selected, page, pageSize, appliedSearch, sortBy, sortDir]);
+
+  const selectTable = (name) => {
+    setDdl(null);
+    setSelected(name);
+    setPage(1);
+    setSearch("");
+    setAppliedSearch("");
+    setSortBy("");
+    setSortDir("asc");
+  };
+
+  const toggleSort = (columnName) => {
+    if (sortBy === columnName) {
+      setSortDir((current) => (current === "asc" ? "desc" : "asc"));
+    } else {
+      setSortBy(columnName);
+      setSortDir("asc");
+    }
+    setPage(1);
+  };
+
+  const submitSearch = (value) => {
+    setAppliedSearch((value ?? "").trim());
+    setPage(1);
+  };
+
+  const changePageSize = (size) => {
+    setPageSize(size);
+    setPage(1);
+  };
+
+  // 导出当前表：沿用当前搜索词与排序列，导出全部匹配行（不受分页限制，超出单次上限时截断并提示）。
+  const startExport = () => {
+    if (!selected) return;
+    setError("");
+    const query = toQuery({ search: appliedSearch, sortBy, sortDir: sortBy ? sortDir : "" });
+    void exportFile(
+      `${TABLE_PATH}/${encodeURIComponent(selected)}/export${query ? `?${query}` : ""}`,
+      {
+        fallbackFileName: `${selected}.xlsx`,
+        onSuccess: (headers) => {
+          const exported = Number(headers.get("X-Export-Rows") ?? total);
+          const matched = Number(headers.get("X-Export-Total") ?? total);
+          const truncated = headers.get("X-Export-Truncated") === "true";
+          if (truncated) {
+            const limit = Number(headers.get("X-Export-Limit") ?? exported);
+            flash(`已导出前 ${formatCount(exported)} 行（共匹配 ${formatCount(matched)} 行，单次上限 ${formatCount(limit)} 行），可用搜索缩小范围后再导出。`);
+          } else {
+            flash(`已导出 ${formatCount(exported)} 行数据。`);
+          }
+        },
+        onError: (requestError) => setError(requestError.message)
+      }
+    );
+  };
+
+  // 弹窗打开时支持 Esc 关闭。
+  useEffect(() => {
+    if (!ddl) return undefined;
+    const onKey = (event) => { if (event.key === "Escape") setDdl(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ddl]);
+
+  const viewDdl = async () => {
+    if (!selected || ddlLoading) return;
+    setDdlError("");
+    setDdlLoading(true);
+    try {
+      setDdl(await apiRequest(`${TABLE_PATH}/${encodeURIComponent(selected)}/ddl`));
+    } catch (requestError) {
+      setDdlError(requestError.message);
+    } finally {
+      setDdlLoading(false);
+    }
+  };
+
+  const copyDdl = async () => {
+    if (!ddl) return;
+    const text = [ddl.createSql, ...(ddl.indexes ?? [])].join(";\n") + ";";
+    flash(await copyText(text) ? "DDL 已复制。" : "复制失败，请手动选择文本。");
+  };
+
+  return <div className="admin-shell db-admin-shell">
+    <AdminHeading eyebrow="QUANTHUB ADMIN · DATABASE BROWSER" title={<>数据库浏览</>} description={<>只读查看数据库各数据表的内容，支持表名搜索、字段搜索、分页与任意列排序。密码、Token 等敏感字段已自动脱敏。</>} backTo="/admin" />
+
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canView} feature="数据库浏览" />
+
+    {canView && <>
+      <AdminFeedback error={error || ddlError} notice={notice} />
+
+      <div className="db-browser-layout">
+        <aside className="db-table-list">
+          <div className="db-table-list-head">
+            <strong>数据表</strong>
+            <span className="db-table-count">
+              {tableSearch.trim() ? `${filteredTables.length} / ${tables.length}` : `共 ${tables.length}`} 张
+            </span>
+          </div>
+          <div className="db-table-list-filter">
+            <input type="search" value={tableSearch} onChange={(event) => setTableSearch(event.target.value)}
+              placeholder="搜索表名…" aria-label="搜索表名" />
+          </div>
+          <div className="db-table-scroll">
+            {loadingTables && <div className="db-table-empty">正在加载…</div>}
+            {!loadingTables && tables.length === 0 && <div className="db-table-empty">暂无数据表</div>}
+            {!loadingTables && tables.length > 0 && filteredTables.length === 0 && <div className="db-table-empty">没有匹配的数据表</div>}
+            {filteredTables.map((table) => <button
+              key={table.name}
+              type="button"
+              className={`db-table-item${selected === table.name ? " active" : ""}`}
+              onClick={() => selectTable(table.name)}
+            >
+              <span className="db-table-name">{table.name}</span>
+              <span className="db-table-meta">{formatCount(table.rowCount)} 行 · {table.columnCount} 列</span>
+            </button>)}
+          </div>
+        </aside>
+
+        <section className="db-table-panel">
+          {selected ? <>
+            <div className="db-panel-head">
+              <div className="db-panel-title">
+                <h2>{selected}</h2>
+                <span className="db-panel-badge">{formatCount(total)} 行</span>
+              </div>
+              <div className="db-panel-tools">
+                <AdminSearchForm
+                  value={search}
+                  onChange={setSearch}
+                  onSubmit={submitSearch}
+                  placeholder="搜索本表任意字段…"
+                  busy={busy}
+                />
+                <button
+                  type="button"
+                  className="button button-outline db-ddl-button"
+                  onClick={viewDdl}
+                  disabled={busy || ddlLoading}
+                  title="查看当前表的建表语句与索引定义"
+                >{ddlLoading ? "加载中…" : "查看 DDL"}</button>
+                <button
+                  type="button"
+                  className="button button-outline db-export-button"
+                  onClick={startExport}
+                  disabled={busy || exporting || total === 0}
+                  title="按当前搜索与排序导出整张表（不受分页限制，单次最多 50,000 行）为 Excel"
+                >{exporting ? "导出中…" : "导出 Excel"}</button>
+              </div>
+            </div>
+
+            <div className="table-scroll db-table-scroll-wrap">
+              <table className="data-table db-data-table">
+                <thead>
+                  <tr>
+                    <th className="db-row-index">#</th>
+                    {columns.map((column) => {
+                      const active = sortBy === column.name;
+                      const marker = active ? (sortDir === "asc" ? "↑" : "↓") : "↕";
+                      return <th key={column.name} title={`${column.type || column.name} · 点击排序`}>
+                        <button type="button" className={`db-sort-button${active ? " active" : ""}`}
+                          onClick={() => toggleSort(column.name)} disabled={busy}>
+                          <span>{column.name}</span><span className="db-sort-marker">{marker}</span>
+                        </button>
+                      </th>;
+                    })}
+                  </tr>
+                </thead>
+                <tbody>
+                  {busy && rows.length === 0 && <tr><td colSpan={columns.length + 1} className="empty-state">正在加载…</td></tr>}
+                  {!busy && rows.length === 0 && <tr><td colSpan={columns.length + 1} className="empty-state">暂无数据。</td></tr>}
+                  {rows.map((row, index) => <tr key={index}>
+                    <td className="db-row-index">{(page - 1) * pageSize + index + 1}</td>
+                    {columns.map((column) => {
+                      const value = row[column.name];
+                      const text = value == null ? "NULL" : String(value);
+                      return <td key={column.name} title={text} className={value == null ? "db-cell-null" : ""}>{text}</td>;
+                    })}
+                  </tr>)}
+                </tbody>
+              </table>
+            </div>
+
+            {total > 0 && <AdminPagination
+              info={`第 ${page} / ${totalPages} 页 · 共 ${formatCount(total)} 行`}
+              page={page}
+              totalPages={totalPages}
+              busy={busy}
+              onPageChange={setPage}
+              pageSize={pageSize}
+              onPageSizeChange={changePageSize}
+            />}
+          </> : <div className="db-panel-placeholder">从左侧选择一张数据表查看内容。</div>}
+        </section>
+      </div>
+
+      {ddl && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setDdl(null); }}>
+        <div className="ddl-modal" role="dialog" aria-modal="true" aria-labelledby="ddl-title">
+          <div className="offer-modal-head">
+            <div>
+              <span className="popover-label">TABLE SCHEMA</span>
+              <h2 id="ddl-title">{ddl.tableName}</h2>
+            </div>
+            <div className="modal-head-actions">
+              <button type="button" className="button button-outline" onClick={copyDdl}>复制 DDL</button>
+              <button type="button" className="modal-close" onClick={() => setDdl(null)} aria-label="关闭">×</button>
+            </div>
+          </div>
+          <div className="ddl-modal-body">
+            <SqlCode sql={[ddl.createSql, ...(ddl.indexes ?? [])].join(";\n") + ";"} />
+          </div>
+        </div>
+      </div>}
+    </>}
+  </div>;
+}

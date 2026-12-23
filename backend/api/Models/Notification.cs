@@ -1,1 +1,14 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpwdWJsaWMgc2VhbGVkIGNsYXNzIE5vdGlmaWNhdGlvbgp7CiAgICBwdWJsaWMgaW50IElkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBpbnQgVXNlcklkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBOb3RpZmljYXRpb25LaW5kIEtpbmQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBUaXRsZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIE1lc3NhZ2UgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gTGlua1VybCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgYm9vbCBJc1JlYWQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0IENyZWF0ZWRBdFV0YyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgRGF0ZVRpbWVPZmZzZXQ/IFJlYWRBdFV0YyB7IGdldDsgc2V0OyB9Cn0K
+namespace QuantHub.Api.Models;
+
+public sealed class Notification
+{
+    public int Id { get; set; }
+    public int UserId { get; set; }
+    public NotificationKind Kind { get; set; }
+    public required string Title { get; set; }
+    public required string Message { get; set; }
+    public string? LinkUrl { get; set; }
+    public bool IsRead { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+    public DateTimeOffset? ReadAtUtc { get; set; }
+}

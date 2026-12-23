@@ -1,1 +1,23 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgovLy8gPHN1bW1hcnk+QSBzaW5nbGUgSFRUUCBBUEkgY2FsbCByZWNvcmRlZCBieSB0aGUgQVBJIGxvZ2dpbmcgbWlkZGxld2FyZS48L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgQXBpTG9nCnsKICAgIHB1YmxpYyBsb25nIElkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZU9mZnNldCBSZXF1ZXN0ZWRBdFV0YyB7IGdldDsgc2V0OyB9CiAgICAvLy8gPHN1bW1hcnk+VVRDIFVuaXggbWlsbGlzZWNvbmRzOyB1c2VkIGZvciByYW5nZSBxdWVyaWVzIGJlY2F1c2UgU1FMaXRlIGNhbm5vdCBjb21wYXJlIERhdGVUaW1lT2Zmc2V0IGNvbHVtbnMuPC9zdW1tYXJ5PgogICAgcHVibGljIGxvbmcgUmVxdWVzdGVkQXRVbml4TXMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBNZXRob2QgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBQYXRoIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IFF1ZXJ5U3RyaW5nIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IFJvdXRlVGVtcGxhdGUgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludCBTdGF0dXNDb2RlIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBsb25nIER1cmF0aW9uTXMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGJvb2wgU3VjY2VlZGVkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBpbnQ/IFVzZXJJZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBVc2VyRW1haWwgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gQ2xpZW50SXAgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gVXNlckFnZW50IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IFJlcXVlc3RCb2R5IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEVycm9yTWVzc2FnZSB7IGdldDsgc2V0OyB9Cn0K
+namespace QuantHub.Api.Models;
+
+/// <summary>A single HTTP API call recorded by the API logging middleware.</summary>
+public sealed class ApiLog
+{
+    public long Id { get; set; }
+    public DateTimeOffset RequestedAtUtc { get; set; }
+    /// <summary>UTC Unix milliseconds; used for range queries because SQLite cannot compare DateTimeOffset columns.</summary>
+    public long RequestedAtUnixMs { get; set; }
+    public required string Method { get; set; }
+    public required string Path { get; set; }
+    public string? QueryString { get; set; }
+    public string? RouteTemplate { get; set; }
+    public int StatusCode { get; set; }
+    public long DurationMs { get; set; }
+    public bool Succeeded { get; set; }
+    public int? UserId { get; set; }
+    public string? UserEmail { get; set; }
+    public string? ClientIp { get; set; }
+    public string? UserAgent { get; set; }
+    public string? RequestBody { get; set; }
+    public string? ErrorMessage { get; set; }
+}

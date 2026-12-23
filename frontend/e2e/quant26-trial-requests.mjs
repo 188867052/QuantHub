@@ -1,1 +1,186 @@
-LyoqCiAqIFFVQU5ULTI2IOiHquWKqCBVSSDnq6/liLDnq6/mtYvor5XvvIhDaHJvbWUgKyBDRFDvvIzml6DpnIDpop3lpJYgbnBtIOS+nei1lu+8ieOAggogKgogKiDov5DooYzvvJpucG0gcnVuIHRlc3Q6ZTJlCiAqIOeOr+Wig+WPmOmHj++8mkUyRV9CQVNFIC8gRTJFX1NTTyAvIEUyRV9FTUFJTCAvIEUyRV9QQVNTV09SRCAvIEUyRV9FVklERU5DRV9ESVIgLyBFMkVfQ0hST01FCiAqIOimhueblu+8mlNTTyDnmbvlvZUg4oaSIOaPkOS6pOivleeUqOeUs+ivtyDihpIg5Lya5ZGY5Lit5b+D44CM5oiR55qE6LSm5oi344CN5bGV56S655Sz6K+354q25oCB5LiU5LiN5YaN5pi+56S644CM55Sz6K+36K+V55So44CN6ZO+5o6l44CCCiAqIOWFs+mUruatpemqpOaIquWbvuS/neWtmOWcqCBhcnRpZmFjdHMvdWktZXZpZGVuY2UvUVVBTlQtMjYv77yI5LiN5o+Q5LqkIGdpdO+8ieOAggogKiDor7TmmI7vvJrmtYvor5XkvJrkuLogRTJFIOmCrueuseWGmeWFpeS4gOadoSBQdXJwb3NlIOWQqyAiUVVBTlQtMjYgRTJFIiDnmoTnlLPor7fvvIzpqozor4HlkI7pnIDlnKjmnI3liqHnq6/muIXnkIbjgIIKICovCmltcG9ydCB7IHNwYXduIH0gZnJvbSAibm9kZTpjaGlsZF9wcm9jZXNzIjsKaW1wb3J0IHsgbWtkaXJTeW5jLCB3cml0ZUZpbGVTeW5jLCBleGlzdHNTeW5jIH0gZnJvbSAibm9kZTpmcyI7CmltcG9ydCB7IHRtcGRpciB9IGZyb20gIm5vZGU6b3MiOwppbXBvcnQgeyBqb2luLCByZXNvbHZlIH0gZnJvbSAibm9kZTpwYXRoIjsKaW1wb3J0IHsgZmlsZVVSTFRvUGF0aCB9IGZyb20gIm5vZGU6dXJsIjsKCmNvbnN0IEhFUkUgPSBmaWxlVVJMVG9QYXRoKG5ldyBVUkwoIi4iLCBpbXBvcnQubWV0YS51cmwpKTsKY29uc3QgUkVQT19ST09UID0gcmVzb2x2ZShIRVJFLCAiLi4vLi4iKTsKY29uc3QgQkFTRSA9IChwcm9jZXNzLmVudi5FMkVfQkFTRSA/PyAiaHR0cDovLzEyMi41MS4zMi44MTo4MDgwIikucmVwbGFjZSgvXC8kLywgIiIpOwpjb25zdCBTU08gPSAocHJvY2Vzcy5lbnYuRTJFX1NTTyA/PyAiaHR0cDovLzEyMi41MS4zMi44MTo4MDgzIikucmVwbGFjZSgvXC8kLywgIiIpOwpjb25zdCBFTUFJTCA9IHByb2Nlc3MuZW52LkUyRV9FTUFJTCA/PyAiYWdlbnRAc3NvLmNvbSI7CmNvbnN0IFBBU1NXT1JEID0gcHJvY2Vzcy5lbnYuRTJFX1BBU1NXT1JEID8/ICIxMjMiOwpjb25zdCBFVklERU5DRV9ESVIgPSBwcm9jZXNzLmVudi5FMkVfRVZJREVOQ0VfRElSID8/IGpvaW4oUkVQT19ST09ULCAiYXJ0aWZhY3RzL3VpLWV2aWRlbmNlL1FVQU5ULTI2Iik7Cgpjb25zdCBDSFJPTUVfQ0FORElEQVRFUyA9IFsKICBwcm9jZXNzLmVudi5FMkVfQ0hST01FLAogICJDOi9Qcm9ncmFtIEZpbGVzL0dvb2dsZS9DaHJvbWUvQXBwbGljYXRpb24vY2hyb21lLmV4ZSIsCiAgIkM6L1Byb2dyYW0gRmlsZXMgKHg4NikvR29vZ2xlL0Nocm9tZS9BcHBsaWNhdGlvbi9jaHJvbWUuZXhlIiwKICAiL3Vzci9iaW4vZ29vZ2xlLWNocm9tZSIsCiAgIi91c3IvYmluL2Nocm9taXVtIgpdLmZpbHRlcihCb29sZWFuKTsKY29uc3QgY2hyb21lUGF0aCA9IENIUk9NRV9DQU5ESURBVEVTLmZpbmQoKGNhbmRpZGF0ZSkgPT4gZXhpc3RzU3luYyhjYW5kaWRhdGUpKTsKaWYgKCFjaHJvbWVQYXRoKSB0aHJvdyBuZXcgRXJyb3IoIuacquaJvuWIsCBDaHJvbWXvvIzor7forr7nva4gRTJFX0NIUk9NRSIpOwoKY29uc3Qgc2xlZXAgPSAobXMpID0+IG5ldyBQcm9taXNlKChyKSA9PiBzZXRUaW1lb3V0KHIsIG1zKSk7CmNvbnN0IGFzc2VydCA9IChjb25kaXRpb24sIG1lc3NhZ2UpID0+IHsgaWYgKCFjb25kaXRpb24pIHRocm93IG5ldyBFcnJvcihtZXNzYWdlKTsgfTsKY29uc3QgcmVjb3JkID0gKG5hbWUsIGRldGFpbCkgPT4gY29uc29sZS5sb2coYFtQQVNTXSAke25hbWV9OiAke2RldGFpbH1gKTsKCmFzeW5jIGZ1bmN0aW9uIGpzb25HZXQodXJsKSB7CiAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2godXJsKTsKICBhc3NlcnQocmVzLm9rLCBgJHt1cmx9IOi/lOWbniAke3Jlcy5zdGF0dXN9YCk7CiAgcmV0dXJuIHJlcy5qc29uKCk7Cn0KCmFzeW5jIGZ1bmN0aW9uIHdhaXRGb3JDZHAocG9ydCkgewogIGZvciAobGV0IGkgPSAwOyBpIDwgNDA7IGkrKykgewogICAgdHJ5IHsKICAgICAgYXdhaXQganNvbkdldChgaHR0cDovLzEyNy4wLjAuMToke3BvcnR9L2pzb24vdmVyc2lvbmApOwogICAgICByZXR1cm47CiAgICB9IGNhdGNoIHsKICAgICAgYXdhaXQgc2xlZXAoMjUwKTsKICAgIH0KICB9CiAgdGhyb3cgbmV3IEVycm9yKCJDaHJvbWUgQ0RQIOerr+WPo+acquWwsee7qiIpOwp9CgpjbGFzcyBDZHAgewogIGNvbnN0cnVjdG9yKHdzKSB7CiAgICB0aGlzLndzID0gd3M7CiAgICB0aGlzLmlkID0gMDsKICAgIHRoaXMucGVuZGluZyA9IG5ldyBNYXAoKTsKICAgIHdzLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCAoZXZlbnQpID0+IHsKICAgICAgY29uc3QgbXNnID0gSlNPTi5wYXJzZShldmVudC5kYXRhKTsKICAgICAgaWYgKG1zZy5pZCAmJiB0aGlzLnBlbmRpbmcuaGFzKG1zZy5pZCkpIHsKICAgICAgICB0aGlzLnBlbmRpbmcuZ2V0KG1zZy5pZCkobXNnKTsKICAgICAgICB0aGlzLnBlbmRpbmcuZGVsZXRlKG1zZy5pZCk7CiAgICAgIH0KICAgIH0pOwogIH0KICBzdGF0aWMgYXN5bmMgY29ubmVjdChwb3J0KSB7CiAgICBjb25zdCB0YXJnZXRzID0gYXdhaXQganNvbkdldChgaHR0cDovLzEyNy4wLjAuMToke3BvcnR9L2pzb25gKTsKICAgIGNvbnN0IHBhZ2UgPSB0YXJnZXRzLmZpbmQoKHQpID0+IHQudHlwZSA9PT0gInBhZ2UiKTsKICAgIGFzc2VydChwYWdlLCAi5pyq5om+5YiwIENocm9tZSBwYWdlIHRhcmdldCIpOwogICAgY29uc3Qgd3MgPSBuZXcgV2ViU29ja2V0KHBhZ2Uud2ViU29ja2V0RGVidWdnZXJVcmwpOwogICAgYXdhaXQgbmV3IFByb21pc2UoKHJlc29sdmVSZWFkeSwgcmVqZWN0UmVhZHkpID0+IHsKICAgICAgd3MuYWRkRXZlbnRMaXN0ZW5lcigib3BlbiIsIHJlc29sdmVSZWFkeSwgeyBvbmNlOiB0cnVlIH0pOwogICAgICB3cy5hZGRFdmVudExpc3RlbmVyKCJlcnJvciIsIHJlamVjdFJlYWR5LCB7IG9uY2U6IHRydWUgfSk7CiAgICB9KTsKICAgIGNvbnN0IGNkcCA9IG5ldyBDZHAod3MpOwogICAgYXdhaXQgY2RwLnNlbmQoIlBhZ2UuZW5hYmxlIik7CiAgICBhd2FpdCBjZHAuc2VuZCgiUnVudGltZS5lbmFibGUiKTsKICAgIHJldHVybiBjZHA7CiAgfQogIHNlbmQobWV0aG9kLCBwYXJhbXMgPSB7fSkgewogICAgY29uc3QgaWQgPSArK3RoaXMuaWQ7CiAgICByZXR1cm4gbmV3IFByb21pc2UoKHJlc29sdmVTZW5kKSA9PiB7CiAgICAgIHRoaXMucGVuZGluZy5zZXQoaWQsIHJlc29sdmVTZW5kKTsKICAgICAgdGhpcy53cy5zZW5kKEpTT04uc3RyaW5naWZ5KHsgaWQsIG1ldGhvZCwgcGFyYW1zIH0pKTsKICAgIH0pOwogIH0KICBhc3luYyBldmFsKGV4cHJlc3Npb24pIHsKICAgIGNvbnN0IHJlcyA9IGF3YWl0IHRoaXMuc2VuZCgiUnVudGltZS5ldmFsdWF0ZSIsIHsgZXhwcmVzc2lvbiwgYXdhaXRQcm9taXNlOiB0cnVlLCByZXR1cm5CeVZhbHVlOiB0cnVlIH0pOwogICAgaWYgKHJlcy5yZXN1bHQ/LmV4Y2VwdGlvbkRldGFpbHMpIHRocm93IG5ldyBFcnJvcihg6aG16Z2i6ISa5pys5byC5bi477yaJHtKU09OLnN0cmluZ2lmeShyZXMucmVzdWx0LmV4Y2VwdGlvbkRldGFpbHMpfWApOwogICAgcmV0dXJuIHJlcy5yZXN1bHQ/LnJlc3VsdD8udmFsdWU7CiAgfQogIGFzeW5jIHdhaXRGb3IoZXhwcmVzc2lvbiwgbGFiZWwsIHRpbWVvdXRNcyA9IDIwMDAwKSB7CiAgICBjb25zdCBkZWFkbGluZSA9IERhdGUubm93KCkgKyB0aW1lb3V0TXM7CiAgICB3aGlsZSAoRGF0ZS5ub3coKSA8IGRlYWRsaW5lKSB7CiAgICAgIHRyeSB7IGlmIChhd2FpdCB0aGlzLmV2YWwoZXhwcmVzc2lvbikpIHJldHVybjsgfSBjYXRjaCB7IC8qIOmhtemdouWIh+aNouS4rSAqLyB9CiAgICAgIGF3YWl0IHNsZWVwKDI1MCk7CiAgICB9CiAgICB0aHJvdyBuZXcgRXJyb3IoYOetieW+hei2heaXtu+8miR7bGFiZWx9YCk7CiAgfQogIGFzeW5jIG5hdmlnYXRlKHVybCkgewogICAgYXdhaXQgdGhpcy5zZW5kKCJQYWdlLm5hdmlnYXRlIiwgeyB1cmwgfSk7CiAgICBhd2FpdCBzbGVlcCg3MDApOwogIH0KICBhc3luYyBzY3JlZW5zaG90KG5hbWUpIHsKICAgIG1rZGlyU3luYyhFVklERU5DRV9ESVIsIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwogICAgY29uc3Qgc2hvdCA9IGF3YWl0IHRoaXMuc2VuZCgiUGFnZS5jYXB0dXJlU2NyZWVuc2hvdCIsIHsgZm9ybWF0OiAicG5nIiwgY2FwdHVyZUJleW9uZFZpZXdwb3J0OiBmYWxzZSB9KTsKICAgIGNvbnN0IHBhdGggPSBqb2luKEVWSURFTkNFX0RJUiwgbmFtZSk7CiAgICB3cml0ZUZpbGVTeW5jKHBhdGgsIEJ1ZmZlci5mcm9tKHNob3QucmVzdWx0LmRhdGEsICJiYXNlNjQiKSk7CiAgICByZXR1cm4gcGF0aDsKICB9CiAgY2xvc2UoKSB7IHRoaXMud3MuY2xvc2UoKTsgfQp9Cgphc3luYyBmdW5jdGlvbiBtYWluKCkgewogIGNvbnN0IHBvcnQgPSA5NjAwICsgTWF0aC5mbG9vcihNYXRoLnJhbmRvbSgpICogNDAwKTsKICBjb25zdCBwcm9maWxlRGlyID0gam9pbih0bXBkaXIoKSwgYHF1YW50LWUyZS0yNi0ke0RhdGUubm93KCl9LSR7cG9ydH1gKTsKICBjb25zdCBjaHJvbWUgPSBzcGF3bihjaHJvbWVQYXRoLCBbCiAgICAiLS1oZWFkbGVzcz1uZXciLCAiLS1kaXNhYmxlLWdwdSIsICItLW5vLXNhbmRib3giLCAiLS1oaWRlLXNjcm9sbGJhcnMiLAogICAgIi0td2luZG93LXNpemU9MTQ0MCw5MDAiLCBgLS1yZW1vdGUtZGVidWdnaW5nLXBvcnQ9JHtwb3J0fWAsCiAgICBgLS11c2VyLWRhdGEtZGlyPSR7cHJvZmlsZURpcn1gLCAiYWJvdXQ6YmxhbmsiCiAgXSwgeyBzdGRpbzogImlnbm9yZSIgfSk7CgogIGxldCBjZHA7CiAgdHJ5IHsKICAgIGF3YWl0IHdhaXRGb3JDZHAocG9ydCk7CiAgICBjZHAgPSBhd2FpdCBDZHAuY29ubmVjdChwb3J0KTsKCiAgICAvLyAxKSBTU08g55m75b2V5bu656uLIFF1YW50SHViIOeZu+W9leaAgQogICAgY29uc3QgbG9naW4gPSBhd2FpdCBmZXRjaChgJHtTU099L2FwaS9hdXRoL2xvZ2luYCwgewogICAgICBtZXRob2Q6ICJQT1NUIiwKICAgICAgaGVhZGVyczogeyAiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24iIH0sCiAgICAgIGJvZHk6IEpTT04uc3RyaW5naWZ5KHsKICAgICAgICBlbWFpbDogRU1BSUwsIHBhc3N3b3JkOiBQQVNTV09SRCwgY2xpZW50SWQ6ICJxdWFudCIsCiAgICAgICAgcmVkaXJlY3RVcmk6IGAke0JBU0V9L2FwaS9hdXRoL3Nzby9jYWxsYmFja2AsIHN0YXRlOiAiZTJlLXF1YW50LTI2IiwgbmV4dDogIi9hY2NvdW50IgogICAgICB9KQogICAgfSkudGhlbigocikgPT4gci5qc29uKCkpOwogICAgYXNzZXJ0KGxvZ2luLnJlZGlyZWN0VXJsLCAiU1NPIOeZu+W9leacqui/lOWbniByZWRpcmVjdFVybCIpOwogICAgY29uc3QgdGlja2V0ID0gbmV3IFVSTChsb2dpbi5yZWRpcmVjdFVybCkuc2VhcmNoUGFyYW1zLmdldCgidGlja2V0Iik7CiAgICBhc3NlcnQodGlja2V0LCAiU1NPIOeZu+W9leacqui/lOWbniB0aWNrZXQiKTsKICAgIGF3YWl0IGNkcC5uYXZpZ2F0ZShgJHtCQVNFfS9hcGkvYXV0aC9zc28vY2FsbGJhY2s/dGlja2V0PSR7ZW5jb2RlVVJJQ29tcG9uZW50KHRpY2tldCl9JnN0YXRlPWUyZS1xdWFudC0yNiZuZXh0PSUyRmFjY291bnRgKTsKICAgIGF3YWl0IGNkcC53YWl0Rm9yKCIhIWxvY2FsU3RvcmFnZS5nZXRJdGVtKCdxZl90b2tlbicpIiwgIlNTTyDlm57osIPlu7rnq4vnmbvlvZXmgIEiKTsKICAgIGF3YWl0IGNkcC53YWl0Rm9yKCJsb2NhdGlvbi5wYXRobmFtZSA9PT0gJy9hY2NvdW50JyIsICLlm57ot7PliLAgL2FjY291bnQiKTsKICAgIHJlY29yZCgiU1NPIOeZu+W9lSIsIGDotKblj7cgJHtFTUFJTH0g55m75b2V5bm26L+b5YWlIC9hY2NvdW50YCk7CgogICAgLy8gMikg5o+Q5Lqk5LiA5p2h5bimIEUyRSDmoIforrDnmoTor5XnlKjnlLPor7fvvIjoi6XlvZPliY3pgq7nrrHml6DlvoXlrqHmibnnlLPor7fvvIkKICAgIGNvbnN0IHN1Ym1pdCA9IGF3YWl0IGZldGNoKGAke0JBU0V9L2FwaS90cmlhbC1yZXF1ZXN0c2AsIHsKICAgICAgbWV0aG9kOiAiUE9TVCIsCiAgICAgIGhlYWRlcnM6IHsgIkNvbnRlbnQtVHlwZSI6ICJhcHBsaWNhdGlvbi9qc29uIiB9LAogICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7CiAgICAgICAgZW1haWw6IEVNQUlMLCBjb21wYW55OiAiUVVBTlQtMjYgRTJFIiwgcHVycG9zZTogIlFVQU5ULTI2IEUyRSDoh6rliqggVUkg5rWL6K+VIgogICAgICB9KQogICAgfSk7CiAgICBhc3NlcnQoc3VibWl0Lm9rIHx8IHN1Ym1pdC5zdGF0dXMgPT09IDQwOSwgYOaPkOS6pOivleeUqOeUs+ivt+Wksei0pe+8miR7c3VibWl0LnN0YXR1c30gJHthd2FpdCBzdWJtaXQudGV4dCgpfWApOwogICAgcmVjb3JkKCLmj5DkuqTor5XnlKjnlLPor7ciLCBgSFRUUCAke3N1Ym1pdC5zdGF0dXN977yINDA5IOihqOekuuW3suacieW+heWuoeaJueeUs+ivt++8jOWQjOagt+a7oei2s+WxleekuuadoeS7tu+8iWApOwoKICAgIC8vIDMpIOWIt+aWsOi0puaIt+mhte+8jOmqjOivgeOAjOaIkeeahOivleeUqOeUs+ivt+OAjeWxleekuuS4lOS4jeWGjeWHuueOsOOAjOeUs+ivt+ivleeUqOOAjemTvuaOpQogICAgYXdhaXQgY2RwLm5hdmlnYXRlKGAke0JBU0V9L2FjY291bnRgKTsKICAgIGF3YWl0IGNkcC53YWl0Rm9yKCJkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcubXktdHJpYWxzLXNlY3Rpb24gLm15LXRyaWFsLWNhcmQnKSAhPT0gbnVsbCIsICLmiJHnmoTor5XnlKjnlLPor7fljaHniYciKTsKICAgIGNvbnN0IHN0YXRlID0gYXdhaXQgY2RwLmV2YWwoYCgoKSA9PiB7CiAgICAgIGNvbnN0IGNhcmQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCcubXktdHJpYWxzLXNlY3Rpb24gLm15LXRyaWFsLWNhcmQnKTsKICAgICAgcmV0dXJuIHsKICAgICAgICBzdGF0dXM6IGNhcmQ/LnF1ZXJ5U2VsZWN0b3IoJy5teS10cmlhbC1zdGF0dXMnKT8udGV4dENvbnRlbnQ/LnRyaW0oKSwKICAgICAgICBjb21wYW55OiBjYXJkPy50ZXh0Q29udGVudD8uaW5jbHVkZXMoJ1FVQU5ULTI2IEUyRScpIHx8IGNhcmQ/LnRleHRDb250ZW50Py5pbmNsdWRlcygn56S65L6L56eR5oqAJyksCiAgICAgICAgdHJpYWxMaW5rczogZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLmFjY291bnQtcGFnZSBhW2hyZWY9Ii90cmlhbCJdJykubGVuZ3RoLAogICAgICAgIHRyaWFsTGlua0h0bWw6IEFycmF5LmZyb20oZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLmFjY291bnQtcGFnZSBhW2hyZWY9Ii90cmlhbCJdJykpLm1hcCgoYSkgPT4gYS5vdXRlckhUTUwpLAogICAgICAgIGhlYWRpbmc6IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJy5teS10cmlhbHMtaGVhZCBoMicpPy50ZXh0Q29udGVudD8udHJpbSgpCiAgICAgIH07CiAgICB9KSgpYCk7CiAgICBhc3NlcnQoc3RhdGUuaGVhZGluZyA9PT0gIuaIkeeahOivleeUqOeUs+ivtyIsIGDmnKrmib7liLDjgIzmiJHnmoTor5XnlKjnlLPor7fjgI3ljLrlnZfvvJoke0pTT04uc3RyaW5naWZ5KHN0YXRlKX1gKTsKICAgIGFzc2VydChzdGF0ZS5zdGF0dXMgPT09ICLlvoXlrqHmibkiIHx8IHN0YXRlLnN0YXR1cyA9PT0gIuW3sumAmui/hyIsIGDnlLPor7fnirbmgIHlvILluLjvvJoke0pTT04uc3RyaW5naWZ5KHN0YXRlKX1gKTsKICAgIGFzc2VydChzdGF0ZS50cmlhbExpbmtzID09PSAwLCBg5LuN5pi+56S644CM55Sz6K+36K+V55So44CN6ZO+5o6l77yaJHtKU09OLnN0cmluZ2lmeShzdGF0ZSl9YCk7CiAgICBjb25zdCBzaG90ID0gYXdhaXQgY2RwLnNjcmVlbnNob3QoImFjY291bnQtdHJpYWwtcGVuZGluZy5wbmciKTsKICAgIHJlY29yZCgi6LSm5oi36aG15bGV56S65oiR55qE6K+V55So55Sz6K+3IiwgYOeKtuaAgT0ke3N0YXRlLnN0YXR1c33vvIznlLPor7for5XnlKjpk77mjqXmlbA9JHtzdGF0ZS50cmlhbExpbmtzfe+8jOaIquWbviAke3Nob3R9YCk7CiAgfSBmaW5hbGx5IHsKICAgIGNkcD8uY2xvc2UoKTsKICAgIGNocm9tZS5raWxsKCk7CiAgfQp9CgptYWluKCkuY2F0Y2goKGVycm9yKSA9PiB7CiAgY29uc29sZS5lcnJvcihgW0ZBSUxdICR7ZXJyb3IubWVzc2FnZX1gKTsKICBwcm9jZXNzLmV4aXQoMSk7Cn0pOwo=
+/**
+ * QUANT-26 自动 UI 端到端测试（Chrome + CDP，无需额外 npm 依赖）。
+ *
+ * 运行：npm run test:e2e
+ * 环境变量：E2E_BASE / E2E_SSO / E2E_EMAIL / E2E_PASSWORD / E2E_EVIDENCE_DIR / E2E_CHROME
+ * 覆盖：SSO 登录 → 提交试用申请 → 会员中心「我的账户」展示申请状态且不再显示「申请试用」链接。
+ * 关键步骤截图保存在 artifacts/ui-evidence/QUANT-26/（不提交 git）。
+ * 说明：测试会为 E2E 邮箱写入一条 Purpose 含 "QUANT-26 E2E" 的申请，验证后需在服务端清理。
+ */
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = fileURLToPath(new URL(".", import.meta.url));
+const REPO_ROOT = resolve(HERE, "../..");
+const BASE = (process.env.E2E_BASE ?? "http://122.51.32.81:8080").replace(/\/$/, "");
+const SSO = (process.env.E2E_SSO ?? "http://122.51.32.81:8083").replace(/\/$/, "");
+const EMAIL = process.env.E2E_EMAIL ?? "agent@sso.com";
+const PASSWORD = process.env.E2E_PASSWORD ?? "123";
+const EVIDENCE_DIR = process.env.E2E_EVIDENCE_DIR ?? join(REPO_ROOT, "artifacts/ui-evidence/QUANT-26");
+
+const CHROME_CANDIDATES = [
+  process.env.E2E_CHROME,
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium"
+].filter(Boolean);
+const chromePath = CHROME_CANDIDATES.find((candidate) => existsSync(candidate));
+if (!chromePath) throw new Error("未找到 Chrome，请设置 E2E_CHROME");
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+const record = (name, detail) => console.log(`[PASS] ${name}: ${detail}`);
+
+async function jsonGet(url) {
+  const res = await fetch(url);
+  assert(res.ok, `${url} 返回 ${res.status}`);
+  return res.json();
+}
+
+async function waitForCdp(port) {
+  for (let i = 0; i < 40; i++) {
+    try {
+      await jsonGet(`http://127.0.0.1:${port}/json/version`);
+      return;
+    } catch {
+      await sleep(250);
+    }
+  }
+  throw new Error("Chrome CDP 端口未就绪");
+}
+
+class Cdp {
+  constructor(ws) {
+    this.ws = ws;
+    this.id = 0;
+    this.pending = new Map();
+    ws.addEventListener("message", (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.id && this.pending.has(msg.id)) {
+        this.pending.get(msg.id)(msg);
+        this.pending.delete(msg.id);
+      }
+    });
+  }
+  static async connect(port) {
+    const targets = await jsonGet(`http://127.0.0.1:${port}/json`);
+    const page = targets.find((t) => t.type === "page");
+    assert(page, "未找到 Chrome page target");
+    const ws = new WebSocket(page.webSocketDebuggerUrl);
+    await new Promise((resolveReady, rejectReady) => {
+      ws.addEventListener("open", resolveReady, { once: true });
+      ws.addEventListener("error", rejectReady, { once: true });
+    });
+    const cdp = new Cdp(ws);
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    return cdp;
+  }
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((resolveSend) => {
+      this.pending.set(id, resolveSend);
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async eval(expression) {
+    const res = await this.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    if (res.result?.exceptionDetails) throw new Error(`页面脚本异常：${JSON.stringify(res.result.exceptionDetails)}`);
+    return res.result?.result?.value;
+  }
+  async waitFor(expression, label, timeoutMs = 20000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      try { if (await this.eval(expression)) return; } catch { /* 页面切换中 */ }
+      await sleep(250);
+    }
+    throw new Error(`等待超时：${label}`);
+  }
+  async navigate(url) {
+    await this.send("Page.navigate", { url });
+    await sleep(700);
+  }
+  async screenshot(name) {
+    mkdirSync(EVIDENCE_DIR, { recursive: true });
+    const shot = await this.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+    const path = join(EVIDENCE_DIR, name);
+    writeFileSync(path, Buffer.from(shot.result.data, "base64"));
+    return path;
+  }
+  close() { this.ws.close(); }
+}
+
+async function main() {
+  const port = 9600 + Math.floor(Math.random() * 400);
+  const profileDir = join(tmpdir(), `quant-e2e-26-${Date.now()}-${port}`);
+  const chrome = spawn(chromePath, [
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+    "--window-size=1440,900", `--remote-debugging-port=${port}`,
+    `--user-data-dir=${profileDir}`, "about:blank"
+  ], { stdio: "ignore" });
+
+  let cdp;
+  try {
+    await waitForCdp(port);
+    cdp = await Cdp.connect(port);
+
+    // 1) SSO 登录建立 QuantHub 登录态
+    const login = await fetch(`${SSO}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: EMAIL, password: PASSWORD, clientId: "quant",
+        redirectUri: `${BASE}/api/auth/sso/callback`, state: "e2e-quant-26", next: "/account"
+      })
+    }).then((r) => r.json());
+    assert(login.redirectUrl, "SSO 登录未返回 redirectUrl");
+    const ticket = new URL(login.redirectUrl).searchParams.get("ticket");
+    assert(ticket, "SSO 登录未返回 ticket");
+    await cdp.navigate(`${BASE}/api/auth/sso/callback?ticket=${encodeURIComponent(ticket)}&state=e2e-quant-26&next=%2Faccount`);
+    await cdp.waitFor("!!localStorage.getItem('qf_token')", "SSO 回调建立登录态");
+    await cdp.waitFor("location.pathname === '/account'", "回跳到 /account");
+    record("SSO 登录", `账号 ${EMAIL} 登录并进入 /account`);
+
+    // 2) 提交一条带 E2E 标记的试用申请（若当前邮箱无待审批申请）
+    const submit = await fetch(`${BASE}/api/trial-requests`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: EMAIL, company: "QUANT-26 E2E", purpose: "QUANT-26 E2E 自动 UI 测试"
+      })
+    });
+    assert(submit.ok || submit.status === 409, `提交试用申请失败：${submit.status} ${await submit.text()}`);
+    record("提交试用申请", `HTTP ${submit.status}（409 表示已有待审批申请，同样满足展示条件）`);
+
+    // 3) 刷新账户页，验证「我的试用申请」展示且不再出现「申请试用」链接
+    await cdp.navigate(`${BASE}/account`);
+    await cdp.waitFor("document.querySelector('.my-trials-section .my-trial-card') !== null", "我的试用申请卡片");
+    const state = await cdp.eval(`(() => {
+      const card = document.querySelector('.my-trials-section .my-trial-card');
+      return {
+        status: card?.querySelector('.my-trial-status')?.textContent?.trim(),
+        company: card?.textContent?.includes('QUANT-26 E2E') || card?.textContent?.includes('示例科技'),
+        trialLinks: document.querySelectorAll('.account-page a[href="/trial"]').length,
+        trialLinkHtml: Array.from(document.querySelectorAll('.account-page a[href="/trial"]')).map((a) => a.outerHTML),
+        heading: document.querySelector('.my-trials-head h2')?.textContent?.trim()
+      };
+    })()`);
+    assert(state.heading === "我的试用申请", `未找到「我的试用申请」区块：${JSON.stringify(state)}`);
+    assert(state.status === "待审批" || state.status === "已通过", `申请状态异常：${JSON.stringify(state)}`);
+    assert(state.trialLinks === 0, `仍显示「申请试用」链接：${JSON.stringify(state)}`);
+    const shot = await cdp.screenshot("account-trial-pending.png");
+    record("账户页展示我的试用申请", `状态=${state.status}，申请试用链接数=${state.trialLinks}，截图 ${shot}`);
+  } finally {
+    cdp?.close();
+    chrome.kill();
+  }
+}
+
+main().catch((error) => {
+  console.error(`[FAIL] ${error.message}`);
+  process.exit(1);
+});

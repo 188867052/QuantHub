@@ -1,1 +1,43 @@
-dXNpbmcgU3lzdGVtLlRleHQuSnNvbjsKdXNpbmcgU3lzdGVtLlRleHQuSnNvbi5TZXJpYWxpemF0aW9uOwp1c2luZyBRdWFudEh1Yi5BcGkuTW9kZWxzOwp1c2luZyBYdW5pdDsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuVGVzdHM7CgovLy8gPHN1bW1hcnk+5p6a5Li+5oiQ5ZGY5b+F6aG75LiO5pWw5o2u5bqT5pei5pyJ55qEIFRFWFQg5YC844CB5YmN56uvIEpTT04g5YC86YCQ5a2X5LiA6Ie044CCPC9zdW1tYXJ5PgpwdWJsaWMgY2xhc3MgRG9tYWluQ29udHJhY3RUZXN0cwp7CiAgICBbVGhlb3J5XQogICAgW0lubGluZURhdGEoIkNvbmZpcm1lZCIpXQogICAgW0lubGluZURhdGEoIlN1Ym1pdHRlZCIpXQogICAgW0lubGluZURhdGEoIkNhbmNlbGxlZCIpXQogICAgW0lubGluZURhdGEoIlJlZnVuZGVkIildCiAgICBwdWJsaWMgdm9pZCBPcmRlclN0YXR1c19QYXJzZXNQZXJzaXN0ZWRWYWx1ZXMoc3RyaW5nIHZhbHVlKQogICAgICAgID0+IEFzc2VydC5UcnVlKEVudW0uVHJ5UGFyc2U8T3JkZXJTdGF0dXM+KHZhbHVlLCBvdXQgXykpOwoKICAgIFtUaGVvcnldCiAgICBbSW5saW5lRGF0YSgiQ3VzdG9tRGF0YSIsIFRpY2tldFR5cGUuQ3VzdG9tRGF0YSldCiAgICBbSW5saW5lRGF0YSgiU3VwcG9ydCIsIFRpY2tldFR5cGUuU3VwcG9ydCldCiAgICBbSW5saW5lRGF0YSgidmFsaWQiLCBMaW5rQ2hlY2tTdGF0dXMudmFsaWQpXQogICAgW0lubGluZURhdGEoImFwaSIsIE9mZmVyQ2hhbm5lbC5hcGkpXQogICAgW0lubGluZURhdGEoIklORk8iLCBTeW5jTG9nTGV2ZWwuSU5GTyldCiAgICBwdWJsaWMgdm9pZCBFbnVtTmFtZXNfTWF0Y2hQZXJzaXN0ZWRUZXh0KHN0cmluZyB2YWx1ZSwgRW51bSBleHBlY3RlZCkKICAgICAgICA9PiBBc3NlcnQuRXF1YWwodmFsdWUsIGV4cGVjdGVkLlRvU3RyaW5nKCkpOwoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQgSW52YWxpZFN0YXR1c19Jc1JlamVjdGVkKCkKICAgICAgICA9PiBBc3NlcnQuRmFsc2UoRW51bS5UcnlQYXJzZTxPcmRlclN0YXR1cz4oIlBBSUQiLCBvdXQgXykpOwoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQgSnNvblN0cmluZ0VudW1Db252ZXJ0ZXJfU2VyaWFsaXplc09yaWdpbmFsVGV4dCgpCiAgICB7CiAgICAgICAgdmFyIG9wdGlvbnMgPSBuZXcgSnNvblNlcmlhbGl6ZXJPcHRpb25zKCk7CiAgICAgICAgb3B0aW9ucy5Db252ZXJ0ZXJzLkFkZChuZXcgSnNvblN0cmluZ0VudW1Db252ZXJ0ZXIoKSk7CgogICAgICAgIEFzc2VydC5FcXVhbCgiXCJTdWJtaXR0ZWRcIiIsIEpzb25TZXJpYWxpemVyLlNlcmlhbGl6ZShPcmRlclN0YXR1cy5TdWJtaXR0ZWQsIG9wdGlvbnMpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoIlwidmFsaWRcIiIsIEpzb25TZXJpYWxpemVyLlNlcmlhbGl6ZShMaW5rQ2hlY2tTdGF0dXMudmFsaWQsIG9wdGlvbnMpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoTGlua0NoZWNrU3RhdHVzLmludmFsaWQsCiAgICAgICAgICAgIEpzb25TZXJpYWxpemVyLkRlc2VyaWFsaXplPExpbmtDaGVja1N0YXR1cz4oIlwiaW52YWxpZFwiIiwgb3B0aW9ucykpOwogICAgfQp9Cg==
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using QuantHub.Api.Models;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>枚举成员必须与数据库既有的 TEXT 值、前端 JSON 值逐字一致。</summary>
+public class DomainContractTests
+{
+    [Theory]
+    [InlineData("Confirmed")]
+    [InlineData("Submitted")]
+    [InlineData("Cancelled")]
+    [InlineData("Refunded")]
+    public void OrderStatus_ParsesPersistedValues(string value)
+        => Assert.True(Enum.TryParse<OrderStatus>(value, out _));
+
+    [Theory]
+    [InlineData("CustomData", TicketType.CustomData)]
+    [InlineData("Support", TicketType.Support)]
+    [InlineData("valid", LinkCheckStatus.valid)]
+    [InlineData("api", OfferChannel.api)]
+    [InlineData("INFO", SyncLogLevel.INFO)]
+    public void EnumNames_MatchPersistedText(string value, Enum expected)
+        => Assert.Equal(value, expected.ToString());
+
+    [Fact]
+    public void InvalidStatus_IsRejected()
+        => Assert.False(Enum.TryParse<OrderStatus>("PAID", out _));
+
+    [Fact]
+    public void JsonStringEnumConverter_SerializesOriginalText()
+    {
+        var options = new JsonSerializerOptions();
+        options.Converters.Add(new JsonStringEnumConverter());
+
+        Assert.Equal("\"Submitted\"", JsonSerializer.Serialize(OrderStatus.Submitted, options));
+        Assert.Equal("\"valid\"", JsonSerializer.Serialize(LinkCheckStatus.valid, options));
+        Assert.Equal(LinkCheckStatus.invalid,
+            JsonSerializer.Deserialize<LinkCheckStatus>("\"invalid\"", options));
+    }
+}

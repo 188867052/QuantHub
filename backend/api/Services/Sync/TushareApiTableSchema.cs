@@ -1,1 +1,77 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5TZXJ2aWNlcy5TeW5jOwoKLy8vIDxzdW1tYXJ5PgovLy8gVHVzaGFyZSDnp6/liIbmjqXlj6Pni6znq4vooaggc2NoZW1h77ya5q+P5Liq5o6l5Y+j5LiA5byg6KGo77yM6KGo5ZCN5Y2zIHNwZWMuS2V577yIYXBpX25hbWXvvInjgIIKLy8vIOihqOWGhSA9IOWbuuWumuWIlyhSb3dLZXkvU3RvY2tDb2RlL0RhdGFEYXRlL1BheWxvYWRKc29uL1N5bmNlZEF0VXRjKQovLy8gICAgICAgICsg5paH5qGj5aOw5piO6L6T5Ye65a2X5q615a+55bqU55qE55yf5a6e5YiXICsgUGF5bG9hZEpzb24g5YWc5bqV5Yqo5oCB5a2X5q6144CCCi8vLyDluLjop4HlrZfmrrXliKvlkI3vvIh0c19jb2RlL3RyYWRlX2RhdGUvZGF0ZSDnrYnvvInlpI3nlKjlm7rlrprliJfvvIzkuI3ph43lpI3lu7rliJfjgIIKLy8vIOW7uuihqOOAgeWQjOatpeWGmeWFpeOAgeWcqOe6v+ivu+WPluS4ieWkhOWFseeUqOatpOaYoOWwhO+8jOS/neivgeWIl+S4juWtl+auteS4gOiHtOOAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc3RhdGljIGNsYXNzIFR1c2hhcmVBcGlUYWJsZVNjaGVtYQp7CiAgICBwdWJsaWMgY29uc3Qgc3RyaW5nIFJvd0tleUNvbHVtbiA9ICJSb3dLZXkiOwogICAgcHVibGljIGNvbnN0IHN0cmluZyBTdG9ja0NvZGVDb2x1bW4gPSAiU3RvY2tDb2RlIjsKICAgIHB1YmxpYyBjb25zdCBzdHJpbmcgRGF0YURhdGVDb2x1bW4gPSAiRGF0YURhdGUiOwogICAgcHVibGljIGNvbnN0IHN0cmluZyBQYXlsb2FkQ29sdW1uID0gIlBheWxvYWRKc29uIjsKICAgIHB1YmxpYyBjb25zdCBzdHJpbmcgU3luY2VkQ29sdW1uID0gIlN5bmNlZEF0VXRjIjsKCiAgICBwdWJsaWMgc3RhdGljIHJlYWRvbmx5IElSZWFkT25seUxpc3Q8c3RyaW5nPiBGaXhlZENvbHVtbnMgPQogICAgWwogICAgICAgIFJvd0tleUNvbHVtbiwgU3RvY2tDb2RlQ29sdW1uLCBEYXRhRGF0ZUNvbHVtbiwgUGF5bG9hZENvbHVtbiwgU3luY2VkQ29sdW1uCiAgICBdOwoKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IEhhc2hTZXQ8c3RyaW5nPiBGaXhlZFNldCA9IG5ldyhGaXhlZENvbHVtbnMsIFN0cmluZ0NvbXBhcmVyLk9yZGluYWxJZ25vcmVDYXNlKTsKCiAgICAvLy8gPHN1bW1hcnk+5aSN55So5Zu65a6a5YiX55qE5a2X5q615ZCN5Yir5ZCN77yI5bCP5YaZ77yJ44CC6L+Z5Lqb5a2X5q615LiN5bu655yf5a6e5YiX77yM6K+75Y+W5pe25pig5bCE5Yiw5Zu65a6a5YiX44CCPC9zdW1tYXJ5PgogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgSGFzaFNldDxzdHJpbmc+IFN0b2NrQ29kZUFsaWFzZXMgPSBuZXcoWyJ0c19jb2RlIiwgInN0b2NrX2NvZGUiXSwgU3RyaW5nQ29tcGFyZXIuT3JkaW5hbElnbm9yZUNhc2UpOwogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgSGFzaFNldDxzdHJpbmc+IERhdGFEYXRlQWxpYXNlcyA9IG5ldyhbInRyYWRlX2RhdGUiLCAiZGF0ZSJdLCBTdHJpbmdDb21wYXJlci5PcmRpbmFsSWdub3JlQ2FzZSk7CgogICAgLy8vIDxzdW1tYXJ5PuaOpeWPo+WvueW6lOeahOeLrOeri+ihqOWQje+8iOWNsyBhcGlfbmFtZe+8jOWmgiBjbl9nZHDvvInjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIHN0cmluZyBUYWJsZU5hbWUoVHVzaGFyZUFwaVNwZWMgc3BlYykgPT4gc3BlYy5LZXk7CgogICAgcHVibGljIHN0YXRpYyBzdHJpbmcgU3FsVHlwZShzdHJpbmcgYXBpVHlwZSkgPT4gYXBpVHlwZSBzd2l0Y2gKICAgIHsKICAgICAgICAiaW50IiA9PiAiSU5URUdFUiIsCiAgICAgICAgImZsb2F0IiA9PiAiUkVBTCIsCiAgICAgICAgXyA9PiAiVEVYVCIKICAgIH07CgogICAgLy8vIDxzdW1tYXJ5Pui+k+WHuuWtl+auteWvueW6lOeahOeJqeeQhuWIl+WQje+8m+W4uOingeWIq+WQjS/lm7rlrprliJflpI3nlKjlm7rlrprliJfvvIzlhbbkvZnnlKjljp/lkI3jgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIHN0cmluZyBQaHlzaWNhbENvbHVtbihzdHJpbmcgYXBpRmllbGROYW1lKQogICAgewogICAgICAgIGlmIChTdG9ja0NvZGVBbGlhc2VzLkNvbnRhaW5zKGFwaUZpZWxkTmFtZSkpIHJldHVybiBTdG9ja0NvZGVDb2x1bW47CiAgICAgICAgaWYgKERhdGFEYXRlQWxpYXNlcy5Db250YWlucyhhcGlGaWVsZE5hbWUpKSByZXR1cm4gRGF0YURhdGVDb2x1bW47CiAgICAgICAgaWYgKHN0cmluZy5FcXVhbHMoYXBpRmllbGROYW1lLCAicm93S2V5IiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsSWdub3JlQ2FzZSkpIHJldHVybiBSb3dLZXlDb2x1bW47CiAgICAgICAgaWYgKHN0cmluZy5FcXVhbHMoYXBpRmllbGROYW1lLCAicGF5bG9hZEpzb24iLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSkgcmV0dXJuIFBheWxvYWRDb2x1bW47CiAgICAgICAgaWYgKHN0cmluZy5FcXVhbHMoYXBpRmllbGROYW1lLCAic3luY2VkQXRVdGMiLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSkgcmV0dXJuIFN5bmNlZENvbHVtbjsKICAgICAgICByZXR1cm4gYXBpRmllbGROYW1lOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGJvb2wgSXNGaXhlZEFsaWFzKHN0cmluZyBuYW1lKQogICAgICAgID0+IEZpeGVkU2V0LkNvbnRhaW5zKG5hbWUpIHx8IFN0b2NrQ29kZUFsaWFzZXMuQ29udGFpbnMobmFtZSkgfHwgRGF0YURhdGVBbGlhc2VzLkNvbnRhaW5zKG5hbWUpOwoKICAgIC8vLyA8c3VtbWFyeT7pnIDopoHlu7rkuLrnnJ/lrp7liJfnmoTovpPlh7rlrZfmrrXvvIjljrvph43jgIHmjpLpmaTlm7rlrprliJflj4rlhbbliKvlkI3vvInjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIElSZWFkT25seUxpc3Q8QXBpRmllbGQ+IFJlYWxDb2x1bW5zKFR1c2hhcmVBcGlTcGVjIHNwZWMpCiAgICB7CiAgICAgICAgdmFyIHNlZW4gPSBuZXcgSGFzaFNldDxzdHJpbmc+KFN0cmluZ0NvbXBhcmVyLk9yZGluYWxJZ25vcmVDYXNlKTsKICAgICAgICB2YXIgcmVzdWx0ID0gbmV3IExpc3Q8QXBpRmllbGQ+KCk7CiAgICAgICAgZm9yZWFjaCAodmFyIGZpZWxkIGluIHNwZWMuT3V0cHV0cykKICAgICAgICB7CiAgICAgICAgICAgIGlmIChJc0ZpeGVkQWxpYXMoZmllbGQuTmFtZSkpIGNvbnRpbnVlOwogICAgICAgICAgICBpZiAoIXNlZW4uQWRkKGZpZWxkLk5hbWUpKSBjb250aW51ZTsKICAgICAgICAgICAgcmVzdWx0LkFkZChmaWVsZCk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXN1bHQ7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuS7juS4gOihjCBKU09OIOS4reWPluiCoeelqOS7o+egge+8iHRzX2NvZGUgLyBzdG9ja19jb2Rl77yJ44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBzdHJpbmc/IFJlYWRTdG9ja0NvZGUoSVJlYWRPbmx5RGljdGlvbmFyeTxzdHJpbmcsIG9iamVjdD8+IHJvdykKICAgIHsKICAgICAgICBmb3JlYWNoICh2YXIga2V5IGluIFN0b2NrQ29kZUFsaWFzZXMpCiAgICAgICAgICAgIGlmIChyb3cuVHJ5R2V0VmFsdWUoa2V5LCBvdXQgdmFyIHYpICYmIHYgaXMgbm90IG51bGwpIHJldHVybiBDb252ZXJ0LlRvU3RyaW5nKHYpOwogICAgICAgIHJldHVybiBudWxsOwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgc3RyaW5nIFF1b3RlKHN0cmluZyBpZGVudGlmaWVyKQogICAgICAgID0+ICQiW3tpZGVudGlmaWVyLlJlcGxhY2UoIl0iLCAiXV0iLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWwpfV0iOwp9Cg==
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>
+/// Tushare 积分接口独立表 schema：每个接口一张表，表名即 spec.Key（api_name）。
+/// 表内 = 固定列(RowKey/StockCode/DataDate/PayloadJson/SyncedAtUtc)
+///        + 文档声明输出字段对应的真实列 + PayloadJson 兜底动态字段。
+/// 常见字段别名（ts_code/trade_date/date 等）复用固定列，不重复建列。
+/// 建表、同步写入、在线读取三处共用此映射，保证列与字段一致。
+/// </summary>
+public static class TushareApiTableSchema
+{
+    public const string RowKeyColumn = "RowKey";
+    public const string StockCodeColumn = "StockCode";
+    public const string DataDateColumn = "DataDate";
+    public const string PayloadColumn = "PayloadJson";
+    public const string SyncedColumn = "SyncedAtUtc";
+
+    public static readonly IReadOnlyList<string> FixedColumns =
+    [
+        RowKeyColumn, StockCodeColumn, DataDateColumn, PayloadColumn, SyncedColumn
+    ];
+
+    private static readonly HashSet<string> FixedSet = new(FixedColumns, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>复用固定列的字段名别名（小写）。这些字段不建真实列，读取时映射到固定列。</summary>
+    private static readonly HashSet<string> StockCodeAliases = new(["ts_code", "stock_code"], StringComparer.OrdinalIgnoreCase);
+    private static readonly HashSet<string> DataDateAliases = new(["trade_date", "date"], StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>接口对应的独立表名（即 api_name，如 cn_gdp）。</summary>
+    public static string TableName(TushareApiSpec spec) => spec.Key;
+
+    public static string SqlType(string apiType) => apiType switch
+    {
+        "int" => "INTEGER",
+        "float" => "REAL",
+        _ => "TEXT"
+    };
+
+    /// <summary>输出字段对应的物理列名；常见别名/固定列复用固定列，其余用原名。</summary>
+    public static string PhysicalColumn(string apiFieldName)
+    {
+        if (StockCodeAliases.Contains(apiFieldName)) return StockCodeColumn;
+        if (DataDateAliases.Contains(apiFieldName)) return DataDateColumn;
+        if (string.Equals(apiFieldName, "rowKey", StringComparison.OrdinalIgnoreCase)) return RowKeyColumn;
+        if (string.Equals(apiFieldName, "payloadJson", StringComparison.OrdinalIgnoreCase)) return PayloadColumn;
+        if (string.Equals(apiFieldName, "syncedAtUtc", StringComparison.OrdinalIgnoreCase)) return SyncedColumn;
+        return apiFieldName;
+    }
+
+    private static bool IsFixedAlias(string name)
+        => FixedSet.Contains(name) || StockCodeAliases.Contains(name) || DataDateAliases.Contains(name);
+
+    /// <summary>需要建为真实列的输出字段（去重、排除固定列及其别名）。</summary>
+    public static IReadOnlyList<ApiField> RealColumns(TushareApiSpec spec)
+    {
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var result = new List<ApiField>();
+        foreach (var field in spec.Outputs)
+        {
+            if (IsFixedAlias(field.Name)) continue;
+            if (!seen.Add(field.Name)) continue;
+            result.Add(field);
+        }
+        return result;
+    }
+
+    /// <summary>从一行 JSON 中取股票代码（ts_code / stock_code）。</summary>
+    public static string? ReadStockCode(IReadOnlyDictionary<string, object?> row)
+    {
+        foreach (var key in StockCodeAliases)
+            if (row.TryGetValue(key, out var v) && v is not null) return Convert.ToString(v);
+        return null;
+    }
+
+    public static string Quote(string identifier)
+        => $"[{identifier.Replace("]", "]]", StringComparison.Ordinal)}]";
+}

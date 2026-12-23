@@ -1,1 +1,67 @@
-dXNpbmcgQXV0b01hcHBlcjsKdXNpbmcgTWljcm9zb2Z0LkV4dGVuc2lvbnMuRGVwZW5kZW5jeUluamVjdGlvbjsKdXNpbmcgUXVhbnRIdWIuQXBpLkNvbnRyb2xsZXJzOwp1c2luZyBRdWFudEh1Yi5BcGkuTWFwcGluZzsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKdXNpbmcgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmM7CnVzaW5nIFh1bml0OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsKCi8vLyA8c3VtbWFyeT5BdXRvTWFwcGVyIOmFjee9ruS4juWunuS9k+KGkkRUTyDnmoTlpZHnuqbvvJrnirbmgIEv5piO57uG5LiN6IO95Lii77yM5pWP5oSf5Y+Y6YeP5b+F6aG76ISx5pWP44CCPC9zdW1tYXJ5PgpwdWJsaWMgY2xhc3MgTWFwcGluZ1Rlc3RzCnsKICAgIHByaXZhdGUgc3RhdGljIElNYXBwZXIgQ3JlYXRlTWFwcGVyKCkKICAgIHsKICAgICAgICB2YXIgc2VydmljZXMgPSBuZXcgU2VydmljZUNvbGxlY3Rpb24oKTsKICAgICAgICBzZXJ2aWNlcy5BZGRMb2dnaW5nKCk7CiAgICAgICAgc2VydmljZXMuQWRkQXV0b01hcHBlcihjZmcgPT4gY2ZnLkFkZFByb2ZpbGU8QXBpTWFwcGluZ1Byb2ZpbGU+KCkpOwogICAgICAgIHZhciBwcm92aWRlciA9IHNlcnZpY2VzLkJ1aWxkU2VydmljZVByb3ZpZGVyKCk7CiAgICAgICAgcmV0dXJuIHByb3ZpZGVyLkdldFJlcXVpcmVkU2VydmljZTxJTWFwcGVyPigpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQgUHJvZmlsZV9IYXNOb1VubWFwcGVkUmVxdWlyZWRNZW1iZXJzKCkKICAgICAgICA9PiBDcmVhdGVNYXBwZXIoKS5Db25maWd1cmF0aW9uUHJvdmlkZXIuQXNzZXJ0Q29uZmlndXJhdGlvbklzVmFsaWQoKTsKCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIE9yZGVyX01hcHNOZXN0ZWRJdGVtc0FuZFN0YXR1cygpCiAgICB7CiAgICAgICAgdmFyIG9yZGVyID0gbmV3IE9yZGVyCiAgICAgICAgewogICAgICAgICAgICBJZCA9IDcsCiAgICAgICAgICAgIE9yZGVyTm8gPSAiUUQtNyIsCiAgICAgICAgICAgIFN0YXR1cyA9IE9yZGVyU3RhdHVzLlN1Ym1pdHRlZCwKICAgICAgICAgICAgTGlzdEFtb3VudCA9IDEwMG0sCiAgICAgICAgICAgIENyZWRpdEFtb3VudCA9IDIwbSwKICAgICAgICAgICAgVG90YWxBbW91bnQgPSA4MG0sCiAgICAgICAgICAgIENyZWF0ZWRBdFV0YyA9IG5ldyBEYXRlVGltZU9mZnNldCgyMDI2LCAxMiwgMjAsIDEsIDIsIDMsIFRpbWVTcGFuLlplcm8pLAogICAgICAgICAgICBJdGVtcyA9CiAgICAgICAgICAgIFsKICAgICAgICAgICAgICAgIG5ldyBPcmRlckl0ZW0geyBPZmZlcklkID0gInBrZy1hIiwgTmFtZSA9ICLmlbDmja7ljIUgQSIsIEtpbmQgPSBPZmZlcktpbmQuUGFja2FnZSwgUHJpY2UgPSA4MG0gfQogICAgICAgICAgICBdCiAgICAgICAgfTsKCiAgICAgICAgdmFyIGR0byA9IENyZWF0ZU1hcHBlcigpLk1hcDxPcmRlclJlc3BvbnNlPihvcmRlcik7CgogICAgICAgIEFzc2VydC5FcXVhbCg3LCBkdG8uSWQpOwogICAgICAgIEFzc2VydC5FcXVhbCgiUUQtNyIsIGR0by5PcmRlck5vKTsKICAgICAgICBBc3NlcnQuRXF1YWwoT3JkZXJTdGF0dXMuU3VibWl0dGVkLCBkdG8uU3RhdHVzKTsKICAgICAgICBBc3NlcnQuRXF1YWwoODBtLCBkdG8uVG90YWxBbW91bnQpOwogICAgICAgIHZhciBsaW5lID0gQXNzZXJ0LlNpbmdsZShkdG8uSXRlbXMpOwogICAgICAgIEFzc2VydC5FcXVhbCgicGtnLWEiLCBsaW5lLk9mZmVySWQpOwogICAgICAgIEFzc2VydC5FcXVhbChPZmZlcktpbmQuUGFja2FnZSwgbGluZS5LaW5kKTsKICAgIH0KCiAgICBbVGhlb3J5XQogICAgW0lubGluZURhdGEobnVsbCwgIiIpXQogICAgW0lubGluZURhdGEoIiIsICIiKV0KICAgIFtJbmxpbmVEYXRhKCJhYmNkIiwgIioqKioiKV0KICAgIHB1YmxpYyB2b2lkIFN5c3RlbVZhcmlhYmxlTWFza19LZWVwc0NvbnRyYWN0Rm9yU2hvcnRWYWx1ZXMoc3RyaW5nPyB2YWx1ZSwgc3RyaW5nIGV4cGVjdGVkKQogICAgICAgID0+IEFzc2VydC5FcXVhbChleHBlY3RlZCwgU3lzdGVtVmFyaWFibGVTZXJ2aWNlLk1hc2sodmFsdWUpKTsKCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIFN5c3RlbVZhcmlhYmxlTWFza19LZWVwc09ubHlGaXJzdEFuZExhc3RGb3VyQ2hhcmFjdGVycygpCiAgICAgICAgPT4gQXNzZXJ0LkVxdWFsKCIxMjM0IiArIG5ldyBzdHJpbmcoJyonLCAxMCkgKyAiNTY3OCIsCiAgICAgICAgICAgIFN5c3RlbVZhcmlhYmxlU2VydmljZS5NYXNrKCIxMjM0NTY3ODkwMTIzNDU2NzgiKSk7Cn0K
+using AutoMapper;
+using Microsoft.Extensions.DependencyInjection;
+using QuantHub.Api.Controllers;
+using QuantHub.Api.Mapping;
+using QuantHub.Api.Models;
+using QuantHub.Api.Services.Sync;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>AutoMapper 配置与实体→DTO 的契约：状态/明细不能丢，敏感变量必须脱敏。</summary>
+public class MappingTests
+{
+    private static IMapper CreateMapper()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddAutoMapper(cfg => cfg.AddProfile<ApiMappingProfile>());
+        var provider = services.BuildServiceProvider();
+        return provider.GetRequiredService<IMapper>();
+    }
+
+    [Fact]
+    public void Profile_HasNoUnmappedRequiredMembers()
+        => CreateMapper().ConfigurationProvider.AssertConfigurationIsValid();
+
+    [Fact]
+    public void Order_MapsNestedItemsAndStatus()
+    {
+        var order = new Order
+        {
+            Id = 7,
+            OrderNo = "QD-7",
+            Status = OrderStatus.Submitted,
+            ListAmount = 100m,
+            CreditAmount = 20m,
+            TotalAmount = 80m,
+            CreatedAtUtc = new DateTimeOffset(2026, 12, 20, 1, 2, 3, TimeSpan.Zero),
+            Items =
+            [
+                new OrderItem { OfferId = "pkg-a", Name = "数据包 A", Kind = OfferKind.Package, Price = 80m }
+            ]
+        };
+
+        var dto = CreateMapper().Map<OrderResponse>(order);
+
+        Assert.Equal(7, dto.Id);
+        Assert.Equal("QD-7", dto.OrderNo);
+        Assert.Equal(OrderStatus.Submitted, dto.Status);
+        Assert.Equal(80m, dto.TotalAmount);
+        var line = Assert.Single(dto.Items);
+        Assert.Equal("pkg-a", line.OfferId);
+        Assert.Equal(OfferKind.Package, line.Kind);
+    }
+
+    [Theory]
+    [InlineData(null, "")]
+    [InlineData("", "")]
+    [InlineData("abcd", "****")]
+    public void SystemVariableMask_KeepsContractForShortValues(string? value, string expected)
+        => Assert.Equal(expected, SystemVariableService.Mask(value));
+
+    [Fact]
+    public void SystemVariableMask_KeepsOnlyFirstAndLastFourCharacters()
+        => Assert.Equal("1234" + new string('*', 10) + "5678",
+            SystemVariableService.Mask("123456789012345678"));
+}

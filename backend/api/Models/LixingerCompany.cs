@@ -1,1 +1,21 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgovLy8gPHN1bW1hcnk+Ci8vLyDnkIbmnY/ku4HjgIzogqHnpajkv6Hmga8gQVBJ44CNKGNuL2NvbXBhbnkpIOKAlCBBIOiCoeWFrOWPuOWfuuehgOS/oeaBr+OAggovLy8g5q+P5Y+q6IKh56Wo5LulIHN0b2NrQ29kZSDkuLrkuLvplK7vvIzlkIzmraXml7bluYLnrYkgdXBzZXJ044CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgTGl4aW5nZXJDb21wYW55CnsKICAgIHB1YmxpYyBzdHJpbmcgU3RvY2tDb2RlIHsgZ2V0OyBzZXQ7IH0gPSBzdHJpbmcuRW1wdHk7CiAgICBwdWJsaWMgc3RyaW5nPyBOYW1lIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IE1hcmtldCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBFeGNoYW5nZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBBcmVhQ29kZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBGc1RhYmxlVHlwZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBJcG9EYXRlIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBib29sIE11dHVhbE1hcmtldEZsYWcgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGJvb2wgTWFyZ2luVHJhZGluZ0ZsYWcgeyBnZXQ7IHNldDsgfQogICAgLy8vIDxzdW1tYXJ5PumZhuiCoemAmuagh+eahOexu+Wei+aVsOe7hO+8iOWmgiBbImhhIl3vvInvvIzku6UgSlNPTiDlrZfnrKbkuLLlrZjlgqjjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RyaW5nPyBNdXR1YWxNYXJrZXRzIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZSBTeW5jZWRBdFV0YyB7IGdldDsgc2V0OyB9Cn0K
+namespace QuantHub.Api.Models;
+
+/// <summary>
+/// 理杏仁「股票信息 API」(cn/company) — A 股公司基础信息。
+/// 每只股票以 stockCode 为主键，同步时幂等 upsert。
+/// </summary>
+public sealed class LixingerCompany
+{
+    public string StockCode { get; set; } = string.Empty;
+    public string? Name { get; set; }
+    public string? Market { get; set; }
+    public string? Exchange { get; set; }
+    public string? AreaCode { get; set; }
+    public string? FsTableType { get; set; }
+    public string? IpoDate { get; set; }
+    public bool MutualMarketFlag { get; set; }
+    public bool MarginTradingFlag { get; set; }
+    /// <summary>陆股通标的类型数组（如 ["ha"]），以 JSON 字符串存储。</summary>
+    public string? MutualMarkets { get; set; }
+    public DateTime SyncedAtUtc { get; set; }
+}

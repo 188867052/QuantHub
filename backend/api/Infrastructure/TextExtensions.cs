@@ -1,1 +1,20 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKCi8vLyA8c3VtbWFyeT4KLy8vIOWtl+espuS4suaIquaWreOAguWGmeWFpeaVsOaNruW6k+WJjemZkOWItumVv+W6pueahOWcsOaWue+8iOaXpeW/l+OAgeiwg+eUqOiusOW9leOAgeWQjOatpei/kOihjOS/oeaBr++8iee7n+S4gOi1sOi/memHjO+8jAovLy8g6YG/5YWN5q+P5Liq5Lit6Ze05Lu2IC8g5pyN5Yqh5ZCE5YaZ5LiA5Lu9IFRydW5jYXRl44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzdGF0aWMgY2xhc3MgVGV4dEV4dGVuc2lvbnMKewogICAgLy8vIDxzdW1tYXJ5Pm51bGwg5oiW56m65Liy57un57ut6L+U5ZueIG51bGzvvIzotoXplb/mjInplb/luqbmiKrmlq3jgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIHN0cmluZz8gVHJ1bmNhdGUodGhpcyBzdHJpbmc/IHZhbHVlLCBpbnQgbWF4TGVuZ3RoKQogICAgICAgID0+IHN0cmluZy5Jc051bGxPckVtcHR5KHZhbHVlKSA/IG51bGwgOiB2YWx1ZS5MZW5ndGggPD0gbWF4TGVuZ3RoID8gdmFsdWUgOiB2YWx1ZVsuLm1heExlbmd0aF07CgogICAgLy8vIDxzdW1tYXJ5PuaKiiBudWxsIC8g56m65Liy5b2S5LiA5oiQ56m65Liy77yM6LaF6ZW/5oyJ6ZW/5bqm5oiq5pat44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBzdHJpbmcgVHJ1bmNhdGVPckVtcHR5KHRoaXMgc3RyaW5nPyB2YWx1ZSwgaW50IG1heExlbmd0aCkKICAgICAgICA9PiBzdHJpbmcuSXNOdWxsT3JFbXB0eSh2YWx1ZSkgPyBzdHJpbmcuRW1wdHkgOiB2YWx1ZS5MZW5ndGggPD0gbWF4TGVuZ3RoID8gdmFsdWUgOiB2YWx1ZVsuLm1heExlbmd0aF07CgogICAgLy8vIDxzdW1tYXJ5PuWIl+ihqOaOpeWPo+eahOafpeivouWFs+mUruivje+8mm51bGwg5b2S5LiA5oiQ56m65Liy5bm25Y675o6J6aaW5bC+56m655m977yM56m65Liy6KGo56S65LiN5YGa6L+H5ruk44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBzdHJpbmcgU2VhcmNoVGVybSh0aGlzIHN0cmluZz8gdmFsdWUpCiAgICAgICAgPT4gKHZhbHVlID8/IHN0cmluZy5FbXB0eSkuVHJpbSgpOwp9Cg==
+namespace QuantHub.Api.Infrastructure;
+
+/// <summary>
+/// 字符串截断。写入数据库前限制长度的地方（日志、调用记录、同步运行信息）统一走这里，
+/// 避免每个中间件 / 服务各写一份 Truncate。
+/// </summary>
+public static class TextExtensions
+{
+    /// <summary>null 或空串继续返回 null，超长按长度截断。</summary>
+    public static string? Truncate(this string? value, int maxLength)
+        => string.IsNullOrEmpty(value) ? null : value.Length <= maxLength ? value : value[..maxLength];
+
+    /// <summary>把 null / 空串归一成空串，超长按长度截断。</summary>
+    public static string TruncateOrEmpty(this string? value, int maxLength)
+        => string.IsNullOrEmpty(value) ? string.Empty : value.Length <= maxLength ? value : value[..maxLength];
+
+    /// <summary>列表接口的查询关键词：null 归一成空串并去掉首尾空白，空串表示不做过滤。</summary>
+    public static string SearchTerm(this string? value)
+        => (value ?? string.Empty).Trim();
+}

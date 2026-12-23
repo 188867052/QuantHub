@@ -1,1 +1,79 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgovLy8gPHN1bW1hcnk+T25lIHNhbXBsaW5nIHBvaW50IHVzZWQgYnkgdGhlIGFkbWluIGRhc2hib2FyZCBzcGFya2xpbmVzLjwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCByZWNvcmQgTWV0cmljU2FtcGxlKAogICAgRGF0ZVRpbWVPZmZzZXQgQXRVdGMsCiAgICBkb3VibGUgQ3B1UGVyY2VudCwKICAgIGRvdWJsZSBNZW1vcnlQZXJjZW50LAogICAgZG91YmxlIFJlY2VpdmVCeXRlc1BlclNlY29uZCwKICAgIGRvdWJsZSBTZW5kQnl0ZXNQZXJTZWNvbmQpOwoKLy8vIDxzdW1tYXJ5Pkhvc3QgQ1BVIHVzYWdlIGFuZCB0aGUgQVBJIHByb2Nlc3Mgc2hhcmUuPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIHJlY29yZCBDcHVNZXRyaWNzKAogICAgZG91YmxlIFVzYWdlUGVyY2VudCwKICAgIGRvdWJsZSBQcm9jZXNzVXNhZ2VQZXJjZW50LAogICAgaW50IFByb2Nlc3NvckNvdW50LAogICAgc3RyaW5nIFNvdXJjZSk7CgovLy8gPHN1bW1hcnk+SG9zdCBwaHlzaWNhbCBtZW1vcnkgYW5kIHRoZSBBUEkgcHJvY2VzcyB3b3JraW5nIHNldC48L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgcmVjb3JkIE1lbW9yeU1ldHJpY3MoCiAgICBsb25nIFRvdGFsQnl0ZXMsCiAgICBsb25nIFVzZWRCeXRlcywKICAgIGxvbmcgQXZhaWxhYmxlQnl0ZXMsCiAgICBkb3VibGUgVXNhZ2VQZXJjZW50LAogICAgbG9uZyBQcm9jZXNzV29ya2luZ1NldEJ5dGVzKTsKCi8vLyA8c3VtbWFyeT5BZ2dyZWdhdGUgbmV0d29yayB0aHJvdWdocHV0IHNpbmNlIGJvb3QgcGx1cyBjdXJyZW50IHBlci1zZWNvbmQgcmF0ZXMuPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIHJlY29yZCBOZXR3b3JrTWV0cmljcygKICAgIGRvdWJsZSBSZWNlaXZlQnl0ZXNQZXJTZWNvbmQsCiAgICBkb3VibGUgU2VuZEJ5dGVzUGVyU2Vjb25kLAogICAgbG9uZyBUb3RhbFJlY2VpdmVkQnl0ZXMsCiAgICBsb25nIFRvdGFsU2VudEJ5dGVzLAogICAgSVJlYWRPbmx5TGlzdDxOZXR3b3JrSW50ZXJmYWNlU3RhdD4gSW50ZXJmYWNlcyk7CgovLy8gPHN1bW1hcnk+Q3VtdWxhdGl2ZSBjb3VudGVycyBmb3Igb25lIG5vbi1sb29wYmFjayBuZXR3b3JrIGludGVyZmFjZS48L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgcmVjb3JkIE5ldHdvcmtJbnRlcmZhY2VTdGF0KHN0cmluZyBOYW1lLCBsb25nIFJlY2VpdmVkQnl0ZXMsIGxvbmcgU2VudEJ5dGVzKTsKCi8vLyA8c3VtbWFyeT5TUUxpdGUgZGF0YWJhc2UgZmlsZSBzaXplcyBhbmQgZGlzayBjYXBhY2l0eSBvZiB0aGUgdm9sdW1lIGhvbGRpbmcgaXQuPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIHJlY29yZCBEYXRhYmFzZU1ldHJpY3MoCiAgICBzdHJpbmcgUHJvdmlkZXIsCiAgICBzdHJpbmcgUGF0aCwKICAgIGxvbmcgRmlsZVNpemVCeXRlcywKICAgIGxvbmcgV2FsU2l6ZUJ5dGVzLAogICAgbG9uZyBTaG1TaXplQnl0ZXMsCiAgICBsb25nIFRvdGFsU2l6ZUJ5dGVzLAogICAgRGF0ZVRpbWVPZmZzZXQ/IExhc3RNb2RpZmllZFV0YywKICAgIGxvbmcgRGlza1RvdGFsQnl0ZXMsCiAgICBsb25nIERpc2tGcmVlQnl0ZXMpOwoKLy8vIDxzdW1tYXJ5Pk1lbW9yeSBmb290cHJpbnQgb2Ygb25lIE9TIHByb2Nlc3MsIHVzZWQgdG8gc3BvdCB0aGUgdG9wIGNvbnN1bWVycy48L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgcmVjb3JkIFByb2Nlc3NNZW1vcnlTdGF0KAogICAgaW50IFBpZCwKICAgIHN0cmluZyBOYW1lLAogICAgbG9uZyBXb3JraW5nU2V0Qnl0ZXMsCiAgICBsb25nIFByaXZhdGVCeXRlcywKICAgIGludCBUaHJlYWRzKTsKCi8vLyA8c3VtbWFyeT5UaHJlYWQgYW5kIGhlYXAgY291bnRlcnMgb2YgdGhlIEFQSSBwcm9jZXNzIGl0c2VsZi48L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgcmVjb3JkIFNlbGZQcm9jZXNzTWV0cmljcygKICAgIGludCBQaWQsCiAgICBzdHJpbmcgTmFtZSwKICAgIGxvbmcgV29ya2luZ1NldEJ5dGVzLAogICAgbG9uZyBQcml2YXRlQnl0ZXMsCiAgICBpbnQgVGhyZWFkcywKICAgIGxvbmcgTWFuYWdlZEhlYXBCeXRlcyk7CgovLy8gPHN1bW1hcnk+RnVsbCBzeXN0ZW0gc3RhdHVzIHJldHVybmVkIHRvIHRoZSBhZG1pbiBtb25pdG9yaW5nIHBhZ2UuPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIHJlY29yZCBTeXN0ZW1TdGF0dXNSZXNwb25zZSgKICAgIERhdGVUaW1lT2Zmc2V0IENvbGxlY3RlZEF0VXRjLAogICAgc3RyaW5nIFBsYXRmb3JtLAogICAgc3RyaW5nIE9zRGVzY3JpcHRpb24sCiAgICBkb3VibGUgVXB0aW1lU2Vjb25kcywKICAgIGludCBTYW1wbGVJbnRlcnZhbFNlY29uZHMsCiAgICBDcHVNZXRyaWNzIENwdSwKICAgIE1lbW9yeU1ldHJpY3MgTWVtb3J5LAogICAgTmV0d29ya01ldHJpY3MgTmV0d29yaywKICAgIERhdGFiYXNlTWV0cmljcyBEYXRhYmFzZSwKICAgIFNlbGZQcm9jZXNzTWV0cmljcyBTZWxmUHJvY2VzcywKICAgIElSZWFkT25seUxpc3Q8UHJvY2Vzc01lbW9yeVN0YXQ+IFRvcFByb2Nlc3NlcywKICAgIElSZWFkT25seUxpc3Q8TWV0cmljU2FtcGxlPiBIaXN0b3J5KTsK
+namespace QuantHub.Api.Models;
+
+/// <summary>One sampling point used by the admin dashboard sparklines.</summary>
+public sealed record MetricSample(
+    DateTimeOffset AtUtc,
+    double CpuPercent,
+    double MemoryPercent,
+    double ReceiveBytesPerSecond,
+    double SendBytesPerSecond);
+
+/// <summary>Host CPU usage and the API process share.</summary>
+public sealed record CpuMetrics(
+    double UsagePercent,
+    double ProcessUsagePercent,
+    int ProcessorCount,
+    string Source);
+
+/// <summary>Host physical memory and the API process working set.</summary>
+public sealed record MemoryMetrics(
+    long TotalBytes,
+    long UsedBytes,
+    long AvailableBytes,
+    double UsagePercent,
+    long ProcessWorkingSetBytes);
+
+/// <summary>Aggregate network throughput since boot plus current per-second rates.</summary>
+public sealed record NetworkMetrics(
+    double ReceiveBytesPerSecond,
+    double SendBytesPerSecond,
+    long TotalReceivedBytes,
+    long TotalSentBytes,
+    IReadOnlyList<NetworkInterfaceStat> Interfaces);
+
+/// <summary>Cumulative counters for one non-loopback network interface.</summary>
+public sealed record NetworkInterfaceStat(string Name, long ReceivedBytes, long SentBytes);
+
+/// <summary>SQLite database file sizes and disk capacity of the volume holding it.</summary>
+public sealed record DatabaseMetrics(
+    string Provider,
+    string Path,
+    long FileSizeBytes,
+    long WalSizeBytes,
+    long ShmSizeBytes,
+    long TotalSizeBytes,
+    DateTimeOffset? LastModifiedUtc,
+    long DiskTotalBytes,
+    long DiskFreeBytes);
+
+/// <summary>Memory footprint of one OS process, used to spot the top consumers.</summary>
+public sealed record ProcessMemoryStat(
+    int Pid,
+    string Name,
+    long WorkingSetBytes,
+    long PrivateBytes,
+    int Threads);
+
+/// <summary>Thread and heap counters of the API process itself.</summary>
+public sealed record SelfProcessMetrics(
+    int Pid,
+    string Name,
+    long WorkingSetBytes,
+    long PrivateBytes,
+    int Threads,
+    long ManagedHeapBytes);
+
+/// <summary>Full system status returned to the admin monitoring page.</summary>
+public sealed record SystemStatusResponse(
+    DateTimeOffset CollectedAtUtc,
+    string Platform,
+    string OsDescription,
+    double UptimeSeconds,
+    int SampleIntervalSeconds,
+    CpuMetrics Cpu,
+    MemoryMetrics Memory,
+    NetworkMetrics Network,
+    DatabaseMetrics Database,
+    SelfProcessMetrics SelfProcess,
+    IReadOnlyList<ProcessMemoryStat> TopProcesses,
+    IReadOnlyList<MetricSample> History);

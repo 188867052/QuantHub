@@ -1,1 +1,164 @@
-dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsLkRhdGFBbm5vdGF0aW9uczsNCnVzaW5nIFN5c3RlbS5TZWN1cml0eS5DbGFpbXM7DQp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5BdXRob3JpemF0aW9uOw0KdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOw0KdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuUmF0ZUxpbWl0aW5nOw0KdXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOw0KdXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7DQp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsNCnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsNCnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7DQp1c2luZyBRdWFudEh1Yi5BcGkuU2VjdXJpdHk7DQp1c2luZyBRdWFudEh1Yi5BcGkuU2VydmljZXMuU3luYzsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Db250cm9sbGVyczsNCg0KW0FwaUNvbnRyb2xsZXJdDQpbUm91dGUoImFwaS9hdXRoIildDQpwdWJsaWMgc2VhbGVkIGNsYXNzIEF1dGhDb250cm9sbGVyKA0KICAgIEFwcERiQ29udGV4dCBkYiwNCiAgICBJUGFzc3dvcmRIYXNoZXI8U2l0ZVVzZXI+IHBhc3N3b3JkSGFzaGVyLA0KICAgIFRva2VuU2VydmljZSB0b2tlbnMsDQogICAgU3lzdGVtVmFyaWFibGVTZXJ2aWNlIHZhcmlhYmxlcywNCiAgICBMb2dpblRocm90dGxlIGxvZ2luVGhyb3R0bGUpIDogQ29udHJvbGxlckJhc2UNCnsNCiAgICBwcml2YXRlIGNvbnN0IHN0cmluZyBEZW1vQWNjb3VudEVtYWlsID0gImRlbW9AcXVhbnRmb2xkLmRldiI7DQoNCiAgICBbSHR0cFBvc3QoInJlZ2lzdGVyIildDQogICAgW0VuYWJsZVJhdGVMaW1pdGluZyhSYXRlTGltaXRQb2xpY2llcy5SZWdpc3RlcildDQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PEF1dGhSZXNwb25zZT4+IFJlZ2lzdGVyKFJlZ2lzdGVyUmVxdWVzdCByZXF1ZXN0LCBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikNCiAgICB7DQogICAgICAgIHZhciBlbWFpbCA9IHJlcXVlc3QuRW1haWwuVHJpbSgpLlRvTG93ZXJJbnZhcmlhbnQoKTsNCiAgICAgICAgaWYgKGF3YWl0IGRiLlVzZXJzLkFueUFzeW5jKHggPT4geC5FbWFpbCA9PSBlbWFpbCwgY2FuY2VsbGF0aW9uVG9rZW4pKQ0KICAgICAgICAgICAgcmV0dXJuIENvbmZsaWN0KG5ldyB7IG1lc3NhZ2UgPSAi6K+l6YKu566x5bey5rOo5YaM44CCIiB9KTsNCg0KICAgICAgICB2YXIgdXNlciA9IG5ldyBTaXRlVXNlciB7IEVtYWlsID0gZW1haWwsIFBhc3N3b3JkSGFzaCA9IHN0cmluZy5FbXB0eSwgQ3JlYXRlZEF0VXRjID0gRGF0ZVRpbWUuVXRjTm93IH07DQogICAgICAgIHVzZXIuUGFzc3dvcmRIYXNoID0gcGFzc3dvcmRIYXNoZXIuSGFzaFBhc3N3b3JkKHVzZXIsIHJlcXVlc3QuUGFzc3dvcmQpOw0KICAgICAgICBkYi5Vc2Vycy5BZGQodXNlcik7DQogICAgICAgIHRyeQ0KICAgICAgICB7DQogICAgICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgfQ0KICAgICAgICBjYXRjaCAoRGJVcGRhdGVFeGNlcHRpb24gZXgpIHdoZW4gKGV4LklubmVyRXhjZXB0aW9uIGlzIFNxbGl0ZUV4Y2VwdGlvbiB7IFNxbGl0ZUVycm9yQ29kZTogMTkgfSkNCiAgICAgICAgew0KICAgICAgICAgICAgcmV0dXJuIENvbmZsaWN0KG5ldyB7IG1lc3NhZ2UgPSAi6K+l6YKu566x5bey5rOo5YaM44CCIiB9KTsNCiAgICAgICAgfQ0KDQogICAgICAgIGRiLlVzZXJSb2xlcy5BZGQobmV3IFVzZXJSb2xlIHsgVXNlcklkID0gdXNlci5JZCwgUm9sZUtleSA9ICJ1c2VyIiB9KTsNCiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQoNCiAgICAgICAgLy8g5rOo5oSP77ya5rOo5YaM5rWB56iL5LiN6IO96Kem5Y+R566h55CG5ZGY5byV5a+877yM5ZCm5YiZ5Lu75L2V5Lq65Y+q6KaB5YWI5rOo5YaMIEJvb3RzdHJhcDpBZG1pbkVtYWlsIOWwseiDveaLv+WIsCBhZG1pbuOAgg0KICAgICAgICAvLyDlvJXlr7zlj6rlnKjlkK/liqjml7blr7nigJzlt7LlrZjlnKjigJ3nmoTotKbmiLfmiafooYzvvIzop4EgQWRtaW5Cb290c3RyYXBwZXIuUHJvdmlzaW9uQXN5bmPjgIINCg0KICAgICAgICByZXR1cm4gT2sobmV3IEF1dGhSZXNwb25zZSh0b2tlbnMuQ3JlYXRlKHVzZXIpLCB1c2VyLkVtYWlsKSk7DQogICAgfQ0KDQogICAgW0h0dHBQb3N0KCJsb2dpbiIpXQ0KICAgIFtFbmFibGVSYXRlTGltaXRpbmcoUmF0ZUxpbWl0UG9saWNpZXMuTG9naW4pXQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxBdXRoUmVzcG9uc2U+PiBMb2dpbihMb2dpblJlcXVlc3QgcmVxdWVzdCwgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pDQogICAgew0KICAgICAgICB2YXIgZW1haWwgPSByZXF1ZXN0LkVtYWlsLlRyaW0oKS5Ub0xvd2VySW52YXJpYW50KCk7DQogICAgICAgIGlmIChzdHJpbmcuRXF1YWxzKGVtYWlsLCBEZW1vQWNjb3VudEVtYWlsLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKQ0KICAgICAgICAgICAgJiYgIWF3YWl0IHZhcmlhYmxlcy5Jc0RlbW9BY2NvdW50T25lQ2xpY2tMb2dpbkVuYWJsZWRBc3luYyhjYW5jZWxsYXRpb25Ub2tlbikpDQogICAgICAgICAgICByZXR1cm4gU3RhdHVzQ29kZShTdGF0dXNDb2Rlcy5TdGF0dXM0MDNGb3JiaWRkZW4sIG5ldyB7IG1lc3NhZ2UgPSAi5ryU56S66LSm5oi35LiA6ZSu55m75b2V5bey5YWz6Zet44CCIiB9KTsNCg0KICAgICAgICAvLyDotKblj7fnu7TluqbpgIDpgb/vvJrov57nu63lpLHotKXlkI7plIHlrprkuIDmrrXml7bpl7TvvIzpgb/lhY0gUEJLREYyIOmHjeiuoeeul+iiq+W9k+aIkCBDUFUgRG9T44CCDQogICAgICAgIGlmICghbG9naW5UaHJvdHRsZS5UcnlBY3F1aXJlKGVtYWlsLCBvdXQgdmFyIHJldHJ5QWZ0ZXIpKQ0KICAgICAgICB7DQogICAgICAgICAgICBSZXNwb25zZS5IZWFkZXJzLlJldHJ5QWZ0ZXIgPSAoKGludClNYXRoLkNlaWxpbmcocmV0cnlBZnRlci5Ub3RhbFNlY29uZHMpKS5Ub1N0cmluZygpOw0KICAgICAgICAgICAgcmV0dXJuIFN0YXR1c0NvZGUoU3RhdHVzQ29kZXMuU3RhdHVzNDI5VG9vTWFueVJlcXVlc3RzLCBuZXcgeyBtZXNzYWdlID0gIueZu+W9leWksei0peasoeaVsOi/h+Wkmu+8jOivt+eojeWQjuWGjeivleOAgiIgfSk7DQogICAgICAgIH0NCg0KICAgICAgICB2YXIgdXNlciA9IGF3YWl0IGRiLlVzZXJzLlNpbmdsZU9yRGVmYXVsdEFzeW5jKHggPT4geC5FbWFpbCA9PSBlbWFpbCwgY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICBpZiAodXNlciBpcyBudWxsIHx8ICFwYXNzd29yZEhhc2hlci5WZXJpZnlIYXNoZWRQYXNzd29yZCh1c2VyLCB1c2VyLlBhc3N3b3JkSGFzaCwgcmVxdWVzdC5QYXNzd29yZCkpDQogICAgICAgIHsNCiAgICAgICAgICAgIGxvZ2luVGhyb3R0bGUuUmVnaXN0ZXJGYWlsdXJlKGVtYWlsKTsNCiAgICAgICAgICAgIHJldHVybiBVbmF1dGhvcml6ZWQobmV3IHsgbWVzc2FnZSA9ICLpgq7nrrHmiJblr4bnoIHkuI3mraPnoa7jgIIiIH0pOw0KICAgICAgICB9DQoNCiAgICAgICAgbG9naW5UaHJvdHRsZS5SZWdpc3RlclN1Y2Nlc3MoZW1haWwpOw0KICAgICAgICByZXR1cm4gT2sobmV3IEF1dGhSZXNwb25zZSh0b2tlbnMuQ3JlYXRlKHVzZXIpLCB1c2VyLkVtYWlsKSk7DQogICAgfQ0KDQogICAgW0h0dHBHZXQoImRlbW8tbG9naW4tZW5hYmxlZCIpXQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxEZW1vTG9naW5BdmFpbGFiaWxpdHlSZXNwb25zZT4+IEdldERlbW9Mb2dpbkF2YWlsYWJpbGl0eSgNCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pDQogICAgICAgID0+IE9rKG5ldyBEZW1vTG9naW5BdmFpbGFiaWxpdHlSZXNwb25zZSgNCiAgICAgICAgICAgIGF3YWl0IHZhcmlhYmxlcy5Jc0RlbW9BY2NvdW50T25lQ2xpY2tMb2dpbkVuYWJsZWRBc3luYyhjYW5jZWxsYXRpb25Ub2tlbikpKTsNCg0KICAgIFtBdXRob3JpemVdDQogICAgW0h0dHBQdXQoInBhc3N3b3JkIildDQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PEF1dGhSZXNwb25zZT4+IENoYW5nZVBhc3N3b3JkKA0KICAgICAgICBDaGFuZ2VQYXNzd29yZFJlcXVlc3QgcmVxdWVzdCwNCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pDQogICAgew0KICAgICAgICBpZiAoIWludC5UcnlQYXJzZShVc2VyLkZpbmRGaXJzdFZhbHVlKENsYWltVHlwZXMuTmFtZUlkZW50aWZpZXIpLCBvdXQgdmFyIHVzZXJJZCkpDQogICAgICAgICAgICByZXR1cm4gVW5hdXRob3JpemVkKCk7DQoNCiAgICAgICAgdmFyIHVzZXIgPSBhd2FpdCBkYi5Vc2Vycy5TaW5nbGVPckRlZmF1bHRBc3luYyhhY2NvdW50ID0+IGFjY291bnQuSWQgPT0gdXNlcklkLCBjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIGlmICh1c2VyIGlzIG51bGwpDQogICAgICAgICAgICByZXR1cm4gVW5hdXRob3JpemVkKCk7DQoNCiAgICAgICAgaWYgKCFwYXNzd29yZEhhc2hlci5WZXJpZnlIYXNoZWRQYXNzd29yZCh1c2VyLCB1c2VyLlBhc3N3b3JkSGFzaCwgcmVxdWVzdC5DdXJyZW50UGFzc3dvcmQpKQ0KICAgICAgICAgICAgcmV0dXJuIEJhZFJlcXVlc3QobmV3IHsgbWVzc2FnZSA9ICLlvZPliY3lr4bnoIHkuI3mraPnoa7jgIIiIH0pOw0KICAgICAgICBpZiAoIXN0cmluZy5FcXVhbHMocmVxdWVzdC5OZXdQYXNzd29yZCwgcmVxdWVzdC5Db25maXJtUGFzc3dvcmQsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkpDQogICAgICAgICAgICByZXR1cm4gQmFkUmVxdWVzdChuZXcgeyBtZXNzYWdlID0gIuS4pOasoei+k+WFpeeahOaWsOWvhueggeS4jeS4gOiHtOOAgiIgfSk7DQogICAgICAgIGlmIChwYXNzd29yZEhhc2hlci5WZXJpZnlIYXNoZWRQYXNzd29yZCh1c2VyLCB1c2VyLlBhc3N3b3JkSGFzaCwgcmVxdWVzdC5OZXdQYXNzd29yZCkpDQogICAgICAgICAgICByZXR1cm4gQmFkUmVxdWVzdChuZXcgeyBtZXNzYWdlID0gIuaWsOWvhueggeS4jeiDveS4juW9k+WJjeWvhueggeebuOWQjOOAgiIgfSk7DQoNCiAgICAgICAgdXNlci5QYXNzd29yZEhhc2ggPSBwYXNzd29yZEhhc2hlci5IYXNoUGFzc3dvcmQodXNlciwgcmVxdWVzdC5OZXdQYXNzd29yZCk7DQogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KDQogICAgICAgIC8vIElzc3VlIGEgZnJlc2ggdG9rZW46IHRoZSBwYXNzd29yZCBzdGFtcCBjaGFuZ2VzLCBzbyBldmVyeSBwcmV2aW91c2x5IGlzc3VlZCB0b2tlbiBiZWNvbWVzIGludmFsaWQuDQogICAgICAgIHJldHVybiBPayhuZXcgQXV0aFJlc3BvbnNlKHRva2Vucy5DcmVhdGUodXNlciksIHVzZXIuRW1haWwpKTsNCiAgICB9DQoNCiAgICBbQXV0aG9yaXplXQ0KICAgIFtIdHRwR2V0KCJtZSIpXQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxDdXJyZW50VXNlclJlc3BvbnNlPj4gR2V0Q3VycmVudFVzZXIoQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pDQogICAgew0KICAgICAgICBpZiAoIWludC5UcnlQYXJzZShVc2VyLkZpbmRGaXJzdFZhbHVlKENsYWltVHlwZXMuTmFtZUlkZW50aWZpZXIpLCBvdXQgdmFyIHVzZXJJZCkpDQogICAgICAgICAgICByZXR1cm4gVW5hdXRob3JpemVkKCk7DQoNCiAgICAgICAgdmFyIHVzZXIgPSBhd2FpdCBkYi5Vc2Vycy5Bc05vVHJhY2tpbmcoKQ0KICAgICAgICAgICAgLlNpbmdsZU9yRGVmYXVsdEFzeW5jKGFjY291bnQgPT4gYWNjb3VudC5JZCA9PSB1c2VySWQsIGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgaWYgKHVzZXIgaXMgbnVsbCkNCiAgICAgICAgICAgIHJldHVybiBVbmF1dGhvcml6ZWQoKTsNCg0KICAgICAgICB2YXIgcm9sZXMgPSBhd2FpdCBkYi5Vc2VyUm9sZXMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIC5XaGVyZShpdGVtID0+IGl0ZW0uVXNlcklkID09IHVzZXJJZCkNCiAgICAgICAgICAgIC5TZWxlY3QoaXRlbSA9PiBpdGVtLlJvbGVLZXkpDQogICAgICAgICAgICAuT3JkZXJCeShrZXkgPT4ga2V5KQ0KICAgICAgICAgICAgLlRvTGlzdEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgdmFyIHBlcm1pc3Npb25zID0gYXdhaXQgKA0KICAgICAgICAgICAgZnJvbSB1c2VyUm9sZSBpbiBkYi5Vc2VyUm9sZXMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIGpvaW4gcm9sZVBlcm1pc3Npb24gaW4gZGIuUm9sZVBlcm1pc3Npb25zLkFzTm9UcmFja2luZygpDQogICAgICAgICAgICAgICAgb24gdXNlclJvbGUuUm9sZUtleSBlcXVhbHMgcm9sZVBlcm1pc3Npb24uUm9sZUtleQ0KICAgICAgICAgICAgd2hlcmUgdXNlclJvbGUuVXNlcklkID09IHVzZXJJZA0KICAgICAgICAgICAgc2VsZWN0IHJvbGVQZXJtaXNzaW9uLlBlcm1pc3Npb25LZXkpLkRpc3RpbmN0KCkuT3JkZXJCeShrZXkgPT4ga2V5KS5Ub0xpc3RBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIHJldHVybiBPayhuZXcgQ3VycmVudFVzZXJSZXNwb25zZSh1c2VyLkVtYWlsLCByb2xlcywgcGVybWlzc2lvbnMpKTsNCiAgICB9DQp9DQoNCnB1YmxpYyBzZWFsZWQgcmVjb3JkIFJlZ2lzdGVyUmVxdWVzdCgNCiAgICBbUmVxdWlyZWQsIEVtYWlsQWRkcmVzcywgTWF4TGVuZ3RoKDMyMCldIHN0cmluZyBFbWFpbCwNCiAgICBbUmVxdWlyZWQsIE1pbkxlbmd0aCgxMCksIE1heExlbmd0aCgxMjgpXSBzdHJpbmcgUGFzc3dvcmQpOw0KDQpwdWJsaWMgc2VhbGVkIHJlY29yZCBMb2dpblJlcXVlc3QoDQogICAgW1JlcXVpcmVkLCBFbWFpbEFkZHJlc3MsIE1heExlbmd0aCgzMjApXSBzdHJpbmcgRW1haWwsDQogICAgW1JlcXVpcmVkLCBNaW5MZW5ndGgoMSksIE1heExlbmd0aCgxMjgpXSBzdHJpbmcgUGFzc3dvcmQpOw0KDQpwdWJsaWMgc2VhbGVkIHJlY29yZCBDaGFuZ2VQYXNzd29yZFJlcXVlc3QoDQogICAgW1JlcXVpcmVkLCBNaW5MZW5ndGgoMSksIE1heExlbmd0aCgxMjgpXSBzdHJpbmcgQ3VycmVudFBhc3N3b3JkLA0KICAgIFtSZXF1aXJlZCwgTWluTGVuZ3RoKDEwKSwgTWF4TGVuZ3RoKDEyOCldIHN0cmluZyBOZXdQYXNzd29yZCwNCiAgICBbUmVxdWlyZWQsIE1pbkxlbmd0aCgxMCksIE1heExlbmd0aCgxMjgpXSBzdHJpbmcgQ29uZmlybVBhc3N3b3JkKTsNCg0KcHVibGljIHNlYWxlZCByZWNvcmQgQXV0aFJlc3BvbnNlKHN0cmluZyBBY2Nlc3NUb2tlbiwgc3RyaW5nIEVtYWlsKTsNCg0KcHVibGljIHNlYWxlZCByZWNvcmQgRGVtb0xvZ2luQXZhaWxhYmlsaXR5UmVzcG9uc2UoYm9vbCBFbmFibGVkKTsNCg0KLy8vIDxzdW1tYXJ5PkN1cnJlbnQgYWNjb3VudCByb2xlcyBhbmQgZWZmZWN0aXZlIHBlcm1pc3Npb25zLjwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgcmVjb3JkIEN1cnJlbnRVc2VyUmVzcG9uc2UoDQogICAgc3RyaW5nIEVtYWlsLA0KICAgIElSZWFkT25seUxpc3Q8c3RyaW5nPiBSb2xlcywNCiAgICBJUmVhZE9ubHlMaXN0PHN0cmluZz4gUGVybWlzc2lvbnMpOw0K
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+using QuantHub.Api.Services.Sync;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Route("api/auth")]
+public sealed class AuthController(
+    AppDbContext db,
+    IPasswordHasher<SiteUser> passwordHasher,
+    TokenService tokens,
+    SystemVariableService variables,
+    LoginThrottle loginThrottle) : ControllerBase
+{
+    private const string DemoAccountEmail = "demo@quantfold.dev";
+
+    [HttpPost("register")]
+    [EnableRateLimiting(RateLimitPolicies.Register)]
+    public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken cancellationToken)
+    {
+        var email = request.Email.Trim().ToLowerInvariant();
+        if (await db.Users.AnyAsync(x => x.Email == email, cancellationToken))
+            return Conflict(new { message = "该邮箱已注册。" });
+
+        var user = new SiteUser { Email = email, PasswordHash = string.Empty, CreatedAtUtc = DateTime.UtcNow };
+        user.PasswordHash = passwordHasher.HashPassword(user, request.Password);
+        db.Users.Add(user);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqliteException { SqliteErrorCode: 19 })
+        {
+            return Conflict(new { message = "该邮箱已注册。" });
+        }
+
+        db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "user" });
+        await db.SaveChangesAsync(cancellationToken);
+
+        // 注意：注册流程不能触发管理员引导，否则任何人只要先注册 Bootstrap:AdminEmail 就能拿到 admin。
+        // 引导只在启动时对“已存在”的账户执行，见 AdminBootstrapper.ProvisionAsync。
+
+        return Ok(new AuthResponse(tokens.Create(user), user.Email));
+    }
+
+    [HttpPost("login")]
+    [EnableRateLimiting(RateLimitPolicies.Login)]
+    public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken cancellationToken)
+    {
+        var email = request.Email.Trim().ToLowerInvariant();
+        if (string.Equals(email, DemoAccountEmail, StringComparison.OrdinalIgnoreCase)
+            && !await variables.IsDemoAccountOneClickLoginEnabledAsync(cancellationToken))
+            return StatusCode(StatusCodes.Status403Forbidden, new { message = "演示账户一键登录已关闭。" });
+
+        // 账号维度退避：连续失败后锁定一段时间，避免 PBKDF2 重计算被当成 CPU DoS。
+        if (!loginThrottle.TryAcquire(email, out var retryAfter))
+        {
+            Response.Headers.RetryAfter = ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString();
+            return StatusCode(StatusCodes.Status429TooManyRequests, new { message = "登录失败次数过多，请稍后再试。" });
+        }
+
+        var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email, cancellationToken);
+        if (user is null || !passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password))
+        {
+            loginThrottle.RegisterFailure(email);
+            return Unauthorized(new { message = "邮箱或密码不正确。" });
+        }
+
+        loginThrottle.RegisterSuccess(email);
+        return Ok(new AuthResponse(tokens.Create(user), user.Email));
+    }
+
+    [HttpGet("demo-login-enabled")]
+    public async Task<ActionResult<DemoLoginAvailabilityResponse>> GetDemoLoginAvailability(
+        CancellationToken cancellationToken)
+        => Ok(new DemoLoginAvailabilityResponse(
+            await variables.IsDemoAccountOneClickLoginEnabledAsync(cancellationToken)));
+
+    [Authorize]
+    [HttpPut("password")]
+    public async Task<ActionResult<AuthResponse>> ChangePassword(
+        ChangePasswordRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return Unauthorized();
+
+        var user = await db.Users.SingleOrDefaultAsync(account => account.Id == userId, cancellationToken);
+        if (user is null)
+            return Unauthorized();
+
+        if (!passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.CurrentPassword))
+            return BadRequest(new { message = "当前密码不正确。" });
+        if (!string.Equals(request.NewPassword, request.ConfirmPassword, StringComparison.Ordinal))
+            return BadRequest(new { message = "两次输入的新密码不一致。" });
+        if (passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.NewPassword))
+            return BadRequest(new { message = "新密码不能与当前密码相同。" });
+
+        user.PasswordHash = passwordHasher.HashPassword(user, request.NewPassword);
+        await db.SaveChangesAsync(cancellationToken);
+
+        // Issue a fresh token: the password stamp changes, so every previously issued token becomes invalid.
+        return Ok(new AuthResponse(tokens.Create(user), user.Email));
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<ActionResult<CurrentUserResponse>> GetCurrentUser(CancellationToken cancellationToken)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return Unauthorized();
+
+        var user = await db.Users.AsNoTracking()
+            .SingleOrDefaultAsync(account => account.Id == userId, cancellationToken);
+        if (user is null)
+            return Unauthorized();
+
+        var roles = await db.UserRoles.AsNoTracking()
+            .Where(item => item.UserId == userId)
+            .Select(item => item.RoleKey)
+            .OrderBy(key => key)
+            .ToListAsync(cancellationToken);
+        var permissions = await (
+            from userRole in db.UserRoles.AsNoTracking()
+            join rolePermission in db.RolePermissions.AsNoTracking()
+                on userRole.RoleKey equals rolePermission.RoleKey
+            where userRole.UserId == userId
+            select rolePermission.PermissionKey).Distinct().OrderBy(key => key).ToListAsync(cancellationToken);
+        return Ok(new CurrentUserResponse(user.Email, roles, permissions));
+    }
+}
+
+public sealed record RegisterRequest(
+    [Required, EmailAddress, MaxLength(320)] string Email,
+    [Required, MinLength(10), MaxLength(128)] string Password);
+
+public sealed record LoginRequest(
+    [Required, EmailAddress, MaxLength(320)] string Email,
+    [Required, MinLength(1), MaxLength(128)] string Password);
+
+public sealed record ChangePasswordRequest(
+    [Required, MinLength(1), MaxLength(128)] string CurrentPassword,
+    [Required, MinLength(10), MaxLength(128)] string NewPassword,
+    [Required, MinLength(10), MaxLength(128)] string ConfirmPassword);
+
+public sealed record AuthResponse(string AccessToken, string Email);
+
+public sealed record DemoLoginAvailabilityResponse(bool Enabled);
+
+/// <summary>Current account roles and effective permissions.</summary>
+public sealed record CurrentUserResponse(
+    string Email,
+    IReadOnlyList<string> Roles,
+    IReadOnlyList<string> Permissions);

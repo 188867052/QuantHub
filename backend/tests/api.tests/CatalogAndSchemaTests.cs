@@ -1,1 +1,122 @@
-dXNpbmcgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmM7CnVzaW5nIFh1bml0OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsKCi8vLyA8c3VtbWFyeT7mjqXlj6Pnm67lvZXkuI7ni6znq4vooaggc2NoZW1hIOeahOS4gOiHtOaAp++8muavj+S4quaOpeWPo+S4gOW8oOihqOOAgeWtl+auteWIq+WQjeWkjeeUqOWbuuWumuWIl+OAgjwvc3VtbWFyeT4KcHVibGljIGNsYXNzIENhdGFsb2dBbmRTY2hlbWFUZXN0cwp7CiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIFR1c2hhcmVDYXRhbG9nX0hhczIyMVVuaXF1ZUFwaUtleXMoKQogICAgewogICAgICAgIHZhciBzcGVjcyA9IFR1c2hhcmVBcGlDYXRhbG9nLkFsbDsKICAgICAgICBBc3NlcnQuRXF1YWwoMjIxLCBzcGVjcy5Db3VudCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKHNwZWNzLkNvdW50LCBzcGVjcy5TZWxlY3QocyA9PiBzLktleSkuRGlzdGluY3QoU3RyaW5nQ29tcGFyZXIuT3JkaW5hbCkuQ291bnQoKSk7CiAgICAgICAgQXNzZXJ0LkFsbChzcGVjcywgc3BlYyA9PgogICAgICAgIHsKICAgICAgICAgICAgQXNzZXJ0LkZhbHNlKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2Uoc3BlYy5LZXkpKTsKICAgICAgICAgICAgQXNzZXJ0LkVxdWFsKHNwZWMuS2V5LCBUdXNoYXJlQXBpVGFibGVTY2hlbWEuVGFibGVOYW1lKHNwZWMpKTsKICAgICAgICB9KTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIExpeGluZ2VyQ2F0YWxvZ19IYXM1M1VuaXF1ZUFwaUtleXMoKQogICAgewogICAgICAgIHZhciBzcGVjcyA9IExpeGluZ2VyQ29tcGFueUFwaUNhdGFsb2cuQWxsOwogICAgICAgIEFzc2VydC5FcXVhbCg1Mywgc3BlY3MuQ291bnQpOwogICAgICAgIEFzc2VydC5FcXVhbChzcGVjcy5Db3VudCwgc3BlY3MuU2VsZWN0KHMgPT4gcy5LZXkpLkRpc3RpbmN0KFN0cmluZ0NvbXBhcmVyLk9yZGluYWwpLkNvdW50KCkpOwogICAgICAgIEFzc2VydC5BbGwoc3BlY3MsIHNwZWMgPT4KICAgICAgICB7CiAgICAgICAgICAgIEFzc2VydC5GYWxzZShzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHNwZWMuS2V5KSk7CiAgICAgICAgICAgIEFzc2VydC5FcXVhbChzcGVjLktleSwgTGl4aW5nZXJDb21wYW55VGFibGVTY2hlbWEuVGFibGVOYW1lKHNwZWMpKTsKICAgICAgICB9KTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIEV2ZXJ5Q2F0YWxvZ0tleV9Jc1Jlc29sdmFibGVCeUR5bmFtaWNSb3V0ZSgpCiAgICB7CiAgICAgICAgLy8gMjIxIOS4queLrOeriyBDb250cm9sbGVyIOW3suWQiOW5tuS4uiAvYXBpL2RhdGEve2tleX0vcmVjb3JkcyDliqjmgIHot6/nlLHjgIIKICAgICAgICAvLyDmr4/kuKogY2F0YWxvZyBrZXkg6YO95b+F6aG76IO96KKrIEdldChrZXkpIOino+aekO+8jOWQpuWImeWKqOaAgeWFpeWPo+S8muivr+aKpSA0MDTjgIIKICAgICAgICB2YXIgbWlzc2luZyA9IFR1c2hhcmVEYXRhc2V0Q2F0YWxvZy5BbGwKICAgICAgICAgICAgLldoZXJlKGRvYyA9PiBUdXNoYXJlRGF0YXNldENhdGFsb2cuR2V0KGRvYy5EYXRhc2V0S2V5KSBpcyBudWxsKQogICAgICAgICAgICAuU2VsZWN0KGRvYyA9PiBkb2MuRGF0YXNldEtleSkKICAgICAgICAgICAgLlRvQXJyYXkoKTsKICAgICAgICBBc3NlcnQuRW1wdHkobWlzc2luZyk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBCb3RoU2NoZW1hc19TaGFyZVRoZVNhbWVGaXhlZENvbHVtbnMoKQogICAgICAgID0+IEFzc2VydC5FcXVhbChUdXNoYXJlQXBpVGFibGVTY2hlbWEuRml4ZWRDb2x1bW5zLCBMaXhpbmdlckNvbXBhbnlUYWJsZVNjaGVtYS5GaXhlZENvbHVtbnMpOwoKICAgIFtUaGVvcnldCiAgICBbSW5saW5lRGF0YSgidHNfY29kZSIsICJTdG9ja0NvZGUiKV0KICAgIFtJbmxpbmVEYXRhKCJUU19DT0RFIiwgIlN0b2NrQ29kZSIpXQogICAgW0lubGluZURhdGEoInRyYWRlX2RhdGUiLCAiRGF0YURhdGUiKV0KICAgIFtJbmxpbmVEYXRhKCJkYXRlIiwgIkRhdGFEYXRlIildCiAgICBbSW5saW5lRGF0YSgicm93S2V5IiwgIlJvd0tleSIpXQogICAgcHVibGljIHZvaWQgVHVzaGFyZVNjaGVtYV9NYXBzQWxpYXNlc1RvRml4ZWRDb2x1bW5zKHN0cmluZyBmaWVsZCwgc3RyaW5nIGV4cGVjdGVkKQogICAgICAgID0+IEFzc2VydC5FcXVhbChleHBlY3RlZCwgVHVzaGFyZUFwaVRhYmxlU2NoZW1hLlBoeXNpY2FsQ29sdW1uKGZpZWxkKSk7CgogICAgW1RoZW9yeV0KICAgIFtJbmxpbmVEYXRhKCJzdG9ja0NvZGUiLCAiU3RvY2tDb2RlIildCiAgICBbSW5saW5lRGF0YSgiZGF0YURhdGUiLCAiRGF0YURhdGUiKV0KICAgIFtJbmxpbmVEYXRhKCJwYXlsb2FkSnNvbiIsICJQYXlsb2FkSnNvbiIpXQogICAgcHVibGljIHZvaWQgTGl4aW5nZXJTY2hlbWFfTWFwc0FsaWFzZXNUb0ZpeGVkQ29sdW1ucyhzdHJpbmcgZmllbGQsIHN0cmluZyBleHBlY3RlZCkKICAgICAgICA9PiBBc3NlcnQuRXF1YWwoZXhwZWN0ZWQsIExpeGluZ2VyQ29tcGFueVRhYmxlU2NoZW1hLlBoeXNpY2FsQ29sdW1uKGZpZWxkKSk7CgogICAgW1RoZW9yeV0KICAgIFtJbmxpbmVEYXRhKCJpbnQiLCAiSU5URUdFUiIpXQogICAgW0lubGluZURhdGEoImZsb2F0IiwgIlJFQUwiKV0KICAgIFtJbmxpbmVEYXRhKCJzdHIiLCAiVEVYVCIpXQogICAgW0lubGluZURhdGEoImRhdGUiLCAiVEVYVCIpXQogICAgcHVibGljIHZvaWQgU3FsVHlwZV9NYXBzQXBpVHlwZVRvU3FsaXRlVHlwZShzdHJpbmcgYXBpVHlwZSwgc3RyaW5nIGV4cGVjdGVkKQogICAgewogICAgICAgIEFzc2VydC5FcXVhbChleHBlY3RlZCwgVHVzaGFyZUFwaVRhYmxlU2NoZW1hLlNxbFR5cGUoYXBpVHlwZSkpOwogICAgICAgIEFzc2VydC5FcXVhbChleHBlY3RlZCwgTGl4aW5nZXJDb21wYW55VGFibGVTY2hlbWEuU3FsVHlwZShhcGlUeXBlKSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBUdXNoYXJlU2NoZW1hX1JlYWxDb2x1bW5zX1NraXBzQWxpYXNlc0FuZERlZHVwbGljYXRlcygpCiAgICB7CiAgICAgICAgdmFyIHNwZWMgPSBuZXcgVHVzaGFyZUFwaVNwZWMoCiAgICAgICAgICAgICJ1bml0X3Rlc3QiLCAidW5pdF90ZXN0IiwgMCwgInVuaXQiLCAidGVzdCIsICIiLCAiIiwKICAgICAgICAgICAgW10sCiAgICAgICAgICAgIFsKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgidHNfY29kZSIsICJzdHIiLCAiWSIsICIiKSwKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgidHJhZGVfZGF0ZSIsICJzdHIiLCAiWSIsICIiKSwKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgicGUiLCAiZmxvYXQiLCAiTiIsICIiKSwKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgiUEUiLCAiZmxvYXQiLCAiTiIsICIiKSwKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgicGF5bG9hZEpzb24iLCAic3RyIiwgIk4iLCAiIikKICAgICAgICAgICAgXSwKICAgICAgICAgICAgInRzX2NvZGUiLCBudWxsKTsKCiAgICAgICAgdmFyIGNvbHVtbnMgPSBUdXNoYXJlQXBpVGFibGVTY2hlbWEuUmVhbENvbHVtbnMoc3BlYyk7CiAgICAgICAgQXNzZXJ0LlNpbmdsZShjb2x1bW5zKTsKICAgICAgICBBc3NlcnQuRXF1YWwoInBlIiwgY29sdW1uc1swXS5OYW1lKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIExpeGluZ2VyU2NoZW1hX1JlYWxDb2x1bW5zX1NraXBzRml4ZWRDb2x1bW5zQW5kRGVkdXBsaWNhdGVzKCkKICAgIHsKICAgICAgICB2YXIgc3BlYyA9IG5ldyBMaXhpbmdlckNvbXBhbnlBcGlTcGVjKAogICAgICAgICAgICAidW5pdF90ZXN0IiwgImNuL2NvbXBhbnkvdW5pdCIsICJ1bml0IiwgIiIsIDAsICIiLCAiIiwKICAgICAgICAgICAgW10sCiAgICAgICAgICAgIFsKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgic3RvY2tDb2RlIiwgInN0ciIsICJZIiwgIiIpLAogICAgICAgICAgICAgICAgbmV3IEFwaUZpZWxkKCJyb2UiLCAiZmxvYXQiLCAiTiIsICIiKSwKICAgICAgICAgICAgICAgIG5ldyBBcGlGaWVsZCgiUk9FIiwgImZsb2F0IiwgIk4iLCAiIiksCiAgICAgICAgICAgICAgICBuZXcgQXBpRmllbGQoInN5bmNlZEF0VXRjIiwgInN0ciIsICJOIiwgIiIpCiAgICAgICAgICAgIF0pOwoKICAgICAgICB2YXIgY29sdW1ucyA9IExpeGluZ2VyQ29tcGFueVRhYmxlU2NoZW1hLlJlYWxDb2x1bW5zKHNwZWMpOwogICAgICAgIEFzc2VydC5TaW5nbGUoY29sdW1ucyk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKCJyb2UiLCBjb2x1bW5zWzBdLk5hbWUpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQgUXVvdGVfRXNjYXBlc0Nsb3NpbmdCcmFja2V0KCkKICAgIHsKICAgICAgICBBc3NlcnQuRXF1YWwoIlt3ZWlyZF1dbmFtZV0iLCBUdXNoYXJlQXBpVGFibGVTY2hlbWEuUXVvdGUoIndlaXJkXW5hbWUiKSk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKCJbd2VpcmRdXW5hbWVdIiwgTGl4aW5nZXJDb21wYW55VGFibGVTY2hlbWEuUXVvdGUoIndlaXJkXW5hbWUiKSk7CiAgICB9Cn0K
+using QuantHub.Api.Services.Sync;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>接口目录与独立表 schema 的一致性：每个接口一张表、字段别名复用固定列。</summary>
+public class CatalogAndSchemaTests
+{
+    [Fact]
+    public void TushareCatalog_Has221UniqueApiKeys()
+    {
+        var specs = TushareApiCatalog.All;
+        Assert.Equal(221, specs.Count);
+        Assert.Equal(specs.Count, specs.Select(s => s.Key).Distinct(StringComparer.Ordinal).Count());
+        Assert.All(specs, spec =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(spec.Key));
+            Assert.Equal(spec.Key, TushareApiTableSchema.TableName(spec));
+        });
+    }
+
+    [Fact]
+    public void LixingerCatalog_Has53UniqueApiKeys()
+    {
+        var specs = LixingerCompanyApiCatalog.All;
+        Assert.Equal(53, specs.Count);
+        Assert.Equal(specs.Count, specs.Select(s => s.Key).Distinct(StringComparer.Ordinal).Count());
+        Assert.All(specs, spec =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(spec.Key));
+            Assert.Equal(spec.Key, LixingerCompanyTableSchema.TableName(spec));
+        });
+    }
+
+    [Fact]
+    public void EveryCatalogKey_IsResolvableByDynamicRoute()
+    {
+        // 221 个独立 Controller 已合并为 /api/data/{key}/records 动态路由。
+        // 每个 catalog key 都必须能被 Get(key) 解析，否则动态入口会误报 404。
+        var missing = TushareDatasetCatalog.All
+            .Where(doc => TushareDatasetCatalog.Get(doc.DatasetKey) is null)
+            .Select(doc => doc.DatasetKey)
+            .ToArray();
+        Assert.Empty(missing);
+    }
+
+    [Fact]
+    public void BothSchemas_ShareTheSameFixedColumns()
+        => Assert.Equal(TushareApiTableSchema.FixedColumns, LixingerCompanyTableSchema.FixedColumns);
+
+    [Theory]
+    [InlineData("ts_code", "StockCode")]
+    [InlineData("TS_CODE", "StockCode")]
+    [InlineData("trade_date", "DataDate")]
+    [InlineData("date", "DataDate")]
+    [InlineData("rowKey", "RowKey")]
+    public void TushareSchema_MapsAliasesToFixedColumns(string field, string expected)
+        => Assert.Equal(expected, TushareApiTableSchema.PhysicalColumn(field));
+
+    [Theory]
+    [InlineData("stockCode", "StockCode")]
+    [InlineData("dataDate", "DataDate")]
+    [InlineData("payloadJson", "PayloadJson")]
+    public void LixingerSchema_MapsAliasesToFixedColumns(string field, string expected)
+        => Assert.Equal(expected, LixingerCompanyTableSchema.PhysicalColumn(field));
+
+    [Theory]
+    [InlineData("int", "INTEGER")]
+    [InlineData("float", "REAL")]
+    [InlineData("str", "TEXT")]
+    [InlineData("date", "TEXT")]
+    public void SqlType_MapsApiTypeToSqliteType(string apiType, string expected)
+    {
+        Assert.Equal(expected, TushareApiTableSchema.SqlType(apiType));
+        Assert.Equal(expected, LixingerCompanyTableSchema.SqlType(apiType));
+    }
+
+    [Fact]
+    public void TushareSchema_RealColumns_SkipsAliasesAndDeduplicates()
+    {
+        var spec = new TushareApiSpec(
+            "unit_test", "unit_test", 0, "unit", "test", "", "",
+            [],
+            [
+                new ApiField("ts_code", "str", "Y", ""),
+                new ApiField("trade_date", "str", "Y", ""),
+                new ApiField("pe", "float", "N", ""),
+                new ApiField("PE", "float", "N", ""),
+                new ApiField("payloadJson", "str", "N", "")
+            ],
+            "ts_code", null);
+
+        var columns = TushareApiTableSchema.RealColumns(spec);
+        Assert.Single(columns);
+        Assert.Equal("pe", columns[0].Name);
+    }
+
+    [Fact]
+    public void LixingerSchema_RealColumns_SkipsFixedColumnsAndDeduplicates()
+    {
+        var spec = new LixingerCompanyApiSpec(
+            "unit_test", "cn/company/unit", "unit", "", 0, "", "",
+            [],
+            [
+                new ApiField("stockCode", "str", "Y", ""),
+                new ApiField("roe", "float", "N", ""),
+                new ApiField("ROE", "float", "N", ""),
+                new ApiField("syncedAtUtc", "str", "N", "")
+            ]);
+
+        var columns = LixingerCompanyTableSchema.RealColumns(spec);
+        Assert.Single(columns);
+        Assert.Equal("roe", columns[0].Name);
+    }
+
+    [Fact]
+    public void Quote_EscapesClosingBracket()
+    {
+        Assert.Equal("[weird]]name]", TushareApiTableSchema.Quote("weird]name"));
+        Assert.Equal("[weird]]name]", LixingerCompanyTableSchema.Quote("weird]name"));
+    }
+}

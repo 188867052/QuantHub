@@ -1,1 +1,18 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpwdWJsaWMgc2VhbGVkIGNsYXNzIFN5bmNSdW4KewogICAgcHVibGljIGxvbmcgSWQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludCBKb2JJZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgU3luY0pvYj8gSm9iIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZSBTdGFydGVkQXRVdGMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lPyBGaW5pc2hlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBTeW5jUnVuU3RhdHVzIFN0YXR1cyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgU3luY1RyaWdnZXJLaW5kIFRyaWdnZXJlZEJ5IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBpbnQgUm93c0FmZmVjdGVkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBpbnQgQXR0ZW1wdCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgbG9uZyBEdXJhdGlvbk1zIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEVycm9yTWVzc2FnZSB7IGdldDsgc2V0OyB9CgogICAgcHVibGljIExpc3Q8U3luY1J1bkxvZz4gTG9ncyB7IGdldDsgc2V0OyB9ID0gbmV3KCk7Cn0K
+namespace QuantHub.Api.Models;
+
+public sealed class SyncRun
+{
+    public long Id { get; set; }
+    public int JobId { get; set; }
+    public SyncJob? Job { get; set; }
+    public DateTime StartedAtUtc { get; set; }
+    public DateTime? FinishedAtUtc { get; set; }
+    public SyncRunStatus Status { get; set; }
+    public SyncTriggerKind TriggeredBy { get; set; }
+    public int RowsAffected { get; set; }
+    public int Attempt { get; set; }
+    public long DurationMs { get; set; }
+    public string? ErrorMessage { get; set; }
+
+    public List<SyncRunLog> Logs { get; set; } = new();
+}

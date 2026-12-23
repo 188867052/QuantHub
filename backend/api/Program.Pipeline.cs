@@ -1,1 +1,37 @@
-dXNpbmcgUXVhbnRIdWIuQXBpLk1pZGRsZXdhcmU7CgpwdWJsaWMgcGFydGlhbCBjbGFzcyBQcm9ncmFtCnsKICAgIC8vLyA8c3VtbWFyeT7phY3nva4gSFRUUCDor7fmsYLnrqHnur/kuI7nq6/ngrnmmKDlsITvvIzpobrluo/mlY/mhJ/jgII8L3N1bW1hcnk+CiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIENvbmZpZ3VyZVBpcGVsaW5lKFdlYkFwcGxpY2F0aW9uIGFwcCkKICAgIHsKICAgICAgICBhcHAuVXNlU3dhZ2dlcigpOwogICAgICAgIGFwcC5Vc2VTd2FnZ2VyVUkoKTsKCiAgICAgICAgYXBwLlVzZVJlc3BvbnNlQ29tcHJlc3Npb24oKTsKICAgICAgICBhcHAuVXNlQ29ycygpOwogICAgICAgIGFwcC5Vc2VEZWZhdWx0RmlsZXMoKTsKICAgICAgICBhcHAuVXNlU3RhdGljRmlsZXMobmV3IFN0YXRpY0ZpbGVPcHRpb25zCiAgICAgICAgewogICAgICAgICAgICAvLyAvYXNzZXRzIOS4i+eahOaWh+S7tuWQjeW4puWGheWuueWTiOW4jO+8jOWPr+mVv+acn+e8k+WtmO+8m+WFtuS9memdmeaAgeaWh+S7tuS/neaMgeWNj+WVhue8k+WtmOOAggogICAgICAgICAgICBPblByZXBhcmVSZXNwb25zZSA9IGNvbnRleHQgPT4gY29udGV4dC5Db250ZXh0LlJlc3BvbnNlLkhlYWRlcnMuQ2FjaGVDb250cm9sID0KICAgICAgICAgICAgICAgIGNvbnRleHQuQ29udGV4dC5SZXF1ZXN0LlBhdGguU3RhcnRzV2l0aFNlZ21lbnRzKCIvYXNzZXRzIikKICAgICAgICAgICAgICAgICAgICA/ICJwdWJsaWMsIG1heC1hZ2U9MzE1MzYwMDAsIGltbXV0YWJsZSIKICAgICAgICAgICAgICAgICAgICA6ICJuby1jYWNoZSIKICAgICAgICB9KTsKICAgICAgICBhcHAuVXNlQXV0aGVudGljYXRpb24oKTsKICAgICAgICBhcHAuVXNlQXV0aG9yaXphdGlvbigpOwogICAgICAgIC8vIOaOoua1i+ivt+axguWPquWIpOWumuS4gOasoe+8iOWGhemDqCB0b2tlbiAvIOacrOacuiAvIOeuoeeQhuWRmOS8muivne+8ie+8jOaXpeW/l+S4jumZkOa1geWFseeUqOivpee7k+iuuuOAggogICAgICAgIGFwcC5Vc2VQcm9iZURldGVjdGlvbigpOwogICAgICAgIGFwcC5Vc2VSYXRlTGltaXRlcigpOwogICAgICAgIGFwcC5Vc2VBcGlMb2dnaW5nKCk7CgogICAgICAgIGFwcC5NYXBHZXQoIi9hcGkvaGVhbHRoIiwgKCkgPT4gUmVzdWx0cy5PayhuZXcgeyBzdGF0dXMgPSAib2siIH0pKS5BbGxvd0Fub255bW91cygpOwogICAgICAgIGFwcC5NYXBDb250cm9sbGVycygpOwogICAgICAgIC8vIGluZGV4Lmh0bWwg5byV55So55qE5piv5bim5ZOI5biM55qE6LWE5rqQ77yM5b+F6aG75q+P5qyh5Zue5rqQ5qCh6aqM77yM6YG/5YWN5Y2H57qn5ZCO5LuN5oyH5ZCR5pen5paH5Lu25ZCN44CCCiAgICAgICAgYXBwLk1hcEZhbGxiYWNrVG9GaWxlKCJpbmRleC5odG1sIiwgbmV3IFN0YXRpY0ZpbGVPcHRpb25zCiAgICAgICAgewogICAgICAgICAgICBPblByZXBhcmVSZXNwb25zZSA9IGNvbnRleHQgPT4gY29udGV4dC5Db250ZXh0LlJlc3BvbnNlLkhlYWRlcnMuQ2FjaGVDb250cm9sID0gIm5vLWNhY2hlIgogICAgICAgIH0pOwogICAgfQp9Cg==
+using QuantHub.Api.Middleware;
+
+public partial class Program
+{
+    /// <summary>配置 HTTP 请求管线与端点映射，顺序敏感。</summary>
+    private static void ConfigurePipeline(WebApplication app)
+    {
+        app.UseSwagger();
+        app.UseSwaggerUI();
+
+        app.UseResponseCompression();
+        app.UseCors();
+        app.UseDefaultFiles();
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            // /assets 下的文件名带内容哈希，可长期缓存；其余静态文件保持协商缓存。
+            OnPrepareResponse = context => context.Context.Response.Headers.CacheControl =
+                context.Context.Request.Path.StartsWithSegments("/assets")
+                    ? "public, max-age=31536000, immutable"
+                    : "no-cache"
+        });
+        app.UseAuthentication();
+        app.UseAuthorization();
+        // 探测请求只判定一次（内部 token / 本机 / 管理员会话），日志与限流共用该结论。
+        app.UseProbeDetection();
+        app.UseRateLimiter();
+        app.UseApiLogging();
+
+        app.MapGet("/api/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
+        app.MapControllers();
+        // index.html 引用的是带哈希的资源，必须每次回源校验，避免升级后仍指向旧文件名。
+        app.MapFallbackToFile("index.html", new StaticFileOptions
+        {
+            OnPrepareResponse = context => context.Context.Response.Headers.CacheControl = "no-cache"
+        });
+    }
+}

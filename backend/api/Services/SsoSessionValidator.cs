@@ -1,1 +1,59 @@
-dXNpbmcgU3lzdGVtLk5ldC5IdHRwLkpzb247CnVzaW5nIE1pY3Jvc29mdC5FeHRlbnNpb25zLkNhY2hpbmcuTWVtb3J5OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5TZXJ2aWNlczsKCi8vLyA8c3VtbWFyeT4KLy8vIFZhbGlkYXRlcyB0aGF0IHRoZSBTU08gc2Vzc2lvbiBiZWhpbmQgYW4gU1NPLWlzc3VlZCB0b2tlbiBpcyBzdGlsbCBhY3RpdmUuCi8vLyBSZXZva2luZyB0aGUgc2Vzc2lvbiBsb2dzIHRoZSB1c2VyIG91dCBvZiBldmVyeSBjb25uZWN0ZWQgc3lzdGVtOyBsb2NhbCBwYXNzd29yZCB0b2tlbnMKLy8vIGhhdmUgbm8gc3NvX3NpZCBjbGFpbSBhbmQgYXJlIHVuYWZmZWN0ZWQuCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgU3NvU2Vzc2lvblZhbGlkYXRvcigKICAgIElIdHRwQ2xpZW50RmFjdG9yeSBodHRwRmFjdG9yeSwKICAgIElDb25maWd1cmF0aW9uIGNvbmZpZ3VyYXRpb24sCiAgICBJTWVtb3J5Q2FjaGUgY2FjaGUsCiAgICBJTG9nZ2VyPFNzb1Nlc3Npb25WYWxpZGF0b3I+IGxvZ2dlcikKewogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgQ2FjaGVQcmVmaXggPSAic3NvLXNlc3Npb246IjsKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IFRpbWVTcGFuIENhY2hlVHRsID0gVGltZVNwYW4uRnJvbVNlY29uZHMoNSk7CgogICAgcHVibGljIGFzeW5jIFRhc2s8Ym9vbD4gSXNBY3RpdmVBc3luYyhzdHJpbmcgc2Vzc2lvbkhhc2gsIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHNlc3Npb25IYXNoKSkKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwoKICAgICAgICB2YXIga2V5ID0gQ2FjaGVQcmVmaXggKyBzZXNzaW9uSGFzaDsKICAgICAgICBpZiAoY2FjaGUuVHJ5R2V0VmFsdWUoa2V5LCBvdXQgYm9vbCBjYWNoZWQpKQogICAgICAgICAgICByZXR1cm4gY2FjaGVkOwoKICAgICAgICBib29sIGFjdGl2ZTsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHZhciBzZXJ2ZXIgPSBjb25maWd1cmF0aW9uWyJTc286U2VydmVyVXJsIl0/LlRyaW1FbmQoJy8nKSA/PyAiaHR0cDovL2xvY2FsaG9zdDo1MDgzIjsKICAgICAgICAgICAgdmFyIGNsaWVudElkID0gY29uZmlndXJhdGlvblsiU3NvOkNsaWVudElkIl0gPz8gInF1YW50IjsKICAgICAgICAgICAgdmFyIHNlY3JldCA9IGNvbmZpZ3VyYXRpb25bIlNzbzpDbGllbnRTZWNyZXQiXSA/PyBzdHJpbmcuRW1wdHk7CiAgICAgICAgICAgIHVzaW5nIHZhciByZXNwb25zZSA9IGF3YWl0IGh0dHBGYWN0b3J5LkNyZWF0ZUNsaWVudCgpLlBvc3RBc0pzb25Bc3luYygKICAgICAgICAgICAgICAgICQie3NlcnZlcn0vYXBpL3Nzby9zZXNzaW9ucy9jaGVjayIsCiAgICAgICAgICAgICAgICBuZXcgeyBjbGllbnRJZCwgY2xpZW50U2VjcmV0ID0gc2VjcmV0LCBzZXNzaW9uSGFzaCB9LAogICAgICAgICAgICAgICAgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICB2YXIgcmVzdWx0ID0gcmVzcG9uc2UuSXNTdWNjZXNzU3RhdHVzQ29kZQogICAgICAgICAgICAgICAgPyBhd2FpdCByZXNwb25zZS5Db250ZW50LlJlYWRGcm9tSnNvbkFzeW5jPFNlc3Npb25DaGVja0R0bz4oY2FuY2VsbGF0aW9uVG9rZW4pCiAgICAgICAgICAgICAgICA6IG51bGw7CiAgICAgICAgICAgIGFjdGl2ZSA9IHJlc3VsdD8uQWN0aXZlID8/IGZhbHNlOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4KQogICAgICAgIHsKICAgICAgICAgICAgbG9nZ2VyLkxvZ1dhcm5pbmcoZXgsICJTU08gc2Vzc2lvbiBjaGVjayBmYWlsZWQ7IHJlamVjdGluZyBTU08taXNzdWVkIHRva2VuLiIpOwogICAgICAgICAgICBhY3RpdmUgPSBmYWxzZTsKICAgICAgICB9CgogICAgICAgIGNhY2hlLlNldChrZXksIGFjdGl2ZSwgbmV3IE1lbW9yeUNhY2hlRW50cnlPcHRpb25zCiAgICAgICAgewogICAgICAgICAgICBTaXplID0gMSwKICAgICAgICAgICAgQWJzb2x1dGVFeHBpcmF0aW9uUmVsYXRpdmVUb05vdyA9IENhY2hlVHRsCiAgICAgICAgfSk7CiAgICAgICAgcmV0dXJuIGFjdGl2ZTsKICAgIH0KCiAgICBwcml2YXRlIHNlYWxlZCByZWNvcmQgU2Vzc2lvbkNoZWNrRHRvKGJvb2wgQWN0aXZlKTsKfQo=
+using System.Net.Http.Json;
+using Microsoft.Extensions.Caching.Memory;
+
+namespace QuantHub.Api.Services;
+
+/// <summary>
+/// Validates that the SSO session behind an SSO-issued token is still active.
+/// Revoking the session logs the user out of every connected system; local password tokens
+/// have no sso_sid claim and are unaffected.
+/// </summary>
+public sealed class SsoSessionValidator(
+    IHttpClientFactory httpFactory,
+    IConfiguration configuration,
+    IMemoryCache cache,
+    ILogger<SsoSessionValidator> logger)
+{
+    private const string CachePrefix = "sso-session:";
+    private static readonly TimeSpan CacheTtl = TimeSpan.FromSeconds(5);
+
+    public async Task<bool> IsActiveAsync(string sessionHash, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(sessionHash))
+            return false;
+
+        var key = CachePrefix + sessionHash;
+        if (cache.TryGetValue(key, out bool cached))
+            return cached;
+
+        bool active;
+        try
+        {
+            var server = configuration["Sso:ServerUrl"]?.TrimEnd('/') ?? "http://localhost:5083";
+            var clientId = configuration["Sso:ClientId"] ?? "quant";
+            var secret = configuration["Sso:ClientSecret"] ?? string.Empty;
+            using var response = await httpFactory.CreateClient().PostAsJsonAsync(
+                $"{server}/api/sso/sessions/check",
+                new { clientId, clientSecret = secret, sessionHash },
+                cancellationToken);
+            var result = response.IsSuccessStatusCode
+                ? await response.Content.ReadFromJsonAsync<SessionCheckDto>(cancellationToken)
+                : null;
+            active = result?.Active ?? false;
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "SSO session check failed; rejecting SSO-issued token.");
+            active = false;
+        }
+
+        cache.Set(key, active, new MemoryCacheEntryOptions
+        {
+            Size = 1,
+            AbsoluteExpirationRelativeToNow = CacheTtl
+        });
+        return active;
+    }
+
+    private sealed record SessionCheckDto(bool Active);
+}

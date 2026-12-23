@@ -1,1 +1,61 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNsYWltczsNCnVzaW5nIE1pY3Jvc29mdC5Bc3BOZXRDb3JlLkF1dGhvcml6YXRpb247DQp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsNCnVzaW5nIE1pY3Jvc29mdC5FeHRlbnNpb25zLk9wdGlvbnM7DQp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5TZWN1cml0eTsNCg0KcHVibGljIHNlYWxlZCBjbGFzcyBQZXJtaXNzaW9uUmVxdWlyZW1lbnQoc3RyaW5nIHBlcm1pc3Npb25LZXkpIDogSUF1dGhvcml6YXRpb25SZXF1aXJlbWVudA0Kew0KICAgIHB1YmxpYyBzdHJpbmcgUGVybWlzc2lvbktleSB7IGdldDsgfSA9IHBlcm1pc3Npb25LZXk7DQp9DQoNCnB1YmxpYyBzZWFsZWQgY2xhc3MgUmVxdWlyZVBlcm1pc3Npb25BdHRyaWJ1dGUgOiBBdXRob3JpemVBdHRyaWJ1dGUNCnsNCiAgICBwdWJsaWMgY29uc3Qgc3RyaW5nIFBvbGljeVByZWZpeCA9ICJQZXJtaXNzaW9uOiI7DQoNCiAgICBwdWJsaWMgUmVxdWlyZVBlcm1pc3Npb25BdHRyaWJ1dGUoc3RyaW5nIHBlcm1pc3Npb25LZXkpDQogICAgew0KICAgICAgICBQb2xpY3kgPSBQb2xpY3lQcmVmaXggKyBwZXJtaXNzaW9uS2V5Ow0KICAgIH0NCn0NCg0KcHVibGljIHNlYWxlZCBjbGFzcyBQZXJtaXNzaW9uUG9saWN5UHJvdmlkZXIoSU9wdGlvbnM8QXV0aG9yaXphdGlvbk9wdGlvbnM+IG9wdGlvbnMpDQogICAgOiBEZWZhdWx0QXV0aG9yaXphdGlvblBvbGljeVByb3ZpZGVyKG9wdGlvbnMpDQp7DQogICAgcHVibGljIG92ZXJyaWRlIFRhc2s8QXV0aG9yaXphdGlvblBvbGljeT8+IEdldFBvbGljeUFzeW5jKHN0cmluZyBwb2xpY3lOYW1lKQ0KICAgIHsNCiAgICAgICAgaWYgKCFwb2xpY3lOYW1lLlN0YXJ0c1dpdGgoUmVxdWlyZVBlcm1pc3Npb25BdHRyaWJ1dGUuUG9saWN5UHJlZml4LCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWwpKQ0KICAgICAgICAgICAgcmV0dXJuIGJhc2UuR2V0UG9saWN5QXN5bmMocG9saWN5TmFtZSk7DQoNCiAgICAgICAgdmFyIHBlcm1pc3Npb25LZXkgPSBwb2xpY3lOYW1lW1JlcXVpcmVQZXJtaXNzaW9uQXR0cmlidXRlLlBvbGljeVByZWZpeC5MZW5ndGguLl07DQogICAgICAgIHZhciBwb2xpY3kgPSBuZXcgQXV0aG9yaXphdGlvblBvbGljeUJ1aWxkZXIoKQ0KICAgICAgICAgICAgLlJlcXVpcmVBdXRoZW50aWNhdGVkVXNlcigpDQogICAgICAgICAgICAuQWRkUmVxdWlyZW1lbnRzKG5ldyBQZXJtaXNzaW9uUmVxdWlyZW1lbnQocGVybWlzc2lvbktleSkpDQogICAgICAgICAgICAuQnVpbGQoKTsNCiAgICAgICAgcmV0dXJuIFRhc2suRnJvbVJlc3VsdDxBdXRob3JpemF0aW9uUG9saWN5Pz4ocG9saWN5KTsNCiAgICB9DQp9DQoNCnB1YmxpYyBzZWFsZWQgY2xhc3MgUGVybWlzc2lvbkF1dGhvcml6YXRpb25IYW5kbGVyKEFwcERiQ29udGV4dCBkYikNCiAgICA6IEF1dGhvcml6YXRpb25IYW5kbGVyPFBlcm1pc3Npb25SZXF1aXJlbWVudD4NCnsNCiAgICBwcm90ZWN0ZWQgb3ZlcnJpZGUgYXN5bmMgVGFzayBIYW5kbGVSZXF1aXJlbWVudEFzeW5jKA0KICAgICAgICBBdXRob3JpemF0aW9uSGFuZGxlckNvbnRleHQgY29udGV4dCwNCiAgICAgICAgUGVybWlzc2lvblJlcXVpcmVtZW50IHJlcXVpcmVtZW50KQ0KICAgIHsNCiAgICAgICAgaWYgKCFpbnQuVHJ5UGFyc2UoY29udGV4dC5Vc2VyLkZpbmRGaXJzdFZhbHVlKENsYWltVHlwZXMuTmFtZUlkZW50aWZpZXIpLCBvdXQgdmFyIHVzZXJJZCkpDQogICAgICAgICAgICByZXR1cm47DQoNCiAgICAgICAgdmFyIGFsbG93ZWQgPSBhd2FpdCAoDQogICAgICAgICAgICBmcm9tIHVzZXJSb2xlIGluIGRiLlVzZXJSb2xlcy5Bc05vVHJhY2tpbmcoKQ0KICAgICAgICAgICAgam9pbiByb2xlUGVybWlzc2lvbiBpbiBkYi5Sb2xlUGVybWlzc2lvbnMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgICAgICBvbiB1c2VyUm9sZS5Sb2xlS2V5IGVxdWFscyByb2xlUGVybWlzc2lvbi5Sb2xlS2V5DQogICAgICAgICAgICB3aGVyZSB1c2VyUm9sZS5Vc2VySWQgPT0gdXNlcklkICYmIHJvbGVQZXJtaXNzaW9uLlBlcm1pc3Npb25LZXkgPT0gcmVxdWlyZW1lbnQuUGVybWlzc2lvbktleQ0KICAgICAgICAgICAgc2VsZWN0IHVzZXJSb2xlLlVzZXJJZCkuQW55QXN5bmMoKTsNCg0KICAgICAgICBpZiAoYWxsb3dlZCkNCiAgICAgICAgICAgIGNvbnRleHQuU3VjY2VlZChyZXF1aXJlbWVudCk7DQogICAgfQ0KfQ0K
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using QuantHub.Api.Data;
+
+namespace QuantHub.Api.Security;
+
+public sealed class PermissionRequirement(string permissionKey) : IAuthorizationRequirement
+{
+    public string PermissionKey { get; } = permissionKey;
+}
+
+public sealed class RequirePermissionAttribute : AuthorizeAttribute
+{
+    public const string PolicyPrefix = "Permission:";
+
+    public RequirePermissionAttribute(string permissionKey)
+    {
+        Policy = PolicyPrefix + permissionKey;
+    }
+}
+
+public sealed class PermissionPolicyProvider(IOptions<AuthorizationOptions> options)
+    : DefaultAuthorizationPolicyProvider(options)
+{
+    public override Task<AuthorizationPolicy?> GetPolicyAsync(string policyName)
+    {
+        if (!policyName.StartsWith(RequirePermissionAttribute.PolicyPrefix, StringComparison.Ordinal))
+            return base.GetPolicyAsync(policyName);
+
+        var permissionKey = policyName[RequirePermissionAttribute.PolicyPrefix.Length..];
+        var policy = new AuthorizationPolicyBuilder()
+            .RequireAuthenticatedUser()
+            .AddRequirements(new PermissionRequirement(permissionKey))
+            .Build();
+        return Task.FromResult<AuthorizationPolicy?>(policy);
+    }
+}
+
+public sealed class PermissionAuthorizationHandler(AppDbContext db)
+    : AuthorizationHandler<PermissionRequirement>
+{
+    protected override async Task HandleRequirementAsync(
+        AuthorizationHandlerContext context,
+        PermissionRequirement requirement)
+    {
+        if (!int.TryParse(context.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return;
+
+        var allowed = await (
+            from userRole in db.UserRoles.AsNoTracking()
+            join rolePermission in db.RolePermissions.AsNoTracking()
+                on userRole.RoleKey equals rolePermission.RoleKey
+            where userRole.UserId == userId && rolePermission.PermissionKey == requirement.PermissionKey
+            select userRole.UserId).AnyAsync();
+
+        if (allowed)
+            context.Succeed(requirement);
+    }
+}

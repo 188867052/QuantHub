@@ -1,1 +1,26 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgovLy8gPHN1bW1hcnk+Ci8vLyBUdXNoYXJlIHN0b2NrX2Jhc2ljIChkb2NfaWQ9MjUpIOKAlCBiYXNpYyBpbmZvcm1hdGlvbiBmb3IgZXZlcnkgQS1zaGFyZSBpbnN0cnVtZW50LgovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIGNsYXNzIFN0b2NrQmFzaWMKewogICAgcHVibGljIHN0cmluZyBUc0NvZGUgeyBnZXQ7IHNldDsgfSA9IHN0cmluZy5FbXB0eTsKICAgIHB1YmxpYyBzdHJpbmc/IFN5bWJvbCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBOYW1lIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEFyZWEgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gSW5kdXN0cnkgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gRnVsbG5hbWUgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gRW5uYW1lIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IENuc3BlbGwgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gTWFya2V0IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEV4Y2hhbmdlIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEN1cnJUeXBlIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IExpc3RTdGF0dXMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gTGlzdERhdGUgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gRGVsaXN0RGF0ZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBJc0hzIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEFjdE5hbWUgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gQWN0RW50VHlwZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgRGF0ZVRpbWUgU3luY2VkQXRVdGMgeyBnZXQ7IHNldDsgfQp9Cg==
+namespace QuantHub.Api.Models;
+
+/// <summary>
+/// Tushare stock_basic (doc_id=25) — basic information for every A-share instrument.
+/// </summary>
+public sealed class StockBasic
+{
+    public string TsCode { get; set; } = string.Empty;
+    public string? Symbol { get; set; }
+    public string? Name { get; set; }
+    public string? Area { get; set; }
+    public string? Industry { get; set; }
+    public string? Fullname { get; set; }
+    public string? Enname { get; set; }
+    public string? Cnspell { get; set; }
+    public string? Market { get; set; }
+    public string? Exchange { get; set; }
+    public string? CurrType { get; set; }
+    public string? ListStatus { get; set; }
+    public string? ListDate { get; set; }
+    public string? DelistDate { get; set; }
+    public string? IsHs { get; set; }
+    public string? ActName { get; set; }
+    public string? ActEntType { get; set; }
+    public DateTime SyncedAtUtc { get; set; }
+}

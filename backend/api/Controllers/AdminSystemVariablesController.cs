@@ -1,1 +1,115 @@
-dXNpbmcgQXV0b01hcHBlcjsKdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBRdWFudEh1Yi5BcGkuSW5mcmFzdHJ1Y3R1cmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CnVzaW5nIFF1YW50SHViLkFwaS5TZWN1cml0eTsKdXNpbmcgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLkNvbnRyb2xsZXJzOwoKW0FwaUNvbnRyb2xsZXJdCltSb3V0ZSgiYXBpL2FkbWluL3N5c3RlbS12YXJpYWJsZXMiKV0KW1JlcXVpcmVQZXJtaXNzaW9uKCJzeXN0ZW0udmFyaWFibGVzLm1hbmFnZSIpXQpwdWJsaWMgc2VhbGVkIGNsYXNzIEFkbWluU3lzdGVtVmFyaWFibGVzQ29udHJvbGxlciA6IENvbnRyb2xsZXJCYXNlCnsKICAgIHByaXZhdGUgcmVhZG9ubHkgU3lzdGVtVmFyaWFibGVTZXJ2aWNlIF92YXJpYWJsZXM7CiAgICBwcml2YXRlIHJlYWRvbmx5IElNYXBwZXIgX21hcHBlcjsKCiAgICBwdWJsaWMgQWRtaW5TeXN0ZW1WYXJpYWJsZXNDb250cm9sbGVyKFN5c3RlbVZhcmlhYmxlU2VydmljZSB2YXJpYWJsZXMsIElNYXBwZXIgbWFwcGVyKQogICAgewogICAgICAgIF92YXJpYWJsZXMgPSB2YXJpYWJsZXM7CiAgICAgICAgX21hcHBlciA9IG1hcHBlcjsKICAgIH0KCiAgICBbSHR0cEdldF0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxQYWdlZFJlc3VsdDxTeXN0ZW1WYXJpYWJsZUR0bz4+PiBMaXN0KAogICAgICAgIFtGcm9tUXVlcnldIHN0cmluZz8gc2VhcmNoID0gbnVsbCwKICAgICAgICBbRnJvbVF1ZXJ5XSBpbnQgcGFnZSA9IDEsCiAgICAgICAgW0Zyb21RdWVyeV0gaW50IHBhZ2VTaXplID0gMjAsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY3QgPSBkZWZhdWx0KQogICAgewogICAgICAgIChwYWdlLCBwYWdlU2l6ZSkgPSBQYWdpbmcuTm9ybWFsaXplKHBhZ2UsIHBhZ2VTaXplKTsKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgX3ZhcmlhYmxlcy5MaXN0UGFnZUFzeW5jKHNlYXJjaCwgcGFnZSwgcGFnZVNpemUsIGN0KTsKICAgICAgICByZXR1cm4gT2sobmV3IFBhZ2VkUmVzdWx0PFN5c3RlbVZhcmlhYmxlRHRvPigKICAgICAgICAgICAgcmVzdWx0Lkl0ZW1zLlNlbGVjdChfbWFwcGVyLk1hcDxTeXN0ZW1WYXJpYWJsZUR0bz4pLlRvTGlzdCgpLAogICAgICAgICAgICByZXN1bHQuVG90YWwsCiAgICAgICAgICAgIHJlc3VsdC5QYWdlLAogICAgICAgICAgICByZXN1bHQuUGFnZVNpemUpKTsKICAgIH0KCiAgICBbSHR0cEdldCgiZGVtby1sb2dpbiIpXQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PGJvb2w+PiBHZXREZW1vTG9naW5TdGF0dXMoQ2FuY2VsbGF0aW9uVG9rZW4gY3QpCiAgICAgICAgPT4gT2soYXdhaXQgX3ZhcmlhYmxlcy5Jc0RlbW9BY2NvdW50T25lQ2xpY2tMb2dpbkVuYWJsZWRBc3luYyhjdCkpOwoKICAgIFtIdHRwR2V0KCJwdXJjaGFzZSIpXQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PGJvb2w+PiBHZXRQdXJjaGFzZVN0YXR1cyhDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgICAgICA9PiBPayhhd2FpdCBfdmFyaWFibGVzLklzUHVyY2hhc2VFbmFibGVkQXN5bmMoY3QpKTsKCiAgICBbSHR0cFBvc3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzazxBY3Rpb25SZXN1bHQ8U3lzdGVtVmFyaWFibGVEdG8+PiBVcHNlcnQoCiAgICAgICAgW0Zyb21Cb2R5XSBVcHNlcnRTeXN0ZW1WYXJpYWJsZVJlcXVlc3QgcmVxdWVzdCwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjdCA9IGRlZmF1bHQpCiAgICB7CiAgICAgICAgdmFyIG5hbWUgPSAocmVxdWVzdC5WYXJpYWJsZU5hbWUgPz8gc3RyaW5nLkVtcHR5KS5UcmltKCk7CiAgICAgICAgaWYgKG5hbWUuTGVuZ3RoID09IDApCiAgICAgICAgICAgIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSAi5Y+Y6YeP5ZCN5LiN6IO95Li656m644CCIiB9KTsKICAgICAgICBpZiAobmFtZS5MZW5ndGggPiAxMjApCiAgICAgICAgICAgIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSAi5Y+Y6YeP5ZCN5pyA6ZW/IDEyMCDkuKrlrZfnrKbjgIIiIH0pOwogICAgICAgIGlmIChJc1Rva2VuVmFyaWFibGUobmFtZSkpCiAgICAgICAgICAgIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSAiVG9rZW4g6YWN572u6K+35YmN5b6A54us56uL55qEIFRva2VuIOeuoeeQhuaooeWdl+e7tOaKpOOAgiIgfSk7CiAgICAgICAgaWYgKG5hbWUgPT0gU3lzdGVtVmFyaWFibGVLZXlzLkRlbW9BY2NvdW50T25lQ2xpY2tMb2dpbkVuYWJsZWQKICAgICAgICAgICAgJiYgIWJvb2wuVHJ5UGFyc2UocmVxdWVzdC5WYXJpYWJsZVZhbHVlLCBvdXQgXykpCiAgICAgICAgICAgIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSAi5ryU56S66LSm5oi35LiA6ZSu55m75b2V5byA5YWz55qE5YC85b+F6aG75Li6IHRydWUg5oiWIGZhbHNl44CCIiB9KTsKICAgICAgICBpZiAobmFtZSA9PSBTeXN0ZW1WYXJpYWJsZUtleXMuUHVyY2hhc2VFbmFibGVkCiAgICAgICAgICAgICYmICFib29sLlRyeVBhcnNlKHJlcXVlc3QuVmFyaWFibGVWYWx1ZSwgb3V0IF8pKQogICAgICAgICAgICByZXR1cm4gQmFkUmVxdWVzdChuZXcgeyBtZXNzYWdlID0gIui0reS5sOWKn+iDveW8gOWFs+eahOWAvOW/hemhu+S4uiB0cnVlIOaIliBmYWxzZeOAgiIgfSk7CgogICAgICAgIHZhciBleGlzdGluZyA9IGF3YWl0IF92YXJpYWJsZXMuR2V0QXN5bmMobmFtZSwgY3QpOwoKICAgICAgICAvLyDmlY/mhJ/pobnvvJrnlZnnqbrooajnpLoi5LiN5L+u5pS5Iu+8jOmBv+WFjeaKiuiEseaVj+WAvOWGmeWbnuaVsOaNruW6k+OAggogICAgICAgIHN0cmluZz8gdmFsdWUgPSByZXF1ZXN0LlZhcmlhYmxlVmFsdWU7CiAgICAgICAgaWYgKHJlcXVlc3QuSXNTZWNyZXQgJiYgc3RyaW5nLklzTnVsbE9yRW1wdHkodmFsdWUpICYmIGV4aXN0aW5nICE9IG51bGwpCiAgICAgICAgICAgIHZhbHVlID0gbnVsbDsKICAgICAgICBpZiAoZXhpc3RpbmcgPT0gbnVsbCAmJiB2YWx1ZSA9PSBudWxsKQogICAgICAgICAgICB2YWx1ZSA9IHN0cmluZy5FbXB0eTsKCiAgICAgICAgdmFyIHZhbHVlVHlwZSA9IG5hbWUgaXMgU3lzdGVtVmFyaWFibGVLZXlzLkRlbW9BY2NvdW50T25lQ2xpY2tMb2dpbkVuYWJsZWQgb3IgU3lzdGVtVmFyaWFibGVLZXlzLlB1cmNoYXNlRW5hYmxlZAogICAgICAgICAgICA/ICJib29sIgogICAgICAgICAgICA6IHJlcXVlc3QuVmFsdWVUeXBlOwogICAgICAgIHZhciBzYXZlZCA9IGF3YWl0IF92YXJpYWJsZXMuU2V0QXN5bmMobmFtZSwgdmFsdWUsIHZhbHVlVHlwZSwgcmVxdWVzdC5EZXNjcmlwdGlvbiwgcmVxdWVzdC5Jc1NlY3JldCwgY3QpOwogICAgICAgIHJldHVybiBPayhfbWFwcGVyLk1hcDxTeXN0ZW1WYXJpYWJsZUR0bz4oc2F2ZWQpKTsKICAgIH0KCiAgICBbSHR0cERlbGV0ZV0KICAgIHB1YmxpYyBhc3luYyBUYXNrPElBY3Rpb25SZXN1bHQ+IERlbGV0ZShbRnJvbVF1ZXJ5XSBzdHJpbmcgbmFtZSwgQ2FuY2VsbGF0aW9uVG9rZW4gY3QgPSBkZWZhdWx0KQogICAgewogICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKG5hbWUpKQogICAgICAgICAgICByZXR1cm4gQmFkUmVxdWVzdChuZXcgeyBtZXNzYWdlID0gIuWPmOmHj+WQjeS4jeiDveS4uuepuuOAgiIgfSk7CiAgICAgICAgaWYgKElzVG9rZW5WYXJpYWJsZShuYW1lLlRyaW0oKSkpCiAgICAgICAgICAgIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSAiVG9rZW4g6YWN572u6K+35YmN5b6A54us56uL55qEIFRva2VuIOeuoeeQhuaooeWdl+e7tOaKpOOAgiIgfSk7CgogICAgICAgIHJldHVybiBhd2FpdCBfdmFyaWFibGVzLkRlbGV0ZUFzeW5jKG5hbWUuVHJpbSgpLCBjdCkKICAgICAgICAgICAgPyBOb0NvbnRlbnQoKQogICAgICAgICAgICA6IE5vdEZvdW5kKG5ldyB7IG1lc3NhZ2UgPSAi5Y+Y6YeP5LiN5a2Y5Zyo44CCIiB9KTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBib29sIElzVG9rZW5WYXJpYWJsZShzdHJpbmcgbmFtZSkKICAgICAgICA9PiBuYW1lIGlzIFN5c3RlbVZhcmlhYmxlS2V5cy5UdXNoYXJlVG9rZW4gb3IgU3lzdGVtVmFyaWFibGVLZXlzLlR1c2hhcmVUb2tlbkV4cGlyZXNBdFV0YzsKfQoKcHVibGljIHNlYWxlZCByZWNvcmQgU3lzdGVtVmFyaWFibGVEdG8oCiAgICBzdHJpbmcgVmFyaWFibGVOYW1lLAogICAgc3RyaW5nIFZhcmlhYmxlVmFsdWUsCiAgICBzdHJpbmc/IFZhbHVlVHlwZSwKICAgIHN0cmluZz8gRGVzY3JpcHRpb24sCiAgICBib29sIElzU2VjcmV0LAogICAgRGF0ZVRpbWUgVXBkYXRlZEF0VXRjLAogICAgYm9vbCBJc0NvbmZpZ3VyZWQpOwoKcHVibGljIHNlYWxlZCByZWNvcmQgVXBzZXJ0U3lzdGVtVmFyaWFibGVSZXF1ZXN0KAogICAgc3RyaW5nPyBWYXJpYWJsZU5hbWUsCiAgICBzdHJpbmc/IFZhcmlhYmxlVmFsdWUsCiAgICBzdHJpbmc/IFZhbHVlVHlwZSwKICAgIHN0cmluZz8gRGVzY3JpcHRpb24sCiAgICBib29sIElzU2VjcmV0KTsKCg==
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+using QuantHub.Api.Services.Sync;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Route("api/admin/system-variables")]
+[RequirePermission("system.variables.manage")]
+public sealed class AdminSystemVariablesController : ControllerBase
+{
+    private readonly SystemVariableService _variables;
+    private readonly IMapper _mapper;
+
+    public AdminSystemVariablesController(SystemVariableService variables, IMapper mapper)
+    {
+        _variables = variables;
+        _mapper = mapper;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<PagedResult<SystemVariableDto>>> List(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var result = await _variables.ListPageAsync(search, page, pageSize, ct);
+        return Ok(new PagedResult<SystemVariableDto>(
+            result.Items.Select(_mapper.Map<SystemVariableDto>).ToList(),
+            result.Total,
+            result.Page,
+            result.PageSize));
+    }
+
+    [HttpGet("demo-login")]
+    public async Task<ActionResult<bool>> GetDemoLoginStatus(CancellationToken ct)
+        => Ok(await _variables.IsDemoAccountOneClickLoginEnabledAsync(ct));
+
+    [HttpGet("purchase")]
+    public async Task<ActionResult<bool>> GetPurchaseStatus(CancellationToken ct)
+        => Ok(await _variables.IsPurchaseEnabledAsync(ct));
+
+    [HttpPost]
+    public async Task<ActionResult<SystemVariableDto>> Upsert(
+        [FromBody] UpsertSystemVariableRequest request,
+        CancellationToken ct = default)
+    {
+        var name = (request.VariableName ?? string.Empty).Trim();
+        if (name.Length == 0)
+            return BadRequest(new { message = "变量名不能为空。" });
+        if (name.Length > 120)
+            return BadRequest(new { message = "变量名最长 120 个字符。" });
+        if (IsTokenVariable(name))
+            return BadRequest(new { message = "Token 配置请前往独立的 Token 管理模块维护。" });
+        if (name == SystemVariableKeys.DemoAccountOneClickLoginEnabled
+            && !bool.TryParse(request.VariableValue, out _))
+            return BadRequest(new { message = "演示账户一键登录开关的值必须为 true 或 false。" });
+        if (name == SystemVariableKeys.PurchaseEnabled
+            && !bool.TryParse(request.VariableValue, out _))
+            return BadRequest(new { message = "购买功能开关的值必须为 true 或 false。" });
+
+        var existing = await _variables.GetAsync(name, ct);
+
+        // 敏感项：留空表示"不修改"，避免把脱敏值写回数据库。
+        string? value = request.VariableValue;
+        if (request.IsSecret && string.IsNullOrEmpty(value) && existing != null)
+            value = null;
+        if (existing == null && value == null)
+            value = string.Empty;
+
+        var valueType = name is SystemVariableKeys.DemoAccountOneClickLoginEnabled or SystemVariableKeys.PurchaseEnabled
+            ? "bool"
+            : request.ValueType;
+        var saved = await _variables.SetAsync(name, value, valueType, request.Description, request.IsSecret, ct);
+        return Ok(_mapper.Map<SystemVariableDto>(saved));
+    }
+
+    [HttpDelete]
+    public async Task<IActionResult> Delete([FromQuery] string name, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return BadRequest(new { message = "变量名不能为空。" });
+        if (IsTokenVariable(name.Trim()))
+            return BadRequest(new { message = "Token 配置请前往独立的 Token 管理模块维护。" });
+
+        return await _variables.DeleteAsync(name.Trim(), ct)
+            ? NoContent()
+            : NotFound(new { message = "变量不存在。" });
+    }
+
+    private static bool IsTokenVariable(string name)
+        => name is SystemVariableKeys.TushareToken or SystemVariableKeys.TushareTokenExpiresAtUtc;
+}
+
+public sealed record SystemVariableDto(
+    string VariableName,
+    string VariableValue,
+    string? ValueType,
+    string? Description,
+    bool IsSecret,
+    DateTime UpdatedAtUtc,
+    bool IsConfigured);
+
+public sealed record UpsertSystemVariableRequest(
+    string? VariableName,
+    string? VariableValue,
+    string? ValueType,
+    string? Description,
+    bool IsSecret);
+

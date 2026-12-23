@@ -1,1 +1,32 @@
-dXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBRdWFudEh1Yi5BcGkuU2VydmljZXM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLkNvbnRyb2xsZXJzOwoKLy8vIDxzdW1tYXJ5PlNTTyDmjqXlhaXnq6/ngrnvvJrkuIvlj5HnmbvlvZXlhaXlj6PphY3nva7jgIHmjqXmlLYgU1NPIOWbnui3s+eahOelqOaNruOAgjwvc3VtbWFyeT4KW0FwaUNvbnRyb2xsZXJdCltSb3V0ZSgiYXBpL2F1dGgvc3NvIildCnB1YmxpYyBzZWFsZWQgY2xhc3MgU3NvQ29udHJvbGxlcihJQ29uZmlndXJhdGlvbiBjb25maWd1cmF0aW9uLCBTc29DbGllbnQgc3NvKSA6IENvbnRyb2xsZXJCYXNlCnsKICAgIFtIdHRwR2V0KCJjb25maWciKV0KICAgIHB1YmxpYyBJQWN0aW9uUmVzdWx0IENvbmZpZygpID0+IE9rKG5ldwogICAgewogICAgICAgIGVuYWJsZWQgPSBjb25maWd1cmF0aW9uLkdldFZhbHVlKCJTc286RW5hYmxlZCIsIHRydWUpLAogICAgICAgIGxvZ2luVXJsID0gc3NvLkJ1aWxkTG9naW5VcmwoR3VpZC5OZXdHdWlkKCkuVG9TdHJpbmcoIk4iKSwgIi9hY2NvdW50IiksCiAgICAgICAgbG9nb3V0VXJsID0gc3NvLkJ1aWxkTG9nb3V0VXJsKCkKICAgIH0pOwoKICAgIC8vLyA8c3VtbWFyeT7mtY/op4jlmajku44gU1NPIOW4puedgOS4gOasoeaApyB0aWNrZXQg5Zue5Yiw6L+Z6YeM77yb56uZ5YaF6Lez6L2s55Sx5YmN56uvIC9zc28vY2FsbGJhY2sg5a6M5oiQ44CCPC9zdW1tYXJ5PgogICAgW0h0dHBHZXQoImNhbGxiYWNrIildCiAgICBwdWJsaWMgYXN5bmMgVGFzazxJQWN0aW9uUmVzdWx0PiBDYWxsYmFjaygKICAgICAgICBbRnJvbVF1ZXJ5XSBzdHJpbmcgdGlja2V0LAogICAgICAgIFtGcm9tUXVlcnldIHN0cmluZz8gc3RhdGUsCiAgICAgICAgW0Zyb21RdWVyeV0gc3RyaW5nPyBuZXh0LAogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHRpY2tldCkpCiAgICAgICAgICAgIHJldHVybiBSZWRpcmVjdCgiLz9lcnJvcj1zc28iKTsKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgc3NvLlJlZGVlbUFzeW5jKHRpY2tldCwgc3RhdGUgPz8gc3RyaW5nLkVtcHR5LCBuZXh0ID8/ICIvYWNjb3VudCIsIGNhbmNlbGxhdGlvblRva2VuKTsKICAgICAgICByZXR1cm4gcmVzdWx0LlN1Y2Nlc3MgPyBSZWRpcmVjdChyZXN1bHQuVmFsdWVPckVycm9yKSA6IFJlZGlyZWN0KCQiLz9lcnJvcj1zc28mbWVzc2FnZT17VXJpLkVzY2FwZURhdGFTdHJpbmcocmVzdWx0LlZhbHVlT3JFcnJvcil9Iik7CiAgICB9Cn0K
+using Microsoft.AspNetCore.Mvc;
+using QuantHub.Api.Services;
+
+namespace QuantHub.Api.Controllers;
+
+/// <summary>SSO 接入端点：下发登录入口配置、接收 SSO 回跳的票据。</summary>
+[ApiController]
+[Route("api/auth/sso")]
+public sealed class SsoController(IConfiguration configuration, SsoClient sso) : ControllerBase
+{
+    [HttpGet("config")]
+    public IActionResult Config() => Ok(new
+    {
+        enabled = configuration.GetValue("Sso:Enabled", true),
+        loginUrl = sso.BuildLoginUrl(Guid.NewGuid().ToString("N"), "/account"),
+        logoutUrl = sso.BuildLogoutUrl()
+    });
+
+    /// <summary>浏览器从 SSO 带着一次性 ticket 回到这里；站内跳转由前端 /sso/callback 完成。</summary>
+    [HttpGet("callback")]
+    public async Task<IActionResult> Callback(
+        [FromQuery] string ticket,
+        [FromQuery] string? state,
+        [FromQuery] string? next,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(ticket))
+            return Redirect("/?error=sso");
+        var result = await sso.RedeemAsync(ticket, state ?? string.Empty, next ?? "/account", cancellationToken);
+        return result.Success ? Redirect(result.ValueOrError) : Redirect($"/?error=sso&message={Uri.EscapeDataString(result.ValueOrError)}");
+    }
+}

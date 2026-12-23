@@ -1,1 +1,77 @@
-dXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsKdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CnVzaW5nIFh1bml0OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsKCi8vLyA8c3VtbWFyeT4KLy8vIExvY2tzIHRoZSBzaW5nbGUtcm91bmQtdHJpcCBib3VuZHMgYWdncmVnYXRpb24gdXNlZCBieSBBZG1pbkRhdGFNb25pdG9yQ29udHJvbGxlci5HZXRTdG9ja0Jhc2ljOgovLy8gZm91ciBNYXgvTWluIHF1ZXJpZXMgY29sbGFwc2UgaW50byBvbmUgR3JvdXBCeShfID0mZ3Q7IDEpIHByb2plY3Rpb24gd2l0aCBpZGVudGljYWwgcmVzdWx0cy4KLy8vIDwvc3VtbWFyeT4KcHVibGljIGNsYXNzIFN0b2NrQmFzaWNCb3VuZHNBZ2dyZWdhdGlvblRlc3RzCnsKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8QXBwRGJDb250ZXh0PiBDcmVhdGVEYkFzeW5jKFNxbGl0ZUNvbm5lY3Rpb24gY29ubmVjdGlvbikKICAgIHsKICAgICAgICB2YXIgb3B0aW9ucyA9IG5ldyBEYkNvbnRleHRPcHRpb25zQnVpbGRlcjxBcHBEYkNvbnRleHQ+KCkKICAgICAgICAgICAgLlVzZVNxbGl0ZShjb25uZWN0aW9uKQogICAgICAgICAgICAuT3B0aW9uczsKICAgICAgICB2YXIgZGIgPSBuZXcgQXBwRGJDb250ZXh0KG9wdGlvbnMpOwogICAgICAgIGF3YWl0IGRiLkRhdGFiYXNlLkVuc3VyZUNyZWF0ZWRBc3luYygpOwogICAgICAgIHJldHVybiBkYjsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIEdyb3VwZWRCb3VuZHNfTWF0Y2hTZXBhcmF0ZU1heE1pblF1ZXJpZXMoKQogICAgewogICAgICAgIHVzaW5nIHZhciBjb25uZWN0aW9uID0gbmV3IFNxbGl0ZUNvbm5lY3Rpb24oIkRhdGEgU291cmNlPTptZW1vcnk6Iik7CiAgICAgICAgYXdhaXQgY29ubmVjdGlvbi5PcGVuQXN5bmMoKTsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKGNvbm5lY3Rpb24pOwoKICAgICAgICB2YXIgdDAgPSBuZXcgRGF0ZVRpbWUoMjAyNSwgMSwgMSwgMCwgMCwgMCwgRGF0ZVRpbWVLaW5kLlV0Yyk7CiAgICAgICAgZGIuU3RvY2tCYXNpY3MuQWRkUmFuZ2UoCiAgICAgICAgICAgIG5ldyBTdG9ja0Jhc2ljIHsgVHNDb2RlID0gIjAwMDAwMS5TWiIsIFN5bmNlZEF0VXRjID0gdDAuQWRkRGF5cygxKSwgTGlzdERhdGUgPSAiMTk5MS0wNC0wMyIgfSwKICAgICAgICAgICAgbmV3IFN0b2NrQmFzaWMgeyBUc0NvZGUgPSAiMDAwMDAyLlNaIiwgU3luY2VkQXRVdGMgPSB0MC5BZGREYXlzKDMpLCBMaXN0RGF0ZSA9ICIxOTkxLTAxLTI5IiB9LAogICAgICAgICAgICBuZXcgU3RvY2tCYXNpYyB7IFRzQ29kZSA9ICI2MDAwMDAuU0giLCBTeW5jZWRBdFV0YyA9IHQwLkFkZERheXMoMiksIExpc3REYXRlID0gbnVsbCB9KTsKICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKCk7CgogICAgICAgIHZhciBncm91cGVkID0gYXdhaXQgZGIuU3RvY2tCYXNpY3MuQXNOb1RyYWNraW5nKCkKICAgICAgICAgICAgLkdyb3VwQnkoXyA9PiAxKQogICAgICAgICAgICAuU2VsZWN0KGcgPT4gbmV3CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIExhc3QgPSBnLk1heCh4ID0+IChEYXRlVGltZT8peC5TeW5jZWRBdFV0YyksCiAgICAgICAgICAgICAgICBGaXJzdCA9IGcuTWluKHggPT4gKERhdGVUaW1lPyl4LlN5bmNlZEF0VXRjKSwKICAgICAgICAgICAgICAgIExhdGVzdCA9IGcuTWF4KHggPT4geC5MaXN0RGF0ZSksCiAgICAgICAgICAgICAgICBFYXJsaWVzdCA9IGcuTWluKHggPT4geC5MaXN0RGF0ZSkKICAgICAgICAgICAgfSkKICAgICAgICAgICAgLkZpcnN0T3JEZWZhdWx0QXN5bmMoKTsKCiAgICAgICAgQXNzZXJ0Lk5vdE51bGwoZ3JvdXBlZCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKGF3YWl0IGRiLlN0b2NrQmFzaWNzLk1heEFzeW5jKHggPT4gKERhdGVUaW1lPyl4LlN5bmNlZEF0VXRjKSwgZ3JvdXBlZCEuTGFzdCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKGF3YWl0IGRiLlN0b2NrQmFzaWNzLk1pbkFzeW5jKHggPT4gKERhdGVUaW1lPyl4LlN5bmNlZEF0VXRjKSwgZ3JvdXBlZC5GaXJzdCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKGF3YWl0IGRiLlN0b2NrQmFzaWNzLk1heEFzeW5jKHggPT4geC5MaXN0RGF0ZSksIGdyb3VwZWQuTGF0ZXN0KTsKICAgICAgICBBc3NlcnQuRXF1YWwoYXdhaXQgZGIuU3RvY2tCYXNpY3MuTWluQXN5bmMoeCA9PiB4Lkxpc3REYXRlKSwgZ3JvdXBlZC5FYXJsaWVzdCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKCIxOTkxLTA0LTAzIiwgZ3JvdXBlZC5MYXRlc3QpOwogICAgICAgIEFzc2VydC5FcXVhbCgiMTk5MS0wMS0yOSIsIGdyb3VwZWQuRWFybGllc3QpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgR3JvdXBlZEJvdW5kc19PbkVtcHR5VGFibGVfUmV0dXJuc051bGwoKQogICAgewogICAgICAgIHVzaW5nIHZhciBjb25uZWN0aW9uID0gbmV3IFNxbGl0ZUNvbm5lY3Rpb24oIkRhdGEgU291cmNlPTptZW1vcnk6Iik7CiAgICAgICAgYXdhaXQgY29ubmVjdGlvbi5PcGVuQXN5bmMoKTsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKGNvbm5lY3Rpb24pOwoKICAgICAgICB2YXIgZ3JvdXBlZCA9IGF3YWl0IGRiLlN0b2NrQmFzaWNzLkFzTm9UcmFja2luZygpCiAgICAgICAgICAgIC5Hcm91cEJ5KF8gPT4gMSkKICAgICAgICAgICAgLlNlbGVjdChnID0+IG5ldwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBMYXN0ID0gZy5NYXgoeCA9PiAoRGF0ZVRpbWU/KXguU3luY2VkQXRVdGMpLAogICAgICAgICAgICAgICAgRmlyc3QgPSBnLk1pbih4ID0+IChEYXRlVGltZT8peC5TeW5jZWRBdFV0YykKICAgICAgICAgICAgfSkKICAgICAgICAgICAgLkZpcnN0T3JEZWZhdWx0QXN5bmMoKTsKCiAgICAgICAgQXNzZXJ0Lk51bGwoZ3JvdXBlZCk7CiAgICB9Cn0K
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// Locks the single-round-trip bounds aggregation used by AdminDataMonitorController.GetStockBasic:
+/// four Max/Min queries collapse into one GroupBy(_ =&gt; 1) projection with identical results.
+/// </summary>
+public class StockBasicBoundsAggregationTests
+{
+    private static async Task<AppDbContext> CreateDbAsync(SqliteConnection connection)
+    {
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+        var db = new AppDbContext(options);
+        await db.Database.EnsureCreatedAsync();
+        return db;
+    }
+
+    [Fact]
+    public async Task GroupedBounds_MatchSeparateMaxMinQueries()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using var db = await CreateDbAsync(connection);
+
+        var t0 = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        db.StockBasics.AddRange(
+            new StockBasic { TsCode = "000001.SZ", SyncedAtUtc = t0.AddDays(1), ListDate = "1991-04-03" },
+            new StockBasic { TsCode = "000002.SZ", SyncedAtUtc = t0.AddDays(3), ListDate = "1991-01-29" },
+            new StockBasic { TsCode = "600000.SH", SyncedAtUtc = t0.AddDays(2), ListDate = null });
+        await db.SaveChangesAsync();
+
+        var grouped = await db.StockBasics.AsNoTracking()
+            .GroupBy(_ => 1)
+            .Select(g => new
+            {
+                Last = g.Max(x => (DateTime?)x.SyncedAtUtc),
+                First = g.Min(x => (DateTime?)x.SyncedAtUtc),
+                Latest = g.Max(x => x.ListDate),
+                Earliest = g.Min(x => x.ListDate)
+            })
+            .FirstOrDefaultAsync();
+
+        Assert.NotNull(grouped);
+        Assert.Equal(await db.StockBasics.MaxAsync(x => (DateTime?)x.SyncedAtUtc), grouped!.Last);
+        Assert.Equal(await db.StockBasics.MinAsync(x => (DateTime?)x.SyncedAtUtc), grouped.First);
+        Assert.Equal(await db.StockBasics.MaxAsync(x => x.ListDate), grouped.Latest);
+        Assert.Equal(await db.StockBasics.MinAsync(x => x.ListDate), grouped.Earliest);
+        Assert.Equal("1991-04-03", grouped.Latest);
+        Assert.Equal("1991-01-29", grouped.Earliest);
+    }
+
+    [Fact]
+    public async Task GroupedBounds_OnEmptyTable_ReturnsNull()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using var db = await CreateDbAsync(connection);
+
+        var grouped = await db.StockBasics.AsNoTracking()
+            .GroupBy(_ => 1)
+            .Select(g => new
+            {
+                Last = g.Max(x => (DateTime?)x.SyncedAtUtc),
+                First = g.Min(x => (DateTime?)x.SyncedAtUtc)
+            })
+            .FirstOrDefaultAsync();
+
+        Assert.Null(grouped);
+    }
+}

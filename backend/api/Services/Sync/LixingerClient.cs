@@ -1,1 +1,223 @@
-dXNpbmcgU3lzdGVtLkRpYWdub3N0aWNzOwp1c2luZyBTeXN0ZW0uVGV4dC5Kc29uOwp1c2luZyBTeXN0ZW0uVGV4dC5Kc29uLlNlcmlhbGl6YXRpb247CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmM7CgovLy8gPHN1bW1hcnk+5b2T5YmN55Sf5pWI55qE55CG5p2P5LuB6L+e5o6l5Y+C5pWw44CCUmVxdWVzdHNQZXJTZWNvbmQg5Li66LCD55So6ZmQ5rWB5LiK6ZmQ77yM6buY6K6kIDIg5qyhL+enkuOAgjwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCByZWNvcmQgTGl4aW5nZXJDb25uZWN0aW9uKAogICAgc3RyaW5nIEJhc2VVcmwsCiAgICBzdHJpbmcgVG9rZW4sCiAgICBzdHJpbmcgQWNjb3VudCwKICAgIHN0cmluZyBQYXNzd29yZCwKICAgIGludCBUaW1lb3V0U2Vjb25kcywKICAgIGludCBSZXF1ZXN0c1BlclNlY29uZCA9IEFwaVJhdGVMaW1pdGVyLkRlZmF1bHRSZXF1ZXN0c1BlclNlY29uZCk7CgovLy8gPHN1bW1hcnk+55CG5p2P5LuB5o6l5Y+j5Y6f5aeL5ZON5bqU5YyF57uc44CCPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIGNsYXNzIExpeGluZ2VyUmVzcG9uc2UKewogICAgcHVibGljIGludCBDb2RlIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IE1lc3NhZ2UgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludCBUb3RhbCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgTGlzdDxKc29uRWxlbWVudD4/IERhdGEgeyBnZXQ7IHNldDsgfQp9CgovLy8gPHN1bW1hcnk+Y24vY29tcGFueSDov5Tlm57nmoQgQSDogqHlhazlj7jkv6Hmga/vvIjkuIDooYzvvInjgII8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgcmVjb3JkIExpeGluZ2VyQ29tcGFueVJvdygKICAgIHN0cmluZyBTdG9ja0NvZGUsCiAgICBzdHJpbmc/IE5hbWUsCiAgICBzdHJpbmc/IE1hcmtldCwKICAgIHN0cmluZz8gRXhjaGFuZ2UsCiAgICBzdHJpbmc/IEFyZWFDb2RlLAogICAgc3RyaW5nPyBGc1RhYmxlVHlwZSwKICAgIHN0cmluZz8gSXBvRGF0ZSwKICAgIGJvb2wgTXV0dWFsTWFya2V0RmxhZywKICAgIGJvb2wgTWFyZ2luVHJhZGluZ0ZsYWcsCiAgICBzdHJpbmc/IE11dHVhbE1hcmtldHMpOwoKcHVibGljIHNlYWxlZCByZWNvcmQgTGl4aW5nZXJRdWVyeVJlc3VsdChpbnQgVG90YWwsIElSZWFkT25seUxpc3Q8TGl4aW5nZXJDb21wYW55Um93PiBSb3dzKTsKCi8vLyA8c3VtbWFyeT4KLy8vIOeQhuadj+S7geW8gOaUvuW5s+WPsCBIVFRQIOWuouaIt+err+OAgmNuL2NvbXBhbnkg5Li6IFBPU1QgSlNPTu+8jOW/heWhqyB0b2tlbiArIHBhZ2VJbmRleO+8jAovLy8g5q+P6aG15Zu65a6aIDUwMCDooYzvvJvmnI3liqHnq6/opoHmsYLor7fmsYLlpLTluKYgQWNjZXB0LUVuY29kaW5nOiBnemlw77yM6YCa6L+HCi8vLyBBdXRvbWF0aWNEZWNvbXByZXNzaW9uIOiHquWKqOWkhOeQhu+8iEh0dHBDbGllbnQg5bel5Y6C5bey6YWN572u77yJ44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgTGl4aW5nZXJDbGllbnQKewogICAgcHVibGljIGNvbnN0IHN0cmluZyBEZWZhdWx0QmFzZVVybCA9ICJodHRwczovL29wZW4ubGl4aW5nZXIuY29tL2FwaSI7CiAgICBwdWJsaWMgY29uc3QgaW50IERlZmF1bHRUaW1lb3V0U2Vjb25kcyA9IDYwOwogICAgcHVibGljIGNvbnN0IGludCBQYWdlU2l6ZSA9IDUwMDsKCiAgICBwcml2YXRlIHN0YXRpYyByZWFkb25seSBKc29uU2VyaWFsaXplck9wdGlvbnMgSnNvbk9wdHMgPSBuZXcoKQogICAgewogICAgICAgIFByb3BlcnR5TmFtZUNhc2VJbnNlbnNpdGl2ZSA9IHRydWUsCiAgICAgICAgRGVmYXVsdElnbm9yZUNvbmRpdGlvbiA9IEpzb25JZ25vcmVDb25kaXRpb24uV2hlbldyaXRpbmdOdWxsCiAgICB9OwoKICAgIHByaXZhdGUgcmVhZG9ubHkgSHR0cENsaWVudCBfaHR0cDsKICAgIHByaXZhdGUgcmVhZG9ubHkgSUxvZ2dlcjxMaXhpbmdlckNsaWVudD4gX2xvZ2dlcjsKICAgIHByaXZhdGUgcmVhZG9ubHkgQXBpUmF0ZUxpbWl0ZXIgX3JhdGVMaW1pdGVyOwoKICAgIHB1YmxpYyBMaXhpbmdlckNsaWVudChIdHRwQ2xpZW50IGh0dHAsIElMb2dnZXI8TGl4aW5nZXJDbGllbnQ+IGxvZ2dlciwgQXBpUmF0ZUxpbWl0ZXIgcmF0ZUxpbWl0ZXIpCiAgICB7CiAgICAgICAgX2h0dHAgPSBodHRwOwogICAgICAgIF9sb2dnZXIgPSBsb2dnZXI7CiAgICAgICAgX3JhdGVMaW1pdGVyID0gcmF0ZUxpbWl0ZXI7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuaLieWPluWNlemhte+8m3BhZ2VJbmRleCDku44gMCDlvIDlp4vjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgYXN5bmMgVGFzazxMaXhpbmdlclF1ZXJ5UmVzdWx0PiBRdWVyeUNvbXBhbnlQYWdlQXN5bmMoCiAgICAgICAgTGl4aW5nZXJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgaW50IHBhZ2VJbmRleCwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjdCA9IGRlZmF1bHQpCiAgICB7CiAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UoY29ubmVjdGlvbi5Ub2tlbikpCiAgICAgICAgICAgIHRocm93IG5ldyBJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uKCLnkIbmnY/ku4EgVG9rZW4g5pyq6YWN572u44CC6K+35Zyo566h55CG5ZCO5Y+w44CMVG9rZW4g566h55CG44CN5Lit5aGr5YaZIExpeGluZ2VyIFRva2VuIOWQjumHjeivleOAgiIpOwoKICAgICAgICB2YXIgZW5kcG9pbnQgPSBjb25uZWN0aW9uLkJhc2VVcmwuVHJpbUVuZCgnLycpICsgIi9jbi9jb21wYW55IjsKICAgICAgICB2YXIgYm9keSA9IG5ldyBEaWN0aW9uYXJ5PHN0cmluZywgb2JqZWN0Pz4KICAgICAgICB7CiAgICAgICAgICAgIFsidG9rZW4iXSA9IGNvbm5lY3Rpb24uVG9rZW4sCiAgICAgICAgICAgIFsicGFnZUluZGV4Il0gPSBwYWdlSW5kZXgKICAgICAgICB9OwogICAgICAgIHZhciB0aW1lb3V0ID0gY29ubmVjdGlvbi5UaW1lb3V0U2Vjb25kcyA+IDAgPyBjb25uZWN0aW9uLlRpbWVvdXRTZWNvbmRzIDogRGVmYXVsdFRpbWVvdXRTZWNvbmRzOwogICAgICAgIHZhciB3YXRjaCA9IFN0b3B3YXRjaC5TdGFydE5ldygpOwoKICAgICAgICBMaXhpbmdlclJlc3BvbnNlIHBhcnNlZDsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIC8vIOi/m+eoi+e6p+mZkOmAn++8muaKiuW5tuWPkeWQjOatpeS7u+WKoeWvueeQhuadj+S7geeahOivt+axguWOi+WIsOmFjee9rumAn+eOh+S7peWGheOAggogICAgICAgICAgICBhd2FpdCBfcmF0ZUxpbWl0ZXIuQWNxdWlyZUFzeW5jKEFwaVJhdGVMaW1pdGVyLkxpeGluZ2VyLCBjb25uZWN0aW9uLlJlcXVlc3RzUGVyU2Vjb25kLCBjdCk7CiAgICAgICAgICAgIHVzaW5nIHZhciB0aW1lb3V0Q3RzID0gQ2FuY2VsbGF0aW9uVG9rZW5Tb3VyY2UuQ3JlYXRlTGlua2VkVG9rZW5Tb3VyY2UoY3QpOwogICAgICAgICAgICB0aW1lb3V0Q3RzLkNhbmNlbEFmdGVyKFRpbWVTcGFuLkZyb21TZWNvbmRzKHRpbWVvdXQpKTsKICAgICAgICAgICAgdXNpbmcgdmFyIHJlc3AgPSBhd2FpdCBfaHR0cC5Qb3N0QXNKc29uQXN5bmMoZW5kcG9pbnQsIGJvZHksIEpzb25PcHRzLCB0aW1lb3V0Q3RzLlRva2VuKTsKICAgICAgICAgICAgcmVzcC5FbnN1cmVTdWNjZXNzU3RhdHVzQ29kZSgpOwogICAgICAgICAgICBwYXJzZWQgPSBhd2FpdCByZXNwLkNvbnRlbnQuUmVhZEZyb21Kc29uQXN5bmM8TGl4aW5nZXJSZXNwb25zZT4oSnNvbk9wdHMsIHRpbWVvdXRDdHMuVG9rZW4pCiAgICAgICAgICAgICAgICA/PyB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigi55CG5p2P5LuB5o6l5Y+j6L+U5Zue5Li656m644CCIik7CiAgICAgICAgfQogICAgICAgIGNhdGNoIChPcGVyYXRpb25DYW5jZWxlZEV4Y2VwdGlvbikgd2hlbiAoIWN0LklzQ2FuY2VsbGF0aW9uUmVxdWVzdGVkKQogICAgICAgIHsKICAgICAgICAgICAgdGhyb3cgbmV3IEludmFsaWRPcGVyYXRpb25FeGNlcHRpb24oJCLnkIbmnY/ku4Hor7fmsYLotoXml7bvvIh7dGltZW91dH1z77yJ77yM5o6l5Y+j5Zyw5Z2A77yae2VuZHBvaW50fSIpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoSHR0cFJlcXVlc3RFeGNlcHRpb24gZXgpCiAgICAgICAgewogICAgICAgICAgICB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigkIuaXoOazlei/nuaOpeeQhuadj+S7geaOpeWPoyB7ZW5kcG9pbnR977yae2V4Lk1lc3NhZ2V9Iik7CiAgICAgICAgfQoKICAgICAgICB3YXRjaC5TdG9wKCk7CiAgICAgICAgaWYgKHBhcnNlZC5Db2RlICE9IDEpCiAgICAgICAgICAgIHRocm93IG5ldyBJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uKAogICAgICAgICAgICAgICAgJCLnkIbmnY/ku4HmjqXlj6Pov5Tlm57plJnor6/vvIhjb2RlPXtwYXJzZWQuQ29kZX3vvInvvJp7cGFyc2VkLk1lc3NhZ2UgPz8gIuacquefpemUmeivryJ9Iik7CgogICAgICAgIHZhciByb3dzID0gbmV3IExpc3Q8TGl4aW5nZXJDb21wYW55Um93PigpOwogICAgICAgIGZvcmVhY2ggKHZhciBlbGVtZW50IGluIHBhcnNlZC5EYXRhID8/IG5ldyBMaXN0PEpzb25FbGVtZW50PigpKQogICAgICAgICAgICByb3dzLkFkZChQYXJzZVJvdyhlbGVtZW50KSk7CgogICAgICAgIGlmIChwYWdlSW5kZXggPT0gMCkKICAgICAgICAgICAgX2xvZ2dlci5Mb2dJbmZvcm1hdGlvbigiTGl4aW5nZXIgY24vY29tcGFueSB0b3RhbD17VG90YWx9IGZpcnN0UGFnZT17Um93c30gZWxhcHNlZD17TXN9bXMiLAogICAgICAgICAgICAgICAgcGFyc2VkLlRvdGFsLCByb3dzLkNvdW50LCB3YXRjaC5FbGFwc2VkTWlsbGlzZWNvbmRzKTsKCiAgICAgICAgcmV0dXJuIG5ldyBMaXhpbmdlclF1ZXJ5UmVzdWx0KHBhcnNlZC5Ub3RhbCwgcm93cyk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PgogICAgLy8vIOmAmueUqCBQT1NUIOafpeivou+8muWQkeaMh+Wumui3r+W+hOWPkemAgSBKU09OIGJvZHnvvIjoh6rliqjms6jlhaUgdG9rZW7vvInvvIzov5Tlm57ljp/lp4vooYzpm4blkIjjgIIKICAgIC8vLyDnlKjkuo4gY24vY29tcGFueSDkuYvlpJbnmoTnvo7ogqHmjIfmlbDns7vliJfmjqXlj6PvvIzlkIQgSm9iIOiHquihjOino+aekOWtl+auteOAggogICAgLy8vIDwvc3VtbWFyeT4KICAgIHB1YmxpYyBhc3luYyBUYXNrPChpbnQgVG90YWwsIElSZWFkT25seUxpc3Q8SnNvbkVsZW1lbnQ+IFJvd3MpPiBRdWVyeUFzeW5jKAogICAgICAgIExpeGluZ2VyQ29ubmVjdGlvbiBjb25uZWN0aW9uLAogICAgICAgIHN0cmluZyBwYXRoLAogICAgICAgIElSZWFkT25seURpY3Rpb25hcnk8c3RyaW5nLCBvYmplY3Q/PiBwYXJhbWV0ZXJzLAogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGN0ID0gZGVmYXVsdCkKICAgIHsKICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShjb25uZWN0aW9uLlRva2VuKSkKICAgICAgICAgICAgdGhyb3cgbmV3IEludmFsaWRPcGVyYXRpb25FeGNlcHRpb24oIueQhuadj+S7gSBUb2tlbiDmnKrphY3nva7jgILor7flnKjnrqHnkIblkI7lj7DjgIxUb2tlbiDnrqHnkIbjgI3kuK3loavlhpkgTGl4aW5nZXIgVG9rZW4g5ZCO6YeN6K+V44CCIik7CgogICAgICAgIHZhciBlbmRwb2ludCA9IGNvbm5lY3Rpb24uQmFzZVVybC5UcmltRW5kKCcvJykgKyAiLyIgKyBwYXRoLlRyaW1TdGFydCgnLycpOwogICAgICAgIHZhciBib2R5ID0gbmV3IERpY3Rpb25hcnk8c3RyaW5nLCBvYmplY3Q/PihwYXJhbWV0ZXJzKQogICAgICAgIHsKICAgICAgICAgICAgWyJ0b2tlbiJdID0gY29ubmVjdGlvbi5Ub2tlbgogICAgICAgIH07CiAgICAgICAgdmFyIHRpbWVvdXQgPSBjb25uZWN0aW9uLlRpbWVvdXRTZWNvbmRzID4gMCA/IGNvbm5lY3Rpb24uVGltZW91dFNlY29uZHMgOiBEZWZhdWx0VGltZW91dFNlY29uZHM7CiAgICAgICAgdmFyIHdhdGNoID0gU3RvcHdhdGNoLlN0YXJ0TmV3KCk7CgogICAgICAgIExpeGluZ2VyUmVzcG9uc2UgcGFyc2VkOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgLy8g6L+b56iL57qn6ZmQ6YCf77ya5oqK5bm25Y+R5ZCM5q2l5Lu75Yqh5a+555CG5p2P5LuB55qE6K+35rGC5Y6L5Yiw6YWN572u6YCf546H5Lul5YaF44CCCiAgICAgICAgICAgIGF3YWl0IF9yYXRlTGltaXRlci5BY3F1aXJlQXN5bmMoQXBpUmF0ZUxpbWl0ZXIuTGl4aW5nZXIsIGNvbm5lY3Rpb24uUmVxdWVzdHNQZXJTZWNvbmQsIGN0KTsKICAgICAgICAgICAgdXNpbmcgdmFyIHRpbWVvdXRDdHMgPSBDYW5jZWxsYXRpb25Ub2tlblNvdXJjZS5DcmVhdGVMaW5rZWRUb2tlblNvdXJjZShjdCk7CiAgICAgICAgICAgIHRpbWVvdXRDdHMuQ2FuY2VsQWZ0ZXIoVGltZVNwYW4uRnJvbVNlY29uZHModGltZW91dCkpOwogICAgICAgICAgICB1c2luZyB2YXIgcmVzcCA9IGF3YWl0IF9odHRwLlBvc3RBc0pzb25Bc3luYyhlbmRwb2ludCwgYm9keSwgSnNvbk9wdHMsIHRpbWVvdXRDdHMuVG9rZW4pOwogICAgICAgICAgICByZXNwLkVuc3VyZVN1Y2Nlc3NTdGF0dXNDb2RlKCk7CiAgICAgICAgICAgIHBhcnNlZCA9IGF3YWl0IHJlc3AuQ29udGVudC5SZWFkRnJvbUpzb25Bc3luYzxMaXhpbmdlclJlc3BvbnNlPihKc29uT3B0cywgdGltZW91dEN0cy5Ub2tlbikKICAgICAgICAgICAgICAgID8/IHRocm93IG5ldyBJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uKCLnkIbmnY/ku4HmjqXlj6Pov5Tlm57kuLrnqbrjgIIiKTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKE9wZXJhdGlvbkNhbmNlbGVkRXhjZXB0aW9uKSB3aGVuICghY3QuSXNDYW5jZWxsYXRpb25SZXF1ZXN0ZWQpCiAgICAgICAgewogICAgICAgICAgICB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigkIueQhuadj+S7geivt+axgui2heaXtu+8iHt0aW1lb3V0fXPvvInvvIzmjqXlj6PlnLDlnYDvvJp7ZW5kcG9pbnR9Iik7CiAgICAgICAgfQogICAgICAgIGNhdGNoIChIdHRwUmVxdWVzdEV4Y2VwdGlvbiBleCkKICAgICAgICB7CiAgICAgICAgICAgIHRocm93IG5ldyBJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uKCQi5peg5rOV6L+e5o6l55CG5p2P5LuB5o6l5Y+jIHtlbmRwb2ludH3vvJp7ZXguTWVzc2FnZX0iKTsKICAgICAgICB9CgogICAgICAgIHdhdGNoLlN0b3AoKTsKICAgICAgICBpZiAocGFyc2VkLkNvZGUgIT0gMSkKICAgICAgICAgICAgdGhyb3cgbmV3IEludmFsaWRPcGVyYXRpb25FeGNlcHRpb24oCiAgICAgICAgICAgICAgICAkIueQhuadj+S7geaOpeWPoyB7cGF0aH0g6L+U5Zue6ZSZ6K+v77yIY29kZT17cGFyc2VkLkNvZGV977yJ77yae3BhcnNlZC5NZXNzYWdlID8/ICLmnKrnn6XplJnor68ifSIpOwoKICAgICAgICB2YXIgcm93cyA9IHBhcnNlZC5EYXRhID8/IG5ldyBMaXN0PEpzb25FbGVtZW50PigpOwogICAgICAgIF9sb2dnZXIuTG9nSW5mb3JtYXRpb24oIkxpeGluZ2VyIHtQYXRofSB0b3RhbD17VG90YWx9IHJvd3M9e1Jvd3N9IGVsYXBzZWQ9e01zfW1zIiwKICAgICAgICAgICAgcGF0aCwgcGFyc2VkLlRvdGFsLCByb3dzLkNvdW50LCB3YXRjaC5FbGFwc2VkTWlsbGlzZWNvbmRzKTsKICAgICAgICByZXR1cm4gKHBhcnNlZC5Ub3RhbCwgcm93cyk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuaLieWPluWFqOmDqOmhteW5tuWQiOW5tu+8iOaMiSB0b3RhbCDkuI7nqbrpobXliKTmlq3nu5PmnZ/vvInjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgYXN5bmMgVGFzazxJUmVhZE9ubHlMaXN0PExpeGluZ2VyQ29tcGFueVJvdz4+IFF1ZXJ5QWxsQ29tcGFuaWVzQXN5bmMoCiAgICAgICAgTGl4aW5nZXJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgRnVuYzxpbnQsIGludCwgVGFzaz4/IG9uUGFnZSA9IG51bGwsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY3QgPSBkZWZhdWx0KQogICAgewogICAgICAgIHZhciBhbGwgPSBuZXcgTGlzdDxMaXhpbmdlckNvbXBhbnlSb3c+KCk7CiAgICAgICAgdmFyIHBhZ2VJbmRleCA9IDA7CiAgICAgICAgd2hpbGUgKHRydWUpCiAgICAgICAgewogICAgICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgUXVlcnlDb21wYW55UGFnZUFzeW5jKGNvbm5lY3Rpb24sIHBhZ2VJbmRleCwgY3QpOwogICAgICAgICAgICBpZiAocmVzdWx0LlJvd3MuQ291bnQgPT0gMCkgYnJlYWs7CiAgICAgICAgICAgIGFsbC5BZGRSYW5nZShyZXN1bHQuUm93cyk7CiAgICAgICAgICAgIHBhZ2VJbmRleCsrOwogICAgICAgICAgICBpZiAob25QYWdlICE9IG51bGwpIGF3YWl0IG9uUGFnZShwYWdlSW5kZXgsIHJlc3VsdC5Sb3dzLkNvdW50KTsKICAgICAgICAgICAgaWYgKGFsbC5Db3VudCA+PSByZXN1bHQuVG90YWwpIGJyZWFrOwogICAgICAgIH0KICAgICAgICByZXR1cm4gYWxsOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIExpeGluZ2VyQ29tcGFueVJvdyBQYXJzZVJvdyhKc29uRWxlbWVudCBlKQogICAgewogICAgICAgIHN0cmluZz8gU3RyKHN0cmluZyBuYW1lKQogICAgICAgICAgICA9PiBlLlRyeUdldFByb3BlcnR5KG5hbWUsIG91dCB2YXIgdikgJiYgdi5WYWx1ZUtpbmQgPT0gSnNvblZhbHVlS2luZC5TdHJpbmcgPyB2LkdldFN0cmluZygpIDogbnVsbDsKICAgICAgICBib29sIEZsYWcoc3RyaW5nIG5hbWUpCiAgICAgICAgICAgID0+IGUuVHJ5R2V0UHJvcGVydHkobmFtZSwgb3V0IHZhciB2KSAmJiB2LlZhbHVlS2luZCA9PSBKc29uVmFsdWVLaW5kLlRydWU7CgogICAgICAgIHN0cmluZz8gbXV0dWFsTWFya2V0cyA9IG51bGw7CiAgICAgICAgaWYgKGUuVHJ5R2V0UHJvcGVydHkoIm11dHVhbE1hcmtldHMiLCBvdXQgdmFyIG1tKSAmJiBtbS5WYWx1ZUtpbmQgPT0gSnNvblZhbHVlS2luZC5BcnJheSkKICAgICAgICAgICAgbXV0dWFsTWFya2V0cyA9IEpzb25TZXJpYWxpemVyLlNlcmlhbGl6ZShtbS5FbnVtZXJhdGVBcnJheSgpCiAgICAgICAgICAgICAgICAuV2hlcmUoeCA9PiB4LlZhbHVlS2luZCA9PSBKc29uVmFsdWVLaW5kLlN0cmluZykKICAgICAgICAgICAgICAgIC5TZWxlY3QoeCA9PiB4LkdldFN0cmluZygpKQogICAgICAgICAgICAgICAgLldoZXJlKHggPT4gIXN0cmluZy5Jc051bGxPckVtcHR5KHgpKQogICAgICAgICAgICAgICAgLlRvQXJyYXkoKSk7CgogICAgICAgIHJldHVybiBuZXcgTGl4aW5nZXJDb21wYW55Um93KAogICAgICAgICAgICBTdG9ja0NvZGU6IFN0cigic3RvY2tDb2RlIikgPz8gc3RyaW5nLkVtcHR5LAogICAgICAgICAgICBOYW1lOiBTdHIoIm5hbWUiKSwKICAgICAgICAgICAgTWFya2V0OiBTdHIoIm1hcmtldCIpLAogICAgICAgICAgICBFeGNoYW5nZTogU3RyKCJleGNoYW5nZSIpLAogICAgICAgICAgICBBcmVhQ29kZTogU3RyKCJhcmVhQ29kZSIpLAogICAgICAgICAgICBGc1RhYmxlVHlwZTogU3RyKCJmc1RhYmxlVHlwZSIpLAogICAgICAgICAgICBJcG9EYXRlOiBTdHIoImlwb0RhdGUiKSwKICAgICAgICAgICAgTXV0dWFsTWFya2V0RmxhZzogRmxhZygibXV0dWFsTWFya2V0RmxhZyIpLAogICAgICAgICAgICBNYXJnaW5UcmFkaW5nRmxhZzogRmxhZygibWFyZ2luVHJhZGluZ0FuZFNlY3VyaXRpZXNMZW5kaW5nRmxhZyIpLAogICAgICAgICAgICBNdXR1YWxNYXJrZXRzOiBtdXR1YWxNYXJrZXRzKTsKICAgIH0KfQo=
+using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>当前生效的理杏仁连接参数。RequestsPerSecond 为调用限流上限，默认 2 次/秒。</summary>
+public sealed record LixingerConnection(
+    string BaseUrl,
+    string Token,
+    string Account,
+    string Password,
+    int TimeoutSeconds,
+    int RequestsPerSecond = ApiRateLimiter.DefaultRequestsPerSecond);
+
+/// <summary>理杏仁接口原始响应包络。</summary>
+public sealed class LixingerResponse
+{
+    public int Code { get; set; }
+    public string? Message { get; set; }
+    public int Total { get; set; }
+    public List<JsonElement>? Data { get; set; }
+}
+
+/// <summary>cn/company 返回的 A 股公司信息（一行）。</summary>
+public sealed record LixingerCompanyRow(
+    string StockCode,
+    string? Name,
+    string? Market,
+    string? Exchange,
+    string? AreaCode,
+    string? FsTableType,
+    string? IpoDate,
+    bool MutualMarketFlag,
+    bool MarginTradingFlag,
+    string? MutualMarkets);
+
+public sealed record LixingerQueryResult(int Total, IReadOnlyList<LixingerCompanyRow> Rows);
+
+/// <summary>
+/// 理杏仁开放平台 HTTP 客户端。cn/company 为 POST JSON，必填 token + pageIndex，
+/// 每页固定 500 行；服务端要求请求头带 Accept-Encoding: gzip，通过
+/// AutomaticDecompression 自动处理（HttpClient 工厂已配置）。
+/// </summary>
+public sealed class LixingerClient
+{
+    public const string DefaultBaseUrl = "https://open.lixinger.com/api";
+    public const int DefaultTimeoutSeconds = 60;
+    public const int PageSize = 500;
+
+    private static readonly JsonSerializerOptions JsonOpts = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+
+    private readonly HttpClient _http;
+    private readonly ILogger<LixingerClient> _logger;
+    private readonly ApiRateLimiter _rateLimiter;
+
+    public LixingerClient(HttpClient http, ILogger<LixingerClient> logger, ApiRateLimiter rateLimiter)
+    {
+        _http = http;
+        _logger = logger;
+        _rateLimiter = rateLimiter;
+    }
+
+    /// <summary>拉取单页；pageIndex 从 0 开始。</summary>
+    public async Task<LixingerQueryResult> QueryCompanyPageAsync(
+        LixingerConnection connection,
+        int pageIndex,
+        CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(connection.Token))
+            throw new InvalidOperationException("理杏仁 Token 未配置。请在管理后台「Token 管理」中填写 Lixinger Token 后重试。");
+
+        var endpoint = connection.BaseUrl.TrimEnd('/') + "/cn/company";
+        var body = new Dictionary<string, object?>
+        {
+            ["token"] = connection.Token,
+            ["pageIndex"] = pageIndex
+        };
+        var timeout = connection.TimeoutSeconds > 0 ? connection.TimeoutSeconds : DefaultTimeoutSeconds;
+        var watch = Stopwatch.StartNew();
+
+        LixingerResponse parsed;
+        try
+        {
+            // 进程级限速：把并发同步任务对理杏仁的请求压到配置速率以内。
+            await _rateLimiter.AcquireAsync(ApiRateLimiter.Lixinger, connection.RequestsPerSecond, ct);
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeout));
+            using var resp = await _http.PostAsJsonAsync(endpoint, body, JsonOpts, timeoutCts.Token);
+            resp.EnsureSuccessStatusCode();
+            parsed = await resp.Content.ReadFromJsonAsync<LixingerResponse>(JsonOpts, timeoutCts.Token)
+                ?? throw new InvalidOperationException("理杏仁接口返回为空。");
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            throw new InvalidOperationException($"理杏仁请求超时（{timeout}s），接口地址：{endpoint}");
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new InvalidOperationException($"无法连接理杏仁接口 {endpoint}：{ex.Message}");
+        }
+
+        watch.Stop();
+        if (parsed.Code != 1)
+            throw new InvalidOperationException(
+                $"理杏仁接口返回错误（code={parsed.Code}）：{parsed.Message ?? "未知错误"}");
+
+        var rows = new List<LixingerCompanyRow>();
+        foreach (var element in parsed.Data ?? new List<JsonElement>())
+            rows.Add(ParseRow(element));
+
+        if (pageIndex == 0)
+            _logger.LogInformation("Lixinger cn/company total={Total} firstPage={Rows} elapsed={Ms}ms",
+                parsed.Total, rows.Count, watch.ElapsedMilliseconds);
+
+        return new LixingerQueryResult(parsed.Total, rows);
+    }
+
+    /// <summary>
+    /// 通用 POST 查询：向指定路径发送 JSON body（自动注入 token），返回原始行集合。
+    /// 用于 cn/company 之外的美股指数系列接口，各 Job 自行解析字段。
+    /// </summary>
+    public async Task<(int Total, IReadOnlyList<JsonElement> Rows)> QueryAsync(
+        LixingerConnection connection,
+        string path,
+        IReadOnlyDictionary<string, object?> parameters,
+        CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(connection.Token))
+            throw new InvalidOperationException("理杏仁 Token 未配置。请在管理后台「Token 管理」中填写 Lixinger Token 后重试。");
+
+        var endpoint = connection.BaseUrl.TrimEnd('/') + "/" + path.TrimStart('/');
+        var body = new Dictionary<string, object?>(parameters)
+        {
+            ["token"] = connection.Token
+        };
+        var timeout = connection.TimeoutSeconds > 0 ? connection.TimeoutSeconds : DefaultTimeoutSeconds;
+        var watch = Stopwatch.StartNew();
+
+        LixingerResponse parsed;
+        try
+        {
+            // 进程级限速：把并发同步任务对理杏仁的请求压到配置速率以内。
+            await _rateLimiter.AcquireAsync(ApiRateLimiter.Lixinger, connection.RequestsPerSecond, ct);
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeout));
+            using var resp = await _http.PostAsJsonAsync(endpoint, body, JsonOpts, timeoutCts.Token);
+            resp.EnsureSuccessStatusCode();
+            parsed = await resp.Content.ReadFromJsonAsync<LixingerResponse>(JsonOpts, timeoutCts.Token)
+                ?? throw new InvalidOperationException("理杏仁接口返回为空。");
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            throw new InvalidOperationException($"理杏仁请求超时（{timeout}s），接口地址：{endpoint}");
+        }
+        catch (HttpRequestException ex)
+        {
+            throw new InvalidOperationException($"无法连接理杏仁接口 {endpoint}：{ex.Message}");
+        }
+
+        watch.Stop();
+        if (parsed.Code != 1)
+            throw new InvalidOperationException(
+                $"理杏仁接口 {path} 返回错误（code={parsed.Code}）：{parsed.Message ?? "未知错误"}");
+
+        var rows = parsed.Data ?? new List<JsonElement>();
+        _logger.LogInformation("Lixinger {Path} total={Total} rows={Rows} elapsed={Ms}ms",
+            path, parsed.Total, rows.Count, watch.ElapsedMilliseconds);
+        return (parsed.Total, rows);
+    }
+
+    /// <summary>拉取全部页并合并（按 total 与空页判断结束）。</summary>
+    public async Task<IReadOnlyList<LixingerCompanyRow>> QueryAllCompaniesAsync(
+        LixingerConnection connection,
+        Func<int, int, Task>? onPage = null,
+        CancellationToken ct = default)
+    {
+        var all = new List<LixingerCompanyRow>();
+        var pageIndex = 0;
+        while (true)
+        {
+            var result = await QueryCompanyPageAsync(connection, pageIndex, ct);
+            if (result.Rows.Count == 0) break;
+            all.AddRange(result.Rows);
+            pageIndex++;
+            if (onPage != null) await onPage(pageIndex, result.Rows.Count);
+            if (all.Count >= result.Total) break;
+        }
+        return all;
+    }
+
+    private static LixingerCompanyRow ParseRow(JsonElement e)
+    {
+        string? Str(string name)
+            => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+        bool Flag(string name)
+            => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.True;
+
+        string? mutualMarkets = null;
+        if (e.TryGetProperty("mutualMarkets", out var mm) && mm.ValueKind == JsonValueKind.Array)
+            mutualMarkets = JsonSerializer.Serialize(mm.EnumerateArray()
+                .Where(x => x.ValueKind == JsonValueKind.String)
+                .Select(x => x.GetString())
+                .Where(x => !string.IsNullOrEmpty(x))
+                .ToArray());
+
+        return new LixingerCompanyRow(
+            StockCode: Str("stockCode") ?? string.Empty,
+            Name: Str("name"),
+            Market: Str("market"),
+            Exchange: Str("exchange"),
+            AreaCode: Str("areaCode"),
+            FsTableType: Str("fsTableType"),
+            IpoDate: Str("ipoDate"),
+            MutualMarketFlag: Flag("mutualMarketFlag"),
+            MarginTradingFlag: Flag("marginTradingAndSecuritiesLendingFlag"),
+            MutualMarkets: mutualMarkets);
+    }
+}

@@ -1,1 +1,9 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCnB1YmxpYyBzZWFsZWQgY2xhc3MgU2l0ZVVzZXINCnsNCiAgICBwdWJsaWMgaW50IElkIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIEVtYWlsIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIFBhc3N3b3JkSGFzaCB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIERhdGVUaW1lIENyZWF0ZWRBdFV0YyB7IGdldDsgc2V0OyB9DQp9DQo=
+namespace QuantHub.Api.Models;
+
+public sealed class SiteUser
+{
+    public int Id { get; set; }
+    public required string Email { get; set; }
+    public required string PasswordHash { get; set; }
+    public DateTime CreatedAtUtc { get; set; }
+}

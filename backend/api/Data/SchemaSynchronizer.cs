@@ -1,1 +1,280 @@
-dXNpbmcgU3lzdGVtLkRhdGEuQ29tbW9uOwp1c2luZyBTeXN0ZW0uR2xvYmFsaXphdGlvbjsKdXNpbmcgU3lzdGVtLlRleHQ7CnVzaW5nIFN5c3RlbS5UZXh0LlJlZ3VsYXJFeHByZXNzaW9uczsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuRGF0YTsKCi8vLyA8c3VtbWFyeT4KLy8vIOWjsOaYjuW8jyBzY2hlbWEg5ZCM5q2l77ya5LulIE1pZ3JhdGlvbnMvVGFibGVzLyouc3FsIOS4uuWUr+S4gOadpea6kO+8jAovLy8g6Ieq5Yqo5oqK57q/5LiK5bqT5a+56b2Q5Yiw6ISa5pys5a6a5LmJ4oCU4oCU5paw5aKe5YiX44CB5Yib5bu6L+mHjeW7ui/liKDpmaTntKLlvJXjgIIKLy8vIOWIl+eahCByZW5hbWUvZGVsZXRlIOS4jeWBmuiHquWKqOaOqOaWre+8jOS7heWRiuitpuaPkOekuuaJi+WGmSBvbmNlIOiEmuacrOOAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc3RhdGljIGNsYXNzIFNjaGVtYVN5bmNocm9uaXplcgp7CiAgICBwcml2YXRlIGNvbnN0IHN0cmluZyBMb2dUYWJsZSA9ICJfX01pZ3JhdGlvbkxvZ3MiOwoKICAgIC8vIENSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIFtUXSAoIC4uLiApOyDigJTigJQg6Z2e6LSq5amq5Yy56YWN5Yiw56ys5LiA5Liq6aG25bGCICIpOyIKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IFJlZ2V4IENyZWF0ZVRhYmxlUGF0dGVybiA9IG5ldygKICAgICAgICBAIkNSRUFURVxzK1RBQkxFXHMrKD86SUZccytOT1RccytFWElTVFNccyspP1xbKD88dGFibGU+W15cXV0rKVxdXHMqXCgoPzxib2R5Pi4qPylcKVxzKjsiLAogICAgICAgIFJlZ2V4T3B0aW9ucy5JZ25vcmVDYXNlIHwgUmVnZXhPcHRpb25zLlNpbmdsZWxpbmUgfCBSZWdleE9wdGlvbnMuQ29tcGlsZWQpOwoKICAgIC8vIENSRUFURSBbVU5JUVVFXSBJTkRFWCBbSUYgTk9UIEVYSVNUU10gW25hbWVdIE9OIFt0YWJsZV0gKGNvbHMpIFtXSEVSRSAuLi5dOwogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgUmVnZXggQ3JlYXRlSW5kZXhQYXR0ZXJuID0gbmV3KAogICAgICAgIEAiQ1JFQVRFXHMrKD88dW5pcXVlPlVOSVFVRVxzKyk/SU5ERVhccysoPzpJRlxzK05PVFxzK0VYSVNUU1xzKyk/XFsoPzxuYW1lPlteXF1dKylcXVxzK09OXHMrXFsoPzx0YWJsZT5bXlxdXSspXF1ccypcKCg/PGNvbHM+Lio/KVwpXHMqKD88d2hlcmU+V0hFUkVcYi4qPyk/XHMqOyIsCiAgICAgICAgUmVnZXhPcHRpb25zLklnbm9yZUNhc2UgfCBSZWdleE9wdGlvbnMuU2luZ2xlbGluZSB8IFJlZ2V4T3B0aW9ucy5Db21waWxlZCk7CgogICAgLy8g5LulIFtDb2x1bW5OYW1lXSDlvIDlpLTnmoTliJflrprkuYnooYzvvJvooajnuqfnuqbmnZ/vvIhDT05TVFJBSU5UL1BSSU1BUlkvVU5JUVVFL0ZPUkVJR04vQ0hFQ0vvvInkuI3ku6UgWyDlvIDlpLTjgIIKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IFJlZ2V4IENvbHVtbkxpbmVQYXR0ZXJuID0gbmV3KAogICAgICAgIEAiXlxzKlxbKD88bmFtZT5bXlxdXSspXF1ccysoPzxkZWZpbml0aW9uPi4rPylccyosP1xzKiQiLAogICAgICAgIFJlZ2V4T3B0aW9ucy5JZ25vcmVDYXNlIHwgUmVnZXhPcHRpb25zLkNvbXBpbGVkKTsKCiAgICBwcml2YXRlIHNlYWxlZCByZWNvcmQgQ29sdW1uRGVmaW5pdGlvbihzdHJpbmcgTmFtZSwgc3RyaW5nIERlZmluaXRpb24pOwogICAgcHJpdmF0ZSBzZWFsZWQgcmVjb3JkIEluZGV4RGVmaW5pdGlvbigKICAgICAgICBzdHJpbmcgTmFtZSwgc3RyaW5nIFRhYmxlLCBzdHJpbmcgUmVidWlsZFNxbCwgc3RyaW5nIE5vcm1hbGl6ZWRTcWwpOwogICAgcHJpdmF0ZSBzZWFsZWQgcmVjb3JkIFRhYmxlRGVmaW5pdGlvbihzdHJpbmcgTmFtZSwgTGlzdDxDb2x1bW5EZWZpbml0aW9uPiBDb2x1bW5zLCBMaXN0PEluZGV4RGVmaW5pdGlvbj4gSW5kZXhlcyk7CgogICAgLy8vIDxzdW1tYXJ5Puino+aekOaJgOacieihqOiEmuacrO+8jOi/lOWbnuavj+W8oOihqOeahOacn+acm+WIl+S4jue0ouW8leWumuS5ieOAgjwvc3VtbWFyeT4KICAgIHByaXZhdGUgc3RhdGljIExpc3Q8VGFibGVEZWZpbml0aW9uPiBQYXJzZVRhYmxlU2NyaXB0cyhzdHJpbmcgdGFibGVzRGlyZWN0b3J5KQogICAgewogICAgICAgIHZhciBkZWZpbml0aW9ucyA9IG5ldyBMaXN0PFRhYmxlRGVmaW5pdGlvbj4oKTsKICAgICAgICBmb3JlYWNoICh2YXIgZmlsZSBpbiBEaXJlY3RvcnkuR2V0RmlsZXModGFibGVzRGlyZWN0b3J5LCAiKi5zcWwiKS5PcmRlckJ5KHggPT4geCwgU3RyaW5nQ29tcGFyZXIuT3JkaW5hbCkpCiAgICAgICAgewogICAgICAgICAgICB2YXIgc3FsID0gRmlsZS5SZWFkQWxsVGV4dChmaWxlKTsKICAgICAgICAgICAgdmFyIHRhYmxlTWF0Y2ggPSBDcmVhdGVUYWJsZVBhdHRlcm4uTWF0Y2goc3FsKTsKICAgICAgICAgICAgaWYgKCF0YWJsZU1hdGNoLlN1Y2Nlc3MpIGNvbnRpbnVlOwoKICAgICAgICAgICAgdmFyIHRhYmxlTmFtZSA9IHRhYmxlTWF0Y2guR3JvdXBzWyJ0YWJsZSJdLlZhbHVlOwogICAgICAgICAgICB2YXIgY29sdW1ucyA9IFBhcnNlQ29sdW1ucyh0YWJsZU1hdGNoLkdyb3Vwc1siYm9keSJdLlZhbHVlKTsKICAgICAgICAgICAgdmFyIGluZGV4ZXMgPSBuZXcgTGlzdDxJbmRleERlZmluaXRpb24+KCk7CiAgICAgICAgICAgIGZvcmVhY2ggKE1hdGNoIGluZGV4TWF0Y2ggaW4gQ3JlYXRlSW5kZXhQYXR0ZXJuLk1hdGNoZXMoc3FsKSkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdmFyIHVuaXF1ZUtleXdvcmQgPSBpbmRleE1hdGNoLkdyb3Vwc1sidW5pcXVlIl0uU3VjY2VzcyA/ICJVTklRVUUgIiA6IHN0cmluZy5FbXB0eTsKICAgICAgICAgICAgICAgIHZhciBuYW1lID0gaW5kZXhNYXRjaC5Hcm91cHNbIm5hbWUiXS5WYWx1ZTsKICAgICAgICAgICAgICAgIHZhciB0YWJsZSA9IGluZGV4TWF0Y2guR3JvdXBzWyJ0YWJsZSJdLlZhbHVlOwogICAgICAgICAgICAgICAgdmFyIGNvbHMgPSBDb2xsYXBzZVdoaXRlc3BhY2UoaW5kZXhNYXRjaC5Hcm91cHNbImNvbHMiXS5WYWx1ZSk7CiAgICAgICAgICAgICAgICB2YXIgd2hlcmUgPSBpbmRleE1hdGNoLkdyb3Vwc1sid2hlcmUiXS5TdWNjZXNzCiAgICAgICAgICAgICAgICAgICAgPyBDb2xsYXBzZVdoaXRlc3BhY2UoaW5kZXhNYXRjaC5Hcm91cHNbIndoZXJlIl0uVmFsdWUpCiAgICAgICAgICAgICAgICAgICAgOiBzdHJpbmcuRW1wdHk7CiAgICAgICAgICAgICAgICB2YXIgd2hlcmVDbGF1c2UgPSB3aGVyZS5MZW5ndGggPiAwID8gIiAiICsgd2hlcmUgOiBzdHJpbmcuRW1wdHk7CiAgICAgICAgICAgICAgICAvLyDljrvmjokgSUYgTk9UIEVYSVNUU++8jOS+v+S6juWumuS5ieWPmOWMluaXtuWOn+agt+mHjeW7uuOAggogICAgICAgICAgICAgICAgdmFyIHJlYnVpbGRTcWwgPSAkIkNSRUFURSB7dW5pcXVlS2V5d29yZH1JTkRFWCBbe25hbWV9XSBPTiBbe3RhYmxlfV0gKHtjb2xzfSl7d2hlcmVDbGF1c2V9OyI7CiAgICAgICAgICAgICAgICBpbmRleGVzLkFkZChuZXcgSW5kZXhEZWZpbml0aW9uKG5hbWUsIHRhYmxlLCByZWJ1aWxkU3FsLAogICAgICAgICAgICAgICAgICAgIE5vcm1hbGl6ZUluZGV4U3FsKHVuaXF1ZUtleXdvcmQuVHJpbSgpLCBjb2xzLCB3aGVyZSkpKTsKICAgICAgICAgICAgfQogICAgICAgICAgICBkZWZpbml0aW9ucy5BZGQobmV3IFRhYmxlRGVmaW5pdGlvbih0YWJsZU5hbWUsIGNvbHVtbnMsIGluZGV4ZXMpKTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIGRlZmluaXRpb25zOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIExpc3Q8Q29sdW1uRGVmaW5pdGlvbj4gUGFyc2VDb2x1bW5zKHN0cmluZyB0YWJsZUJvZHkpCiAgICB7CiAgICAgICAgdmFyIGNvbHVtbnMgPSBuZXcgTGlzdDxDb2x1bW5EZWZpbml0aW9uPigpOwogICAgICAgIGZvcmVhY2ggKHZhciByYXdMaW5lIGluIHRhYmxlQm9keS5TcGxpdCgnXG4nKSkKICAgICAgICB7CiAgICAgICAgICAgIHZhciBsaW5lID0gcmF3TGluZS5UcmltKCk7CiAgICAgICAgICAgIGlmIChsaW5lLkxlbmd0aCA9PSAwIHx8IGxpbmUuU3RhcnRzV2l0aCgiLS0iLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWwpKSBjb250aW51ZTsKICAgICAgICAgICAgdmFyIG1hdGNoID0gQ29sdW1uTGluZVBhdHRlcm4uTWF0Y2gobGluZSk7CiAgICAgICAgICAgIGlmICghbWF0Y2guU3VjY2VzcykgY29udGludWU7CgogICAgICAgICAgICB2YXIgbmFtZSA9IG1hdGNoLkdyb3Vwc1sibmFtZSJdLlZhbHVlOwogICAgICAgICAgICB2YXIgZGVmaW5pdGlvbiA9IG1hdGNoLkdyb3Vwc1siZGVmaW5pdGlvbiJdLlZhbHVlLlRyaW0oKS5UcmltRW5kKCcsJykuVHJpbSgpOwogICAgICAgICAgICAvLyDljrvmjonooYzlsL7ms6jph4rvvIzpgb/lhY3miorms6jph4rluKbov5sgQUREIENPTFVNTuOAggogICAgICAgICAgICB2YXIgY29tbWVudEluZGV4ID0gZGVmaW5pdGlvbi5JbmRleE9mKCItLSIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCk7CiAgICAgICAgICAgIGlmIChjb21tZW50SW5kZXggPj0gMCkgZGVmaW5pdGlvbiA9IGRlZmluaXRpb25bLi5jb21tZW50SW5kZXhdLlRyaW0oKTsKICAgICAgICAgICAgaWYgKGRlZmluaXRpb24uTGVuZ3RoID09IDApIGNvbnRpbnVlOwogICAgICAgICAgICBjb2x1bW5zLkFkZChuZXcgQ29sdW1uRGVmaW5pdGlvbihuYW1lLCBkZWZpbml0aW9uKSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiBjb2x1bW5zOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7miornur/kuIrlupPlr7npvZDliLDohJrmnKzlrprkuYnvvIzov5Tlm57mnKzmrKHmiafooYznmoQgRERMIOaVsOmHj+OAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgYXN5bmMgVGFzazxpbnQ+IFN5bmNocm9uaXplQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgc3RyaW5nIHRhYmxlc0RpcmVjdG9yeSwKICAgICAgICBGdW5jPERiQ29ubmVjdGlvbiwgc3RyaW5nLCBzdHJpbmcsIHN0cmluZywgc3RyaW5nLCBDYW5jZWxsYXRpb25Ub2tlbiwgVGFzaz4gd3JpdGVMb2csCiAgICAgICAgc3RyaW5nIGJhdGNoSWQsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgdmFyIGNsb3NlQ29ubmVjdGlvbiA9IGNvbm5lY3Rpb24uU3RhdGUgIT0gU3lzdGVtLkRhdGEuQ29ubmVjdGlvblN0YXRlLk9wZW47CiAgICAgICAgaWYgKGNsb3NlQ29ubmVjdGlvbikKICAgICAgICAgICAgYXdhaXQgY29ubmVjdGlvbi5PcGVuQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIGF3YWl0IFN5bmNocm9uaXplQ29yZUFzeW5jKGNvbm5lY3Rpb24sIHRhYmxlc0RpcmVjdG9yeSwgd3JpdGVMb2csIGJhdGNoSWQsIGNhbmNlbGxhdGlvblRva2VuKTsKICAgICAgICB9CiAgICAgICAgZmluYWxseQogICAgICAgIHsKICAgICAgICAgICAgaWYgKGNsb3NlQ29ubmVjdGlvbikKICAgICAgICAgICAgICAgIGF3YWl0IGNvbm5lY3Rpb24uQ2xvc2VBc3luYygpOwogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrPGludD4gU3luY2hyb25pemVDb3JlQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgc3RyaW5nIHRhYmxlc0RpcmVjdG9yeSwKICAgICAgICBGdW5jPERiQ29ubmVjdGlvbiwgc3RyaW5nLCBzdHJpbmcsIHN0cmluZywgc3RyaW5nLCBDYW5jZWxsYXRpb25Ub2tlbiwgVGFzaz4gd3JpdGVMb2csCiAgICAgICAgc3RyaW5nIGJhdGNoSWQsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgdmFyIGRlZmluaXRpb25zID0gUGFyc2VUYWJsZVNjcmlwdHModGFibGVzRGlyZWN0b3J5KTsKICAgICAgICB2YXIgYXBwbGllZCA9IDA7CiAgICAgICAgZm9yZWFjaCAodmFyIHRhYmxlIGluIGRlZmluaXRpb25zKQogICAgICAgIHsKICAgICAgICAgICAgaWYgKCFhd2FpdCBUYWJsZUV4aXN0c0FzeW5jKGNvbm5lY3Rpb24sIHRhYmxlLk5hbWUsIGNhbmNlbGxhdGlvblRva2VuKSkgY29udGludWU7CgogICAgICAgICAgICB2YXIgYWN0dWFsQ29sdW1ucyA9IGF3YWl0IExvYWRDb2x1bW5zQXN5bmMoY29ubmVjdGlvbiwgdGFibGUuTmFtZSwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICB2YXIgYWN0dWFsSW5kZXhlcyA9IGF3YWl0IExvYWRJbmRleGVzQXN5bmMoY29ubmVjdGlvbiwgdGFibGUuTmFtZSwgY2FuY2VsbGF0aW9uVG9rZW4pOwoKICAgICAgICAgICAgLy8g5paw5aKe5YiX77ya57q/5LiK57y65aSx5YiZ5oyJ6ISa5pys5a6a5LmJ6KGl5LiK44CCCiAgICAgICAgICAgIGZvcmVhY2ggKHZhciBjb2x1bW4gaW4gdGFibGUuQ29sdW1ucykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgaWYgKGFjdHVhbENvbHVtbnMuQ29udGFpbnMoY29sdW1uLk5hbWUsIFN0cmluZ0NvbXBhcmVyLk9yZGluYWxJZ25vcmVDYXNlKSkgY29udGludWU7CiAgICAgICAgICAgICAgICB2YXIgZGRsID0gJCJBTFRFUiBUQUJMRSBbe3RhYmxlLk5hbWV9XSBBREQgQ09MVU1OIFt7Y29sdW1uLk5hbWV9XSB7Y29sdW1uLkRlZmluaXRpb259OyI7CiAgICAgICAgICAgICAgICBhd2FpdCBFeGVjdXRlRGRsQXN5bmMoY29ubmVjdGlvbiwgZGRsLCB0YWJsZS5OYW1lLCAkImFkZCBjb2x1bW4ge2NvbHVtbi5OYW1lfSIsIHdyaXRlTG9nLCBiYXRjaElkLCBhcHBsaWVkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgICAgICBhcHBsaWVkKys7CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIC8vIOWIoOmZpC/ph43lkb3lkI3liJfvvJrkuI3oh6rliqjmjqjmlq3vvIzku4XlkYrorabjgIIKICAgICAgICAgICAgZm9yZWFjaCAodmFyIGNvbHVtbiBpbiBhY3R1YWxDb2x1bW5zKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBpZiAodGFibGUuQ29sdW1ucy5BbnkoeCA9PiBzdHJpbmcuRXF1YWxzKHguTmFtZSwgY29sdW1uLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSkpIGNvbnRpbnVlOwogICAgICAgICAgICAgICAgQ29uc29sZS5FcnJvci5Xcml0ZUxpbmUoCiAgICAgICAgICAgICAgICAgICAgJCJbc2NoZW1hXSBXQVJOSU5HOiBjb2x1bW4gW3t0YWJsZS5OYW1lfV0uW3tjb2x1bW59XSBleGlzdHMgaW4gZGF0YWJhc2UgYnV0IG5vdCBpbiB0YWJsZSBzY3JpcHQuICIgKwogICAgICAgICAgICAgICAgICAgICJJZiB0aGlzIHdhcyBhIHJlbmFtZS9kZWxldGUsIGFkZCBhIG9uZS10aW1lIHNjcmlwdCB1bmRlciBNaWdyYXRpb25zL29uY2UvLiIpOwogICAgICAgICAgICB9CgogICAgICAgICAgICAvLyDntKLlvJXvvJrmjInop4TojIPljJblrprkuYnlr7nmr5TjgILlrprkuYnlj5jljJbop4bkuLogZHJvcCArIGNyZWF0ZeOAggogICAgICAgICAgICB2YXIgZXhwZWN0ZWRCeU5hbWUgPSB0YWJsZS5JbmRleGVzLlRvRGljdGlvbmFyeSh4ID0+IHguTmFtZSwgU3RyaW5nQ29tcGFyZXIuT3JkaW5hbElnbm9yZUNhc2UpOwogICAgICAgICAgICBmb3JlYWNoICh2YXIgYWN0dWFsIGluIGFjdHVhbEluZGV4ZXMpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGlmICghZXhwZWN0ZWRCeU5hbWUuVHJ5R2V0VmFsdWUoYWN0dWFsLk5hbWUsIG91dCB2YXIgZXhwZWN0ZWQpKQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIC8vIOe6v+S4iuWkmuWHuueahOeUqOaIt+e0ouW8le+8muiEmuacrOW3suWIoOmZpO+8jOiHquWKqCBEUk9Q44CCCiAgICAgICAgICAgICAgICAgICAgdmFyIGRkbCA9ICQiRFJPUCBJTkRFWCBbe2FjdHVhbC5OYW1lfV07IjsKICAgICAgICAgICAgICAgICAgICBhd2FpdCBFeGVjdXRlRGRsQXN5bmMoY29ubmVjdGlvbiwgZGRsLCB0YWJsZS5OYW1lLCAkImRyb3AgaW5kZXgge2FjdHVhbC5OYW1lfSIsIHdyaXRlTG9nLCBiYXRjaElkLCBhcHBsaWVkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgICAgICAgICAgYXBwbGllZCsrOwogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgaWYgKHN0cmluZy5FcXVhbHMoZXhwZWN0ZWQuTm9ybWFsaXplZFNxbCwgYWN0dWFsLk5vcm1hbGl6ZWRTcWwsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkpCiAgICAgICAgICAgICAgICAgICAgY29udGludWU7CgogICAgICAgICAgICAgICAgLy8g5a6a5LmJ5Y+Y5YyW77ya5YWI5Yig5ZCO5bu644CCCiAgICAgICAgICAgICAgICBhd2FpdCBFeGVjdXRlRGRsQXN5bmMoY29ubmVjdGlvbiwgJCJEUk9QIElOREVYIFt7YWN0dWFsLk5hbWV9XTsiLCB0YWJsZS5OYW1lLAogICAgICAgICAgICAgICAgICAgICQicmVidWlsZCBpbmRleCB7YWN0dWFsLk5hbWV9IChkcm9wKSIsIHdyaXRlTG9nLCBiYXRjaElkLCBhcHBsaWVkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgICAgICBhcHBsaWVkKys7CiAgICAgICAgICAgICAgICBhd2FpdCBFeGVjdXRlRGRsQXN5bmMoY29ubmVjdGlvbiwgZXhwZWN0ZWQuUmVidWlsZFNxbCwgdGFibGUuTmFtZSwKICAgICAgICAgICAgICAgICAgICAkInJlYnVpbGQgaW5kZXgge2FjdHVhbC5OYW1lfSAoY3JlYXRlKSIsIHdyaXRlTG9nLCBiYXRjaElkLCBhcHBsaWVkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgICAgICBhcHBsaWVkKys7CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIC8vIOiEmuacrOmHjOacieOAgee6v+S4iuayoeacieeahOe0ouW8le+8muWIm+W7uuOAggogICAgICAgICAgICB2YXIgYWN0dWFsTmFtZXMgPSBuZXcgSGFzaFNldDxzdHJpbmc+KGFjdHVhbEluZGV4ZXMuU2VsZWN0KHggPT4geC5OYW1lKSwgU3RyaW5nQ29tcGFyZXIuT3JkaW5hbElnbm9yZUNhc2UpOwogICAgICAgICAgICBmb3JlYWNoICh2YXIgZXhwZWN0ZWQgaW4gdGFibGUuSW5kZXhlcykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgaWYgKGFjdHVhbE5hbWVzLkNvbnRhaW5zKGV4cGVjdGVkLk5hbWUpKSBjb250aW51ZTsKICAgICAgICAgICAgICAgIGF3YWl0IEV4ZWN1dGVEZGxBc3luYyhjb25uZWN0aW9uLCBleHBlY3RlZC5SZWJ1aWxkU3FsLCB0YWJsZS5OYW1lLAogICAgICAgICAgICAgICAgICAgICQiY3JlYXRlIGluZGV4IHtleHBlY3RlZC5OYW1lfSIsIHdyaXRlTG9nLCBiYXRjaElkLCBhcHBsaWVkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgICAgICBhcHBsaWVkKys7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuIGFwcGxpZWQ7CiAgICB9CgogICAgLy8g5q+P5p2hIERETCDni6znq4voh6rliqjmj5DkuqTvvJrlhajpg6jmk43kvZzluYLnrYnvvIjkuIvkuIDmrKHlkK/liqjkvJrot7Pov4flt7LlrozmiJDnmoTliJcv57Si5byV77yJ77yMCiAgICAvLyDlm6DmraTkuK3pgJTlpLHotKXlj6rnlZnkuIvlt7LlrozmiJDnmoTpg6jliIbvvIzph43lkK/lkI7oh6rliqjooaXpvZDvvIzkuI3kvJrnoLTlnY/nu5PmnoTkuIDoh7TmgKfjgIIKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2sgRXhlY3V0ZURkbEFzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLAogICAgICAgIHN0cmluZyBkZGwsCiAgICAgICAgc3RyaW5nIHRhYmxlLAogICAgICAgIHN0cmluZyByZWFzb24sCiAgICAgICAgRnVuYzxEYkNvbm5lY3Rpb24sIHN0cmluZywgc3RyaW5nLCBzdHJpbmcsIHN0cmluZywgQ2FuY2VsbGF0aW9uVG9rZW4sIFRhc2s+IHdyaXRlTG9nLAogICAgICAgIHN0cmluZyBiYXRjaElkLAogICAgICAgIGludCBzZXF1ZW5jZSwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikKICAgIHsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgY29tbWFuZCA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpOwogICAgICAgIGNvbW1hbmQuQ29tbWFuZFRleHQgPSBkZGw7CiAgICAgICAgYXdhaXQgY29tbWFuZC5FeGVjdXRlTm9uUXVlcnlBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgYXdhaXQgd3JpdGVMb2coY29ubmVjdGlvbiwgYmF0Y2hJZCwgTWlncmF0aW9uU2NyaXB0VHlwZS5TY2hlbWEuVG9TdHJpbmcoKSwKICAgICAgICAgICAgJCJTY2hlbWEve3RhYmxlfS97c2VxdWVuY2V9IiwgcmVhc29uLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgQ29uc29sZS5Xcml0ZUxpbmUoJCJbc2NoZW1hXSB7dGFibGV9OiB7cmVhc29ufSIpOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8SGFzaFNldDxzdHJpbmc+PiBMb2FkQ29sdW1uc0FzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLCBzdHJpbmcgdGFibGUsIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIHZhciBjb2x1bW5zID0gbmV3IEhhc2hTZXQ8c3RyaW5nPihTdHJpbmdDb21wYXJlci5PcmRpbmFsSWdub3JlQ2FzZSk7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbW1hbmQgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKTsKICAgICAgICBjb21tYW5kLkNvbW1hbmRUZXh0ID0gIlNFTEVDVCBbbmFtZV0gRlJPTSBwcmFnbWFfdGFibGVfaW5mbyhAVGFibGUpOyI7CiAgICAgICAgQWRkUGFyYW1ldGVyKGNvbW1hbmQsICJAVGFibGUiLCB0YWJsZSk7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIHJlYWRlciA9IGF3YWl0IGNvbW1hbmQuRXhlY3V0ZVJlYWRlckFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsKICAgICAgICB3aGlsZSAoYXdhaXQgcmVhZGVyLlJlYWRBc3luYyhjYW5jZWxsYXRpb25Ub2tlbikpIGNvbHVtbnMuQWRkKHJlYWRlci5HZXRTdHJpbmcoMCkpOwogICAgICAgIHJldHVybiBjb2x1bW5zOwogICAgfQoKICAgIHByaXZhdGUgc2VhbGVkIHJlY29yZCBBY3R1YWxJbmRleChzdHJpbmcgTmFtZSwgc3RyaW5nIE5vcm1hbGl6ZWRTcWwpOwoKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8TGlzdDxBY3R1YWxJbmRleD4+IExvYWRJbmRleGVzQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sIHN0cmluZyB0YWJsZSwgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgdmFyIGluZGV4ZXMgPSBuZXcgTGlzdDxBY3R1YWxJbmRleD4oKTsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgY29tbWFuZCA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpOwogICAgICAgIC8vIHNxbCBJUyBOT1QgTlVMTCDmjpLpmaQgc3FsaXRlX2F1dG9pbmRleF8q77yIVU5JUVVFL1BLIOe6puadn+iHquWKqOW7uu+8jOaXoOazlSBEUk9Q77yJ44CCCiAgICAgICAgY29tbWFuZC5Db21tYW5kVGV4dCA9ICIiIgogICAgICAgICAgICBTRUxFQ1QgW25hbWVdLCBbc3FsXSBGUk9NIHNxbGl0ZV9tYXN0ZXIKICAgICAgICAgICAgV0hFUkUgdHlwZSA9ICdpbmRleCcgQU5EIHRibF9uYW1lID0gQFRhYmxlIEFORCBbc3FsXSBJUyBOT1QgTlVMTDsKICAgICAgICAgICAgIiIiOwogICAgICAgIEFkZFBhcmFtZXRlcihjb21tYW5kLCAiQFRhYmxlIiwgdGFibGUpOwogICAgICAgIGF3YWl0IHVzaW5nIHZhciByZWFkZXIgPSBhd2FpdCBjb21tYW5kLkV4ZWN1dGVSZWFkZXJBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgd2hpbGUgKGF3YWl0IHJlYWRlci5SZWFkQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIG5hbWUgPSByZWFkZXIuR2V0U3RyaW5nKDApOwogICAgICAgICAgICB2YXIgc3FsID0gcmVhZGVyLkdldFN0cmluZygxKTsKICAgICAgICAgICAgaW5kZXhlcy5BZGQobmV3IEFjdHVhbEluZGV4KG5hbWUsIE5vcm1hbGl6ZVN0b3JlZEluZGV4U3FsKHNxbCkpKTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIGluZGV4ZXM7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzazxib29sPiBUYWJsZUV4aXN0c0FzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLCBzdHJpbmcgdGFibGUsIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBjb21tYW5kID0gY29ubmVjdGlvbi5DcmVhdGVDb21tYW5kKCk7CiAgICAgICAgY29tbWFuZC5Db21tYW5kVGV4dCA9ICJTRUxFQ1QgQ09VTlQoKikgRlJPTSBzcWxpdGVfbWFzdGVyIFdIRVJFIHR5cGUgPSAndGFibGUnIEFORCBuYW1lID0gQE5hbWU7IjsKICAgICAgICBBZGRQYXJhbWV0ZXIoY29tbWFuZCwgIkBOYW1lIiwgdGFibGUpOwogICAgICAgIHJldHVybiBDb252ZXJ0LlRvSW50NjQoYXdhaXQgY29tbWFuZC5FeGVjdXRlU2NhbGFyQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pLCBDdWx0dXJlSW5mby5JbnZhcmlhbnRDdWx0dXJlKSA+IDA7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIE5vcm1hbGl6ZUluZGV4U3FsKHN0cmluZyB1bmlxdWVLZXl3b3JkLCBzdHJpbmcgY29scywgc3RyaW5nIHdoZXJlKQogICAgewogICAgICAgIHZhciBwcmVmaXggPSB1bmlxdWVLZXl3b3JkLkVxdWFscygiVU5JUVVFIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKQogICAgICAgICAgICA/ICJDUkVBVEUgVU5JUVVFIElOREVYIgogICAgICAgICAgICA6ICJDUkVBVEUgSU5ERVgiOwogICAgICAgIHZhciB3aGVyZUNsYXVzZSA9IHdoZXJlLkxlbmd0aCA+IDAgPyAiICIgKyB3aGVyZSA6IHN0cmluZy5FbXB0eTsKICAgICAgICByZXR1cm4gJCJ7cHJlZml4fSBPTiAoe2NvbHN9KXt3aGVyZUNsYXVzZX0iLlRyaW0oKTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBzdHJpbmcgTm9ybWFsaXplU3RvcmVkSW5kZXhTcWwoc3RyaW5nIHNxbCkKICAgIHsKICAgICAgICAvLyDljrvmjokgSUYgTk9UIEVYSVNUUyDkuI7ntKLlvJXlkI3vvIzkv53nlZkgVU5JUVVFIOagh+W/l+OAgeWIl+S4jiBXSEVSRe+8jOeUqOS6juWSjOacn+acm+WumuS5ieWvueavlOOAggogICAgICAgIHZhciBub3JtYWxpemVkID0gQ29sbGFwc2VXaGl0ZXNwYWNlKHNxbCkuVHJpbSgpLlRyaW1FbmQoJzsnKS5UcmltKCk7CiAgICAgICAgdmFyIHVuaXF1ZSA9IFJlZ2V4LklzTWF0Y2gobm9ybWFsaXplZCwgQCJeQ1JFQVRFXHMrVU5JUVVFXHMrSU5ERVgiLCBSZWdleE9wdGlvbnMuSWdub3JlQ2FzZSk7CiAgICAgICAgbm9ybWFsaXplZCA9IFJlZ2V4LlJlcGxhY2Uobm9ybWFsaXplZCwKICAgICAgICAgICAgQCJeQ1JFQVRFXHMrKFVOSVFVRVxzKyk/SU5ERVhccysoSUZccytOT1RccytFWElTVFNccyspP1xbW15cXV0rXF1ccytPTlxzK1xbW15cXV0rXF1ccyoiLAogICAgICAgICAgICBzdHJpbmcuRW1wdHksIFJlZ2V4T3B0aW9ucy5JZ25vcmVDYXNlKS5UcmltKCk7CiAgICAgICAgdmFyIHByZWZpeCA9IHVuaXF1ZSA/ICJDUkVBVEUgVU5JUVVFIElOREVYIiA6ICJDUkVBVEUgSU5ERVgiOwogICAgICAgIHJldHVybiAkIntwcmVmaXh9IE9OIHtub3JtYWxpemVkfSI7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIENvbGxhcHNlV2hpdGVzcGFjZShzdHJpbmcgdmFsdWUpCiAgICAgICAgPT4gUmVnZXguUmVwbGFjZSh2YWx1ZSwgQCJccysiLCAiICIpLlRyaW0oKTsKCiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIEFkZFBhcmFtZXRlcihEYkNvbW1hbmQgY29tbWFuZCwgc3RyaW5nIG5hbWUsIG9iamVjdCB2YWx1ZSkKICAgIHsKICAgICAgICB2YXIgcGFyYW1ldGVyID0gY29tbWFuZC5DcmVhdGVQYXJhbWV0ZXIoKTsKICAgICAgICBwYXJhbWV0ZXIuUGFyYW1ldGVyTmFtZSA9IG5hbWU7CiAgICAgICAgcGFyYW1ldGVyLlZhbHVlID0gdmFsdWU7CiAgICAgICAgY29tbWFuZC5QYXJhbWV0ZXJzLkFkZChwYXJhbWV0ZXIpOwogICAgfQp9Cg==
+using System.Data.Common;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Data;
+
+/// <summary>
+/// 声明式 schema 同步：以 Migrations/Tables/*.sql 为唯一来源，
+/// 自动把线上库对齐到脚本定义——新增列、创建/重建/删除索引。
+/// 列的 rename/delete 不做自动推断，仅告警提示手写 once 脚本。
+/// </summary>
+public static class SchemaSynchronizer
+{
+    private const string LogTable = "__MigrationLogs";
+
+    // CREATE TABLE IF NOT EXISTS [T] ( ... ); —— 非贪婪匹配到第一个顶层 ");"
+    private static readonly Regex CreateTablePattern = new(
+        @"CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?\[(?<table>[^\]]+)\]\s*\((?<body>.*?)\)\s*;",
+        RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.Compiled);
+
+    // CREATE [UNIQUE] INDEX [IF NOT EXISTS] [name] ON [table] (cols) [WHERE ...];
+    private static readonly Regex CreateIndexPattern = new(
+        @"CREATE\s+(?<unique>UNIQUE\s+)?INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?\[(?<name>[^\]]+)\]\s+ON\s+\[(?<table>[^\]]+)\]\s*\((?<cols>.*?)\)\s*(?<where>WHERE\b.*?)?\s*;",
+        RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.Compiled);
+
+    // 以 [ColumnName] 开头的列定义行；表级约束（CONSTRAINT/PRIMARY/UNIQUE/FOREIGN/CHECK）不以 [ 开头。
+    private static readonly Regex ColumnLinePattern = new(
+        @"^\s*\[(?<name>[^\]]+)\]\s+(?<definition>.+?)\s*,?\s*$",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private sealed record ColumnDefinition(string Name, string Definition);
+    private sealed record IndexDefinition(
+        string Name, string Table, string RebuildSql, string NormalizedSql);
+    private sealed record TableDefinition(string Name, List<ColumnDefinition> Columns, List<IndexDefinition> Indexes);
+
+    /// <summary>解析所有表脚本，返回每张表的期望列与索引定义。</summary>
+    private static List<TableDefinition> ParseTableScripts(string tablesDirectory)
+    {
+        var definitions = new List<TableDefinition>();
+        foreach (var file in Directory.GetFiles(tablesDirectory, "*.sql").OrderBy(x => x, StringComparer.Ordinal))
+        {
+            var sql = File.ReadAllText(file);
+            var tableMatch = CreateTablePattern.Match(sql);
+            if (!tableMatch.Success) continue;
+
+            var tableName = tableMatch.Groups["table"].Value;
+            var columns = ParseColumns(tableMatch.Groups["body"].Value);
+            var indexes = new List<IndexDefinition>();
+            foreach (Match indexMatch in CreateIndexPattern.Matches(sql))
+            {
+                var uniqueKeyword = indexMatch.Groups["unique"].Success ? "UNIQUE " : string.Empty;
+                var name = indexMatch.Groups["name"].Value;
+                var table = indexMatch.Groups["table"].Value;
+                var cols = CollapseWhitespace(indexMatch.Groups["cols"].Value);
+                var where = indexMatch.Groups["where"].Success
+                    ? CollapseWhitespace(indexMatch.Groups["where"].Value)
+                    : string.Empty;
+                var whereClause = where.Length > 0 ? " " + where : string.Empty;
+                // 去掉 IF NOT EXISTS，便于定义变化时原样重建。
+                var rebuildSql = $"CREATE {uniqueKeyword}INDEX [{name}] ON [{table}] ({cols}){whereClause};";
+                indexes.Add(new IndexDefinition(name, table, rebuildSql,
+                    NormalizeIndexSql(uniqueKeyword.Trim(), cols, where)));
+            }
+            definitions.Add(new TableDefinition(tableName, columns, indexes));
+        }
+        return definitions;
+    }
+
+    private static List<ColumnDefinition> ParseColumns(string tableBody)
+    {
+        var columns = new List<ColumnDefinition>();
+        foreach (var rawLine in tableBody.Split('\n'))
+        {
+            var line = rawLine.Trim();
+            if (line.Length == 0 || line.StartsWith("--", StringComparison.Ordinal)) continue;
+            var match = ColumnLinePattern.Match(line);
+            if (!match.Success) continue;
+
+            var name = match.Groups["name"].Value;
+            var definition = match.Groups["definition"].Value.Trim().TrimEnd(',').Trim();
+            // 去掉行尾注释，避免把注释带进 ADD COLUMN。
+            var commentIndex = definition.IndexOf("--", StringComparison.Ordinal);
+            if (commentIndex >= 0) definition = definition[..commentIndex].Trim();
+            if (definition.Length == 0) continue;
+            columns.Add(new ColumnDefinition(name, definition));
+        }
+        return columns;
+    }
+
+    /// <summary>把线上库对齐到脚本定义，返回本次执行的 DDL 数量。</summary>
+    public static async Task<int> SynchronizeAsync(
+        DbConnection connection,
+        string tablesDirectory,
+        Func<DbConnection, string, string, string, string, CancellationToken, Task> writeLog,
+        string batchId,
+        CancellationToken cancellationToken)
+    {
+        var closeConnection = connection.State != System.Data.ConnectionState.Open;
+        if (closeConnection)
+            await connection.OpenAsync(cancellationToken);
+        try
+        {
+            return await SynchronizeCoreAsync(connection, tablesDirectory, writeLog, batchId, cancellationToken);
+        }
+        finally
+        {
+            if (closeConnection)
+                await connection.CloseAsync();
+        }
+    }
+
+    private static async Task<int> SynchronizeCoreAsync(
+        DbConnection connection,
+        string tablesDirectory,
+        Func<DbConnection, string, string, string, string, CancellationToken, Task> writeLog,
+        string batchId,
+        CancellationToken cancellationToken)
+    {
+        var definitions = ParseTableScripts(tablesDirectory);
+        var applied = 0;
+        foreach (var table in definitions)
+        {
+            if (!await TableExistsAsync(connection, table.Name, cancellationToken)) continue;
+
+            var actualColumns = await LoadColumnsAsync(connection, table.Name, cancellationToken);
+            var actualIndexes = await LoadIndexesAsync(connection, table.Name, cancellationToken);
+
+            // 新增列：线上缺失则按脚本定义补上。
+            foreach (var column in table.Columns)
+            {
+                if (actualColumns.Contains(column.Name, StringComparer.OrdinalIgnoreCase)) continue;
+                var ddl = $"ALTER TABLE [{table.Name}] ADD COLUMN [{column.Name}] {column.Definition};";
+                await ExecuteDdlAsync(connection, ddl, table.Name, $"add column {column.Name}", writeLog, batchId, applied, cancellationToken);
+                applied++;
+            }
+
+            // 删除/重命名列：不自动推断，仅告警。
+            foreach (var column in actualColumns)
+            {
+                if (table.Columns.Any(x => string.Equals(x.Name, column, StringComparison.OrdinalIgnoreCase))) continue;
+                Console.Error.WriteLine(
+                    $"[schema] WARNING: column [{table.Name}].[{column}] exists in database but not in table script. " +
+                    "If this was a rename/delete, add a one-time script under Migrations/once/.");
+            }
+
+            // 索引：按规范化定义对比。定义变化视为 drop + create。
+            var expectedByName = table.Indexes.ToDictionary(x => x.Name, StringComparer.OrdinalIgnoreCase);
+            foreach (var actual in actualIndexes)
+            {
+                if (!expectedByName.TryGetValue(actual.Name, out var expected))
+                {
+                    // 线上多出的用户索引：脚本已删除，自动 DROP。
+                    var ddl = $"DROP INDEX [{actual.Name}];";
+                    await ExecuteDdlAsync(connection, ddl, table.Name, $"drop index {actual.Name}", writeLog, batchId, applied, cancellationToken);
+                    applied++;
+                    continue;
+                }
+                if (string.Equals(expected.NormalizedSql, actual.NormalizedSql, StringComparison.Ordinal))
+                    continue;
+
+                // 定义变化：先删后建。
+                await ExecuteDdlAsync(connection, $"DROP INDEX [{actual.Name}];", table.Name,
+                    $"rebuild index {actual.Name} (drop)", writeLog, batchId, applied, cancellationToken);
+                applied++;
+                await ExecuteDdlAsync(connection, expected.RebuildSql, table.Name,
+                    $"rebuild index {actual.Name} (create)", writeLog, batchId, applied, cancellationToken);
+                applied++;
+            }
+
+            // 脚本里有、线上没有的索引：创建。
+            var actualNames = new HashSet<string>(actualIndexes.Select(x => x.Name), StringComparer.OrdinalIgnoreCase);
+            foreach (var expected in table.Indexes)
+            {
+                if (actualNames.Contains(expected.Name)) continue;
+                await ExecuteDdlAsync(connection, expected.RebuildSql, table.Name,
+                    $"create index {expected.Name}", writeLog, batchId, applied, cancellationToken);
+                applied++;
+            }
+        }
+        return applied;
+    }
+
+    // 每条 DDL 独立自动提交：全部操作幂等（下一次启动会跳过已完成的列/索引），
+    // 因此中途失败只留下已完成的部分，重启后自动补齐，不会破坏结构一致性。
+    private static async Task ExecuteDdlAsync(
+        DbConnection connection,
+        string ddl,
+        string table,
+        string reason,
+        Func<DbConnection, string, string, string, string, CancellationToken, Task> writeLog,
+        string batchId,
+        int sequence,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = ddl;
+        await command.ExecuteNonQueryAsync(cancellationToken);
+        await writeLog(connection, batchId, MigrationScriptType.Schema.ToString(),
+            $"Schema/{table}/{sequence}", reason, cancellationToken);
+        Console.WriteLine($"[schema] {table}: {reason}");
+    }
+
+    private static async Task<HashSet<string>> LoadColumnsAsync(
+        DbConnection connection, string table, CancellationToken cancellationToken)
+    {
+        var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT [name] FROM pragma_table_info(@Table);";
+        AddParameter(command, "@Table", table);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken)) columns.Add(reader.GetString(0));
+        return columns;
+    }
+
+    private sealed record ActualIndex(string Name, string NormalizedSql);
+
+    private static async Task<List<ActualIndex>> LoadIndexesAsync(
+        DbConnection connection, string table, CancellationToken cancellationToken)
+    {
+        var indexes = new List<ActualIndex>();
+        await using var command = connection.CreateCommand();
+        // sql IS NOT NULL 排除 sqlite_autoindex_*（UNIQUE/PK 约束自动建，无法 DROP）。
+        command.CommandText = """
+            SELECT [name], [sql] FROM sqlite_master
+            WHERE type = 'index' AND tbl_name = @Table AND [sql] IS NOT NULL;
+            """;
+        AddParameter(command, "@Table", table);
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            var name = reader.GetString(0);
+            var sql = reader.GetString(1);
+            indexes.Add(new ActualIndex(name, NormalizeStoredIndexSql(sql)));
+        }
+        return indexes;
+    }
+
+    private static async Task<bool> TableExistsAsync(
+        DbConnection connection, string table, CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @Name;";
+        AddParameter(command, "@Name", table);
+        return Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
+    }
+
+    private static string NormalizeIndexSql(string uniqueKeyword, string cols, string where)
+    {
+        var prefix = uniqueKeyword.Equals("UNIQUE", StringComparison.Ordinal)
+            ? "CREATE UNIQUE INDEX"
+            : "CREATE INDEX";
+        var whereClause = where.Length > 0 ? " " + where : string.Empty;
+        return $"{prefix} ON ({cols}){whereClause}".Trim();
+    }
+
+    private static string NormalizeStoredIndexSql(string sql)
+    {
+        // 去掉 IF NOT EXISTS 与索引名，保留 UNIQUE 标志、列与 WHERE，用于和期望定义对比。
+        var normalized = CollapseWhitespace(sql).Trim().TrimEnd(';').Trim();
+        var unique = Regex.IsMatch(normalized, @"^CREATE\s+UNIQUE\s+INDEX", RegexOptions.IgnoreCase);
+        normalized = Regex.Replace(normalized,
+            @"^CREATE\s+(UNIQUE\s+)?INDEX\s+(IF\s+NOT\s+EXISTS\s+)?\[[^\]]+\]\s+ON\s+\[[^\]]+\]\s*",
+            string.Empty, RegexOptions.IgnoreCase).Trim();
+        var prefix = unique ? "CREATE UNIQUE INDEX" : "CREATE INDEX";
+        return $"{prefix} ON {normalized}";
+    }
+
+    private static string CollapseWhitespace(string value)
+        => Regex.Replace(value, @"\s+", " ").Trim();
+
+    private static void AddParameter(DbCommand command, string name, object value)
+    {
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = name;
+        parameter.Value = value;
+        command.Parameters.Add(parameter);
+    }
+}

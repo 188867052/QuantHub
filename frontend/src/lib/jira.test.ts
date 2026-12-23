@@ -1,1 +1,73 @@
-aW1wb3J0IHsgZGVzY3JpYmUsIGV4cGVjdCwgaXQgfSBmcm9tICJ2aXRlc3QiOw0KaW1wb3J0IHsgamlyYUlzc3VlVXJsLCBwYXJzZUppcmFSZWZzIH0gZnJvbSAiLi9qaXJhIjsNCg0KZGVzY3JpYmUoImppcmFJc3N1ZVVybCIsICgpID0+IHsNCiAgaXQoIuaMiSBpc3N1ZSBrZXkg55Sf5oiQIEppcmEg6K+m5oOF6aG16ZO+5o6l77yI5paw54mIIC9wL2lzc3Vlcy9RSC1O77yJIiwgKCkgPT4gew0KICAgIGV4cGVjdChqaXJhSXNzdWVVcmwoNSkpLnRvQmUoImh0dHA6Ly8xMjIuNTEuMzIuODE6ODA4Mi9wL2lzc3Vlcy9RSC01Iik7DQogICAgZXhwZWN0KGppcmFJc3N1ZVVybCg0KSkudG9CZSgiaHR0cDovLzEyMi41MS4zMi44MTo4MDgyL3AvaXNzdWVzL1FILTQiKTsNCiAgICBleHBlY3QoamlyYUlzc3VlVXJsKDE2KSkudG9CZSgiaHR0cDovLzEyMi41MS4zMi44MTo4MDgyL3AvaXNzdWVzL1FILTE2Iik7DQogIH0pOw0KDQogIGl0KCLku7vmhI/mlrDnvJblj7fml6DpnIDnmbvorrDljbPlj6/nlJ/miJDpk77mjqUiLCAoKSA9PiB7DQogICAgZXhwZWN0KGppcmFJc3N1ZVVybCg5OTkpKS50b0JlKCJodHRwOi8vMTIyLjUxLjMyLjgxOjgwODIvcC9pc3N1ZXMvUUgtOTk5Iik7DQogIH0pOw0KDQogIGl0KCLov4Hlh7ogUUgg55qE5Y6G5Y+y57yW5Y+36L+U5ZueIG51bGzvvIzkuI3nlJ/miJDmrbvpk74iLCAoKSA9PiB7DQogICAgZXhwZWN0KGppcmFJc3N1ZVVybCgxKSkudG9CZU51bGwoKTsNCiAgICBleHBlY3QoamlyYUlzc3VlVXJsKDIpKS50b0JlTnVsbCgpOw0KICAgIGV4cGVjdChqaXJhSXNzdWVVcmwoMCkpLnRvQmVOdWxsKCk7DQogICAgZXhwZWN0KGppcmFJc3N1ZVVybChOYU4pKS50b0JlTnVsbCgpOw0KICB9KTsNCn0pOw0KDQpkZXNjcmliZSgicGFyc2VKaXJhUmVmcyIsICgpID0+IHsNCiAgaXQoIuaKiiBjb21taXQgc3ViamVjdCDph4znmoQgUUgtTiAvIOWOhuWPsiBRVUFOVC1OIOaMiSBrZXkg6Kej5p6Q5oiQ6ZO+5o6l54mH5q61IiwgKCkgPT4gew0KICAgIGV4cGVjdChwYXJzZUppcmFSZWZzKCJRVUFOVC01IOi/geenuyBKaXJhIOeci+advyIpKS50b0VxdWFsKFsNCiAgICAgIHsga2luZDogImlzc3VlIiwgdGV4dDogIlFVQU5ULTUiLCBudW1iZXI6IDUsIHVybDogImh0dHA6Ly8xMjIuNTEuMzIuODE6ODA4Mi9wL2lzc3Vlcy9RSC01IiB9LA0KICAgICAgeyBraW5kOiAidGV4dCIsIHRleHQ6ICIg6L+B56e7IEppcmEg55yL5p2/IiB9DQogICAgXSk7DQogIH0pOw0KDQogIGl0KCJRSC04IOaPkOS6pOivtOaYjuino+aekOS4uuWPr+eCueWHu+mTvuaOpe+8iOaXoOmcgOeZu+iusOaYoOWwhO+8iSIsICgpID0+IHsNCiAgICBleHBlY3QocGFyc2VKaXJhUmVmcygiUVVBTlQtOCDlt6bkuIrop5Llk4HniYzlkI3liqDnq5nngrnliIfmjaLkuIvmi4kiKSkudG9FcXVhbChbDQogICAgICB7IGtpbmQ6ICJpc3N1ZSIsIHRleHQ6ICJRVUFOVC04IiwgbnVtYmVyOiA4LCB1cmw6ICJodHRwOi8vMTIyLjUxLjMyLjgxOjgwODIvcC9pc3N1ZXMvUUgtOCIgfSwNCiAgICAgIHsga2luZDogInRleHQiLCB0ZXh0OiAiIOW3puS4iuinkuWTgeeJjOWQjeWKoOermeeCueWIh+aNouS4i+aLiSIgfQ0KICAgIF0pOw0KICB9KTsNCg0KICBpdCgi5YW85a655Y6G5Y+yIGNvbW1pdCDph4znmoQgU1NPLU4g5YmN57yA77yM6ZO+5o6l5oyH5ZCRIFFIIOmhueebriIsICgpID0+IHsNCiAgICBleHBlY3QocGFyc2VKaXJhUmVmcygiU1NPLTQg576O5YyW5oiR55qE5bel5Y2V6aG1IikpLnRvRXF1YWwoWw0KICAgICAgeyBraW5kOiAiaXNzdWUiLCB0ZXh0OiAiU1NPLTQiLCBudW1iZXI6IDQsIHVybDogImh0dHA6Ly8xMjIuNTEuMzIuODE6ODA4Mi9wL2lzc3Vlcy9RSC00IiB9LA0KICAgICAgeyBraW5kOiAidGV4dCIsIHRleHQ6ICIg576O5YyW5oiR55qE5bel5Y2V6aG1IiB9DQogICAgXSk7DQogIH0pOw0KDQogIGl0KCLmnKrnmbvorrDnvJblj7fkuZ/og73nlJ/miJDpk77mjqXvvJvov4Hlh7rnvJblj7fkv53nlZnkuLrnuq/mlofmnKzvvIzkuI3nlJ/miJDmrbvpk74iLCAoKSA9PiB7DQogICAgZXhwZWN0KHBhcnNlSmlyYVJlZnMoIlNTTy05OTkg5pyq55+lIilbMF0pLnRvTWF0Y2hPYmplY3QoeyBraW5kOiAiaXNzdWUiLCB1cmw6ICJodHRwOi8vMTIyLjUxLjMyLjgxOjgwODIvcC9pc3N1ZXMvUUgtOTk5IiB9KTsNCiAgICAvLyBTU08tMSAvIFNTTy0yIOW3sui/geWbniBTU08g55yL5p2/77yMUVVBTlQg6aG555uu5peg5a+55bqUIGlzc3VlDQogICAgY29uc3QgcGFydHMgPSBwYXJzZUppcmFSZWZzKCJTU08tMSDkuI4gU1NPLTIg5LiN5ZyoIFFIIOmhueebriIpOw0KICAgIGV4cGVjdChwYXJ0cy5ldmVyeSgocGFydCkgPT4gcGFydC5raW5kID09PSAidGV4dCIpKS50b0JlKHRydWUpOw0KICB9KTsNCg0KICBpdCgi5pegIEppcmEg57yW5Y+35pe25pW05q615Li65paH5pysIiwgKCkgPT4gew0KICAgIGV4cGVjdChwYXJzZUppcmFSZWZzKCLmma7pgJrmj5DkuqTor7TmmI4iKSkudG9FcXVhbChbDQogICAgICB7IGtpbmQ6ICJ0ZXh0IiwgdGV4dDogIuaZrumAmuaPkOS6pOivtOaYjiIgfQ0KICAgIF0pOw0KICB9KTsNCg0KICBpdCgi5pSv5oyB5LiA5q61IHN1YmplY3Qg6YeM5aSa5Liq57yW5Y+35LiO5re35ZCI5YmN57yAIiwgKCkgPT4gew0KICAgIGNvbnN0IHBhcnRzID0gcGFyc2VKaXJhUmVmcygiU1NPLTMg5ZCO57utIFFVQU5ULTUg6L+95YqgIik7DQogICAgZXhwZWN0KHBhcnRzLmZpbHRlcigocGFydCkgPT4gcGFydC5raW5kID09PSAiaXNzdWUiKS5tYXAoKHBhcnQpID0+IHBhcnQubnVtYmVyKSkudG9FcXVhbChbMywgNV0pOw0KICB9KTsNCg0KICBpdCgi5YW85a655Y6G5Y+yIGNvbW1pdCDnmoQgUVVBTlQtTiDliY3nvIDvvIzpk77mjqXnu5/kuIDmjIflkJEgUUgg6aG555uuIiwgKCkgPT4gewogICAgZXhwZWN0KHBhcnNlSmlyYVJlZnMoIlFVQU5ULTMzIOWQjeWtl+aUueaIkCBRdWFudEh1YiIpKS50b0VxdWFsKFsKICAgICAgeyBraW5kOiAiaXNzdWUiLCB0ZXh0OiAiUVVBTlQtMzMiLCBudW1iZXI6IDMzLCB1cmw6ICJodHRwOi8vMTIyLjUxLjMyLjgxOjgwODIvcC9pc3N1ZXMvUUgtMzMiIH0sCiAgICAgIHsga2luZDogInRleHQiLCB0ZXh0OiAiIOWQjeWtl+aUueaIkCBRdWFudEh1YiIgfQogICAgXSk7CiAgfSk7CgogIGl0KCLnqbrlrZfnrKbkuLLov5Tlm57nqbrmlbDnu4QiLCAoKSA9PiB7DQogICAgZXhwZWN0KHBhcnNlSmlyYVJlZnMoIiIpKS50b0VxdWFsKFtdKTsNCiAgfSk7DQp9KTsNCg==
+import { describe, expect, it } from "vitest";
+import { jiraIssueUrl, parseJiraRefs } from "./jira";
+
+describe("jiraIssueUrl", () => {
+  it("按 issue key 生成 Jira 详情页链接（新版 /p/issues/QH-N）", () => {
+    expect(jiraIssueUrl(5)).toBe("http://122.51.32.81:8082/p/issues/QH-5");
+    expect(jiraIssueUrl(4)).toBe("http://122.51.32.81:8082/p/issues/QH-4");
+    expect(jiraIssueUrl(16)).toBe("http://122.51.32.81:8082/p/issues/QH-16");
+  });
+
+  it("任意新编号无需登记即可生成链接", () => {
+    expect(jiraIssueUrl(999)).toBe("http://122.51.32.81:8082/p/issues/QH-999");
+  });
+
+  it("迁出 QH 的历史编号返回 null，不生成死链", () => {
+    expect(jiraIssueUrl(1)).toBeNull();
+    expect(jiraIssueUrl(2)).toBeNull();
+    expect(jiraIssueUrl(0)).toBeNull();
+    expect(jiraIssueUrl(NaN)).toBeNull();
+  });
+});
+
+describe("parseJiraRefs", () => {
+  it("把 commit subject 里的 QH-N / 历史 QUANT-N 按 key 解析成链接片段", () => {
+    expect(parseJiraRefs("QUANT-5 迁移 Jira 看板")).toEqual([
+      { kind: "issue", text: "QUANT-5", number: 5, url: "http://122.51.32.81:8082/p/issues/QH-5" },
+      { kind: "text", text: " 迁移 Jira 看板" }
+    ]);
+  });
+
+  it("QH-8 提交说明解析为可点击链接（无需登记映射）", () => {
+    expect(parseJiraRefs("QUANT-8 左上角品牌名加站点切换下拉")).toEqual([
+      { kind: "issue", text: "QUANT-8", number: 8, url: "http://122.51.32.81:8082/p/issues/QH-8" },
+      { kind: "text", text: " 左上角品牌名加站点切换下拉" }
+    ]);
+  });
+
+  it("兼容历史 commit 里的 SSO-N 前缀，链接指向 QH 项目", () => {
+    expect(parseJiraRefs("SSO-4 美化我的工单页")).toEqual([
+      { kind: "issue", text: "SSO-4", number: 4, url: "http://122.51.32.81:8082/p/issues/QH-4" },
+      { kind: "text", text: " 美化我的工单页" }
+    ]);
+  });
+
+  it("未登记编号也能生成链接；迁出编号保留为纯文本，不生成死链", () => {
+    expect(parseJiraRefs("SSO-999 未知")[0]).toMatchObject({ kind: "issue", url: "http://122.51.32.81:8082/p/issues/QH-999" });
+    // SSO-1 / SSO-2 已迁回 SSO 看板，QUANT 项目无对应 issue
+    const parts = parseJiraRefs("SSO-1 与 SSO-2 不在 QH 项目");
+    expect(parts.every((part) => part.kind === "text")).toBe(true);
+  });
+
+  it("无 Jira 编号时整段为文本", () => {
+    expect(parseJiraRefs("普通提交说明")).toEqual([
+      { kind: "text", text: "普通提交说明" }
+    ]);
+  });
+
+  it("支持一段 subject 里多个编号与混合前缀", () => {
+    const parts = parseJiraRefs("SSO-3 后续 QUANT-5 追加");
+    expect(parts.filter((part) => part.kind === "issue").map((part) => part.number)).toEqual([3, 5]);
+  });
+
+  it("兼容历史 commit 的 QUANT-N 前缀，链接统一指向 QH 项目", () => {
+    expect(parseJiraRefs("QUANT-33 名字改成 QuantHub")).toEqual([
+      { kind: "issue", text: "QUANT-33", number: 33, url: "http://122.51.32.81:8082/p/issues/QH-33" },
+      { kind: "text", text: " 名字改成 QuantHub" }
+    ]);
+  });
+
+  it("空字符串返回空数组", () => {
+    expect(parseJiraRefs("")).toEqual([]);
+  });
+});

@@ -1,1 +1,50 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNyeXB0b2dyYXBoeTsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuSW5mcmFzdHJ1Y3R1cmU7CgovLy8gPHN1bW1hcnk+Ci8vLyDlrqLmiLcgQVBJIHRva2VuIOeahOeUn+aIkOS4juagoemqjOOAgnRva2VuIOW9ouWmgiBxZl8mbHQ7NjQg5L2N5Y2B5YWt6L+b5Yi2Jmd0O++8jAovLy8g5pWw5o2u5bqT5Y+q5a2YIFNIQS0yNTYg5ZOI5biM77yM5piO5paH5LuF5Zyo5a6h5om56YCa6L+H5pe26L+U5Zue5LiA5qyh44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzdGF0aWMgY2xhc3MgQ2xpZW50VG9rZW5TZXJ2aWNlCnsKICAgIHB1YmxpYyBjb25zdCBzdHJpbmcgUHJlZml4ID0gInFmXyI7CgogICAgLy8vIDxzdW1tYXJ5PueUn+aIkOaYjuaWhyB0b2tlbu+8iHFmXyArIDMyIOWtl+iKgumaj+acuuaVsO+8ieS4juWFtuWTiOW4jOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgKHN0cmluZyBQbGFpbiwgc3RyaW5nIEhhc2gsIHN0cmluZyBEaXNwbGF5UHJlZml4KSBHZW5lcmF0ZSgpCiAgICB7CiAgICAgICAgdmFyIGJ5dGVzID0gUmFuZG9tTnVtYmVyR2VuZXJhdG9yLkdldEJ5dGVzKDMyKTsKICAgICAgICB2YXIgYm9keSA9IENvbnZlcnQuVG9IZXhTdHJpbmcoYnl0ZXMpLlRvTG93ZXJJbnZhcmlhbnQoKTsKICAgICAgICB2YXIgcGxhaW4gPSBQcmVmaXggKyBib2R5OwogICAgICAgIHJldHVybiAocGxhaW4sIEhhc2gocGxhaW4pLCBQcmVmaXggKyBib2R5Wy4uOF0pOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT50b2tlbiDnmoQgU0hBLTI1NiDlk4jluIzvvIjlsI/lhpnljYHlha3ov5vliLbvvInjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIHN0cmluZyBIYXNoKHN0cmluZyB0b2tlbikKICAgICAgICA9PiBDb252ZXJ0LlRvSGV4U3RyaW5nKFNIQTI1Ni5IYXNoRGF0YShTeXN0ZW0uVGV4dC5FbmNvZGluZy5VVEY4LkdldEJ5dGVzKHRva2VuKSkpLlRvTG93ZXJJbnZhcmlhbnQoKTsKCiAgICAvLy8gPHN1bW1hcnk+5Yik5pat5LiA5Liq5a2X56ym5Liy5piv5ZCm5piv5pys5bmz5Y+w55qE5a6i5oi3IHRva2Vu77yI5Yy65Yir5LqO55m75b2VIEpXVO+8ieOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgYm9vbCBJc0NsaWVudFRva2VuKHN0cmluZz8gdmFsdWUpCiAgICAgICAgPT4gdmFsdWUgaXMgbm90IG51bGwKICAgICAgICAgICAgJiYgdmFsdWUuU3RhcnRzV2l0aChQcmVmaXgsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkKICAgICAgICAgICAgJiYgdmFsdWUuTGVuZ3RoID09IFByZWZpeC5MZW5ndGggKyA2NDsKCiAgICAvLy8gPHN1bW1hcnk+5LuOIEF1dGhvcml6YXRpb24g5aS05oiWIGFwaV9rZXkg5p+l6K+i5Y+C5pWw6YeM5o+Q5Y+W5a6i5oi3IHRva2Vu44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBzdHJpbmc/IEV4dHJhY3QoTWljcm9zb2Z0LkFzcE5ldENvcmUuSHR0cC5IdHRwQ29udGV4dCBodHRwKQogICAgewogICAgICAgIC8vIOS8mOWFiCBhcGlfa2V5IOafpeivouWPguaVsO+8iOaWh+aho+ekuuS+i+W4uOeUqO+8ie+8jOWFtuasoSBYLUFQSS1LZXkg5aS077yM5pyA5ZCOIEJlYXJlcuOAggogICAgICAgIHZhciBxdWVyeUtleSA9IGh0dHAuUmVxdWVzdC5RdWVyeVsiYXBpX2tleSJdLlRvU3RyaW5nKCk7CiAgICAgICAgaWYgKElzQ2xpZW50VG9rZW4ocXVlcnlLZXkpKSByZXR1cm4gcXVlcnlLZXk7CgogICAgICAgIHZhciBoZWFkZXJLZXkgPSBodHRwLlJlcXVlc3QuSGVhZGVyc1siWC1BUEktS2V5Il0uVG9TdHJpbmcoKTsKICAgICAgICBpZiAoSXNDbGllbnRUb2tlbihoZWFkZXJLZXkpKSByZXR1cm4gaGVhZGVyS2V5OwoKICAgICAgICB2YXIgYXV0aG9yaXphdGlvbiA9IGh0dHAuUmVxdWVzdC5IZWFkZXJzLkF1dGhvcml6YXRpb24uVG9TdHJpbmcoKTsKICAgICAgICBpZiAoYXV0aG9yaXphdGlvbi5TdGFydHNXaXRoKCJCZWFyZXIgIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsSWdub3JlQ2FzZSkpCiAgICAgICAgewogICAgICAgICAgICB2YXIgYmVhcmVyID0gYXV0aG9yaXphdGlvblsiQmVhcmVyICIuTGVuZ3RoLi5dLlRyaW0oKTsKICAgICAgICAgICAgaWYgKElzQ2xpZW50VG9rZW4oYmVhcmVyKSkgcmV0dXJuIGJlYXJlcjsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIG51bGw7CiAgICB9Cn0K
+using System.Security.Cryptography;
+
+namespace QuantHub.Api.Infrastructure;
+
+/// <summary>
+/// 客户 API token 的生成与校验。token 形如 qf_&lt;64 位十六进制&gt;，
+/// 数据库只存 SHA-256 哈希，明文仅在审批通过时返回一次。
+/// </summary>
+public static class ClientTokenService
+{
+    public const string Prefix = "qf_";
+
+    /// <summary>生成明文 token（qf_ + 32 字节随机数）与其哈希。</summary>
+    public static (string Plain, string Hash, string DisplayPrefix) Generate()
+    {
+        var bytes = RandomNumberGenerator.GetBytes(32);
+        var body = Convert.ToHexString(bytes).ToLowerInvariant();
+        var plain = Prefix + body;
+        return (plain, Hash(plain), Prefix + body[..8]);
+    }
+
+    /// <summary>token 的 SHA-256 哈希（小写十六进制）。</summary>
+    public static string Hash(string token)
+        => Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(token))).ToLowerInvariant();
+
+    /// <summary>判断一个字符串是否是本平台的客户 token（区别于登录 JWT）。</summary>
+    public static bool IsClientToken(string? value)
+        => value is not null
+            && value.StartsWith(Prefix, StringComparison.Ordinal)
+            && value.Length == Prefix.Length + 64;
+
+    /// <summary>从 Authorization 头或 api_key 查询参数里提取客户 token。</summary>
+    public static string? Extract(Microsoft.AspNetCore.Http.HttpContext http)
+    {
+        // 优先 api_key 查询参数（文档示例常用），其次 X-API-Key 头，最后 Bearer。
+        var queryKey = http.Request.Query["api_key"].ToString();
+        if (IsClientToken(queryKey)) return queryKey;
+
+        var headerKey = http.Request.Headers["X-API-Key"].ToString();
+        if (IsClientToken(headerKey)) return headerKey;
+
+        var authorization = http.Request.Headers.Authorization.ToString();
+        if (authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        {
+            var bearer = authorization["Bearer ".Length..].Trim();
+            if (IsClientToken(bearer)) return bearer;
+        }
+        return null;
+    }
+}

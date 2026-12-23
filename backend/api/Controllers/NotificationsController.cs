@@ -1,1 +1,95 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNsYWltczsKdXNpbmcgQXV0b01hcHBlcjsKdXNpbmcgQXV0b01hcHBlci5RdWVyeWFibGVFeHRlbnNpb25zOwp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5BdXRob3JpemF0aW9uOwp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5NdmM7CnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOwp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7CgpbQXBpQ29udHJvbGxlcl0KW0F1dGhvcml6ZV0KW1JvdXRlKCJhcGkvbm90aWZpY2F0aW9ucyIpXQpwdWJsaWMgc2VhbGVkIGNsYXNzIE5vdGlmaWNhdGlvbnNDb250cm9sbGVyKEFwcERiQ29udGV4dCBkYiwgSU1hcHBlciBtYXBwZXIpIDogQ29udHJvbGxlckJhc2UKewogICAgcHJpdmF0ZSBjb25zdCBpbnQgTWF4SXRlbXMgPSA1MDsKCiAgICBbSHR0cEdldF0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZTxOb3RpZmljYXRpb25MaXN0UmVzcG9uc2U+KFN0YXR1c0NvZGVzLlN0YXR1czIwME9LKV0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZShTdGF0dXNDb2Rlcy5TdGF0dXM0MDFVbmF1dGhvcml6ZWQpXQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PE5vdGlmaWNhdGlvbkxpc3RSZXNwb25zZT4+IEdldE1pbmUoCiAgICAgICAgW0Zyb21RdWVyeV0gaW50IHRha2UgPSAyMCwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbiA9IGRlZmF1bHQpCiAgICB7CiAgICAgICAgaWYgKCFUcnlHZXRVc2VySWQob3V0IHZhciB1c2VySWQpKQogICAgICAgICAgICByZXR1cm4gVW5hdXRob3JpemVkKCk7CgogICAgICAgIHZhciBsaW1pdCA9IE1hdGguQ2xhbXAodGFrZSwgMSwgTWF4SXRlbXMpOwogICAgICAgIHZhciBpdGVtcyA9IGF3YWl0IGRiLk5vdGlmaWNhdGlvbnMuQXNOb1RyYWNraW5nKCkKICAgICAgICAgICAgLldoZXJlKGl0ZW0gPT4gaXRlbS5Vc2VySWQgPT0gdXNlcklkKQogICAgICAgICAgICAuT3JkZXJCeURlc2NlbmRpbmcoaXRlbSA9PiBpdGVtLklkKQogICAgICAgICAgICAuVGFrZShsaW1pdCkKICAgICAgICAgICAgLlByb2plY3RUbzxOb3RpZmljYXRpb25SZXNwb25zZT4obWFwcGVyLkNvbmZpZ3VyYXRpb25Qcm92aWRlcikKICAgICAgICAgICAgLlRvTGlzdEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsKICAgICAgICB2YXIgdW5yZWFkQ291bnQgPSBhd2FpdCBkYi5Ob3RpZmljYXRpb25zCiAgICAgICAgICAgIC5Db3VudEFzeW5jKGl0ZW0gPT4gaXRlbS5Vc2VySWQgPT0gdXNlcklkICYmICFpdGVtLklzUmVhZCwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgIHJldHVybiBPayhuZXcgTm90aWZpY2F0aW9uTGlzdFJlc3BvbnNlKHVucmVhZENvdW50LCBpdGVtcykpOwogICAgfQoKICAgIFtIdHRwUG9zdCgie2lkOmludH0vcmVhZCIpXQogICAgW1Byb2R1Y2VzUmVzcG9uc2VUeXBlKFN0YXR1c0NvZGVzLlN0YXR1czIwNE5vQ29udGVudCldCiAgICBbUHJvZHVjZXNSZXNwb25zZVR5cGUoU3RhdHVzQ29kZXMuU3RhdHVzNDAxVW5hdXRob3JpemVkKV0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZShTdGF0dXNDb2Rlcy5TdGF0dXM0MDROb3RGb3VuZCldCiAgICBwdWJsaWMgYXN5bmMgVGFzazxJQWN0aW9uUmVzdWx0PiBNYXJrUmVhZChpbnQgaWQsIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIGlmICghVHJ5R2V0VXNlcklkKG91dCB2YXIgdXNlcklkKSkKICAgICAgICAgICAgcmV0dXJuIFVuYXV0aG9yaXplZCgpOwoKICAgICAgICB2YXIgdXBkYXRlZCA9IGF3YWl0IGRiLk5vdGlmaWNhdGlvbnMKICAgICAgICAgICAgLldoZXJlKGl0ZW0gPT4gaXRlbS5JZCA9PSBpZCAmJiBpdGVtLlVzZXJJZCA9PSB1c2VySWQgJiYgIWl0ZW0uSXNSZWFkKQogICAgICAgICAgICAuRXhlY3V0ZVVwZGF0ZUFzeW5jKHNldHRlcnMgPT4gc2V0dGVycwogICAgICAgICAgICAgICAgLlNldFByb3BlcnR5KGl0ZW0gPT4gaXRlbS5Jc1JlYWQsIHRydWUpCiAgICAgICAgICAgICAgICAuU2V0UHJvcGVydHkoaXRlbSA9PiBpdGVtLlJlYWRBdFV0YywgRGF0ZVRpbWVPZmZzZXQuVXRjTm93KSwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgIGlmICh1cGRhdGVkID09IDAgJiYKICAgICAgICAgICAgIWF3YWl0IGRiLk5vdGlmaWNhdGlvbnMuQW55QXN5bmMoaXRlbSA9PiBpdGVtLklkID09IGlkICYmIGl0ZW0uVXNlcklkID09IHVzZXJJZCwgY2FuY2VsbGF0aW9uVG9rZW4pKQogICAgICAgICAgICByZXR1cm4gTm90Rm91bmQoKTsKICAgICAgICByZXR1cm4gTm9Db250ZW50KCk7CiAgICB9CgogICAgW0h0dHBQb3N0KCJyZWFkLWFsbCIpXQogICAgW1Byb2R1Y2VzUmVzcG9uc2VUeXBlKFN0YXR1c0NvZGVzLlN0YXR1czIwNE5vQ29udGVudCldCiAgICBbUHJvZHVjZXNSZXNwb25zZVR5cGUoU3RhdHVzQ29kZXMuU3RhdHVzNDAxVW5hdXRob3JpemVkKV0KICAgIHB1YmxpYyBhc3luYyBUYXNrPElBY3Rpb25SZXN1bHQ+IE1hcmtBbGxSZWFkKENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIGlmICghVHJ5R2V0VXNlcklkKG91dCB2YXIgdXNlcklkKSkKICAgICAgICAgICAgcmV0dXJuIFVuYXV0aG9yaXplZCgpOwoKICAgICAgICBhd2FpdCBkYi5Ob3RpZmljYXRpb25zCiAgICAgICAgICAgIC5XaGVyZShpdGVtID0+IGl0ZW0uVXNlcklkID09IHVzZXJJZCAmJiAhaXRlbS5Jc1JlYWQpCiAgICAgICAgICAgIC5FeGVjdXRlVXBkYXRlQXN5bmMoc2V0dGVycyA9PiBzZXR0ZXJzCiAgICAgICAgICAgICAgICAuU2V0UHJvcGVydHkoaXRlbSA9PiBpdGVtLklzUmVhZCwgdHJ1ZSkKICAgICAgICAgICAgICAgIC5TZXRQcm9wZXJ0eShpdGVtID0+IGl0ZW0uUmVhZEF0VXRjLCBEYXRlVGltZU9mZnNldC5VdGNOb3cpLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgcmV0dXJuIE5vQ29udGVudCgpOwogICAgfQoKICAgIHByaXZhdGUgYm9vbCBUcnlHZXRVc2VySWQob3V0IGludCB1c2VySWQpCiAgICAgICAgPT4gaW50LlRyeVBhcnNlKFVzZXIuRmluZEZpcnN0VmFsdWUoQ2xhaW1UeXBlcy5OYW1lSWRlbnRpZmllciksIG91dCB1c2VySWQpOwp9CgovLy8gPHN1bW1hcnk+QSBzaW5nbGUgbm90aWZpY2F0aW9uIHNob3duIGluIHRoZSBoZWFkZXIgYmVsbC48L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgcmVjb3JkIE5vdGlmaWNhdGlvblJlc3BvbnNlKAogICAgaW50IElkLAogICAgTm90aWZpY2F0aW9uS2luZCBLaW5kLAogICAgc3RyaW5nIFRpdGxlLAogICAgc3RyaW5nIE1lc3NhZ2UsCiAgICBzdHJpbmc/IExpbmtVcmwsCiAgICBib29sIElzUmVhZCwKICAgIERhdGVUaW1lT2Zmc2V0IENyZWF0ZWRBdFV0YywKICAgIERhdGVUaW1lT2Zmc2V0PyBSZWFkQXRVdGMpOwoKLy8vIDxzdW1tYXJ5Pk5vdGlmaWNhdGlvbiBmZWVkIHdpdGggdGhlIGN1cnJlbnQgdW5yZWFkIGJhZGdlIGNvdW50Ljwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCByZWNvcmQgTm90aWZpY2F0aW9uTGlzdFJlc3BvbnNlKAogICAgaW50IFVucmVhZENvdW50LAogICAgSVJlYWRPbmx5TGlzdDxOb3RpZmljYXRpb25SZXNwb25zZT4gSXRlbXMpOwo=
+using System.Security.Claims;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Authorize]
+[Route("api/notifications")]
+public sealed class NotificationsController(AppDbContext db, IMapper mapper) : ControllerBase
+{
+    private const int MaxItems = 50;
+
+    [HttpGet]
+    [ProducesResponseType<NotificationListResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<NotificationListResponse>> GetMine(
+        [FromQuery] int take = 20,
+        CancellationToken cancellationToken = default)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        var limit = Math.Clamp(take, 1, MaxItems);
+        var items = await db.Notifications.AsNoTracking()
+            .Where(item => item.UserId == userId)
+            .OrderByDescending(item => item.Id)
+            .Take(limit)
+            .ProjectTo<NotificationResponse>(mapper.ConfigurationProvider)
+            .ToListAsync(cancellationToken);
+        var unreadCount = await db.Notifications
+            .CountAsync(item => item.UserId == userId && !item.IsRead, cancellationToken);
+        return Ok(new NotificationListResponse(unreadCount, items));
+    }
+
+    [HttpPost("{id:int}/read")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> MarkRead(int id, CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        var updated = await db.Notifications
+            .Where(item => item.Id == id && item.UserId == userId && !item.IsRead)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.IsRead, true)
+                .SetProperty(item => item.ReadAtUtc, DateTimeOffset.UtcNow), cancellationToken);
+        if (updated == 0 &&
+            !await db.Notifications.AnyAsync(item => item.Id == id && item.UserId == userId, cancellationToken))
+            return NotFound();
+        return NoContent();
+    }
+
+    [HttpPost("read-all")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> MarkAllRead(CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        await db.Notifications
+            .Where(item => item.UserId == userId && !item.IsRead)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.IsRead, true)
+                .SetProperty(item => item.ReadAtUtc, DateTimeOffset.UtcNow), cancellationToken);
+        return NoContent();
+    }
+
+    private bool TryGetUserId(out int userId)
+        => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
+}
+
+/// <summary>A single notification shown in the header bell.</summary>
+public sealed record NotificationResponse(
+    int Id,
+    NotificationKind Kind,
+    string Title,
+    string Message,
+    string? LinkUrl,
+    bool IsRead,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset? ReadAtUtc);
+
+/// <summary>Notification feed with the current unread badge count.</summary>
+public sealed record NotificationListResponse(
+    int UnreadCount,
+    IReadOnlyList<NotificationResponse> Items);

@@ -1,1 +1,231 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsNCmltcG9ydCB7IGFwaVJlcXVlc3QgfSBmcm9tICIuLi9hcGkiOw0KaW1wb3J0IHsgdXNlQXV0aCB9IGZyb20gIi4uL2FwcC1jb250ZXh0IjsNCmltcG9ydCB7IGZvcm1hdEJlaWppbmdUaW1lLCBmb3JtYXRDb3VudCwgZm9ybWF0TWlsbGlzZWNvbmRzIH0gZnJvbSAiLi4vbGliL2Zvcm1hdCI7DQppbXBvcnQgeyBBZG1pbkNvbmZpcm1EaWFsb2csIEFkbWluRmVlZGJhY2ssIEFkbWluUGFnaW5hdGlvbiwgQWRtaW5QZXJtaXNzaW9uTm90aWNlLCBBZG1pblNlYXJjaEZvcm0sIENvbGxhcHNlVG9nZ2xlLCBTdGF0Q2FyZHMsIEFkbWluSGVhZGluZyB9IGZyb20gIi4uL2NvbXBvbmVudHMvYWRtaW4tdWkiOw0KaW1wb3J0IHsgdXNlRXNjYXBlS2V5IH0gZnJvbSAiLi4vaG9va3MvdXNlLWVzY2FwZS1rZXkiOw0KDQpjb25zdCBSQU5HRVMgPSBbDQogIHsgdmFsdWU6ICIxaCIsIGxhYmVsOiAi5pyA6L+RIDEg5bCP5pe2IiwgbXM6IDYwICogNjAgKiAxMDAwIH0sDQogIHsgdmFsdWU6ICIyNGgiLCBsYWJlbDogIuacgOi/kSAyNCDlsI/ml7YiLCBtczogMjQgKiA2MCAqIDYwICogMTAwMCB9LA0KICB7IHZhbHVlOiAiN2QiLCBsYWJlbDogIuacgOi/kSA3IOWkqSIsIG1zOiA3ICogMjQgKiA2MCAqIDYwICogMTAwMCB9LA0KICB7IHZhbHVlOiAiMzBkIiwgbGFiZWw6ICLmnIDov5EgMzAg5aSpIiwgbXM6IDMwICogMjQgKiA2MCAqIDYwICogMTAwMCB9DQpdOw0KDQpjb25zdCBTT1JUUyA9IFsNCiAgeyB2YWx1ZTogInA5NSIsIGxhYmVsOiAiUDk1IOiAl+aXtiIgfSwNCiAgeyB2YWx1ZTogImF2ZyIsIGxhYmVsOiAi5bmz5Z2H6ICX5pe2IiB9LA0KICB7IHZhbHVlOiAibWF4IiwgbGFiZWw6ICLmnIDlpKfogJfml7YiIH0sDQogIHsgdmFsdWU6ICJwNTAiLCBsYWJlbDogIlA1MCDogJfml7YiIH0sDQogIHsgdmFsdWU6ICJjb3VudCIsIGxhYmVsOiAi6LCD55So5qyh5pWwIiB9DQpdOw0KDQpjb25zdCBTTE9XX01TID0gMTAwMDsNCmNvbnN0IFdBUk5fTVMgPSA1MDA7DQpjb25zdCBkdXJhdGlvbkNsYXNzID0gKG1zKSA9PiBtcyA+PSBTTE9XX01TID8gImxvZy1zdGF0dXMtZXJyb3IiIDogbXMgPj0gV0FSTl9NUyA/ICJsb2ctc3RhdHVzLXdhcm4iIDogIiI7DQpjb25zdCBEdXJhdGlvbiA9ICh7IHZhbHVlIH0pID0+IDxzcGFuIGNsYXNzTmFtZT17ZHVyYXRpb25DbGFzcyh2YWx1ZSl9Pntmb3JtYXRNaWxsaXNlY29uZHModmFsdWUpfTwvc3Bhbj47DQoNCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFkbWluUGVyZm9ybWFuY2VQYWdlKCkgew0KICBjb25zdCB7IGlzQXV0aGVudGljYXRlZCwgaGFzUGVybWlzc2lvbiB9ID0gdXNlQXV0aCgpOw0KICBjb25zdCBjYW5NYW5hZ2UgPSBpc0F1dGhlbnRpY2F0ZWQgJiYgaGFzUGVybWlzc2lvbigibG9ncy5tYW5hZ2UiKTsNCg0KICBjb25zdCBbcmFuZ2UsIHNldFJhbmdlXSA9IHVzZVN0YXRlKCI3ZCIpOw0KICBjb25zdCBbc2VhcmNoLCBzZXRTZWFyY2hdID0gdXNlU3RhdGUoIiIpOw0KICBjb25zdCBbYXBwbGllZFNlYXJjaCwgc2V0QXBwbGllZFNlYXJjaF0gPSB1c2VTdGF0ZSgiIik7DQogIGNvbnN0IFtzb3J0QnksIHNldFNvcnRCeV0gPSB1c2VTdGF0ZSgicDk1Iik7DQogIGNvbnN0IFtwYWdlLCBzZXRQYWdlXSA9IHVzZVN0YXRlKDEpOw0KICBjb25zdCBbcGFnZVNpemUsIHNldFBhZ2VTaXplXSA9IHVzZVN0YXRlKDIwKTsNCiAgY29uc3QgW2VuZHBvaW50c0NvbGxhcHNlZCwgc2V0RW5kcG9pbnRzQ29sbGFwc2VkXSA9IHVzZVN0YXRlKGZhbHNlKTsNCiAgY29uc3QgW3Nsb3dDb2xsYXBzZWQsIHNldFNsb3dDb2xsYXBzZWRdID0gdXNlU3RhdGUoZmFsc2UpOw0KICBjb25zdCBbZGF0YSwgc2V0RGF0YV0gPSB1c2VTdGF0ZShudWxsKTsNCiAgY29uc3QgW2xvYWRpbmcsIHNldExvYWRpbmddID0gdXNlU3RhdGUoZmFsc2UpOw0KICBjb25zdCBbZXJyb3IsIHNldEVycm9yXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgW3JlbG9hZFRpY2ssIHNldFJlbG9hZFRpY2tdID0gdXNlU3RhdGUoMCk7DQogIGNvbnN0IFtjbGVhcmluZywgc2V0Q2xlYXJpbmddID0gdXNlU3RhdGUoZmFsc2UpOw0KICBjb25zdCBbY2xlYXJDb25maXJtT3Blbiwgc2V0Q2xlYXJDb25maXJtT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7DQogIGNvbnN0IFtjbGVhckVycm9yLCBzZXRDbGVhckVycm9yXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgW25vdGljZSwgc2V0Tm90aWNlXSA9IHVzZVN0YXRlKCIiKTsNCg0KICB1c2VFZmZlY3QoKCkgPT4gew0KICAgIGlmICghY2FuTWFuYWdlKSByZXR1cm4gdW5kZWZpbmVkOw0KICAgIGxldCBhY3RpdmUgPSB0cnVlOw0KICAgIGNvbnN0IHdpbmRvd01zID0gUkFOR0VTLmZpbmQoKGl0ZW0pID0+IGl0ZW0udmFsdWUgPT09IHJhbmdlKT8ubXMgPz8gUkFOR0VTWzJdLm1zOw0KICAgIGNvbnN0IHF1ZXJ5ID0gbmV3IFVSTFNlYXJjaFBhcmFtcyh7DQogICAgICBmcm9tOiBuZXcgRGF0ZShEYXRlLm5vdygpIC0gd2luZG93TXMpLnRvSVNPU3RyaW5nKCksDQogICAgICBzZWFyY2g6IGFwcGxpZWRTZWFyY2gsDQogICAgICBzb3J0QnksDQogICAgICBwYWdlOiBTdHJpbmcocGFnZSksDQogICAgICBwYWdlU2l6ZTogU3RyaW5nKHBhZ2VTaXplKQ0KICAgIH0pOw0KICAgIHNldExvYWRpbmcodHJ1ZSk7DQogICAgc2V0RXJyb3IoIiIpOw0KICAgIC8vIOaAp+iDvemhteiHqui6q+eahOafpeivouS4jeWGmeWFpeaXpeW/l++8jOmBv+WFjeWIt+aWsOe7n+iuoeaXtuS6p+eUn+aWsOagt+acrOOAgg0KICAgIGFwaVJlcXVlc3QoYC9hZG1pbi9sb2dzL3BlcmZvcm1hbmNlPyR7cXVlcnl9YCwgeyBoZWFkZXJzOiB7ICJYLVByb2JlLVJlcXVlc3QiOiAiMSIgfSB9KQ0KICAgICAgLnRoZW4oKHJlc3VsdCkgPT4geyBpZiAoYWN0aXZlKSBzZXREYXRhKHJlc3VsdCk7IH0pDQogICAgICAuY2F0Y2goKHJlcXVlc3RFcnJvcikgPT4geyBpZiAoYWN0aXZlKSBzZXRFcnJvcihyZXF1ZXN0RXJyb3IubWVzc2FnZSk7IH0pDQogICAgICAuZmluYWxseSgoKSA9PiB7IGlmIChhY3RpdmUpIHNldExvYWRpbmcoZmFsc2UpOyB9KTsNCiAgICByZXR1cm4gKCkgPT4geyBhY3RpdmUgPSBmYWxzZTsgfTsNCiAgfSwgW2Nhbk1hbmFnZSwgcmFuZ2UsIGFwcGxpZWRTZWFyY2gsIHNvcnRCeSwgcGFnZSwgcGFnZVNpemUsIHJlbG9hZFRpY2tdKTsNCg0KICB1c2VFc2NhcGVLZXkoY2xlYXJDb25maXJtT3BlbiAmJiAhY2xlYXJpbmcsICgpID0+IHNldENsZWFyQ29uZmlybU9wZW4oZmFsc2UpKTsNCg0KICBjb25zdCBzdWJtaXRTZWFyY2ggPSAodmFsdWUpID0+IHsgc2V0QXBwbGllZFNlYXJjaCh2YWx1ZSk7IHNldFBhZ2UoMSk7IH07DQogIGNvbnN0IGNoYW5nZVJhbmdlID0gKHZhbHVlKSA9PiB7IHNldFJhbmdlKHZhbHVlKTsgc2V0UGFnZSgxKTsgfTsNCiAgY29uc3QgY2hhbmdlU29ydCA9ICh2YWx1ZSkgPT4geyBzZXRTb3J0QnkodmFsdWUpOyBzZXRQYWdlKDEpOyB9Ow0KDQogIGNvbnN0IGNsZWFyUGVyZm9ybWFuY2VEYXRhID0gYXN5bmMgKCkgPT4gew0KICAgIHNldENsZWFyaW5nKHRydWUpOw0KICAgIHNldENsZWFyRXJyb3IoIiIpOw0KICAgIHNldE5vdGljZSgiIik7DQogICAgdHJ5IHsNCiAgICAgIC8vIOaOoua1i+agh+ivhuiuqea4heeQhuivt+axguWSjOmaj+WQjuWIt+aWsOe7n+iuoeeahOivt+axgumDveS4jeWGmeWFpeaXpeW/l++8jOmBv+WFjea4heepuuWQjueri+WIu+S6p+eUn+aWsOagt+acrOOAgg0KICAgICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgYXBpUmVxdWVzdCgiL2FkbWluL2xvZ3MvY2xlYXI/b2xkZXJUaGFuRGF5cz0wIiwgew0KICAgICAgICBtZXRob2Q6ICJERUxFVEUiLA0KICAgICAgICBoZWFkZXJzOiB7ICJYLVByb2JlLVJlcXVlc3QiOiAiMSIgfQ0KICAgICAgfSk7DQogICAgICBzZXROb3RpY2UoYOW3sua4heepuiAke3Jlc3VsdC5kZWxldGVkfSDmnaHnu5/orqHorrDlvZXvvIzlkI7nu63or7fmsYLlsIbph43mlrDnu5/orqHjgIJgKTsNCiAgICAgIHNldENsZWFyQ29uZmlybU9wZW4oZmFsc2UpOw0KICAgICAgc2V0UGFnZSgxKTsNCiAgICAgIHNldFJlbG9hZFRpY2soKHRpY2spID0+IHRpY2sgKyAxKTsNCiAgICB9IGNhdGNoIChyZXF1ZXN0RXJyb3IpIHsNCiAgICAgIHNldENsZWFyRXJyb3IocmVxdWVzdEVycm9yLm1lc3NhZ2UpOw0KICAgIH0gZmluYWxseSB7DQogICAgICBzZXRDbGVhcmluZyhmYWxzZSk7DQogICAgfQ0KICB9Ow0KDQogIGNvbnN0IHN1bW1hcnkgPSBkYXRhPy5zdW1tYXJ5Ow0KICBjb25zdCBlbmRwb2ludHMgPSBkYXRhPy5lbmRwb2ludHMgPz8gW107DQogIGNvbnN0IHNsb3dSZXF1ZXN0cyA9IGRhdGE/LnNsb3dSZXF1ZXN0cyA/PyBbXTsNCiAgY29uc3QgdG90YWwgPSBkYXRhPy50b3RhbCA/PyAwOw0KICBjb25zdCB0b3RhbFBhZ2VzID0gZGF0YT8udG90YWxQYWdlcyA/PyAxOw0KDQogIHJldHVybiA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tc2hlbGwgbG9ncy1hZG1pbi1zaGVsbCI+DQogICAgPEFkbWluSGVhZGluZyBleWVicm93PSJRVUFOVEhVQiBBRE1JTiDCtyBSRVNQT05TRSBQRVJGT1JNQU5DRSIgdGl0bGU9ezw+6aG16Z2i5ZON5bqU6YCf5bqm57uf6K6hPC8+fSBkZXNjcmlwdGlvbj17PD7mjInlkI7nq6/mjqXlj6Pot6/nlLHnu5/orqHosIPnlKjmrKHmlbDkuI7ogJfml7bliIbluIPvvIhQNTAgLyBQOTUgLyBQOTkgLyDmnIDlpKflgLzvvInvvIznlKjkuo7lrprkvY3lk6rkupvpobXpnaLmiJbmjqXlj6PpnIDopoHkvJjljJbjgILpobXpnaLmlbDmja7lnYfmnaXoh6rov5nkupvmjqXlj6PvvIzpnZnmgIHotYTmupDkuI3lnKjnu5/orqHojIPlm7TlhoXjgII8Lz59IGJhY2tUbz0iL2FkbWluIiAvPg0KDQogICAgPEFkbWluUGVybWlzc2lvbk5vdGljZSBzaWduZWRJbj17aXNBdXRoZW50aWNhdGVkfSBhbGxvd2VkPXtjYW5NYW5hZ2V9IGZlYXR1cmU9IuWTjeW6lOmAn+W6pue7n+iuoSINCiAgICAgIGRlbmllZFRleHQ9IuW9k+WJjei0puaIt+ayoeaciSBBUEkg5pel5b+X566h55CG5p2D6ZmQ44CC5aaC6ZyA5byA6YCa77yM6K+36IGU57O7566h55CG5ZGY44CCIiAvPg0KDQogICAge2Nhbk1hbmFnZSAmJiA8Pg0KICAgICAgPEFkbWluRmVlZGJhY2sgZXJyb3I9e2Vycm9yfSBub3RpY2U9e25vdGljZX0gLz4NCg0KICAgICAgPFN0YXRDYXJkcyBpdGVtcz17Ww0KICAgICAgICB7IGxhYmVsOiAi6K+35rGC5oC75pWwIiwgdmFsdWU6IGZvcm1hdENvdW50KHN1bW1hcnk/LnRvdGFsQ2FsbHMpIH0sDQogICAgICAgIHsgbGFiZWw6ICLlubPlnYfogJfml7YiLCB2YWx1ZTogZm9ybWF0TWlsbGlzZWNvbmRzKHN1bW1hcnk/LmF2ZXJhZ2VNcykgfSwNCiAgICAgICAgeyBsYWJlbDogIlA5NSDogJfml7YiLCB2YWx1ZTogZm9ybWF0TWlsbGlzZWNvbmRzKHN1bW1hcnk/LnA5NU1zKSB9LA0KICAgICAgICB7IGxhYmVsOiAiUDk5IOiAl+aXtiIsIHZhbHVlOiBmb3JtYXRNaWxsaXNlY29uZHMoc3VtbWFyeT8ucDk5TXMpIH0sDQogICAgICAgIHsgbGFiZWw6ICLmhaLor7fmsYLvvIjiiaUxIOenku+8iSIsIHZhbHVlOiBmb3JtYXRDb3VudChzdW1tYXJ5Py5zbG93Q2FsbHMpIH0NCiAgICAgIF19IC8+DQoNCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJsb2dzLWFkbWluLXRvb2xiYXIiPg0KICAgICAgICA8QWRtaW5TZWFyY2hGb3JtIHZhbHVlPXtzZWFyY2h9IG9uQ2hhbmdlPXtzZXRTZWFyY2h9IG9uU3VibWl0PXtzdWJtaXRTZWFyY2h9DQogICAgICAgICAgcGxhY2Vob2xkZXI9IuaQnOe0ouaOpeWPo+i3r+W+hCIgYnVzeT17bG9hZGluZ30gLz4NCiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImxvZ3MtYWRtaW4tZmlsdGVycyI+DQogICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibG9ncy1maWx0ZXIiPuaXtumXtOiMg+WbtA0KICAgICAgICAgICAgPHNlbGVjdCB2YWx1ZT17cmFuZ2V9IG9uQ2hhbmdlPXsoZXZlbnQpID0+IGNoYW5nZVJhbmdlKGV2ZW50LnRhcmdldC52YWx1ZSl9Pg0KICAgICAgICAgICAgICB7UkFOR0VTLm1hcCgoaXRlbSkgPT4gPG9wdGlvbiBrZXk9e2l0ZW0udmFsdWV9IHZhbHVlPXtpdGVtLnZhbHVlfT57aXRlbS5sYWJlbH08L29wdGlvbj4pfQ0KICAgICAgICAgICAgPC9zZWxlY3Q+DQogICAgICAgICAgPC9sYWJlbD4NCiAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsb2dzLWZpbHRlciI+5o6S5bqPDQogICAgICAgICAgICA8c2VsZWN0IHZhbHVlPXtzb3J0Qnl9IG9uQ2hhbmdlPXsoZXZlbnQpID0+IGNoYW5nZVNvcnQoZXZlbnQudGFyZ2V0LnZhbHVlKX0+DQogICAgICAgICAgICAgIHtTT1JUUy5tYXAoKGl0ZW0pID0+IDxvcHRpb24ga2V5PXtpdGVtLnZhbHVlfSB2YWx1ZT17aXRlbS52YWx1ZX0+e2l0ZW0ubGFiZWx9PC9vcHRpb24+KX0NCiAgICAgICAgICAgIDwvc2VsZWN0Pg0KICAgICAgICAgIDwvbGFiZWw+DQogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIiBkaXNhYmxlZD17bG9hZGluZ30NCiAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNldFJlbG9hZFRpY2soKHRpY2spID0+IHRpY2sgKyAxKX0+5Yi35pawPC9idXR0b24+DQogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIGxvZy1jbGVhci10cmlnZ2VyIiBkaXNhYmxlZD17Y2xlYXJpbmcgfHwgbG9hZGluZ30NCiAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHsgc2V0Q2xlYXJFcnJvcigiIik7IHNldE5vdGljZSgiIik7IHNldENsZWFyQ29uZmlybU9wZW4odHJ1ZSk7IH19Pua4heepuuaVsOaNrjwvYnV0dG9uPg0KICAgICAgICA8L2Rpdj4NCiAgICAgIDwvZGl2Pg0KDQogICAgICB7bG9hZGluZyAmJiA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tbG9hZGluZyI+5q2j5Zyo5Yqg6L295oCn6IO957uf6K6h4oCmPC9kaXY+fQ0KICAgICAgeyFsb2FkaW5nICYmIGRhdGE/LnRydW5jYXRlZCAmJiA8cCBjbGFzc05hbWU9ImFkbWluLWVtcHR5Ij7moLfmnKzlt7Lovr7kuIrpmZDvvIgyMCDkuIfmnaHvvInvvIzku6XkuIvnu5/orqHku4Xln7rkuo7mnIDov5EgMjAg5LiH5p2h5pel5b+X44CCPC9wPn0NCg0KICAgICAgeyFsb2FkaW5nICYmIGVuZHBvaW50cy5sZW5ndGggPT09IDAgJiYgPGRpdiBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj7lvZPliY3ml7bpl7TojIPlm7TlhoXmmoLml6Dor7fmsYLorrDlvZXjgII8L2Rpdj59DQoNCiAgICAgIHshbG9hZGluZyAmJiBlbmRwb2ludHMubGVuZ3RoID4gMCAmJiA8c2VjdGlvbiBjbGFzc05hbWU9ImFkbWluLXBhbmVsIj4NCiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImFkbWluLXBhbmVsLWhlYWRpbmcgc3luYy1qb2JzLXBhbmVsLWhlYWQiPg0KICAgICAgICAgIDxoMj4NCiAgICAgICAgICAgIDxDb2xsYXBzZVRvZ2dsZSBjb2xsYXBzZWQ9e2VuZHBvaW50c0NvbGxhcHNlZH0NCiAgICAgICAgICAgICAgb25Ub2dnbGU9eygpID0+IHNldEVuZHBvaW50c0NvbGxhcHNlZCgodikgPT4gIXYpfSBsYWJlbD0i5oyJ5o6l5Y+j57uf6K6hIiAvPg0KICAgICAgICAgICAg5oyJ5o6l5Y+j57uf6K6hDQogICAgICAgICAgPC9oMj4NCiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImFkbWluLWNvdW50Ij57dG90YWx9IOS4qui3r+eUsSDCtyDlpLHotKUge2Zvcm1hdENvdW50KHN1bW1hcnk/LmZhaWxlZENhbGxzKX0g5qyhPC9zcGFuPg0KICAgICAgICA8L2Rpdj4NCiAgICAgICAgeyFlbmRwb2ludHNDb2xsYXBzZWQgJiYgPD4NCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGFibGUtc2Nyb2xsIj4NCiAgICAgICAgICAgIDx0YWJsZSBjbGFzc05hbWU9ImRhdGEtdGFibGUiPg0KICAgICAgICAgICAgICA8dGhlYWQ+DQogICAgICAgICAgICAgICAgPHRyPg0KICAgICAgICAgICAgICAgICAgPHRoPkFQSeaOpeWPozwvdGg+PHRoPuaWueazlTwvdGg+PHRoPuiwg+eUqOasoeaVsDwvdGg+PHRoPuWksei0pTwvdGg+DQogICAgICAgICAgICAgICAgICA8dGg+5bmz5Z2HPC90aD48dGg+UDUwPC90aD48dGg+UDk1PC90aD48dGg+UDk5PC90aD48dGg+5pyA5aSnPC90aD48dGg+5pyA6L+R6LCD55SoPC90aD4NCiAgICAgICAgICAgICAgICA8L3RyPg0KICAgICAgICAgICAgICA8L3RoZWFkPg0KICAgICAgICAgICAgICA8dGJvZHk+DQogICAgICAgICAgICAgICAge2VuZHBvaW50cy5tYXAoKGl0ZW0pID0+IDx0ciBrZXk9e2Ake2l0ZW0ubWV0aG9kfSAke2l0ZW0ucGF0aH1gfT4NCiAgICAgICAgICAgICAgICAgIDx0ZD48Y29kZT57aXRlbS5wYXRofTwvY29kZT48L3RkPg0KICAgICAgICAgICAgICAgICAgPHRkPntpdGVtLm1ldGhvZH08L3RkPg0KICAgICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLmNhbGxzKX08L3RkPg0KICAgICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLmZhaWxlZENhbGxzKX08L3RkPg0KICAgICAgICAgICAgICAgICAgPHRkPjxEdXJhdGlvbiB2YWx1ZT17aXRlbS5hdmVyYWdlTXN9IC8+PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZD48RHVyYXRpb24gdmFsdWU9e2l0ZW0ucDUwTXN9IC8+PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZD48RHVyYXRpb24gdmFsdWU9e2l0ZW0ucDk1TXN9IC8+PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZD48RHVyYXRpb24gdmFsdWU9e2l0ZW0ucDk5TXN9IC8+PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZD48RHVyYXRpb24gdmFsdWU9e2l0ZW0ubWF4TXN9IC8+PC90ZD4NCiAgICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9Im9yZGVyLXRpbWUtY2VsbCIgdGl0bGU9e2Zvcm1hdEJlaWppbmdUaW1lKGl0ZW0ubGFzdFNlZW5BdFV0Yyl9Pg0KICAgICAgICAgICAgICAgICAgICB7Zm9ybWF0QmVpamluZ1RpbWUoaXRlbS5sYXN0U2VlbkF0VXRjKX0NCiAgICAgICAgICAgICAgICAgIDwvdGQ+DQogICAgICAgICAgICAgICAgPC90cj4pfQ0KICAgICAgICAgICAgICA8L3Rib2R5Pg0KICAgICAgICAgICAgPC90YWJsZT4NCiAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICA8QWRtaW5QYWdpbmF0aW9uDQogICAgICAgICAgICBpbmZvPXtg56ysICR7ZGF0YT8ucGFnZSA/PyBwYWdlfSAvICR7dG90YWxQYWdlc30g6aG1IMK3IOWFsSAke3RvdGFsfSDkuKrot6/nlLFgfQ0KICAgICAgICAgICAgcGFnZT17ZGF0YT8ucGFnZSA/PyBwYWdlfQ0KICAgICAgICAgICAgdG90YWxQYWdlcz17dG90YWxQYWdlc30NCiAgICAgICAgICAgIGJ1c3k9e2xvYWRpbmd9DQogICAgICAgICAgICBvblBhZ2VDaGFuZ2U9e3NldFBhZ2V9DQogICAgICAgICAgICBwYWdlU2l6ZT17cGFnZVNpemV9DQogICAgICAgICAgICBvblBhZ2VTaXplQ2hhbmdlPXsoc2l6ZSkgPT4geyBzZXRQYWdlU2l6ZShzaXplKTsgc2V0UGFnZSgxKTsgfX0NCiAgICAgICAgICAvPg0KICAgICAgICA8Lz59DQogICAgICA8L3NlY3Rpb24+fQ0KDQogICAgICB7IWxvYWRpbmcgJiYgc2xvd1JlcXVlc3RzLmxlbmd0aCA+IDAgJiYgPHNlY3Rpb24gY2xhc3NOYW1lPSJhZG1pbi1wYW5lbCI+DQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1wYW5lbC1oZWFkaW5nIHN5bmMtam9icy1wYW5lbC1oZWFkIj4NCiAgICAgICAgICA8aDI+DQogICAgICAgICAgICA8Q29sbGFwc2VUb2dnbGUgY29sbGFwc2VkPXtzbG93Q29sbGFwc2VkfQ0KICAgICAgICAgICAgICBvblRvZ2dsZT17KCkgPT4gc2V0U2xvd0NvbGxhcHNlZCgodikgPT4gIXYpfSBsYWJlbD0i5pyA5oWi6K+35rGCIiAvPg0KICAgICAgICAgICAg5pyA5oWi6K+35rGC77yIVG9wIHtzbG93UmVxdWVzdHMubGVuZ3Rofe+8iQ0KICAgICAgICAgIDwvaDI+DQogICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJhZG1pbi1jb3VudCI+5b2T5YmN5pe26Ze06IyD5Zu05YaF6ICX5pe25pyA6auY55qE5Y2V5Liq6K+35rGCPC9zcGFuPg0KICAgICAgICA8L2Rpdj4NCiAgICAgICAgeyFzbG93Q29sbGFwc2VkICYmIDxkaXYgY2xhc3NOYW1lPSJ0YWJsZS1zY3JvbGwiPg0KICAgICAgICAgIDx0YWJsZSBjbGFzc05hbWU9ImRhdGEtdGFibGUiPg0KICAgICAgICAgICAgPHRoZWFkPg0KICAgICAgICAgICAgICA8dHI+PHRoPuaXtumXtDwvdGg+PHRoPuaWueazlTwvdGg+PHRoPkFQSeaOpeWPozwvdGg+PHRoPuWPguaVsDwvdGg+PHRoPuiAl+aXtjwvdGg+PHRoPueKtuaAgeeggTwvdGg+PHRoPueUqOaItzwvdGg+PC90cj4NCiAgICAgICAgICAgIDwvdGhlYWQ+DQogICAgICAgICAgICA8dGJvZHk+DQogICAgICAgICAgICAgIHtzbG93UmVxdWVzdHMubWFwKChpdGVtKSA9PiA8dHIga2V5PXtgJHtpdGVtLnJlcXVlc3RlZEF0VXRjfS0ke2l0ZW0ucGF0aH0tJHtpdGVtLmR1cmF0aW9uTXN9YH0+DQogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ib3JkZXItdGltZS1jZWxsIj57Zm9ybWF0QmVpamluZ1RpbWUoaXRlbS5yZXF1ZXN0ZWRBdFV0Yyl9PC90ZD4NCiAgICAgICAgICAgICAgICA8dGQ+e2l0ZW0ubWV0aG9kfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPjxjb2RlPntpdGVtLnBhdGh9PC9jb2RlPjwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPjxjb2RlIGNsYXNzTmFtZT0ibG9ncy1wYXRoLWNlbGwiIHRpdGxlPXtpdGVtLnF1ZXJ5U3RyaW5nIHx8ICIifT57aXRlbS5xdWVyeVN0cmluZyAmJiBpdGVtLnF1ZXJ5U3RyaW5nICE9PSAiPyIgPyBpdGVtLnF1ZXJ5U3RyaW5nIDogIuKAlCJ9PC9jb2RlPjwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPjxEdXJhdGlvbiB2YWx1ZT17aXRlbS5kdXJhdGlvbk1zfSAvPjwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntpdGVtLnN0YXR1c0NvZGV9PC90ZD4NCiAgICAgICAgICAgICAgICA8dGQ+e2l0ZW0udXNlckVtYWlsID8/ICLigJQifTwvdGQ+DQogICAgICAgICAgICAgIDwvdHI+KX0NCiAgICAgICAgICAgIDwvdGJvZHk+DQogICAgICAgICAgPC90YWJsZT4NCiAgICAgICAgPC9kaXY+fQ0KICAgICAgPC9zZWN0aW9uPn0NCiAgICA8Lz59DQoNCiAgICA8QWRtaW5Db25maXJtRGlhbG9nIG9wZW49e2NsZWFyQ29uZmlybU9wZW59IHRpdGxlSWQ9InBlcmZvcm1hbmNlLWNsZWFyLXRpdGxlIg0KICAgICAgdGl0bGU9Iua4heepuue7n+iuoeaVsOaNruW5tumHjeaWsOe7n+iuoe+8nyINCiAgICAgIGRlc2NyaXB0aW9uPSLlsIbmuIXnqbrlhajpg6ggQVBJIOaXpeW/l++8iOWTjeW6lOmAn+W6pue7n+iuoeeahOaVsOaNruadpea6kO+8ie+8jOW5tuS4ouW8g+WQjuWPsOWwmuacquWGmeWFpeeahOaXpeW/l+iusOW9leOAgua4heepuuWQjuS7juaWsOeahOivt+axguW8gOWni+e7n+iuoe+8jOWOhuWPsuaVsOaNruaXoOazleaBouWkjeOAgiINCiAgICAgIHdhcm5pbmc9IkFQSSDml6Xlv5fnrqHnkIbpobXlj4rnmbvlvZXorrDlvZXkuK3nmoTnm7jlhbPljoblj7LkuZ/kvJrkuIDlubbmuIXnqbrvvIzmraTmk43kvZzkuI3lj6/mkqTplIDjgIIiDQogICAgICBlcnJvcj17Y2xlYXJFcnJvcn0gYnVzeT17Y2xlYXJpbmd9IGJ1c3lMYWJlbD0i5riF56m65Lit4oCmIiBjb25maXJtTGFiZWw9IuehruiupOa4heepuiINCiAgICAgIG9uQ29uZmlybT17Y2xlYXJQZXJmb3JtYW5jZURhdGF9IG9uQ2FuY2VsPXsoKSA9PiBzZXRDbGVhckNvbmZpcm1PcGVuKGZhbHNlKX0gLz4NCiAgPC9kaXY+Ow0KfQ0K
+import { useEffect, useState } from "react";
+import { apiRequest } from "../api";
+import { useAuth } from "../app-context";
+import { formatBeijingTime, formatCount, formatMilliseconds } from "../lib/format";
+import { AdminConfirmDialog, AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, CollapseToggle, StatCards, AdminHeading } from "../components/admin-ui";
+import { useEscapeKey } from "../hooks/use-escape-key";
+
+const RANGES = [
+  { value: "1h", label: "最近 1 小时", ms: 60 * 60 * 1000 },
+  { value: "24h", label: "最近 24 小时", ms: 24 * 60 * 60 * 1000 },
+  { value: "7d", label: "最近 7 天", ms: 7 * 24 * 60 * 60 * 1000 },
+  { value: "30d", label: "最近 30 天", ms: 30 * 24 * 60 * 60 * 1000 }
+];
+
+const SORTS = [
+  { value: "p95", label: "P95 耗时" },
+  { value: "avg", label: "平均耗时" },
+  { value: "max", label: "最大耗时" },
+  { value: "p50", label: "P50 耗时" },
+  { value: "count", label: "调用次数" }
+];
+
+const SLOW_MS = 1000;
+const WARN_MS = 500;
+const durationClass = (ms) => ms >= SLOW_MS ? "log-status-error" : ms >= WARN_MS ? "log-status-warn" : "";
+const Duration = ({ value }) => <span className={durationClass(value)}>{formatMilliseconds(value)}</span>;
+
+export default function AdminPerformancePage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canManage = isAuthenticated && hasPermission("logs.manage");
+
+  const [range, setRange] = useState("7d");
+  const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [sortBy, setSortBy] = useState("p95");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [endpointsCollapsed, setEndpointsCollapsed] = useState(false);
+  const [slowCollapsed, setSlowCollapsed] = useState(false);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
+  const [clearing, setClearing] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [clearError, setClearError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (!canManage) return undefined;
+    let active = true;
+    const windowMs = RANGES.find((item) => item.value === range)?.ms ?? RANGES[2].ms;
+    const query = new URLSearchParams({
+      from: new Date(Date.now() - windowMs).toISOString(),
+      search: appliedSearch,
+      sortBy,
+      page: String(page),
+      pageSize: String(pageSize)
+    });
+    setLoading(true);
+    setError("");
+    // 性能页自身的查询不写入日志，避免刷新统计时产生新样本。
+    apiRequest(`/admin/logs/performance?${query}`, { headers: { "X-Probe-Request": "1" } })
+      .then((result) => { if (active) setData(result); })
+      .catch((requestError) => { if (active) setError(requestError.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [canManage, range, appliedSearch, sortBy, page, pageSize, reloadTick]);
+
+  useEscapeKey(clearConfirmOpen && !clearing, () => setClearConfirmOpen(false));
+
+  const submitSearch = (value) => { setAppliedSearch(value); setPage(1); };
+  const changeRange = (value) => { setRange(value); setPage(1); };
+  const changeSort = (value) => { setSortBy(value); setPage(1); };
+
+  const clearPerformanceData = async () => {
+    setClearing(true);
+    setClearError("");
+    setNotice("");
+    try {
+      // 探测标识让清理请求和随后刷新统计的请求都不写入日志，避免清空后立刻产生新样本。
+      const result = await apiRequest("/admin/logs/clear?olderThanDays=0", {
+        method: "DELETE",
+        headers: { "X-Probe-Request": "1" }
+      });
+      setNotice(`已清空 ${result.deleted} 条统计记录，后续请求将重新统计。`);
+      setClearConfirmOpen(false);
+      setPage(1);
+      setReloadTick((tick) => tick + 1);
+    } catch (requestError) {
+      setClearError(requestError.message);
+    } finally {
+      setClearing(false);
+    }
+  };
+
+  const summary = data?.summary;
+  const endpoints = data?.endpoints ?? [];
+  const slowRequests = data?.slowRequests ?? [];
+  const total = data?.total ?? 0;
+  const totalPages = data?.totalPages ?? 1;
+
+  return <div className="admin-shell logs-admin-shell">
+    <AdminHeading eyebrow="QUANTHUB ADMIN · RESPONSE PERFORMANCE" title={<>页面响应速度统计</>} description={<>按后端接口路由统计调用次数与耗时分布（P50 / P95 / P99 / 最大值），用于定位哪些页面或接口需要优化。页面数据均来自这些接口，静态资源不在统计范围内。</>} backTo="/admin" />
+
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="响应速度统计"
+      deniedText="当前账户没有 API 日志管理权限。如需开通，请联系管理员。" />
+
+    {canManage && <>
+      <AdminFeedback error={error} notice={notice} />
+
+      <StatCards items={[
+        { label: "请求总数", value: formatCount(summary?.totalCalls) },
+        { label: "平均耗时", value: formatMilliseconds(summary?.averageMs) },
+        { label: "P95 耗时", value: formatMilliseconds(summary?.p95Ms) },
+        { label: "P99 耗时", value: formatMilliseconds(summary?.p99Ms) },
+        { label: "慢请求（≥1 秒）", value: formatCount(summary?.slowCalls) }
+      ]} />
+
+      <div className="logs-admin-toolbar">
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索接口路径" busy={loading} />
+        <div className="logs-admin-filters">
+          <label className="logs-filter">时间范围
+            <select value={range} onChange={(event) => changeRange(event.target.value)}>
+              {RANGES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+            </select>
+          </label>
+          <label className="logs-filter">排序
+            <select value={sortBy} onChange={(event) => changeSort(event.target.value)}>
+              {SORTS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+            </select>
+          </label>
+          <button type="button" className="button button-outline" disabled={loading}
+            onClick={() => setReloadTick((tick) => tick + 1)}>刷新</button>
+          <button type="button" className="button button-outline log-clear-trigger" disabled={clearing || loading}
+            onClick={() => { setClearError(""); setNotice(""); setClearConfirmOpen(true); }}>清空数据</button>
+        </div>
+      </div>
+
+      {loading && <div className="admin-loading">正在加载性能统计…</div>}
+      {!loading && data?.truncated && <p className="admin-empty">样本已达上限（20 万条），以下统计仅基于最近 20 万条日志。</p>}
+
+      {!loading && endpoints.length === 0 && <div className="empty-state">当前时间范围内暂无请求记录。</div>}
+
+      {!loading && endpoints.length > 0 && <section className="admin-panel">
+        <div className="admin-panel-heading sync-jobs-panel-head">
+          <h2>
+            <CollapseToggle collapsed={endpointsCollapsed}
+              onToggle={() => setEndpointsCollapsed((v) => !v)} label="按接口统计" />
+            按接口统计
+          </h2>
+          <span className="admin-count">{total} 个路由 · 失败 {formatCount(summary?.failedCalls)} 次</span>
+        </div>
+        {!endpointsCollapsed && <>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>API接口</th><th>方法</th><th>调用次数</th><th>失败</th>
+                  <th>平均</th><th>P50</th><th>P95</th><th>P99</th><th>最大</th><th>最近调用</th>
+                </tr>
+              </thead>
+              <tbody>
+                {endpoints.map((item) => <tr key={`${item.method} ${item.path}`}>
+                  <td><code>{item.path}</code></td>
+                  <td>{item.method}</td>
+                  <td>{formatCount(item.calls)}</td>
+                  <td>{formatCount(item.failedCalls)}</td>
+                  <td><Duration value={item.averageMs} /></td>
+                  <td><Duration value={item.p50Ms} /></td>
+                  <td><Duration value={item.p95Ms} /></td>
+                  <td><Duration value={item.p99Ms} /></td>
+                  <td><Duration value={item.maxMs} /></td>
+                  <td className="order-time-cell" title={formatBeijingTime(item.lastSeenAtUtc)}>
+                    {formatBeijingTime(item.lastSeenAtUtc)}
+                  </td>
+                </tr>)}
+              </tbody>
+            </table>
+          </div>
+          <AdminPagination
+            info={`第 ${data?.page ?? page} / ${totalPages} 页 · 共 ${total} 个路由`}
+            page={data?.page ?? page}
+            totalPages={totalPages}
+            busy={loading}
+            onPageChange={setPage}
+            pageSize={pageSize}
+            onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+          />
+        </>}
+      </section>}
+
+      {!loading && slowRequests.length > 0 && <section className="admin-panel">
+        <div className="admin-panel-heading sync-jobs-panel-head">
+          <h2>
+            <CollapseToggle collapsed={slowCollapsed}
+              onToggle={() => setSlowCollapsed((v) => !v)} label="最慢请求" />
+            最慢请求（Top {slowRequests.length}）
+          </h2>
+          <span className="admin-count">当前时间范围内耗时最高的单个请求</span>
+        </div>
+        {!slowCollapsed && <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr><th>时间</th><th>方法</th><th>API接口</th><th>参数</th><th>耗时</th><th>状态码</th><th>用户</th></tr>
+            </thead>
+            <tbody>
+              {slowRequests.map((item) => <tr key={`${item.requestedAtUtc}-${item.path}-${item.durationMs}`}>
+                <td className="order-time-cell">{formatBeijingTime(item.requestedAtUtc)}</td>
+                <td>{item.method}</td>
+                <td><code>{item.path}</code></td>
+                <td><code className="logs-path-cell" title={item.queryString || ""}>{item.queryString && item.queryString !== "?" ? item.queryString : "—"}</code></td>
+                <td><Duration value={item.durationMs} /></td>
+                <td>{item.statusCode}</td>
+                <td>{item.userEmail ?? "—"}</td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>}
+      </section>}
+    </>}
+
+    <AdminConfirmDialog open={clearConfirmOpen} titleId="performance-clear-title"
+      title="清空统计数据并重新统计？"
+      description="将清空全部 API 日志（响应速度统计的数据来源），并丢弃后台尚未写入的日志记录。清空后从新的请求开始统计，历史数据无法恢复。"
+      warning="API 日志管理页及登录记录中的相关历史也会一并清空，此操作不可撤销。"
+      error={clearError} busy={clearing} busyLabel="清空中…" confirmLabel="确认清空"
+      onConfirm={clearPerformanceData} onCancel={() => setClearConfirmOpen(false)} />
+  </div>;
+}

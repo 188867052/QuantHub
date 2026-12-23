@@ -1,1 +1,24 @@
-dXNpbmcgUXVhbnRIdWIuQXBpLlNlY3VyaXR5OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5NaWRkbGV3YXJlOwoKLy8vIDxzdW1tYXJ5PgovLy8g5q+P5LiqIC9hcGkg6K+35rGC5YWl56uZ5pe25Yik5a6a5LiA5qyh4oCc5piv5ZCm5Li65o6i5rWL6K+35rGC4oCd77yM57uT5p6c5pS+5YWlIEh0dHBDb250ZXh0Lkl0ZW1z44CCCi8vLyDml6Xlv5fjgIHpmZDmtYHkuI7mlbDmja7mjqXlj6PphY3pop3pg73kvp3otZblkIzkuIDnu5PorrrvvIzpgb/lhY3lkIToh6rph43lpI3liKTlrprvvIjlkKvmlbDmja7lupPmn6Xor6LvvInjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBQcm9iZURldGVjdGlvbk1pZGRsZXdhcmUoUmVxdWVzdERlbGVnYXRlIG5leHQsIElDb25maWd1cmF0aW9uIGNvbmZpZ3VyYXRpb24pCnsKICAgIHB1YmxpYyBhc3luYyBUYXNrIEludm9rZUFzeW5jKEh0dHBDb250ZXh0IGNvbnRleHQpCiAgICB7CiAgICAgICAgaWYgKGNvbnRleHQuUmVxdWVzdC5QYXRoLlN0YXJ0c1dpdGhTZWdtZW50cygiL2FwaSIpKQogICAgICAgICAgICBQcm9iZVJlcXVlc3QuTWFyayhjb250ZXh0LCBhd2FpdCBQcm9iZVJlcXVlc3QuRGV0ZWN0QXN5bmMoY29udGV4dCwgY29uZmlndXJhdGlvbikpOwoKICAgICAgICBhd2FpdCBuZXh0KGNvbnRleHQpOwogICAgfQp9CgpwdWJsaWMgc3RhdGljIGNsYXNzIFByb2JlRGV0ZWN0aW9uTWlkZGxld2FyZUV4dGVuc2lvbnMKewogICAgcHVibGljIHN0YXRpYyBJQXBwbGljYXRpb25CdWlsZGVyIFVzZVByb2JlRGV0ZWN0aW9uKHRoaXMgSUFwcGxpY2F0aW9uQnVpbGRlciBhcHApCiAgICAgICAgPT4gYXBwLlVzZU1pZGRsZXdhcmU8UHJvYmVEZXRlY3Rpb25NaWRkbGV3YXJlPigpOwp9Cg==
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Middleware;
+
+/// <summary>
+/// 每个 /api 请求入站时判定一次“是否为探测请求”，结果放入 HttpContext.Items。
+/// 日志、限流与数据接口配额都依赖同一结论，避免各自重复判定（含数据库查询）。
+/// </summary>
+public sealed class ProbeDetectionMiddleware(RequestDelegate next, IConfiguration configuration)
+{
+    public async Task InvokeAsync(HttpContext context)
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+            ProbeRequest.Mark(context, await ProbeRequest.DetectAsync(context, configuration));
+
+        await next(context);
+    }
+}
+
+public static class ProbeDetectionMiddlewareExtensions
+{
+    public static IApplicationBuilder UseProbeDetection(this IApplicationBuilder app)
+        => app.UseMiddleware<ProbeDetectionMiddleware>();
+}

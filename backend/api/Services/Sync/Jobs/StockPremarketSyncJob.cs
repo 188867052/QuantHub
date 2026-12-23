@@ -1,1 +1,95 @@
-dXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmMuSm9iczsKCi8vLyA8c3VtbWFyeT4KLy8vIOWQjOatpSBUdXNoYXJlIDxjPnN0a19wcmVtYXJrZXQ8L2M+77yIZG9jX2lkPTMyOe+8jOavj+aXpeiCoeacrMK355uY5YmN77yJ44CCCi8vLyDor6XmjqXlj6PpnIDljZXni6zlvIDpgJrjgIznm5jliY3ogqHmnKzjgI3mnYPpmZDvvJvmjInkuqTmmJPml6XpgJDml6Xmi4nlj5bmnIDov5EgMTAg5Liq6Ieq54S25pel77yMCi8vLyDnu5PmnpzmjIkgKFRyYWRlRGF0ZSwgVHNDb2RlKSDluYLnrYkgdXBzZXJ044CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgU3RvY2tQcmVtYXJrZXRTeW5jSm9iIDogSVN5bmNKb2IKewogICAgcHJpdmF0ZSBjb25zdCBpbnQgUmVjZW50RGF5cyA9IDEwOwoKICAgIHB1YmxpYyBzdHJpbmcgSm9iS2V5ID0+ICJ0dXNoYXJlLnN0a19wcmVtYXJrZXQiOwogICAgcHVibGljIHN0cmluZyBBcGlOYW1lID0+ICJzdGtfcHJlbWFya2V0IjsKICAgIHB1YmxpYyBzdHJpbmcgRGlzcGxheU5hbWUgPT4gIuavj+aXpeiCoeacrMK355uY5YmN77yIVHVzaGFyZSBzdGtfcHJlbWFya2V077yJIjsKCiAgICBwcml2YXRlIHJlYWRvbmx5IFR1c2hhcmVDbGllbnQgX2NsaWVudDsKICAgIHB1YmxpYyBTdG9ja1ByZW1hcmtldFN5bmNKb2IoVHVzaGFyZUNsaWVudCBjbGllbnQpID0+IF9jbGllbnQgPSBjbGllbnQ7CgogICAgcHVibGljIGFzeW5jIFRhc2s8aW50PiBFeGVjdXRlQXN5bmMoU3luY1J1bkNvbnRleHQgY3R4LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5byA5aeL6LCD55SoIFR1c2hhcmUgc3RrX3ByZW1hcmtldCDmjqXlj6PvvIjmnIDov5Ege1JlY2VudERheXN9IOS4quiHqueEtuaXpe+8jOmAkOaXpeaLieWPlu+8iS4uLiIpOwogICAgICAgIHZhciBjb25uZWN0aW9uID0gYXdhaXQgY3R4LlZhcmlhYmxlcy5HZXRUdXNoYXJlQ29ubmVjdGlvbkFzeW5jKGN0KTsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5o6l5Y+j5Zyw5Z2A77yae2Nvbm5lY3Rpb24uQmFzZVVybH3vvIzljZXpobXkuIrpmZDvvJp7Y29ubmVjdGlvbi5QYWdlTGltaXR977yM6LaF5pe277yae2Nvbm5lY3Rpb24uVGltZW91dFNlY29uZHN9c+OAgiIpOwoKICAgICAgICB2YXIgc3luY2VkQXQgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgdmFyIGRhdGVzID0gVHVzaGFyZVN5bmNIZWxwZXJzLlJlY2VudERhdGVzKFJlY2VudERheXMpOwogICAgICAgIHZhciByb3dzID0gbmV3IExpc3Q8U3RvY2tQcmVtYXJrZXQ+KCk7CiAgICAgICAgdmFyIGhpdERheXMgPSAwOwoKICAgICAgICBmb3JlYWNoICh2YXIgZGF0ZSBpbiBkYXRlcykKICAgICAgICB7CiAgICAgICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBfY2xpZW50LlF1ZXJ5QWxsQXN5bmMoQXBpTmFtZSwgbmV3IERpY3Rpb25hcnk8c3RyaW5nLCBvYmplY3Q/PgogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBbInRyYWRlX2RhdGUiXSA9IGRhdGUKICAgICAgICAgICAgfSwgY29ubmVjdGlvbiwgY3QpOwoKICAgICAgICAgICAgaWYgKHJlc3VsdC5JdGVtcy5Db3VudCA9PSAwKSBjb250aW51ZTsKICAgICAgICAgICAgaGl0RGF5cysrOwoKICAgICAgICAgICAgdmFyIGlkeCA9IFR1c2hhcmVDbGllbnQuSW5kZXhGaWVsZHMocmVzdWx0LkZpZWxkcyk7CiAgICAgICAgICAgIGZvcmVhY2ggKHZhciBpdGVtIGluIHJlc3VsdC5JdGVtcykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdmFyIHRzQ29kZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJ0c19jb2RlIik7CiAgICAgICAgICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZSh0c0NvZGUpKSBjb250aW51ZTsKCiAgICAgICAgICAgICAgICByb3dzLkFkZChuZXcgU3RvY2tQcmVtYXJrZXQKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICBUcmFkZURhdGUgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAidHJhZGVfZGF0ZSIpID8/IGRhdGUsCiAgICAgICAgICAgICAgICAgICAgVHNDb2RlID0gdHNDb2RlLAogICAgICAgICAgICAgICAgICAgIFRvdGFsU2hhcmUgPSBUdXNoYXJlU3luY0hlbHBlcnMuUGFyc2VEb3VibGUoVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgInRvdGFsX3NoYXJlIikpLAogICAgICAgICAgICAgICAgICAgIEZsb2F0U2hhcmUgPSBUdXNoYXJlU3luY0hlbHBlcnMuUGFyc2VEb3VibGUoVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgImZsb2F0X3NoYXJlIikpLAogICAgICAgICAgICAgICAgICAgIFByZUNsb3NlID0gVHVzaGFyZVN5bmNIZWxwZXJzLlBhcnNlRG91YmxlKFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJwcmVfY2xvc2UiKSksCiAgICAgICAgICAgICAgICAgICAgVXBMaW1pdCA9IFR1c2hhcmVTeW5jSGVscGVycy5QYXJzZURvdWJsZShUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAidXBfbGltaXQiKSksCiAgICAgICAgICAgICAgICAgICAgRG93bkxpbWl0ID0gVHVzaGFyZVN5bmNIZWxwZXJzLlBhcnNlRG91YmxlKFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJkb3duX2xpbWl0IikpLAogICAgICAgICAgICAgICAgICAgIFN5bmNlZEF0VXRjID0gc3luY2VkQXQKICAgICAgICAgICAgICAgIH0pOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5ouJ5Y+W5a6M5oiQ77yae2hpdERheXN9L3tkYXRlcy5Db3VudH0g5Liq5Lqk5piT5pel5pyJ5pWw5o2u77yM5YWxIHtyb3dzLkNvdW50fSDooYzjgIIiKTsKICAgICAgICBpZiAocm93cy5Db3VudCA9PSAwKQogICAgICAgIHsKICAgICAgICAgICAgYXdhaXQgY3R4Lldhcm5Bc3luYygi5o6l5Y+j6L+U5ZueIDAg6KGM77yI5Y+v6IO95bCa5pyq5byA6YCa44CM55uY5YmN6IKh5pys44CN5p2D6ZmQ77yJ77yM5pys5qyh5LiN5YaZ5YWl5pWw5o2u5bqT44CCIik7CiAgICAgICAgICAgIHJldHVybiAwOwogICAgICAgIH0KCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuW8gOWni+WGmeWFpe+8muacrOWcsOeOsOWtmCB7YXdhaXQgY3R4LkRiLlN0b2NrUHJlbWFya2V0cy5Db3VudEFzeW5jKGN0KX0g6KGM77yIdXBzZXJ077yJLi4uIik7CgogICAgICAgIHZhciAoaW5zZXJ0ZWQsIHVwZGF0ZWQpID0gYXdhaXQgVHVzaGFyZVN5bmNIZWxwZXJzLlVwc2VydEFzeW5jKAogICAgICAgICAgICBjdHguRGIsCiAgICAgICAgICAgIGN0eC5EYi5TdG9ja1ByZW1hcmtldHMuV2hlcmUoeCA9PiBkYXRlcy5Db250YWlucyh4LlRyYWRlRGF0ZSkpLAogICAgICAgICAgICByb3dzLAogICAgICAgICAgICByID0+IFR1c2hhcmVTeW5jSGVscGVycy5LZXkoci5UcmFkZURhdGUsIHIuVHNDb2RlKSwKICAgICAgICAgICAgZSA9PiBUdXNoYXJlU3luY0hlbHBlcnMuS2V5KGUuVHJhZGVEYXRlLCBlLlRzQ29kZSksCiAgICAgICAgICAgIHIgPT4gciwKICAgICAgICAgICAgQXBwbHksCiAgICAgICAgICAgIGN0KTsKCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuWQjOatpeWujOaIkO+8muaWsOWiniB7aW5zZXJ0ZWR9IOihjO+8jOabtOaWsCB7dXBkYXRlZH0g6KGM44CCIik7CiAgICAgICAgcmV0dXJuIGluc2VydGVkICsgdXBkYXRlZDsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIEFwcGx5KFN0b2NrUHJlbWFya2V0IHRhcmdldCwgU3RvY2tQcmVtYXJrZXQgc3JjKQogICAgewogICAgICAgIHRhcmdldC5Ub3RhbFNoYXJlID0gc3JjLlRvdGFsU2hhcmU7CiAgICAgICAgdGFyZ2V0LkZsb2F0U2hhcmUgPSBzcmMuRmxvYXRTaGFyZTsKICAgICAgICB0YXJnZXQuUHJlQ2xvc2UgPSBzcmMuUHJlQ2xvc2U7CiAgICAgICAgdGFyZ2V0LlVwTGltaXQgPSBzcmMuVXBMaW1pdDsKICAgICAgICB0YXJnZXQuRG93bkxpbWl0ID0gc3JjLkRvd25MaW1pdDsKICAgICAgICB0YXJnZXQuU3luY2VkQXRVdGMgPSBzcmMuU3luY2VkQXRVdGM7CiAgICB9Cn0K
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步 Tushare <c>stk_premarket</c>（doc_id=329，每日股本·盘前）。
+/// 该接口需单独开通「盘前股本」权限；按交易日逐日拉取最近 10 个自然日，
+/// 结果按 (TradeDate, TsCode) 幂等 upsert。
+/// </summary>
+public sealed class StockPremarketSyncJob : ISyncJob
+{
+    private const int RecentDays = 10;
+
+    public string JobKey => "tushare.stk_premarket";
+    public string ApiName => "stk_premarket";
+    public string DisplayName => "每日股本·盘前（Tushare stk_premarket）";
+
+    private readonly TushareClient _client;
+    public StockPremarketSyncJob(TushareClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync($"开始调用 Tushare stk_premarket 接口（最近 {RecentDays} 个自然日，逐日拉取）...");
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        await ctx.InfoAsync($"接口地址：{connection.BaseUrl}，单页上限：{connection.PageLimit}，超时：{connection.TimeoutSeconds}s。");
+
+        var syncedAt = DateTime.UtcNow;
+        var dates = TushareSyncHelpers.RecentDates(RecentDays);
+        var rows = new List<StockPremarket>();
+        var hitDays = 0;
+
+        foreach (var date in dates)
+        {
+            var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>
+            {
+                ["trade_date"] = date
+            }, connection, ct);
+
+            if (result.Items.Count == 0) continue;
+            hitDays++;
+
+            var idx = TushareClient.IndexFields(result.Fields);
+            foreach (var item in result.Items)
+            {
+                var tsCode = TushareClient.GetCell(item, idx, "ts_code");
+                if (string.IsNullOrWhiteSpace(tsCode)) continue;
+
+                rows.Add(new StockPremarket
+                {
+                    TradeDate = TushareClient.GetCell(item, idx, "trade_date") ?? date,
+                    TsCode = tsCode,
+                    TotalShare = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "total_share")),
+                    FloatShare = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "float_share")),
+                    PreClose = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "pre_close")),
+                    UpLimit = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "up_limit")),
+                    DownLimit = TushareSyncHelpers.ParseDouble(TushareClient.GetCell(item, idx, "down_limit")),
+                    SyncedAtUtc = syncedAt
+                });
+            }
+        }
+
+        await ctx.InfoAsync($"拉取完成：{hitDays}/{dates.Count} 个交易日有数据，共 {rows.Count} 行。");
+        if (rows.Count == 0)
+        {
+            await ctx.WarnAsync("接口返回 0 行（可能尚未开通「盘前股本」权限），本次不写入数据库。");
+            return 0;
+        }
+
+        await ctx.InfoAsync($"开始写入：本地现存 {await ctx.Db.StockPremarkets.CountAsync(ct)} 行（upsert）...");
+
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.StockPremarkets.Where(x => dates.Contains(x.TradeDate)),
+            rows,
+            r => TushareSyncHelpers.Key(r.TradeDate, r.TsCode),
+            e => TushareSyncHelpers.Key(e.TradeDate, e.TsCode),
+            r => r,
+            Apply,
+            ct);
+
+        await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(StockPremarket target, StockPremarket src)
+    {
+        target.TotalShare = src.TotalShare;
+        target.FloatShare = src.FloatShare;
+        target.PreClose = src.PreClose;
+        target.UpLimit = src.UpLimit;
+        target.DownLimit = src.DownLimit;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+}

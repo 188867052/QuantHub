@@ -1,1 +1,253 @@
-IyBRdWFudEh1YiBEYXRhIFBsYXRmb3JtDQoNCuS4gOS4qumdouWQkemHj+WMlueglOeptueahOaVsOaNruS6p+WTgee9keermSBNVlDvvIzljIXlkKsgUmVhY3Qg5YmN56uv44CBQVNQLk5FVCBDb3JlIFdlYiBBUEkg5ZKMIFNRTGl0ZSDmlbDmja7lupPjgILop4bop4nkuI7kv6Hmga/mnrbmnoTlj4LogIPkuobmlbDmja7nm67lvZXnsbvkuqflk4HvvIzkvYbkvb/nlKjni6znq4vlk4HniYzjgIHmlofmoYjlkozpobXpnaLntKDmnZDjgIINCg0KPiDlvZPliY3ooYzmg4XmlbDmja7mmK/nlKjkuo7lsZXnpLrnu5PmnoTlkowgQVBJIOW3peS9nOa1geeahOaooeaLn+agt+acrO+8jOS4jeaYr+ecn+WunuihjOaDhe+8jOS5n+S4jeW6lOS9nOS4uuaKlei1hOS+neaNruOAgumhueebruS4jeWMheWQq+ecn+WunuaVsOaNrua6kOaOiOadg+OAgeWcqOe6v+aUr+S7mOOAgemCruS7tumqjOivgeaIlueUn+S6p+e6p+i0puaIt+euoeeQhuOAgg0KDQojIyDpobnnm67nu5PmnoQNCg0KYGBgdGV4dA0KYmFja2VuZC9hcGkvICAgICAgICAgICAgQVNQLk5FVCBDb3JlIDEwIFdlYiBBUEnjgIFFRiBDb3JlIOaVsOaNruiuv+mXruWPiiBNaWdyYXRpb25zIOiEmuacrA0KZnJvbnRlbmQvICAgICAgICAgICAgICAgUmVhY3TjgIFWaXRl44CB5ZON5bqU5byP572R56uZDQpgYGANCg0KIyMg5Yqf6IO9DQoNCi0g6aaW6aG144CB5pWw5o2u55uu5b2V5pCc57Si5LiO5biC5Zy6562b6YCJ44CB5pWw5o2u6ZuG6K+m5oOF5ZKM5a2X5q615a2X5YW4DQotIEpTT04vQ1NWIOihjOaDheagt+acrOafpeivouS4jiBDU1Yg5LiL6L29DQotIEFQSSDmjqXlhaXmlofmoaPjgIHnoJTnqbbmjIfljZfjgIHmlrnmoYjku4vnu40NCi0g6LSt5Lmw6aG177ya6YeP5YyW5pWw5o2uIC8gQVBJIOWPjCBUYWIg5pa55qGI5Y2h44CBODAg6aG55Y2V6aG55pWw5o2u55uu5b2V77yI5pCc57Si44CB5YiG57G7562b6YCJ44CB5piO57uG5by556qX77yJ44CB6LSt54mp6L2m5a6e5pe25qC45Lu344CB57uT566X6aG15LiO5ryU56S66K6i5Y2VDQotIOi0puaIt+mhteiuouWNleiusOW9le+8m+W3sui0reWVhuWTgeaLpuaIquOAgeWll+mkkOWNh+e6p+aXtuiHquWKqOaKteaJo+W3sui0reWNlemhuemHkeminQ0KLSDpgq7nrrHms6jlhozlkoznmbvlvZXvvIxQQktERjIg5a+G56CB5ZOI5biM77yMSldUIOiuv+mXruS7pOeJjA0KLSDpobbmoI/otKbmiLfkuIvmi4noj5zljZXvvIjotKbmiLfkuK3lv4MgLyDmiJHnmoTorqLljZUgLyDkv67mlLnlr4bnoIEgLyDpgIDlh7rnmbvlvZXvvInjgIHni6znq4vnmoTjgIzmiJHnmoTorqLljZXjgI3pobXpnaLkuI7kv67mlLnlr4bnoIHlvLnnqpcNCi0g566h55CG5ZCO5Y+w44CM6K6i5Y2V566h55CG44CN6aG177yI6ZyAIGBvcmRlcnMubWFuYWdlYCDmnYPpmZDvvInvvJrmjInorqLljZXlj7cv6YKu566x5pCc57Si44CB5oyJ54q25oCB562b6YCJ77yM5bm25Y+v5bCG5b2T5YmN562b6YCJ5LiL55qE5YWo6YOo6K6i5Y2V5a+85Ye65Li6IEV4Y2Vs77yIYC54bHN4YO+8jOWQq+OAjOiuouWNleWIl+ihqOOAjeS4juOAjOWVhuWTgeaYjue7huOAjeS4pOS4quW3peS9nOihqO+8iQ0KLSDnrqHnkIblkI7lj7DjgIzmlbDmja7lupPmtY/op4jjgI3pobXvvIjpnIAgYGRhdGFiYXNlLnZpZXdgIOadg+mZkO+8ie+8muWPquivu+afpeeci+aJgOacieaVsOaNruihqO+8jOaUr+aMgeihqOWQjeaQnOe0ouOAgeWtl+auteaQnOe0ouOAgeWIhumhteS4juWIl+aOkuW6j++8m+aVj+aEn+Wtl+auteiHquWKqOiEseaVj++8jOW5tuWPr+WwhuW9k+WJjeihqOaMieaQnOe0ouivjeS4juaOkuW6j+WIl+WvvOWHuuS4uiBFeGNlbO+8iGAueGxzeGDvvIzljZXmrKHmnIDlpJogNTAsMDAwIOihjO+8jOi2heWHuuaXtuaIquaWreW5tuaPkOekuu+8iQ0KLSDnrqHnkIblkZjlj6/liJvlu7rop5LoibLjgIHphY3nva7mnYPpmZDvvIzlubbkuLrnlKjmiLfliIbphY3op5LoibLvvJvlrqLmnI3mnYPpmZDlj6/nlKjkuo7lpITnkIblrqLmiLflt6XljZUNCi0g5omA5pyJIGAvYXBpYCDor7fmsYLoh6rliqjlhpnlhaUgYEFwaUxvZ3NgIOaXpeW/l+ihqO+8m+euoeeQhuWQjuWPsOOAjEFQSSDml6Xlv5fjgI3pobXmj5Dkvpvnu5/orqHjgIHmo4DntKLjgIHnrZvpgInjgIHmjpLluo/jgIHliIbpobXjgIHor6bmg4XkuI7muIXnkIbvvIjpnIAgYGxvZ3MubWFuYWdlYCDmnYPpmZDvvIkNCi0g566h55CG5ZCO5Y+w44CM55So5oi355m75b2V6K6w5b2V44CN6aG15qOA57Si5oiQ5YqfL+Wksei0peeahOeZu+W9leWwneivle+8jOaUr+aMgeaMiemCrueuseOAgUlQ44CB5a6i5oi356uv5ZKM5pel5pyf5pCc57Si77yI6ZyAIGBsb2dzLm1hbmFnZWAg5p2D6ZmQ77yJDQotIOeuoeeQhuWQjuWPsOOAjOezu+e7n+ebkeaOp+OAjemhte+8iOmcgCBgc3lzdGVtLm1vbml0b3JgIOadg+mZkO+8ie+8muavjyAyIOenkumHh+agtyBDUFXjgIHlhoXlrZjjgIHnvZHnu5zlkJ7lkJDvvIzlsZXnpLrotovlir/lm77jgIHnvZHljaHntK/orqHmtYHph4/jgIFTUUxpdGUg5Li75paH5Lu2L1dBTC9TSE0g5aSn5bCP5LiO56OB55uY5a656YePDQotIOeuoeeQhuWQjuWPsOOAjFJlbGVhc2Ug5omn6KGM6K6w5b2V44CN6aG177yI6ZyAIGByZWxlYXNlcy52aWV3YCDmnYPpmZDvvInvvJrmjInmibnmrKHmn6XnnIvmr4/mrKHlj5HluIMv5ZCv5Yqo5omn6KGM55qEIFNRTCDohJrmnKzjgIHnirbmgIHjgIHogJfml7bkuI7moKHpqozlkowNCi0g566h55CG5ZCO5Y+w44CM55m+5bqm572R55uY6ZO+5o6l44CN6aG177yI6ZyAIGBuZXRkaXNrLm1hbmFnZWAg5p2D6ZmQ77yJ77ya57u05oqk5YiG5Lqr6ZO+5o6l5LiO5o+Q5Y+W56CB44CB5YiG57G744CB5paH5Lu25aSn5bCP44CB6L+H5pyf5pe26Ze044CB6K6/6Zeu5Lq65pWw5LiK6ZmQ44CB5o6S5bqP5LiO5ZCv5YGc54q25oCB77yb5pSv5oyB5pCc57Si562b6YCJ5o6S5bqP44CB5LiA6ZSu5aSN5Yi277yI5LuF6ZO+5o6lK+aPkOWPluegge+8ieOAgSoq5omL5Yqo5qOA5rWL6ZO+5o6l5piv5ZCm5Y+v5Lul5omT5byA5bm25qCH6K6w44CM5piv5ZCm5bey5aSx5pWI44CNKirvvIzmiZPlvIDpk77mjqXorqHlhaXorr/pl67kurrmlbDvvIzovr7liLDkuIrpmZAv6L+H5pyfL+WBnOeUqC/lt7LlpLHmlYjlkI7mi5Lnu53orr/pl64NCi0g5q+P5qyh5ZCv5Yqo5omn6KGM5bmC562J6KGo5a6a5LmJ6ISa5pys5ZKM56eN5a2Q6ISa5pys77yM5bm26YCa6L+H5LiA5qyh5oCn6ISa5pys5pel5b+X566h55CG6L+B56e75ZKM5ryU56S65pWw5o2uDQotIFZpdGUg5pys5Zyw5byA5Y+R5pyN5Yqh5Zmo5Luj55CGIEFQSSDor7fmsYINCg0KIyMg5pys5Zyw6L+Q6KGMDQoNCumcgOimgSAuTkVUIDEwIFNESyDlkowgTm9kZS5qcyAyMC4xOSvvvIjmiJYgMjIuMTIr77yJ44CC5pys5Zyw5byA5Y+R5LiO5LqR56uv5ryU56S657uf5LiA5L2/55SoIFNRTGl0Ze+8jOm7mOiupOaVsOaNruW6k+aWh+S7tiBgcWRjZGF0YS5kYmAg5L2N5LqO5ZCv5Yqo55uu5b2V77yM5bm25bey6YCa6L+HIGAuZ2l0aWdub3JlYCDmjpLpmaTvvIzkuI3kvJrmj5DkuqTliLDku5PlupPjgIINCg0K5omT5byA5Lik5LiqIFBvd2VyU2hlbGwg57uI56uv77yM5bm25Zyo5Lik5Liq57uI56uv5Lit5YWI6L+b5YWl6aG555uu55uu5b2V77yaDQoNCmBgYHBvd2Vyc2hlbGwNClNldC1Mb2NhdGlvbiBEOlxyZXBvc1xxdWFudA0KYGBgDQoNCuesrOS4gOS4que7iOerr+WQr+WKqCBBUEnvvJoNCg0KYGBgcG93ZXJzaGVsbA0KJGVudjpCb290c3RyYXBfX0FkbWluRW1haWwgPSAiYWRtaW5AZXhhbXBsZS5jb20iDQpkb3RuZXQgcnVuIC0tcHJvamVjdCAuXGJhY2tlbmRcYXBpXGFwaS5jc3Byb2oNCmBgYA0KDQrlsIYgYEJvb3RzdHJhcF9fQWRtaW5FbWFpbGAg6K6+572u5Li66ZyA6KaB5o6I5LqI566h55CG5ZGY55qE6LSm5oi36YKu566x44CC6K+l6YKu566x5rOo5YaM5ZCO5Lya6Ieq5Yqo6I635b6X566h55CG5ZGY6KeS6Imy77yb6Iul6LSm5oi35bey5a2Y5Zyo77yMQVBJIOS4i+asoeWQr+WKqOaXtuS8muWujOaIkOaOiOS6iOOAguWIneWni+WMluWPquaJp+ihjOS4gOasoe+8jOS5i+WQjuWPr+WcqOe9keermeeuoeeQhuWQjuWPsOiwg+aVtOeUqOaIt+inkuiJsu+8jOS4jeS8muWcqOavj+asoeWQr+WKqOaXtumHjeaWsOimhuebluOAgg0KDQrnrKzkuozkuKrnu4jnq6/lkK/liqggUmVhY3Qg5byA5Y+R5pyN5Yqh5Zmo77yaDQoNCmBgYHBvd2Vyc2hlbGwNClNldC1Mb2NhdGlvbiAuXGZyb250ZW5kDQpucG0gaW5zdGFsbA0KbnBtIHJ1biBkZXYNCmBgYA0KDQrmtY/op4jlmajmiZPlvIAgYGh0dHA6Ly9sb2NhbGhvc3Q6NTE3M2DjgIJWaXRlIOS8muWwhiBgL2FwaWAg6K+35rGC5Luj55CG5YiwIGBodHRwOi8vbG9jYWxob3N0OjUwODFg44CCQVBJIOWQr+WKqOaXtuS8muaMiSBgYmFja2VuZC9hcGkvTWlncmF0aW9ucy9UYWJsZXMvX09yZGVyLnR4dGAg5omn6KGM6KGo5a6a5LmJ6ISa5pys77yM5bm25oyJIGBiYWNrZW5kL2FwaS9NaWdyYXRpb25zL29uY2UvX09yZGVyLnR4dGAg5omn6KGM5bCa5pyq5bqU55So55qE5LiA5qyh5oCn6ISa5pys44CCDQoNCiMjIOiHquWKqOWMlua1i+ivlQ0KDQrlkI7nq6/vvIh4VW5pdO+8jOimhueblumZkOa1geOAgeaOpeWPo+ebruW9lS/ni6znq4vooaggc2NoZW1h44CBQXV0b01hcHBlciDmmKDlsITkuI7mnprkuL7lpZHnuqbvvInvvJoNCg0KYGBgcG93ZXJzaGVsbA0KZG90bmV0IHRlc3QgLlxiYWNrZW5kXHRlc3RzXGFwaS50ZXN0c1xhcGkudGVzdHMuY3Nwcm9qDQpgYGANCg0K5YmN56uv77yIVml0ZXN0ICsgVGVzdGluZyBMaWJyYXJ577yM6KaG55uWIGB1c2VBZG1pbkxpc3RgIOS4jiBgYXBpLmpzYO+8ie+8mg0KDQpgYGBwb3dlcnNoZWxsDQpTZXQtTG9jYXRpb24gLlxmcm9udGVuZA0KbnBtIGluc3RhbGwNCm5wbSB0ZXN0DQpgYGANCg0KIyMg5pWw5o2u5bqT6ISa5pysDQoNCuavj+S4quiEmuacrOebruW9leS4i+eUqCBgX09yZGVyLnR4dGAg5YiX5Ye65omn6KGM6aG65bqP77yI5LiL5YiS57q/5YmN57yA5L2/5YW25Zyo5oyJ5paH5Lu25ZCN5o6S5bqP5pe25Zu65a6a5Zyo56uv54K577yM5L6/5LqO5p+l5om+77yJ77yb5q+P6KGM5LiA5Liq6ISa5pys5ZCN77yMYCNgIOW8gOWktOS4uuazqOmHiu+8jOacquWIl+WHuueahCBgKi5zcWxgIOS8muaMieaWh+S7tuWQjemhuuW6j+i/veWKoOW5tue7meWHuuitpuWRiuOAgg0KDQotIGBiYWNrZW5kL2FwaS9NaWdyYXRpb25zL1RhYmxlcy9g77ya5q+P5byg6KGo5LiA5LiqIFNRTCDmlofku7bvvIzmr4/mrKEgQVBJIOWQr+WKqO+8iOWMheaLrOWPkeW4g+mHjeWQr++8iemDveS8muaJp+ihjOOAguihqOe7k+aehOWSjOWfuuehgOaVsOaNruW/hemhu+W5guetie+8m+aJp+ihjOmhuuW6j+eUsSBgX09yZGVyLnR4dGAg5o6n5Yi244CC5pWw5o2u6ZuG55uu5b2V5L+h5oGv5ZyoIGBEYXRhU2V0cy5zcWxgIOS4reWQjOatpe+8m2BPcmRlcnMuc3FsYCAvIGBPcmRlckl0ZW1zLnNxbGAg5YiG5Yir5Yib5bu66K6i5Y2V5Li76KGo5LiO5piO57uG6KGo77yMYEFwaUxvZ3Muc3FsYCDliJvlu7ogQVBJIOiwg+eUqOaXpeW/l+ihqO+8jGBCYWlkdVBhbkxpbmtzLnNxbGAg5Yib5bu655m+5bqm572R55uY5YiG5Lqr6ZO+5o6l6KGo44CCDQotIGBiYWNrZW5kL2FwaS9NaWdyYXRpb25zL1NlZWRzL2DvvJrmr4/mrKHlkK/liqjmiafooYznmoTluYLnrYnmlbDmja7np43lrZDohJrmnKzvvIjlhYjmuIXnkIblho3mj5LlhaXvvInvvIznlLEgYF9PcmRlci50eHRgIOaOp+WItumhuuW6j++8m+inkuiJsuOAgeadg+mZkOWPiuWFtuaYoOWwhOWcqCBgUmJhY19zZWVkLnNxbGAg5Lit57u05oqk44CCDQotIGBiYWNrZW5kL2FwaS9NaWdyYXRpb25zL29uY2UvYO+8muWPquaJp+ihjOS4gOasoeeahCBTUUwg5paH5Lu277yM5LuF55So5LqO5peg5rOV55Sx6KGo6ISa5pys6Ieq5Yqo5a6M5oiQ55qE5LiA5qyh5oCn5pWw5o2u6L+B56e744CC5paw5aKe6ISa5pys5bm26L+95Yqg5YiwIGBfT3JkZXIudHh0YO+8m+S4jeimgeS/ruaUueW3sue7j+aJp+ihjOi/h+eahOiEmuacrOOAguW9k+WJjeS/neeVmSBgT2ZmZXJzX2luaXQuc3FsYO+8iOWVhuWTgeaWueahiOS4juWIhuexu+aVsOaNruenjeWtkO+8ieWSjCBgU3luY0pvYnNfc3RhZ2dlcl9kYWlseV9ydW5fYXQuc3FsYO+8iOaXp+S7u+WKoeiwg+W6puaXtumXtOmUmeWzsO+8ieOAgg0KLSBgU2NoZW1hU3luY2hyb25pemVyYCDku6UgYFRhYmxlcy8qLnNxbGAg5Li65ZSv5LiAIHNjaGVtYSDmnaXmupDvvIzlnKjooajohJrmnKzmiafooYzlkI7oh6rliqjmiornur/kuIrlupPlr7npvZDliLDohJrmnKzlrprkuYnvvJrmlrDlop7liJfjgIHliJvlu7ov6YeN5bu6L+WIoOmZpOe0ouW8leOAguWIl+eahCByZW5hbWUvZGVsZXRlIOS4jeWBmuiHquWKqOaOqOaWre+8jOmcgOaJi+WGmSBvbmNlIOiEmuacrOOAguaJgOaciSBEREwg5LulIGBTY3JpcHRUeXBlPVNjaGVtYWAg6K6w5YWl5pel5b+X44CC6K6+6K6h57qm5a6a6KeB5qC555uu5b2VIGBpbnN0cnVjdGlvbi1kYXRhYmFzZS5tZGDvvIjmlbDmja7lupPkuJPpobnvvInlj4ogW+aMh+S7pOe0ouW8lV0oLi9pbnN0cnVjdGlvbi5tZCnjgIINCi0gYGJhY2tlbmQvYXBpL01pZ3JhdGlvbnMvVGFibGVzL19fTWlncmF0aW9uTG9ncy5zcWxgIOWIm+W7uiBgX19NaWdyYXRpb25Mb2dzYOOAguaJp+ihjOWZqOiusOW9leiEmuacrOexu+Wei+OAgeWQjeensOOAgVNIQS0yNTbjgIHnirbmgIHjgIHogJfml7bjgIHplJnor6/kv6Hmga/lkozmibnmrKHvvJvlt7LmiafooYznmoTkuIDmrKHmgKfohJrmnKzoi6XmoKHpqozlkozlj5jljJbvvIxBUEkg5Lya5oql6ZSZ6ICM5LiN5Lya6Z2Z6buY6YeN6LeR44CCDQotIOaXp+eJiCBgUWRjRGF0YVNjcmlwdExvZ2Ag5Lit55qE5omn6KGM6K6w5b2V5Lya5a+85YWl5paw5pel5b+X6KGo77yM5pen6KGo5L+d55WZ44CC6ISa5pys5aSx6LSl5Lya6K6w5b2V5aSx6LSl54q25oCB5bm25L2/IEFQSSDlkK/liqjlpLHotKXjgIINCg0KIyMgQVBJIOekuuS+iw0KDQrliJflh7rmlbDmja7pm4bvvJoNCg0KYGBgaHR0cA0KR0VUIC9hcGkvZGF0YXNldHM/cT3ml6Xnur8mbWFya2V0PUElMjDogqENCmBgYA0KDQrmn6Xor6LooYzmg4XorrDlvZXvvJoNCg0KYGBgaHR0cA0KR0VUIC9hcGkvZGF0YXNldHMvY24tZGFpbHkvcmVjb3Jkcz9zeW1ib2w9NjAwNTE5LlNIJmZyb209MjAyNS0xMi0wOCZ0bz0yMDI1LTEyLTEyDQpgYGANCg0K5a+85Ye6IENTVu+8mg0KDQpgYGBodHRwDQpHRVQgL2FwaS9kYXRhc2V0cy9jbi1kYWlseS9yZWNvcmRzP2Zvcm1hdD1jc3YmbGltaXQ9MTAwDQpgYGANCg0KIyMjIOeZvuW6pue9keebmOmTvuaOpeeuoeeQhu+8iOmcgCBgbmV0ZGlzay5tYW5hZ2VgIOadg+mZkO+8iQ0KDQrnrqHnkIblkI7lj7AgYC9hZG1pbi9uZXRkaXNrYCDkvb/nlKjku6XkuIvmjqXlj6PvvJvliIbkuqvpk77mjqXlj6rmjqXlj5cgYHBhbi5iYWlkdS5jb21gIC8gYHl1bi5iYWlkdS5jb21gIOeahCBgL3MvYOOAgWAvc2hhcmUvYCDmiJbluKYgYHN1cmxgIOWPguaVsOeahOWcsOWdgO+8jOmTvuaOpeS4reeahCBgcHdkYCDlj4LmlbDkvJroh6rliqjop6PmnpDkuLrmj5Dlj5bnoIHvvIzlrZjlgqjml7bop4TojIPljJbliLAgYFNoYXJlVXJsYO+8jOWTjeW6lOS4reeahCBgc2hhcmVMaW5rYCDkvJrph43mlrDmi7zkuIogYHB3ZGAg5Y+C5pWw5L6/5LqO55u05o6l5YiG5Lqr44CCDQoNCmBgYGh0dHANCkdFVCAgICAvYXBpL2FkbWluL25ldGRpc2stbGlua3M/cGFnZT0xJnBhZ2VTaXplPTIwJnNlYXJjaD0mY2F0ZWdvcnk9JnN0YXR1cz1lbmFibGVkJnNvcnRCeT10aW1lJnNvcnREaXI9ZGVzYw0KR0VUICAgIC9hcGkvYWRtaW4vbmV0ZGlzay1saW5rcy97aWR9DQpQT1NUICAgL2FwaS9hZG1pbi9uZXRkaXNrLWxpbmtzDQpQVVQgICAgL2FwaS9hZG1pbi9uZXRkaXNrLWxpbmtzL3tpZH0NCkRFTEVURSAvYXBpL2FkbWluL25ldGRpc2stbGlua3Mve2lkfQ0KUE9TVCAgIC9hcGkvYWRtaW4vbmV0ZGlzay1saW5rcy97aWR9L3RvZ2dsZSAgIHsiaXNFbmFibGVkIjogZmFsc2V9ICAgIyDnnIHnlaUgYm9keSDliJnliIfmjaLlvZPliY3nirbmgIENClBPU1QgICAvYXBpL2FkbWluL25ldGRpc2stbGlua3Mve2lkfS9jb3B5ICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5LuF6L+U5Zue6ZO+5o6lICsg5o+Q5Y+W56CB55qE5YiG5Lqr5paH5pysDQpQT1NUICAgL2FwaS9hZG1pbi9uZXRkaXNrLWxpbmtzL3tpZH0vdmlzaXQgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOiuv+mXruS6uuaVsCArMe+8jOagoemqjOi/h+acn+aXtumXtC/kurrmlbDkuIrpmZAv5ZCv5YGcL+WkseaViA0KUE9TVCAgIC9hcGkvYWRtaW4vbmV0ZGlzay1saW5rcy97aWR9L2NoZWNrICAgICAgICAgICAgICAgICAgICAgICAgICAjIOaJi+WKqOajgOa1i+mTvuaOpeaYr+WQpuWPr+S7peaJk+W8gOW5tuWGmeWFpeajgOa1i+e7k+aenA0KYGBgDQoNCmB2aXNpdExpbWl0YCDkuLrorr/pl67kurrmlbDkuIrpmZDvvIgwIOihqOekuuS4jemZkOWItu+8ie+8jGBleHBpcmVBdFV0Y2Ag5Li66L+H5pyf5pe26Ze077yI55WZ56m65rC45LmF5pyJ5pWI77yJ44CCYC9jb3B5YCDlj6rov5Tlm54gYHNoYXJlTGlua2Ag5LiOIGB0ZXh0YO+8iOmTvuaOpSArIOaPkOWPluegge+8jOS4jeWQq+agh+mimOOAgeS4jeiuoeaVsO+8ie+8m2AvdmlzaXRgIOaJjeiuoeWFpeiuv+mXruS6uuaVsO+8jOmTvuaOpeWBnOeUqOOAgeW3suWkseaViOOAgeW3sui/h+acn+aIlui+vuWIsOS4iumZkOaXtui/lOWbniA0MDDvvIzmiJDlip/lkI7ov5Tlm57lj6/miZPlvIDnmoQgYHNoYXJlTGlua2DjgIJgL2NoZWNrYCDnlLHmnI3liqHnq6/nnJ/lrp7or7fmsYLnmb7luqbnvZHnm5jliIbkuqvpobXvvJo0MDQg5oiW5ZG95Lit44CM6aG16Z2i5LiN5a2Y5ZyoIC8g5YiG5Lqr5bey5Y+W5raIIC8g6ZO+5o6l5bey5aSx5pWI44CN562J5paH5qGI5qCH6K6w5Li6IGBpbnZhbGlkYO+8iGBpc0ludmFsaWQ9dHJ1ZWDvvInvvIzot7PovazliLAgYC9zaGFyZS9pbml0YOOAjOivt+i+k+WFpeaPkOWPlueggeOAjemhteagh+iusOS4uiBgdmFsaWRg77yM5Y+N54is6aqM6K+B6aG144CBNXh444CB6LaF5pe2562J6K6w5Li6IGB1bmtub3duYO+8jOe7k+aenOWGmeWFpSBgSXNJbnZhbGlkYCAvIGBDaGVja1N0YXR1c2AgLyBgQ2hlY2tNZXNzYWdlYCAvIGBDaGVja0h0dHBTdGF0dXNgIC8gYExhc3RDaGVja2VkQXRVdGNgIOW5tuWxleekuuWcqOWIl+ihqO+8m+S/ruaUueWIhuS6q+mTvuaOpeaIluaPkOWPlueggeS8mua4heepuuaXp+ajgOa1i+e7k+aenO+8jOmcgOmHjeaWsOajgOa1i+OAguajgOa1i+S4jeiuoeWFpeiuv+mXruS6uuaVsOOAguWIl+ihqOWTjeW6lOWMheWQqyBgaXRlbXNg44CBYHRvdGFsYOOAgWBzb3J0Qnlg44CBYHNvcnREaXJg44CBYHN0YXRzYO+8iOaAu+aVsC/lkK/nlKgv5YGc55SoL+i/h+acny/ntK/orqHorr/pl67kurrmlbAv5bey6L6+5LiK6ZmQ5pWwL+W3suWkseaViOaVsC/liIbnsbvmlbDvvInkuI4gYGNhdGVnb3JpZXNg77yI5YiG57G75Y+K5pWw6YeP77yJ77ybYHN0YXR1cz1mdWxsYCDnrZvpgInlt7Lovr7kuIrpmZDjgIFgc3RhdHVzPWludmFsaWRgIOetm+mAieW3suWkseaViO+8jGBzb3J0Qnk9dmlzaXRzYCDmjInorr/pl67kurrmlbDmjpLluo/jgIFgc29ydEJ5PWNoZWNrYCDmjInmnIDlkI7mo4DmtYvml7bpl7TmjpLluo/jgILmnYPpmZDnlLEgYFNlZWRzL1JiYWNfc2VlZC5zcWxgIOe7tOaKpO+8jGFkbWluIOinkuiJsuiHquWKqOiOt+W+l+WFqOmDqOadg+mZkOOAgg0KDQojIyMg5pWw5o2u5ZCM5q2l57uf6K6h77yI6ZyAIGBzeW5jLm1hbmFnZWAg5p2D6ZmQ77yJDQoNCueuoeeQhuWQjuWPsCBgL2FkbWluL3N5bmNgIOeahOihqOagvOS4iuaWueacieOAjOaVsOaNrue7n+iuoeOAjeWMuu+8jOaVsOaNruadpeiHqu+8mg0KDQpgYGBodHRwDQpHRVQgL2FwaS9hZG1pbi9zeW5jL3N0YXRzDQpgYGANCg0K56uv54K56IGa5ZCI6L+U5Zue5Lu75Yqh5oC75pWwL+WQr+eUqC/lgZznlKgv6L+Q6KGM5Lit44CB6L+Q6KGM6K6w5b2V5oC75pWw5LiO5oiQ5YqfL+Wksei0pS/ov5DooYzkuK0v5omL5YqoL+WumuaXtuasoeaVsOOAgee0r+iuoeW9seWTjeihjOaVsOOAgeacgOi/kei/kOihjOaXtumXtOS4juS7u+WKoeOAgTEzIOS4quWfuuehgOaVsOaNrumbhuWQhOiHqueahOihjOaVsO+8iOWQq+ihqOWQjeOAgeacgOi/kei/kOihjOeKtuaAgeOAgeS4iuasoeW9seWTjeihjOaVsO+8ieS4jue0r+iuoeaVsOaNruihjOaVsOOAgumhtemdouS7pSA0IOW8oOe7n+iuoeWNoSArIOaVsOaNrumbhuadoeaVsOaYjue7huWxleekuu+8jOmaj+mhtemdoiAxMiDnp5Loh6rliqjliLfmlrDkuIDotbfmm7TmlrDjgIINCg0KIyMjIOWfuuehgOaVsOaNriBBUEnvvIjlj6/lnKggYC9kb2NzYCDlnKjnur/osIPnlKjvvIkNCg0KYEdFVCAvYXBpL2RvY3MvYXBpc2Ag6L+U5ZueIDEzIOS4quWfuuehgOaVsOaNruaOpeWPo+eahOaWh+aho++8iOi+k+WFpeWPguaVsOOAgei+k+WHuuWtl+auteOAgeiQveihqOOAgVR1c2hhcmUg5a6Y5pa55paH5qGj6ZO+5o6l77yJ77yM5p2l5rqQ5Li6IGBUdXNoYXJlRGF0YXNldENhdGFsb2dg77yM5LiO566h55CG5ZCO5Y+w44CM5pWw5o2u55uR5o6n44CN6K+m5oOF6aG15a6M5YWo5LiA6Ie044CC5q+P5Liq5pWw5o2u6ZuG5a+55bqU5LiA5Liq5YWs5byA5Y+q6K+75p+l6K+i56uv54K577yaDQoNCmBgYGh0dHANCkdFVCAvYXBpL2RhdGEvc3RvY2tfYmFzaWMvcmVjb3Jkcz90c19jb2RlPTYwMDUxOS5TSCZsaW1pdD0yMA0KR0VUIC9hcGkvZGF0YS90cmFkZV9jYWwvcmVjb3Jkcz9leGNoYW5nZT1TU0Umc3RhcnRfZGF0ZT0yMDI2MDEwMSZlbmRfZGF0ZT0yMDI2MTIzMSZsaW1pdD01MA0KYGBgDQoNCuafpeivouWPguaVsOWPquaOpeWPl+ivpeaOpeWPo+aWh+aho+S4reWjsOaYjueahOi+k+WFpeWtl+aute+8iOeZveWQjeWNle+8ie+8jGBzdGFydF9kYXRlYCAvIGBlbmRfZGF0ZWAg5L2c55So5LqO5pWw5o2u6ZuG55qE5pel5pyf5YiX77yMYGxpbWl0YCDojIPlm7QgMeKAkzIwMO+8iOm7mOiupCAyMO+8ieOAguWTjeW6lOW9ouWmgiBgeyBjb2RlLCBtc2csIGRhdGE6IHsgZmllbGRzLCBpdGVtcywgY291bnQsIHRvdGFsLCBoYXNNb3JlIH0gfWDvvIzlubbpmYTluKYgYGtleWDjgIFgYXBpTmFtZWDjgIFgdGFibGVg44CBYGVsYXBzZWRNc2DjgIJgL2RvY3NgIOmhteaPkOS+m+aOpeWPo+ebruW9leS4juOAjOWcqOe6v+iwg+eUqOa1i+ivleOAjemdouadv++8mumAieaLqeaOpeWPo+OAgeWhq+WGmeWPguaVsOWNs+WPr+WPkei1t+ecn+Wunuivt+axguW5tuafpeeci+eKtuaAgeeggeOAgeiAl+aXtuOAgeaVsOaNruihqOagvOS4jiBKU09OIOWTjeW6lO+8jOaXoOmcgCBBUEkgS2V5IOaIlueZu+W9leOAgg0KDQrorqTor4Hnq6/ngrnvvJpgUE9TVCAvYXBpL2F1dGgvcmVnaXN0ZXJgIOWSjCBgUE9TVCAvYXBpL2F1dGgvbG9naW5g44CC5rOo5YaM5a+G56CB6KaB5rGC6Iez5bCRIDEwIOS4quWtl+espuOAguiupOivgeaIkOWKn+WQjui/lOWbnuacieaViOacnyA4IOWwj+aXtueahCBKV1TjgIJgR0VUIC9hcGkvYXV0aC9tZWAg6L+U5Zue5b2T5YmN55So5oi36KeS6Imy5LiO5pyJ5pWI5p2D6ZmQ44CC566h55CG5o6l5Y+j5YyF5ousIGAvYXBpL2FkbWluL3JvbGVzYOOAgWAvYXBpL2FkbWluL3Blcm1pc3Npb25zYOOAgWAvYXBpL2FkbWluL3VzZXJzYOOAgWAvYXBpL2FkbWluL3RpY2tldHNg44CBYC9hcGkvYWRtaW4vb3JkZXJzYOOAgWAvYXBpL2FkbWluL2xvZ3Ng44CBYC9hcGkvYWRtaW4vbG9naW4tcmVjb3Jkc2DjgIFgL2FwaS9hZG1pbi9zeXN0ZW1gIOWSjCBgL2FwaS9hZG1pbi9yZWxlYXNlc2DvvJvmjojmnYPnlLEgQVBJIOagueaNruaVsOaNruW6k+WGheinkuiJsuadg+mZkOWunuaXtuajgOafpeOAgg0KDQpBUEkg5pel5b+X566h55CG56uv54K577yI6ZyAIEJlYXJlciBUb2tlbiDkuI4gYGxvZ3MubWFuYWdlYCDmnYPpmZDvvInvvJoNCg0KYGBgaHR0cA0KR0VUICAgIC9hcGkvYWRtaW4vbG9ncz9wYWdlPTEmcGFnZVNpemU9MjAmbWV0aG9kPUdFVCZyZXN1bHQ9ZmFpbGVkJnNlYXJjaD0vYXBpL29mZmVycyZmcm9tPTIwMjYtMTItMDEmdG89MjAyNi0xMi0xNiZzb3J0Qnk9ZHVyYXRpb24mc29ydERpcj1kZXNjDQpHRVQgICAgL2FwaS9hZG1pbi9sb2dzL3tpZH0gICAgICAgICAgICAgICAgICAgICAgICAjIOWNleadoeaXpeW/l+ivpuaDhQ0KREVMRVRFIC9hcGkvYWRtaW4vbG9ncy9jbGVhcj9vbGRlclRoYW5EYXlzPTMwICAgICAgIyDmuIXnkIYgTiDlpKnliY3ml6Xlv5fvvIwwIOihqOekuuWFqOmDqA0KR0VUICAgIC9hcGkvYWRtaW4vbG9naW4tcmVjb3Jkcz9zZWFyY2g9ZXhhbXBsZS5jb20mcGFnZT0xJnBhZ2VTaXplPTIwJnJlc3VsdD1mYWlsZWQNCmBgYA0KDQrmr4/mrKEgYC9hcGlgIOivt+axgumDveS8mueUseS4remXtOS7tuiusOW9leaWueazleOAgei3r+W+hOOAgei3r+eUseaooeadv+OAgeeKtuaAgeeggeOAgeiAl+aXtuOAgeeUqOaIt+OAgUlQ44CBVXNlci1BZ2VudCDkuI7or7fmsYLkvZPvvIjlr4bnoIHjgIHku6TniYznrYnmlY/mhJ/lrZfmrrXoh6rliqjmm7/mjaLkuLogYCoqKmDvvInvvIzlhpnlhaUgYEFwaUxvZ3NgIOihqOOAguWIl+ihqOWTjeW6lOmZhOW4puiwg+eUqOaAu+aVsOOAgeWksei0peaVsOOAgeW5s+Wdh+iAl+aXtuOAgeS7iuaXpeiwg+eUqOS4jueDremXqOaOpeWPo+e7n+iuoeOAgg0KDQrliJfooajmlK/mjIEgYHNvcnRCeWDvvIhgdGltZWDjgIFgZHVyYXRpb25g44CBYHN0YXR1c2DjgIFgbWV0aG9kYOOAgWBwYXRoYOOAgWB1c2VyYOOAgWBpcGDvvInkuI4gYHNvcnREaXJg77yIYGFzY2AgLyBgZGVzY2DvvInvvJvpu5jorqTmjInor7fmsYLml7bpl7TpmY3luo/vvIzmnKrnn6XlgLzlm57pgIDpu5jorqTjgILmiYDmnInmjpLluo/pg73ku6Xml6Xlv5cgSWQg5L2c5Li656iz5a6a5qyh57qn6ZSu77yM5L+d6K+B57+76aG15LiN6YeN5aSN44CB5LiN5ryP6KGM44CC566h55CG5ZCO5Y+w5Y+v54K55Ye76KGo5aS05YiH5o2i5o6S5bqP77yM5Lmf5Y+v55So44CM5o6S5bqPIC8g6aG65bqP44CN5LiL5ouJ6YCJ5oup77yI56e75Yqo56uv5ZCM5qC35Y+v55So77yJ44CCDQoNCuezu+e7n+ebkeaOp+err+eCue+8iOmcgCBCZWFyZXIgVG9rZW4g5LiOIGBzeXN0ZW0ubW9uaXRvcmAg5p2D6ZmQ77yJ77yaDQoNCmBgYGh0dHANCkdFVCAgICAvYXBpL2FkbWluL3N5c3RlbQ0KYGBgDQoNCmBTeXN0ZW1NZXRyaWNzU2VydmljZWAg5L2c5Li65ZCO5Y+w5pyN5Yqh5q+PIDIg56eS6YeH5qC35LiA5qyh5bm25L+d55WZ5pyA6L+RIDYwIOS4queCue+8mkxpbnV4IOivu+WPliBgL3Byb2Mvc3RhdGDjgIFgL3Byb2MvbWVtaW5mb2DjgIFgL3Byb2MvbmV0L2RldmDvvIxXaW5kb3dzIOS9v+eUqCBgR2V0U3lzdGVtVGltZXNg44CBYEdsb2JhbE1lbW9yeVN0YXR1c0V4YCDkuI7nvZHljaHnu5/orqHjgILlk43lupTlkKsgQ1BV77yI5pW05py65LiO6L+b56iL77yJ44CB5YaF5a2Y44CB572R57uc5a6e5pe26YCf546H5LiO57Sv6K6h5rWB6YeP44CB5ZCE572R5Y2h5piO57uG44CBU1FMaXRlIOS4u+aWh+S7ti9XQUwvU0hNIOWkp+Wwj+OAgeejgeebmOWuuemHj+S4juWOhuWPsumHh+agt+eCue+8m+aVsOaNruW6k+aWh+S7tui3r+W+hOeUsei/nuaOpeS4suino+aekO+8jOWuueWZqOiZmuaLn+e9keWNoeW3suaOkumZpOS7pemBv+WFjemHjeWkjeiuoeaVsOOAgg0KDQpSZWxlYXNlIOaJp+ihjOiusOW9leerr+eCue+8iOmcgCBCZWFyZXIgVG9rZW4g5LiOIGByZWxlYXNlcy52aWV3YCDmnYPpmZDvvInvvJoNCg0KYGBgaHR0cA0KR0VUICAgIC9hcGkvYWRtaW4vcmVsZWFzZXM/cGFnZT0xJnBhZ2VTaXplPTIwJmJhdGNoSWQ9JnNjcmlwdFR5cGU9SW5pdCZzdGF0dXM9QXBwbGllZCZzZWFyY2g9JnNvcnRCeT10aW1lJnNvcnREaXI9ZGVzYw0KR0VUICAgIC9hcGkvYWRtaW4vcmVsZWFzZXMve2lkfSAgICAgICAgICAjIOWNleadoeaJp+ihjOiusOW9leivpuaDhQ0KYGBgDQoNCuaVsOaNruadpeiHqiBgTWlncmF0aW9uUnVubmVyYCDnu7TmiqTnmoQgYF9fTWlncmF0aW9uTG9nc2Ag6KGo77yI5Y+q6K+777yJ44CC5YiX6KGo6L+U5Zue5YiG6aG15piO57uG44CB5oyJIDgg6aG557uf6K6h55qE5oC76KeI44CB5Lul5Y+K5pyA6L+RIDYwIOS4qiByZWxlYXNlIOaJueasoeeahOaxh+aAu++8iOiEmuacrOaVsOOAgeaIkOWKny/lpLHotKXmlbDjgIHmgLvogJfml7bjgIHmtonlj4rnsbvlnovvvInvvJvmlK/mjIHmjInmibnmrKHjgIHohJrmnKznsbvlnovjgIHnirbmgIHjgIHlhbPplK7lrZfnrZvpgInvvIzku6Xlj4rml7bpl7Qv6ICX5pe2L+eKtuaAgS/ohJrmnKzlkI0v57G75Z6LL+aJueasoeaOkuW6j+OAgueuoeeQhuWQjuWPsCBgL2FkbWluL3JlbGVhc2VzYCDlj6/ngrnlh7vmibnmrKHljaHniYfnrZvpgInvvIzlubbmn6XnnIvmoKHpqozlkozkuI7plJnor6/kv6Hmga/jgIINCg0K54K55Ye76aG25qCP55So5oi35ZCN5Lya5bGV5byA6LSm5oi35LiL5ouJ6I+c5Y2V77yM5LuO5Lit5Y+v6L+b5YWl6LSm5oi35Lit5b+D44CB5oiR55qE6K6i5Y2V6aG16Z2i77yIYEdFVCAvb3JkZXJzYCDot6/nlLHvvInjgIHmiZPlvIDkv67mlLnlr4bnoIHlvLnnqpfmiJbpgIDlh7rnmbvlvZXvvJvotKbmiLfpobXnmoTjgIzkv67mlLnlr4bnoIHjgI3mjInpkq7lj6/nm7TmjqXmiZPlvIDlkIzkuIDkuKrlvLnnqpfjgIINCg0K5L+u5pS55a+G56CB56uv54K577yaYFBVVCAvYXBpL2F1dGgvcGFzc3dvcmRg77yI6ZyAIEJlYXJlciBUb2tlbu+8ie+8jOivt+axguS9k+S4uiBgeyJjdXJyZW50UGFzc3dvcmQiOiIuLi4iLCJuZXdQYXNzd29yZCI6Ii4uLiIsImNvbmZpcm1QYXNzd29yZCI6Ii4uLiJ9YOOAguaWsOWvhueggeiHs+WwkSAxMCDkuKrlrZfnrKbkuJTkuI3og73kuI7lvZPliY3lr4bnoIHnm7jlkIzjgILmiJDlip/lkI7ov5Tlm57mlrDnmoTorr/pl67ku6TniYzvvJpKV1Qg5YaF5ZCr5a+G56CB5ZOI5biM5oyH57q577yM5pen5Luk54mM5Lya56uL5Y2z5aSx5pWI77yM5YW25LuW6K6+5aSH6ZyA6YeN5paw55m75b2V44CCDQoNCui0reS5sOebuOWFs+err+eCue+8iOWdh+S4uua8lOekuuaVsOaNru+8jOS4jeaOpeWFpeaUr+S7mO+8ie+8mg0KDQpgYGBodHRwDQpHRVQgIC9hcGkvb2ZmZXJzICAgICAgICAgICAgICAgICAjIOaWueahiOOAgeWNlemhueaVsOaNruebruW9leS4juWIhuexuw0KUE9TVCAvYXBpL29yZGVycy9xdW90ZSAgICAgICAgICAgIyB7Im9mZmVySWRzIjpbInBrZ19jb3JlIiwib2Zfc3RvY2tzIl19IOaguOS7t++8jOWQq+W3sui0reaLpuaIquS4juaKteaJow0KUE9TVCAvYXBpL29yZGVycyAgICAgICAgICAgICAgICAgIyDliJvlu7rmvJTnpLrorqLljZXvvIjpnIAgQmVhcmVyIFRva2Vu77yJDQpHRVQgIC9hcGkvb3JkZXJzICAgICAgICAgICAgICAgICAjIOaIkeeahOiuouWNle+8iOmcgCBCZWFyZXIgVG9rZW7vvIkNCmBgYA0KDQpgUE9TVCAvYXBpL29yZGVycy9xdW90ZWAg5Y+v5Yy/5ZCN6LCD55So77yb55m75b2V5ZCO6L+U5Zue55qEIGBjcmVkaXRBbW91bnRgIOS8muaKiui0puWPt+W3sui0reS5sOeahOWNlemhueaVsOaNrumHkemineS7juaWueahiOS7t+S4reaJo+mZpOOAguiuouWNleS/neWtmOWcqCBgT3JkZXJzYCAvIGBPcmRlckl0ZW1zYCDooajkuK3vvIznirbmgIEgYENvbmZpcm1lZGAg5LuF6KGo56S65ryU56S66K6i5Y2V5bey55Sf5oiQ44CCDQoNCueuoeeQhuWQjuWPsOOAjOiuouWNleeuoeeQhuOAjemhte+8iGAvYWRtaW4vb3JkZXJzYO+8jOmcgCBgb3JkZXJzLm1hbmFnZWAg5p2D6ZmQ77yJ55qE44CM5a+85Ye6IEV4Y2Vs44CN5oyJ6ZKu5Lya5oyJ5b2T5YmN5pCc57Si6K+N5LiO54q25oCB562b6YCJ5a+85Ye65YWo6YOo6K6i5Y2V77yI5LiN5Y+X5YiG6aG16ZmQ5Yi277yJ77yaDQoNCmBgYGh0dHANCkdFVCAvYXBpL2FkbWluL29yZGVycy9leHBvcnQ/c3RhdHVzPUNvbmZpcm1lZCZzZWFyY2g9Y3VzdG9tZXJAZXhhbXBsZS5jb20NCmBgYA0KDQror6Xnq6/ngrnpnIDopoEgQmVhcmVyIFRva2Vu77yM55u05o6l6L+U5ZueIGAueGxzeGAg5paH5Lu277yIYENvbnRlbnQtRGlzcG9zaXRpb25gIOW4puaWh+S7tuWQjSBg6K6i5Y2VLXl5eXlNTWRkLUhIbW0ueGxzeGDvvInjgILlt6XkvZznsL/ljIXlkKvkuKTkuKrlt6XkvZzooajvvJrjgIzorqLljZXliJfooajjgI3kuIDooYzkuIDljZXvvIzliJfkuLrorqLljZXlj7fjgIHlrqLmiLfpgq7nrrHjgIHnirbmgIHjgIHllYblk4HpobnmlbDjgIHllYblk4HmmI7nu4bjgIHljp/ku7fjgIHmirXmiaPjgIHlrp7ku5jjgIHkuIvljZXml7bpl7TvvIjljJfkuqzml7bpl7TvvInvvJvjgIzllYblk4HmmI7nu4bjgI3kuIDooYzkuIDkuKrorqLljZXllYblk4HvvIzlkKvorqLljZXlj7fjgIHlrqLmiLfpgq7nrrHjgIHkuIvljZXml7bpl7TjgIHllYblk4HnvJblj7fjgIHllYblk4HlkI3np7DjgIHnsbvlnovkuI7ljZXku7fjgILph5Hpop3kuI7ml7bpl7TlhpnlhaXkuLogRXhjZWwg5pWw5YC8L+aXpeacn+agvOW8j+W5tuW4puagvOW8j+OAgeWGu+e7k+mmluihjOS4juiHquWKqOetm+mAie+8m+etm+mAiee7k+aenOS4uuepuuaXtuS7jei/lOWbnuS7heWQq+ihqOWktOeahOaWh+S7tuOAgg0KDQojIyMg5pWw5o2u5bqT5rWP6KeI5LiO5a+85Ye677yI6ZyAIGBkYXRhYmFzZS52aWV3YCDmnYPpmZDvvIkNCg0K566h55CG5ZCO5Y+wIGAvYWRtaW4vZGF0YWJhc2VgIOS9v+eUqOS7peS4i+WPquivu+aOpeWPo++8iOWPquaJp+ihjCBTRUxFQ1QgLyBQUkFHTUHvvIzooajlkI3nu4/nmb3lkI3ljZXmoKHpqozvvInvvJoNCg0KYGBgaHR0cA0KR0VUIC9hcGkvYWRtaW4vZGF0YWJhc2UvdGFibGVzDQpHRVQgL2FwaS9hZG1pbi9kYXRhYmFzZS90YWJsZXMve3RhYmxlTmFtZX0vcm93cz9zZWFyY2g9JnNvcnRCeT0mc29ydERpcj0mcGFnZT0xJnBhZ2VTaXplPTIwDQpHRVQgL2FwaS9hZG1pbi9kYXRhYmFzZS90YWJsZXMve3RhYmxlTmFtZX0vZXhwb3J0P3NlYXJjaD0mc29ydEJ5PSZzb3J0RGlyPQ0KYGBgDQoNCmByb3dzYCDlk43lupTljIXlkKsgYHRhYmxlTmFtZWDjgIFgY29sdW1uc2DjgIFgcm93c2DjgIFgdG90YWxg44CBYHBhZ2Vg44CBYHBhZ2VTaXplYOOAgWB0b3RhbFBhZ2VzYOOAgmBleHBvcnRgIOi/lOWbniBgLnhsc3hgIOaWh+S7tu+8iOaWh+S7tuWQjSBge+ihqOWQjX0teXl5eU1NZGQtSEhtbS54bHN4YO+8ie+8jOayv+eUqOmhtemdouebuOWQjOeahOaQnOe0ouOAgeaOkuW6j+OAgeaVj+aEn+Wtl+auteiEseaVj++8iOWmgiBgUGFzc3dvcmRIYXNoYOOAgWBUb2tlbmAg5Y+KIGBTeXN0ZW1WYXJpYWJsZXNgIOS4rSBgSXNTZWNyZXQ9MWAg55qEIGBWYXJpYWJsZVZhbHVlYO+8ieS4juaXtumXtOaYvuekuuinhOWIme+8m+aVtOaVsC/mta7ngrnmlbDlhpnkuLogRXhjZWwg5pWw5YC877yMQkxPQiDku6UgYDxiaW5hcnkgTiBieXRlcz5gIOWNoOS9jeOAguWNleasoeacgOWkmuWvvOWHuiA1MCwwMDAg6KGM77yM6LaF5Ye65pe25oyJ5b2T5YmN5o6S5bqP5oiq5pat77yM5ZON5bqU5aS0IGBYLUV4cG9ydC1Sb3dzYO+8iOWunumZheWvvOWHuu+8ieOAgWBYLUV4cG9ydC1Ub3RhbGDvvIjljLnphY3mgLvmlbDvvInjgIFgWC1FeHBvcnQtTGltaXRg77yI5LiK6ZmQ77yJ5LiOIGBYLUV4cG9ydC1UcnVuY2F0ZWRg77yI5piv5ZCm5oiq5pat77yJ5L6b5YmN56uv5o+Q56S677yb5Yy56YWN5Li656m65pe25LuN6L+U5Zue5LuF5ZCr6KGo5aS055qE5paH5Lu244CCDQoNCiMjIOmDqOe9suWIsOiFvuiur+S6kSBMaW51eCDkuLvmnLoNCg0KV2luZG93cyDkuIrpnIDlronoo4UgTm9kZS5qcyAyMC4xOSsvMjIuMTIr44CBLk5FVCAxMCBTREsg5ZKMIE9wZW5TU0ggQ2xpZW5077yM5bm256Gu6K6k5pyN5Yqh5ZmoIEVEMjU1MTkg5Li75py65a+G6ZKl5bey6aqM6K+B5bm25Yqg5YWlIGBrbm93bl9ob3N0c2DjgILnhLblkI7lnKjku5PlupPmoLnnm67lvZXov5DooYzvvJoNCg0KYGBgcG93ZXJzaGVsbA0KLlxkZXBsb3lcZGVwbG95LnBzMQ0KYGBgDQoNCuWmguaenCBQb3dlclNoZWxsIOaJp+ihjOetlueVpemYu+atouiEmuacrO+8jOWPr+S7heWvuei/measoei/kOihjOS9v+eUqOi/m+eoi+e6p+etlueVpe+8jOS4jeS8muabtOaUueezu+e7n+iuvue9ru+8mg0KDQpgYGBwb3dlcnNoZWxsDQpwb3dlcnNoZWxsLmV4ZSAtTm9Qcm9maWxlIC1FeGVjdXRpb25Qb2xpY3kgQnlwYXNzIC1GaWxlIC5cZGVwbG95XGRlcGxveS5wczENCmBgYA0KDQrohJrmnKzkvJrmnoTlu7ogUmVhY3TjgIHlj5HluIMgTGludXggeDY0IOiHquWMheWQqyBBUEnjgIHpgJrov4cgU0NQIOS4iuS8oO+8jOW5tuWcqOiFvuiur+S6keS4u+acuumFjee9riBgcWRjZGF0YWAgc3lzdGVtZCDmnI3liqHlkozmjIHkuYXljJYgU1FMaXRlIOaVsOaNruW6k+OAglNTSCDlr4bnoIHnlLEgT3BlblNTSCDkuqTkupLor6Lpl67vvIzkuI3kv53lrZjlnKjohJrmnKzkuK3vvJvmjqjojZDphY3nva4gU1NIIOWFrOmSpeeZu+W9leOAgg0KDQrpnIDopoHlnKggR2l0IEJhc2ggLyBDSSDkuK3pnZ7kuqTkupLpg6jnvbLml7bvvIzlj6/kvb/nlKjnrYnku7fohJrmnKzlubbpgJrov4fnjq/looPlj5jph4/kvKDlhaXlr4bnoIHvvIjlr4bnoIHkuI3lhpnlhaXku5PlupPvvInvvJoNCg0KYGBgYmFzaA0KREVQTE9ZX1BBU1M9Jzxzc2gg5a+G56CBPicgYmFzaCAuL2RlcGxveS9kZXBsb3kuc2gNCmBgYA0KDQpgZGVwbG95LnNoYCDmlK/mjIEgYERFUExPWV9TRVJWRVJg44CBYERFUExPWV9VU0VSYOOAgWBERVBMT1lfU1NIX1BPUlRg44CBYERFUExPWV9IVFRQX1BPUlRgIOimhueblum7mOiupOWAvOOAgg0KDQrpu5jorqTorr/pl67lnLDlnYDkuLogYGh0dHA6Ly8xMjIuNTEuMzIuODE6ODA4MGDjgILor7flnKjohb7orq/kupHlronlhajnu4TkuK3lhYHorrjlhaznvZHlhaXnq5kgVENQIDgwODDjgILmnI3liqHlmajkuIrnmoQgU1FMaXRlIOaVsOaNruaWh+S7tuS4uiBgL3Zhci9saWIvcWRjZGF0YS9xZGNkYXRhLmRiYO+8m0pXVCDlr4bpkqXlnKjpppbmrKHpg6jnvbLml7bkuo7mnI3liqHlmajnlJ/miJDlubbkv53lrZjlnKggYC9ldGMvcWRjZGF0YS9xZGNkYXRhLmVudmDjgILor6XmnI3liqHlmajku4Xkvb/nlKggU1FMaXRlIOi/m+ihjOi9u+mHj+a8lOekuumDqOe9suOAgg0KDQpTd2FnZ2VyIFVJIOWcsOWdgOS4uiBgaHR0cDovLzEyMi41MS4zMi44MTo4MDgwL3N3YWdnZXJg77yMT3BlbkFQSSBKU09OIOWcsOWdgOS4uiBgaHR0cDovLzEyMi41MS4zMi44MTo4MDgwL3N3YWdnZXIvdjEvc3dhZ2dlci5qc29uYOOAgg0KDQrlvZPliY3npLrkvovnq5nngrnlj6rlkK/nlKggSFRUUO+8jOayoeaciSBUTFPjgILphY3nva7ln5/lkI3lkowgSFRUUFMg5LmL5YmN77yM5LiN6KaB5Zyo55m75b2VL+azqOWGjOmhtemdoui+k+WFpeecn+WunuaIlumHjeWkjeS9v+eUqOeahOWvhueggeOAgg0KDQojIyDphY3nva7kuI7kuIrnur/ms6jmhI/kuovpobkNCg0KLSDnlJ/kuqfnjq/looPpgJrov4cgc3lzdGVtZCDorr7nva4gYERhdGFiYXNlX19Qcm92aWRlcj1TcWxpdGVg77yM5pWw5o2u5bqT5paH5Lu25a2Y5pS+5ZyoIGAvdmFyL2xpYi9xZGNkYXRhL3FkY2RhdGEuZGJg77yb5pys5Zyw5byA5Y+R5ZCM5qC35L2/55SoIFNRTGl0ZeOAguWIh+WLv+Wwhua8lOekuiBTUUxpdGUg5pa55qGI6KeG5L2c6auY5bm25Y+R55Sf5Lqn5pWw5o2u5bqT44CCDQotIGBhcHBzZXR0aW5ncy5EZXZlbG9wbWVudC5qc29uYCDkuK3nmoQgSldUIGtleSDku4XkvpvmnKzlnLDlvIDlj5Hkvb/nlKjvvJvnlJ/kuqfnjq/looPpgJrov4fnjq/looPlj5jph4/miJblr4bpkqXnrqHnkIbns7vnu5/orr7nva7oh7PlsJEgMzIg5a2X6IqC55qEIGBKd3RfX0tleWDjgIINCi0g6aaW5qyh566h55CG5ZGY6YCa6L+H546v5aKD5Y+Y6YePIGBCb290c3RyYXBfX0FkbWluRW1haWxgIOmFjee9ru+8m+WcqOacjeWKoeWZqOeOr+Wig+aWh+S7tuS4reiuvue9ruivpemCrueuseWQjumHjeWQryBBUEnjgILlrozmiJDkuIDmrKHliJ3lp4vljJblkI7vvIzlj6/lnKjnrqHnkIblkI7lj7DliIbphY3lhbbkvZnotKbmiLflkozmnYPpmZDjgIINCi0g55m75b2V5Luk54mM55uu5YmN5L+d5a2Y5Zyo5rWP6KeI5ZmoIGBsb2NhbFN0b3JhZ2Vg77yb5bey5pSv5oyB55m75b2V5ZCO6Ieq5Yqp5L+u5pS55a+G56CB77yM5LiK57q/5YmN5LuN5bqU6K+E5Lyw5pS555So5a6J5YWo55qEIEh0dHBPbmx5IENvb2tpZeOAgemZkOa1geOAgemCrueusemqjOivgeOAgeWvhueggeaJvuWbnuWSjOi0puaIt+WuoeiuoeOAgg0KLSDmoLfmnKzorrDlvZXkuLrpnZnmgIHmqKHmi5/mlbDmja7jgILmjqXlhaXluILlnLrmlbDmja7liY3vvIznoa7orqTmjojmnYPjgIHmlbDmja7lj6PlvoTjgIHlpI3mnYPnrZbnlaXlkozmm7TmlrAgU0xB44CCDQotIOi0reS5sOmhteS4jue7k+eul+mhteeahOS7t+agvOOAgeWll+mkkOadg+ebiuOAgeiuouWNleWdh+S7heeUqOS6jua8lOekuu+8muS4jeaOpeWFpeaUr+S7mOOAgeS4jeWPkei0p+OAgeS4jeWIhumFjeWQjuWPsOadg+mZkO+8jOS5n+S4jeS8muS6p+eUn+aJo+asvuOAguWVhuWTgeebruW9leeUsSBgYmFja2VuZC9hcGkvTW9kZWxzL09mZmVyQ2F0YWxvZy5jc2Ag5a6a5LmJ77yM5piv5pyN5Yqh56uv5qC45Lu355qE5ZSv5LiA5Lu35qC85p2l5rqQ44CCDQo=
+# QuantHub Data Platform
+
+一个面向量化研究的数据产品网站 MVP，包含 React 前端、ASP.NET Core Web API 和 SQLite 数据库。视觉与信息架构参考了数据目录类产品，但使用独立品牌、文案和页面素材。
+
+> 当前行情数据是用于展示结构和 API 工作流的模拟样本，不是真实行情，也不应作为投资依据。项目不包含真实数据源授权、在线支付、邮件验证或生产级账户管理。
+
+## 项目结构
+
+```text
+backend/api/            ASP.NET Core 10 Web API、EF Core 数据访问及 Migrations 脚本
+frontend/               React、Vite、响应式网站
+```
+
+## 功能
+
+- 首页、数据目录搜索与市场筛选、数据集详情和字段字典
+- JSON/CSV 行情样本查询与 CSV 下载
+- API 接入文档、研究指南、方案介绍
+- 购买页：量化数据 / API 双 Tab 方案卡、80 项单项数据目录（搜索、分类筛选、明细弹窗）、购物车实时核价、结算页与演示订单
+- 账户页订单记录；已购商品拦截、套餐升级时自动抵扣已购单项金额
+- 邮箱注册和登录，PBKDF2 密码哈希，JWT 访问令牌
+- 顶栏账户下拉菜单（账户中心 / 我的订单 / 修改密码 / 退出登录）、独立的「我的订单」页面与修改密码弹窗
+- 管理后台「订单管理」页（需 `orders.manage` 权限）：按订单号/邮箱搜索、按状态筛选，并可将当前筛选下的全部订单导出为 Excel（`.xlsx`，含「订单列表」与「商品明细」两个工作表）
+- 管理后台「数据库浏览」页（需 `database.view` 权限）：只读查看所有数据表，支持表名搜索、字段搜索、分页与列排序；敏感字段自动脱敏，并可将当前表按搜索词与排序列导出为 Excel（`.xlsx`，单次最多 50,000 行，超出时截断并提示）
+- 管理员可创建角色、配置权限，并为用户分配角色；客服权限可用于处理客户工单
+- 所有 `/api` 请求自动写入 `ApiLogs` 日志表；管理后台「API 日志」页提供统计、检索、筛选、排序、分页、详情与清理（需 `logs.manage` 权限）
+- 管理后台「用户登录记录」页检索成功/失败的登录尝试，支持按邮箱、IP、客户端和日期搜索（需 `logs.manage` 权限）
+- 管理后台「系统监控」页（需 `system.monitor` 权限）：每 2 秒采样 CPU、内存、网络吞吐，展示趋势图、网卡累计流量、SQLite 主文件/WAL/SHM 大小与磁盘容量
+- 管理后台「Release 执行记录」页（需 `releases.view` 权限）：按批次查看每次发布/启动执行的 SQL 脚本、状态、耗时与校验和
+- 管理后台「百度网盘链接」页（需 `netdisk.manage` 权限）：维护分享链接与提取码、分类、文件大小、过期时间、访问人数上限、排序与启停状态；支持搜索筛选排序、一键复制（仅链接+提取码）、**手动检测链接是否可以打开并标记「是否已失效」**，打开链接计入访问人数，达到上限/过期/停用/已失效后拒绝访问
+- 每次启动执行幂等表定义脚本和种子脚本，并通过一次性脚本日志管理迁移和演示数据
+- Vite 本地开发服务器代理 API 请求
+
+## 本地运行
+
+需要 .NET 10 SDK 和 Node.js 20.19+（或 22.12+）。本地开发与云端演示统一使用 SQLite，默认数据库文件 `qdcdata.db` 位于启动目录，并已通过 `.gitignore` 排除，不会提交到仓库。
+
+打开两个 PowerShell 终端，并在两个终端中先进入项目目录：
+
+```powershell
+Set-Location D:\repos\quant
+```
+
+第一个终端启动 API：
+
+```powershell
+$env:Bootstrap__AdminEmail = "admin@example.com"
+dotnet run --project .\backend\api\api.csproj
+```
+
+将 `Bootstrap__AdminEmail` 设置为需要授予管理员的账户邮箱。该邮箱注册后会自动获得管理员角色；若账户已存在，API 下次启动时会完成授予。初始化只执行一次，之后可在网站管理后台调整用户角色，不会在每次启动时重新覆盖。
+
+第二个终端启动 React 开发服务器：
+
+```powershell
+Set-Location .\frontend
+npm install
+npm run dev
+```
+
+浏览器打开 `http://localhost:5173`。Vite 会将 `/api` 请求代理到 `http://localhost:5081`。API 启动时会按 `backend/api/Migrations/Tables/_Order.txt` 执行表定义脚本，并按 `backend/api/Migrations/once/_Order.txt` 执行尚未应用的一次性脚本。
+
+## 自动化测试
+
+后端（xUnit，覆盖限流、接口目录/独立表 schema、AutoMapper 映射与枚举契约）：
+
+```powershell
+dotnet test .\backend\tests\api.tests\api.tests.csproj
+```
+
+前端（Vitest + Testing Library，覆盖 `useAdminList` 与 `api.js`）：
+
+```powershell
+Set-Location .\frontend
+npm install
+npm test
+```
+
+## 数据库脚本
+
+每个脚本目录下用 `_Order.txt` 列出执行顺序（下划线前缀使其在按文件名排序时固定在端点，便于查找）；每行一个脚本名，`#` 开头为注释，未列出的 `*.sql` 会按文件名顺序追加并给出警告。
+
+- `backend/api/Migrations/Tables/`：每张表一个 SQL 文件，每次 API 启动（包括发布重启）都会执行。表结构和基础数据必须幂等；执行顺序由 `_Order.txt` 控制。数据集目录信息在 `DataSets.sql` 中同步；`Orders.sql` / `OrderItems.sql` 分别创建订单主表与明细表，`ApiLogs.sql` 创建 API 调用日志表，`BaiduPanLinks.sql` 创建百度网盘分享链接表。
+- `backend/api/Migrations/Seeds/`：每次启动执行的幂等数据种子脚本（先清理再插入），由 `_Order.txt` 控制顺序；角色、权限及其映射在 `Rbac_seed.sql` 中维护。
+- `backend/api/Migrations/once/`：只执行一次的 SQL 文件，仅用于无法由表脚本自动完成的一次性数据迁移。新增脚本并追加到 `_Order.txt`；不要修改已经执行过的脚本。当前保留 `Offers_init.sql`（商品方案与分类数据种子）和 `SyncJobs_stagger_daily_run_at.sql`（旧任务调度时间错峰）。
+- `SchemaSynchronizer` 以 `Tables/*.sql` 为唯一 schema 来源，在表脚本执行后自动把线上库对齐到脚本定义：新增列、创建/重建/删除索引。列的 rename/delete 不做自动推断，需手写 once 脚本。所有 DDL 以 `ScriptType=Schema` 记入日志。设计约定见根目录 `instruction-database.md`（数据库专项）及 [指令索引](./instruction.md)。
+- `backend/api/Migrations/Tables/__MigrationLogs.sql` 创建 `__MigrationLogs`。执行器记录脚本类型、名称、SHA-256、状态、耗时、错误信息和批次；已执行的一次性脚本若校验和变化，API 会报错而不会静默重跑。
+- 旧版 `QdcDataScriptLog` 中的执行记录会导入新日志表，旧表保留。脚本失败会记录失败状态并使 API 启动失败。
+
+## API 示例
+
+列出数据集：
+
+```http
+GET /api/datasets?q=日线&market=A%20股
+```
+
+查询行情记录：
+
+```http
+GET /api/datasets/cn-daily/records?symbol=600519.SH&from=2025-12-08&to=2025-12-12
+```
+
+导出 CSV：
+
+```http
+GET /api/datasets/cn-daily/records?format=csv&limit=100
+```
+
+### 百度网盘链接管理（需 `netdisk.manage` 权限）
+
+管理后台 `/admin/netdisk` 使用以下接口；分享链接只接受 `pan.baidu.com` / `yun.baidu.com` 的 `/s/`、`/share/` 或带 `surl` 参数的地址，链接中的 `pwd` 参数会自动解析为提取码，存储时规范化到 `ShareUrl`，响应中的 `shareLink` 会重新拼上 `pwd` 参数便于直接分享。
+
+```http
+GET    /api/admin/netdisk-links?page=1&pageSize=20&search=&category=&status=enabled&sortBy=time&sortDir=desc
+GET    /api/admin/netdisk-links/{id}
+POST   /api/admin/netdisk-links
+PUT    /api/admin/netdisk-links/{id}
+DELETE /api/admin/netdisk-links/{id}
+POST   /api/admin/netdisk-links/{id}/toggle   {"isEnabled": false}   # 省略 body 则切换当前状态
+POST   /api/admin/netdisk-links/{id}/copy                            # 仅返回链接 + 提取码的分享文本
+POST   /api/admin/netdisk-links/{id}/visit                           # 访问人数 +1，校验过期时间/人数上限/启停/失效
+POST   /api/admin/netdisk-links/{id}/check                          # 手动检测链接是否可以打开并写入检测结果
+```
+
+`visitLimit` 为访问人数上限（0 表示不限制），`expireAtUtc` 为过期时间（留空永久有效）。`/copy` 只返回 `shareLink` 与 `text`（链接 + 提取码，不含标题、不计数）；`/visit` 才计入访问人数，链接停用、已失效、已过期或达到上限时返回 400，成功后返回可打开的 `shareLink`。`/check` 由服务端真实请求百度网盘分享页：404 或命中「页面不存在 / 分享已取消 / 链接已失效」等文案标记为 `invalid`（`isInvalid=true`），跳转到 `/share/init`「请输入提取码」页标记为 `valid`，反爬验证页、5xx、超时等记为 `unknown`，结果写入 `IsInvalid` / `CheckStatus` / `CheckMessage` / `CheckHttpStatus` / `LastCheckedAtUtc` 并展示在列表；修改分享链接或提取码会清空旧检测结果，需重新检测。检测不计入访问人数。列表响应包含 `items`、`total`、`sortBy`、`sortDir`、`stats`（总数/启用/停用/过期/累计访问人数/已达上限数/已失效数/分类数）与 `categories`（分类及数量）；`status=full` 筛选已达上限、`status=invalid` 筛选已失效，`sortBy=visits` 按访问人数排序、`sortBy=check` 按最后检测时间排序。权限由 `Seeds/Rbac_seed.sql` 维护，admin 角色自动获得全部权限。
+
+### 数据同步统计（需 `sync.manage` 权限）
+
+管理后台 `/admin/sync` 的表格上方有「数据统计」区，数据来自：
+
+```http
+GET /api/admin/sync/stats
+```
+
+端点聚合返回任务总数/启用/停用/运行中、运行记录总数与成功/失败/运行中/手动/定时次数、累计影响行数、最近运行时间与任务、13 个基础数据集各自的行数（含表名、最近运行状态、上次影响行数）与累计数据行数。页面以 4 张统计卡 + 数据集条数明细展示，随页面 12 秒自动刷新一起更新。
+
+### 基础数据 API（可在 `/docs` 在线调用）
+
+`GET /api/docs/apis` 返回 13 个基础数据接口的文档（输入参数、输出字段、落表、Tushare 官方文档链接），来源为 `TushareDatasetCatalog`，与管理后台「数据监控」详情页完全一致。每个数据集对应一个公开只读查询端点：
+
+```http
+GET /api/data/stock_basic/records?ts_code=600519.SH&limit=20
+GET /api/data/trade_cal/records?exchange=SSE&start_date=20260101&end_date=20261231&limit=50
+```
+
+查询参数只接受该接口文档中声明的输入字段（白名单），`start_date` / `end_date` 作用于数据集的日期列，`limit` 范围 1–200（默认 20）。响应形如 `{ code, msg, data: { fields, items, count, total, hasMore } }`，并附带 `key`、`apiName`、`table`、`elapsedMs`。`/docs` 页提供接口目录与「在线调用测试」面板：选择接口、填写参数即可发起真实请求并查看状态码、耗时、数据表格与 JSON 响应，无需 API Key 或登录。
+
+认证端点：`POST /api/auth/register` 和 `POST /api/auth/login`。注册密码要求至少 10 个字符。认证成功后返回有效期 8 小时的 JWT。`GET /api/auth/me` 返回当前用户角色与有效权限。管理接口包括 `/api/admin/roles`、`/api/admin/permissions`、`/api/admin/users`、`/api/admin/tickets`、`/api/admin/orders`、`/api/admin/logs`、`/api/admin/login-records`、`/api/admin/system` 和 `/api/admin/releases`；授权由 API 根据数据库内角色权限实时检查。
+
+API 日志管理端点（需 Bearer Token 与 `logs.manage` 权限）：
+
+```http
+GET    /api/admin/logs?page=1&pageSize=20&method=GET&result=failed&search=/api/offers&from=2026-12-01&to=2026-12-16&sortBy=duration&sortDir=desc
+GET    /api/admin/logs/{id}                        # 单条日志详情
+DELETE /api/admin/logs/clear?olderThanDays=30      # 清理 N 天前日志，0 表示全部
+GET    /api/admin/login-records?search=example.com&page=1&pageSize=20&result=failed
+```
+
+每次 `/api` 请求都会由中间件记录方法、路径、路由模板、状态码、耗时、用户、IP、User-Agent 与请求体（密码、令牌等敏感字段自动替换为 `***`），写入 `ApiLogs` 表。列表响应附带调用总数、失败数、平均耗时、今日调用与热门接口统计。
+
+列表支持 `sortBy`（`time`、`duration`、`status`、`method`、`path`、`user`、`ip`）与 `sortDir`（`asc` / `desc`）；默认按请求时间降序，未知值回退默认。所有排序都以日志 Id 作为稳定次级键，保证翻页不重复、不漏行。管理后台可点击表头切换排序，也可用「排序 / 顺序」下拉选择（移动端同样可用）。
+
+系统监控端点（需 Bearer Token 与 `system.monitor` 权限）：
+
+```http
+GET    /api/admin/system
+```
+
+`SystemMetricsService` 作为后台服务每 2 秒采样一次并保留最近 60 个点：Linux 读取 `/proc/stat`、`/proc/meminfo`、`/proc/net/dev`，Windows 使用 `GetSystemTimes`、`GlobalMemoryStatusEx` 与网卡统计。响应含 CPU（整机与进程）、内存、网络实时速率与累计流量、各网卡明细、SQLite 主文件/WAL/SHM 大小、磁盘容量与历史采样点；数据库文件路径由连接串解析，容器虚拟网卡已排除以避免重复计数。
+
+Release 执行记录端点（需 Bearer Token 与 `releases.view` 权限）：
+
+```http
+GET    /api/admin/releases?page=1&pageSize=20&batchId=&scriptType=Init&status=Applied&search=&sortBy=time&sortDir=desc
+GET    /api/admin/releases/{id}          # 单条执行记录详情
+```
+
+数据来自 `MigrationRunner` 维护的 `__MigrationLogs` 表（只读）。列表返回分页明细、按 8 项统计的总览、以及最近 60 个 release 批次的汇总（脚本数、成功/失败数、总耗时、涉及类型）；支持按批次、脚本类型、状态、关键字筛选，以及时间/耗时/状态/脚本名/类型/批次排序。管理后台 `/admin/releases` 可点击批次卡片筛选，并查看校验和与错误信息。
+
+点击顶栏用户名会展开账户下拉菜单，从中可进入账户中心、我的订单页面（`GET /orders` 路由）、打开修改密码弹窗或退出登录；账户页的「修改密码」按钮可直接打开同一个弹窗。
+
+修改密码端点：`PUT /api/auth/password`（需 Bearer Token），请求体为 `{"currentPassword":"...","newPassword":"...","confirmPassword":"..."}`。新密码至少 10 个字符且不能与当前密码相同。成功后返回新的访问令牌：JWT 内含密码哈希指纹，旧令牌会立即失效，其他设备需重新登录。
+
+购买相关端点（均为演示数据，不接入支付）：
+
+```http
+GET  /api/offers                 # 方案、单项数据目录与分类
+POST /api/orders/quote           # {"offerIds":["pkg_core","of_stocks"]} 核价，含已购拦截与抵扣
+POST /api/orders                 # 创建演示订单（需 Bearer Token）
+GET  /api/orders                 # 我的订单（需 Bearer Token）
+```
+
+`POST /api/orders/quote` 可匿名调用；登录后返回的 `creditAmount` 会把账号已购买的单项数据金额从方案价中扣除。订单保存在 `Orders` / `OrderItems` 表中，状态 `Confirmed` 仅表示演示订单已生成。
+
+管理后台「订单管理」页（`/admin/orders`，需 `orders.manage` 权限）的「导出 Excel」按钮会按当前搜索词与状态筛选导出全部订单（不受分页限制）：
+
+```http
+GET /api/admin/orders/export?status=Confirmed&search=customer@example.com
+```
+
+该端点需要 Bearer Token，直接返回 `.xlsx` 文件（`Content-Disposition` 带文件名 `订单-yyyyMMdd-HHmm.xlsx`）。工作簿包含两个工作表：「订单列表」一行一单，列为订单号、客户邮箱、状态、商品项数、商品明细、原价、抵扣、实付、下单时间（北京时间）；「商品明细」一行一个订单商品，含订单号、客户邮箱、下单时间、商品编号、商品名称、类型与单价。金额与时间写入为 Excel 数值/日期格式并带格式、冻结首行与自动筛选；筛选结果为空时仍返回仅含表头的文件。
+
+### 数据库浏览与导出（需 `database.view` 权限）
+
+管理后台 `/admin/database` 使用以下只读接口（只执行 SELECT / PRAGMA，表名经白名单校验）：
+
+```http
+GET /api/admin/database/tables
+GET /api/admin/database/tables/{tableName}/rows?search=&sortBy=&sortDir=&page=1&pageSize=20
+GET /api/admin/database/tables/{tableName}/export?search=&sortBy=&sortDir=
+```
+
+`rows` 响应包含 `tableName`、`columns`、`rows`、`total`、`page`、`pageSize`、`totalPages`。`export` 返回 `.xlsx` 文件（文件名 `{表名}-yyyyMMdd-HHmm.xlsx`），沿用页面相同的搜索、排序、敏感字段脱敏（如 `PasswordHash`、`Token` 及 `SystemVariables` 中 `IsSecret=1` 的 `VariableValue`）与时间显示规则；整数/浮点数写为 Excel 数值，BLOB 以 `<binary N bytes>` 占位。单次最多导出 50,000 行，超出时按当前排序截断，响应头 `X-Export-Rows`（实际导出）、`X-Export-Total`（匹配总数）、`X-Export-Limit`（上限）与 `X-Export-Truncated`（是否截断）供前端提示；匹配为空时仍返回仅含表头的文件。
+
+## 部署到腾讯云 Linux 主机
+
+Windows 上需安装 Node.js 20.19+/22.12+、.NET 10 SDK 和 OpenSSH Client，并确认服务器 ED25519 主机密钥已验证并加入 `known_hosts`。然后在仓库根目录运行：
+
+```powershell
+.\deploy\deploy.ps1
+```
+
+如果 PowerShell 执行策略阻止脚本，可仅对这次运行使用进程级策略，不会更改系统设置：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\deploy.ps1
+```
+
+脚本会构建 React、发布 Linux x64 自包含 API、通过 SCP 上传，并在腾讯云主机配置 `qdcdata` systemd 服务和持久化 SQLite 数据库。SSH 密码由 OpenSSH 交互询问，不保存在脚本中；推荐配置 SSH 公钥登录。
+
+需要在 Git Bash / CI 中非交互部署时，可使用等价脚本并通过环境变量传入密码（密码不写入仓库）：
+
+```bash
+DEPLOY_PASS='<ssh 密码>' bash ./deploy/deploy.sh
+```
+
+`deploy.sh` 支持 `DEPLOY_SERVER`、`DEPLOY_USER`、`DEPLOY_SSH_PORT`、`DEPLOY_HTTP_PORT` 覆盖默认值。
+
+默认访问地址为 `http://122.51.32.81:8080`。请在腾讯云安全组中允许公网入站 TCP 8080。服务器上的 SQLite 数据文件为 `/var/lib/qdcdata/qdcdata.db`；JWT 密钥在首次部署时于服务器生成并保存在 `/etc/qdcdata/qdcdata.env`。该服务器仅使用 SQLite 进行轻量演示部署。
+
+Swagger UI 地址为 `http://122.51.32.81:8080/swagger`，OpenAPI JSON 地址为 `http://122.51.32.81:8080/swagger/v1/swagger.json`。
+
+当前示例站点只启用 HTTP，没有 TLS。配置域名和 HTTPS 之前，不要在登录/注册页面输入真实或重复使用的密码。
+
+## 配置与上线注意事项
+
+- 生产环境通过 systemd 设置 `Database__Provider=Sqlite`，数据库文件存放在 `/var/lib/qdcdata/qdcdata.db`；本地开发同样使用 SQLite。切勿将演示 SQLite 方案视作高并发生产数据库。
+- `appsettings.Development.json` 中的 JWT key 仅供本地开发使用；生产环境通过环境变量或密钥管理系统设置至少 32 字节的 `Jwt__Key`。
+- 首次管理员通过环境变量 `Bootstrap__AdminEmail` 配置；在服务器环境文件中设置该邮箱后重启 API。完成一次初始化后，可在管理后台分配其余账户和权限。
+- 登录令牌目前保存在浏览器 `localStorage`；已支持登录后自助修改密码，上线前仍应评估改用安全的 HttpOnly Cookie、限流、邮箱验证、密码找回和账户审计。
+- 样本记录为静态模拟数据。接入市场数据前，确认授权、数据口径、复权策略和更新 SLA。
+- 购买页与结算页的价格、套餐权益、订单均仅用于演示：不接入支付、不发货、不分配后台权限，也不会产生扣款。商品目录由 `backend/api/Models/OfferCatalog.cs` 定义，是服务端核价的唯一价格来源。

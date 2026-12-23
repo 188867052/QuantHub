@@ -1,1 +1,82 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsNCmltcG9ydCB7IExpbmsgfSBmcm9tICJyZWFjdC1yb3V0ZXItZG9tIjsNCmltcG9ydCB7IGFwaVJlcXVlc3QgfSBmcm9tICIuLi9hcGkiOw0KaW1wb3J0IHsgRGF0YXNldENhcmQsIExheW91dCwgU2VjdGlvbkxhYmVsIH0gZnJvbSAiLi4vc2l0ZS1sYXlvdXQiOw0KDQpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBIb21lUGFnZSgpIHsNCiAgY29uc3QgW2RhdGFzZXRzLCBzZXREYXRhc2V0c10gPSB1c2VTdGF0ZShbXSk7DQogIGNvbnN0IFtlcnJvciwgc2V0RXJyb3JdID0gdXNlU3RhdGUoIiIpOw0KDQogIHVzZUVmZmVjdCgoKSA9PiB7DQogICAgYXBpUmVxdWVzdCgiL2RhdGFzZXRzP3BhZ2VTaXplPTMiKQ0KICAgICAgLnRoZW4oKHJlc3VsdCkgPT4gc2V0RGF0YXNldHMocmVzdWx0Lml0ZW1zKSkNCiAgICAgIC5jYXRjaCgoZXJyKSA9PiBzZXRFcnJvcihlcnIubWVzc2FnZSkpOw0KICB9LCBbXSk7DQoNCiAgcmV0dXJuICgNCiAgICA8TGF5b3V0Pg0KICAgICAgPG1haW4+DQogICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0iaGVybyI+DQogICAgICAgICAgPGRpdiBjbGFzc05hbWU9Imhlcm8tZ3JpZCI+DQogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaGVyby1jb3B5Ij4NCiAgICAgICAgICAgICAgPExpbmsgY2xhc3NOYW1lPSJ0cmlhbC1iYW5uZXIiIHRvPSIvdHJpYWwiPjxzcGFuIGNsYXNzTmFtZT0idHJpYWwtYmFubmVyLXRhZyI+6ZmQ5pe2PC9zcGFuPiDlhY3otLnnlLPor7cgQVBJIOivleeUqO+8jOWuoeaJuemAmui/h+WNs+mAgSAzMCDlpKnlhajmjqXlj6Porr/pl64gPHNwYW4gYXJpYS1oaWRkZW49InRydWUiPuKGkjwvc3Bhbj48L0xpbms+DQogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJleWVicm93Ij48c3BhbiBjbGFzc05hbWU9ImxpdmUtZG90IiAvPumdouWQkeeLrOeri+eglOeptuiAheS4juW8gOWPkeiAhTwvZGl2Pg0KICAgICAgICAgICAgICA8aDE+5oqK5biC5Zy65pWw5o2uPGJyIC8+PHNwYW4+5Y+Y5oiQ56CU56m25LyY5Yq/44CCPC9zcGFuPjwvaDE+DQogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0iaGVyby1kZXNjcmlwdGlvbiI+5pW05rSB44CB5Y+v6L+95rqv44CB5piT5LqO6LCD55So55qE6YeP5YyW5pWw5o2u44CC5LiT5rOo5L2g55qE5YGH6K6+77yM5LiN5b+F5oqK5pe26Ze06Iqx5Zyo5pW055CG5pWw5o2u5LiK44CCPC9wPg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaGVyby1hY3Rpb25zIj48TGluayBjbGFzc05hbWU9ImJ1dHRvbiBidXR0b24tbGltZSIgdG89Ii90cmlhbCI+55Sz6K+36K+V55SoIDxzcGFuPuKGlzwvc3Bhbj48L0xpbms+PExpbmsgY2xhc3NOYW1lPSJidXR0b24gYnV0dG9uLXF1aWV0IiB0bz0iL2NhdGFsb2ciPuaOoue0ouaVsOaNruebruW9lSA8c3Bhbj7ihpc8L3NwYW4+PC9MaW5rPjxMaW5rIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1xdWlldCIgdG89Ii9kb2NzIj7pmIXor7sgQVBJIOaWh+ahoyA8c3Bhbj7ihpI8L3NwYW4+PC9MaW5rPjwvZGl2Pg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaGVyby1wcm9vZiI+PGRpdiBjbGFzc05hbWU9ImF2YXRhci1zdGFjayI+PGI+UTwvYj48Yj5SPC9iPjxiPkQ8L2I+PC9kaXY+PHNwYW4+5Li65Lil6LCo55qE56CU56m25bel5L2c5rWB6ICM5p6E5bu6PC9zcGFuPjwvZGl2Pg0KICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iaGVyby12aXN1YWwiPg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGVybWluYWwtY2FyZCI+DQogICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRlcm1pbmFsLWhlYWQiPjxkaXYgY2xhc3NOYW1lPSJ3aW5kb3ctZG90cyI+PGkgLz48aSAvPjxpIC8+PC9kaXY+PHNwYW4+bWFya2V0X3NuYXBzaG90LnB5PC9zcGFuPjxzcGFuIGNsYXNzTmFtZT0idGVybWluYWwtc3RhdGUiPuKXjyBERU1PIFBSRVZJRVc8L3NwYW4+PC9kaXY+DQogICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNvZGUtbGluZXMiPg0KICAgICAgICAgICAgICAgICAgPGRpdj48c3BhbiBjbGFzc05hbWU9ImNvZGUtbGluZS1ubyI+MDE8L3NwYW4+PHNwYW4gY2xhc3NOYW1lPSJjb2RlLW11dGVkIj5pbXBvcnQ8L3NwYW4+IHF1YW50aHViIDxzcGFuIGNsYXNzTmFtZT0iY29kZS1tdXRlZCI+YXM8L3NwYW4+IHFoPC9kaXY+DQogICAgICAgICAgICAgICAgICA8ZGl2PjxzcGFuIGNsYXNzTmFtZT0iY29kZS1saW5lLW5vIj4wMjwvc3Bhbj48L2Rpdj4NCiAgICAgICAgICAgICAgICAgIDxkaXY+PHNwYW4gY2xhc3NOYW1lPSJjb2RlLWxpbmUtbm8iPjAzPC9zcGFuPmNsaWVudCA9IHFoLjxzcGFuIGNsYXNzTmFtZT0iY29kZS1mbiI+Y29ubmVjdDwvc3Bhbj4oPHNwYW4gY2xhc3NOYW1lPSJjb2RlLXN0cmluZyI+InlvdXJfYXBpX2tleSI8L3NwYW4+KTwvZGl2Pg0KICAgICAgICAgICAgICAgICAgPGRpdj48c3BhbiBjbGFzc05hbWU9ImNvZGUtbGluZS1ubyI+MDQ8L3NwYW4+PC9kaXY+DQogICAgICAgICAgICAgICAgICA8ZGl2PjxzcGFuIGNsYXNzTmFtZT0iY29kZS1saW5lLW5vIj4wNTwvc3Bhbj5iYXJzID0gY2xpZW50LjxzcGFuIGNsYXNzTmFtZT0iY29kZS1mbiI+ZGFpbHk8L3NwYW4+KDwvZGl2Pg0KICAgICAgICAgICAgICAgICAgPGRpdj48c3BhbiBjbGFzc05hbWU9ImNvZGUtbGluZS1ubyI+MDY8L3NwYW4+ICBzeW1ib2w9PHNwYW4gY2xhc3NOYW1lPSJjb2RlLXN0cmluZyI+IjYwMDUxOS5TSCI8L3NwYW4+LDwvZGl2Pg0KICAgICAgICAgICAgICAgICAgPGRpdj48c3BhbiBjbGFzc05hbWU9ImNvZGUtbGluZS1ubyI+MDc8L3NwYW4+ICBzdGFydD08c3BhbiBjbGFzc05hbWU9ImNvZGUtc3RyaW5nIj4iMjAyNS0xMi0wOCI8L3NwYW4+PC9kaXY+DQogICAgICAgICAgICAgICAgICA8ZGl2PjxzcGFuIGNsYXNzTmFtZT0iY29kZS1saW5lLW5vIj4wODwvc3Bhbj4pPC9kaXY+DQogICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGVybWluYWwtcmVzdWx0Ij48c3BhbiBjbGFzc05hbWU9ImNvZGUtbGluZS1ubyI+MDk8L3NwYW4+PHNwYW4gY2xhc3NOYW1lPSJyZXN1bHQtY2hlY2siPuKckzwvc3Bhbj4gNSByb3dzIMK3IDggY29sdW1ucyDCtyA0MiBtczwvZGl2Pg0KICAgICAgICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjaGFydC1hcmVhIj4NCiAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJjaGFydC10b3AiPjxzcGFuPjYwMDUxOS5TSCDCtyDml6Xnur88L3NwYW4+PHN0cm9uZz4xLDQ1Mi4wMCA8c21hbGw+KzEuMjQlPC9zbWFsbD48L3N0cm9uZz48L2Rpdj4NCiAgICAgICAgICAgICAgICAgIDxzdmcgdmlld0JveD0iMCAwIDUyMCAxMjYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i56S65L6L6KGM5oOF6LaL5Yq/5Zu+Ij4NCiAgICAgICAgICAgICAgICAgICAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjaGFydEZpbGwiIHgxPSIwIiB4Mj0iMCIgeTE9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wQ29sb3I9IiNiNmYzNmIiIHN0b3BPcGFjaXR5PSIuMjIiIC8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wQ29sb3I9IiNiNmYzNmIiIHN0b3BPcGFjaXR5PSIwIiAvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPg0KICAgICAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMCA5NiBDMjQgOTAgMjMgNzUgNDcgNzkgUzcwIDkzIDk4IDY4IFMxMjcgNzIgMTQ2IDU1IFMxNzQgNjEgMTk5IDQ1IFMyMjUgNTQgMjQ2IDQ3IFMyNzAgNjkgMjk2IDQ4IFMzMjAgNTMgMzQyIDM3IFMzNzMgNDYgMzk2IDI4IFM0MjYgNDEgNDUwIDIwIFM0ODAgMjkgNTIwIDggTDUyMCAxMjYgTDAgMTI2WiIgZmlsbD0idXJsKCNjaGFydEZpbGwpIiAvPg0KICAgICAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMCA5NiBDMjQgOTAgMjMgNzUgNDcgNzkgUzcwIDkzIDk4IDY4IFMxMjcgNzIgMTQ2IDU1IFMxNzQgNjEgMTk5IDQ1IFMyMjUgNTQgMjQ2IDQ3IFMyNzAgNjkgMjk2IDQ4IFMzMjAgNTMgMzQyIDM3IFMzNzMgNDYgMzk2IDI4IFM0MjYgNDEgNDUwIDIwIFM0ODAgMjkgNTIwIDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I2ZjM2YiIgc3Ryb2tlV2lkdGg9IjIuNSIgLz4NCiAgICAgICAgICAgICAgICAgICAgPGxpbmUgeDE9IjAiIHkxPSIxMjMiIHgyPSI1MjAiIHkyPSIxMjMiIHN0cm9rZT0iIzM0M2EzMyIgLz4NCiAgICAgICAgICAgICAgICAgIDwvc3ZnPg0KICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImNoYXJ0LWF4aXMiPjxzcGFuPjA5OjMwPC9zcGFuPjxzcGFuPjEwOjMwPC9zcGFuPjxzcGFuPjEzOjMwPC9zcGFuPjxzcGFuPjE1OjAwPC9zcGFuPjwvZGl2Pg0KICAgICAgICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsb2F0aW5nLW5vdGUiPjxzcGFuIGNsYXNzTmFtZT0ibm90ZS1pY29uIj7ihpc8L3NwYW4+PHNwYW4+PGI+5qCH5YeG5YyW5a2X5q61PC9iPjxzbWFsbD7ljbPlj5bljbPnlKjvvIzkuJPms6jnoJTnqbY8L3NtYWxsPjwvc3Bhbj48L2Rpdj4NCiAgICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJoZXJvLWluZGV4Ij48c3Bhbj4wMSDigJQg5pWw5o2uPC9zcGFuPjxzcGFuPueglOeptueahOS4i+S4gOatpe+8jOS7jui/memHjOW8gOWnizwvc3Bhbj48c3Bhbj5TQ1JPTEwgVE8gRVhQTE9SRSDihpM8L3NwYW4+PC9kaXY+DQogICAgICAgIDwvc2VjdGlvbj4NCg0KICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InRydXN0LXN0cmlwIj48c3Bhbj7opobnm5bnoJTnqbbmtYHnqIvnmoTmoLjlv4PluILlnLrmlbDmja48L3NwYW4+PGRpdj48Yj5BIOiCoTwvYj48aSAvPuaMh+aVsDxpIC8+RVRGPGkgLz7mnJ/otKc8aSAvPua4r+e+juiCoTwvZGl2PjxzcGFuIGNsYXNzTmFtZT0idHJ1c3Qtbm90ZSI+5oyB57ut57u05oqkIMK3IOe7n+S4gOWPo+W+hCDCtyBBUEkg5LyY5YWIPC9zcGFuPjwvc2VjdGlvbj4NCg0KICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InNlY3Rpb24gc2VjdGlvbi1kYXRhIj4NCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ic2VjdGlvbi1oZWFkaW5nIj48ZGl2PjxTZWN0aW9uTGFiZWw+5LuO5pWw5o2u5byA5aeLPC9TZWN0aW9uTGFiZWw+PGgyPuS4uuS9oOeahOS4i+S4gOmhueeglOeptjxiciAvPuaJvuWIsOWQiOmAgueahOaVsOaNruOAgjwvaDI+PC9kaXY+PExpbmsgY2xhc3NOYW1lPSJ0ZXh0LWxpbmsiIHRvPSIvY2F0YWxvZyI+5rWP6KeI5YWo6YOo5pWw5o2uIDxzcGFuPuKGlzwvc3Bhbj48L0xpbms+PC9kaXY+DQogICAgICAgICAge2Vycm9yICYmIDxkaXYgY2xhc3NOYW1lPSJpbmxpbmUtZXJyb3IiPuaaguaXtuaXoOazlei/nuaOpSBBUEnvvJp7ZXJyb3J944CC6K+35ZCv5Yqo5ZCO56uv5pyN5Yqh5ZCO5Yi35paw44CCPC9kaXY+fQ0KICAgICAgICAgIHtkYXRhc2V0cy5sZW5ndGggPiAwID8gPGRpdiBjbGFzc05hbWU9ImRhdGFzZXQtZ3JpZCI+e2RhdGFzZXRzLm1hcCgoZGF0YXNldCkgPT4gPERhdGFzZXRDYXJkIGtleT17ZGF0YXNldC5zbHVnfSBkYXRhc2V0PXtkYXRhc2V0fSAvPil9PC9kaXY+IDogIWVycm9yID8gPGRpdiBjbGFzc05hbWU9ImxvYWRpbmctcm93Ij7mraPlnKjliqDovb3mlbDmja7nm67lvZXigKY8L2Rpdj4gOiBudWxsfQ0KICAgICAgICA8L3NlY3Rpb24+DQoNCiAgICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJzZWN0aW9uIHJlc2VhcmNoLXNlY3Rpb24iPg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJyZXNlYXJjaC1wYW5lbCI+PGRpdiBjbGFzc05hbWU9InJlc2VhcmNoLXRleHQiPjxTZWN0aW9uTGFiZWw+5Li656CU56m25rWB56iL6ICM5bu6PC9TZWN0aW9uTGFiZWw+PGgyPuWwkeWkhOeQhuaVsOaNruOAgjxiciAvPjxzcGFuPuWkmumqjOivgeaDs+azleOAgjwvc3Bhbj48L2gyPjxwPuS7juW5suWHgOeahOagt+acrOW8gOWni++8jOmAmui/h+eugOWNleeahCBBUEkg5o6l5Y+j5p+l6K+i5pWw5o2u77yM5YaN5oqK57uT5p6c5pS+5Zue5L2g54af5oKJ55qE56CU56m2546v5aKD44CCPC9wPjxMaW5rIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1saW1lIiB0bz0iL2RvY3MiPuafpeeci+aOpeWFpeaWueW8jyA8c3Bhbj7ihpc8L3NwYW4+PC9MaW5rPjwvZGl2Pg0KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9IndvcmtmbG93Ij4NCiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9IndvcmtmbG93LXN0ZXAiPjxzcGFuPjAxPC9zcGFuPjxkaXY+PGI+5om+5Yiw5ZCI6YCC55qE5pWw5o2uPC9iPjxwPuaMieW4guWcuuOAgemikeeOh+WSjOWtl+auteW/q+mAn+a1j+iniOebruW9leOAgjwvcD48L2Rpdj48aT7ijJU8L2k+PC9kaXY+DQogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3b3JrZmxvdy1zdGVwIj48c3Bhbj4wMjwvc3Bhbj48ZGl2PjxiPumqjOivgeWtl+auteS4juagt+acrDwvYj48cD7lhYjnnIvmvJTnpLrmjqXlj6Pnu5PmnoTvvIzlho3mjqXlhaXkvaDnmoTmtYHnqIvjgII8L3A+PC9kaXY+PGk+4perPC9pPjwvZGl2Pg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0id29ya2Zsb3ctc3RlcCI+PHNwYW4+MDM8L3NwYW4+PGRpdj48Yj7lvIDlp4vmnoTlu7rnrZbnlaU8L2I+PHA+5LulIEpTT04g5oiWIENTViDmlrnlvI/ojrflj5bnoJTnqbbmoLfmnKzjgII8L3A+PC9kaXY+PGk+4oaXPC9pPjwvZGl2Pg0KICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgPC9kaXY+DQogICAgICAgIDwvc2VjdGlvbj4NCg0KICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9ImNsb3NpbmctY3RhIj48ZGl2PjxTZWN0aW9uTGFiZWw+5YeG5aSH5aW95byA5aeL5LqG5ZCXPC9TZWN0aW9uTGFiZWw+PGgyPuiuqeWlvemXrumimO+8jOmBh+ingeWlveaVsOaNruOAgjwvaDI+PHA+5rWP6KeI5pWw5o2u55uu5b2V77yM5om+5Yiw5Y+v5Lul6aqM6K+B5L2g5LiL5LiA5Liq5oOz5rOV55qE5qC35pys44CCPC9wPjwvZGl2PjxMaW5rIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1saW1lIiB0bz0iL2NhdGFsb2ciPuW8gOWni+aOoue0oiA8c3Bhbj7ihpc8L3NwYW4+PC9MaW5rPjwvc2VjdGlvbj4NCiAgICAgIDwvbWFpbj4NCiAgICA8L0xheW91dD4NCiAgKTsNCn0NCg==
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { apiRequest } from "../api";
+import { DatasetCard, Layout, SectionLabel } from "../site-layout";
+
+export default function HomePage() {
+  const [datasets, setDatasets] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    apiRequest("/datasets?pageSize=3")
+      .then((result) => setDatasets(result.items))
+      .catch((err) => setError(err.message));
+  }, []);
+
+  return (
+    <Layout>
+      <main>
+        <section className="hero">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <Link className="trial-banner" to="/trial"><span className="trial-banner-tag">限时</span> 免费申请 API 试用，审批通过即送 30 天全接口访问 <span aria-hidden="true">→</span></Link>
+              <div className="eyebrow"><span className="live-dot" />面向独立研究者与开发者</div>
+              <h1>把市场数据<br /><span>变成研究优势。</span></h1>
+              <p className="hero-description">整洁、可追溯、易于调用的量化数据。专注你的假设，不必把时间花在整理数据上。</p>
+              <div className="hero-actions"><Link className="button button-lime" to="/trial">申请试用 <span>↗</span></Link><Link className="button button-quiet" to="/catalog">探索数据目录 <span>↗</span></Link><Link className="button button-quiet" to="/docs">阅读 API 文档 <span>→</span></Link></div>
+              <div className="hero-proof"><div className="avatar-stack"><b>Q</b><b>R</b><b>D</b></div><span>为严谨的研究工作流而构建</span></div>
+            </div>
+            <div className="hero-visual">
+              <div className="terminal-card">
+                <div className="terminal-head"><div className="window-dots"><i /><i /><i /></div><span>market_snapshot.py</span><span className="terminal-state">● DEMO PREVIEW</span></div>
+                <div className="code-lines">
+                  <div><span className="code-line-no">01</span><span className="code-muted">import</span> quanthub <span className="code-muted">as</span> qh</div>
+                  <div><span className="code-line-no">02</span></div>
+                  <div><span className="code-line-no">03</span>client = qh.<span className="code-fn">connect</span>(<span className="code-string">"your_api_key"</span>)</div>
+                  <div><span className="code-line-no">04</span></div>
+                  <div><span className="code-line-no">05</span>bars = client.<span className="code-fn">daily</span>(</div>
+                  <div><span className="code-line-no">06</span>  symbol=<span className="code-string">"600519.SH"</span>,</div>
+                  <div><span className="code-line-no">07</span>  start=<span className="code-string">"2025-12-08"</span></div>
+                  <div><span className="code-line-no">08</span>)</div>
+                  <div className="terminal-result"><span className="code-line-no">09</span><span className="result-check">✓</span> 5 rows · 8 columns · 42 ms</div>
+                </div>
+                <div className="chart-area">
+                  <div className="chart-top"><span>600519.SH · 日线</span><strong>1,452.00 <small>+1.24%</small></strong></div>
+                  <svg viewBox="0 0 520 126" role="img" aria-label="示例行情趋势图">
+                    <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#b6f36b" stopOpacity=".22" /><stop offset="100%" stopColor="#b6f36b" stopOpacity="0" /></linearGradient></defs>
+                    <path d="M0 96 C24 90 23 75 47 79 S70 93 98 68 S127 72 146 55 S174 61 199 45 S225 54 246 47 S270 69 296 48 S320 53 342 37 S373 46 396 28 S426 41 450 20 S480 29 520 8 L520 126 L0 126Z" fill="url(#chartFill)" />
+                    <path d="M0 96 C24 90 23 75 47 79 S70 93 98 68 S127 72 146 55 S174 61 199 45 S225 54 246 47 S270 69 296 48 S320 53 342 37 S373 46 396 28 S426 41 450 20 S480 29 520 8" fill="none" stroke="#b6f36b" strokeWidth="2.5" />
+                    <line x1="0" y1="123" x2="520" y2="123" stroke="#343a33" />
+                  </svg>
+                  <div className="chart-axis"><span>09:30</span><span>10:30</span><span>13:30</span><span>15:00</span></div>
+                </div>
+              </div>
+              <div className="floating-note"><span className="note-icon">↗</span><span><b>标准化字段</b><small>即取即用，专注研究</small></span></div>
+            </div>
+          </div>
+          <div className="hero-index"><span>01 — 数据</span><span>研究的下一步，从这里开始</span><span>SCROLL TO EXPLORE ↓</span></div>
+        </section>
+
+        <section className="trust-strip"><span>覆盖研究流程的核心市场数据</span><div><b>A 股</b><i />指数<i />ETF<i />期货<i />港美股</div><span className="trust-note">持续维护 · 统一口径 · API 优先</span></section>
+
+        <section className="section section-data">
+          <div className="section-heading"><div><SectionLabel>从数据开始</SectionLabel><h2>为你的下一项研究<br />找到合适的数据。</h2></div><Link className="text-link" to="/catalog">浏览全部数据 <span>↗</span></Link></div>
+          {error && <div className="inline-error">暂时无法连接 API：{error}。请启动后端服务后刷新。</div>}
+          {datasets.length > 0 ? <div className="dataset-grid">{datasets.map((dataset) => <DatasetCard key={dataset.slug} dataset={dataset} />)}</div> : !error ? <div className="loading-row">正在加载数据目录…</div> : null}
+        </section>
+
+        <section className="section research-section">
+          <div className="research-panel"><div className="research-text"><SectionLabel>为研究流程而建</SectionLabel><h2>少处理数据。<br /><span>多验证想法。</span></h2><p>从干净的样本开始，通过简单的 API 接口查询数据，再把结果放回你熟悉的研究环境。</p><Link className="button button-lime" to="/docs">查看接入方式 <span>↗</span></Link></div>
+            <div className="workflow">
+              <div className="workflow-step"><span>01</span><div><b>找到合适的数据</b><p>按市场、频率和字段快速浏览目录。</p></div><i>⌕</i></div>
+              <div className="workflow-step"><span>02</span><div><b>验证字段与样本</b><p>先看演示接口结构，再接入你的流程。</p></div><i>◫</i></div>
+              <div className="workflow-step"><span>03</span><div><b>开始构建策略</b><p>以 JSON 或 CSV 方式获取研究样本。</p></div><i>↗</i></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="closing-cta"><div><SectionLabel>准备好开始了吗</SectionLabel><h2>让好问题，遇见好数据。</h2><p>浏览数据目录，找到可以验证你下一个想法的样本。</p></div><Link className="button button-lime" to="/catalog">开始探索 <span>↗</span></Link></section>
+      </main>
+    </Layout>
+  );
+}

@@ -1,1 +1,111 @@
-dXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsKdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CnVzaW5nIFF1YW50SHViLkFwaS5TZXJ2aWNlcy5TeW5jOwp1c2luZyBYdW5pdDsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuVGVzdHM7CgovLy8gPHN1bW1hcnk+Ci8vLyBMb2NrcyB0aGUgc2luZ2xlLXJvdW5kLXRyaXAgYWdncmVnYXRpb24gdXNlZCBieSBBZG1pblN5bmNDb250cm9sbGVyLkdldFN0YXRzOgovLy8gcnVucyDnmoQgNiDmrKEgY291bnQvc3VtIOaUtuaVm+S4uuS4gOasoSBHcm91cEJ5IOiBmuWQiO+8jOaVsOWAvOW/hemhu+S4jumAkOasoeafpeivouS4gOiHtO+8iOWQq+epuuihqO+8ie+8mwovLy8g5pWw5o2u6ZuG5oC76KGM5pWw5Y+q57uf6K6hIDE0IOW8oOWfuuehgOaVsOaNrumbhueahOeJqeWMliBSb3dDb3VudO+8jOS4jeWQqyBUdXNoYXJlIOaOpeWPo+eLrOeri+ihqOOAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgY2xhc3MgU3luY1N0YXRzQWdncmVnYXRpb25UZXN0cwp7CiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrPEFwcERiQ29udGV4dD4gQ3JlYXRlRGJBc3luYyhTcWxpdGVDb25uZWN0aW9uIGNvbm5lY3Rpb24pCiAgICB7CiAgICAgICAgdmFyIG9wdGlvbnMgPSBuZXcgRGJDb250ZXh0T3B0aW9uc0J1aWxkZXI8QXBwRGJDb250ZXh0PigpCiAgICAgICAgICAgIC5Vc2VTcWxpdGUoY29ubmVjdGlvbikKICAgICAgICAgICAgLk9wdGlvbnM7CiAgICAgICAgdmFyIGRiID0gbmV3IEFwcERiQ29udGV4dChvcHRpb25zKTsKICAgICAgICBhd2FpdCBkYi5EYXRhYmFzZS5FbnN1cmVDcmVhdGVkQXN5bmMoKTsKICAgICAgICByZXR1cm4gZGI7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzazwobG9uZyBUb3RhbCwgbG9uZyBTdWNjZXNzLCBsb25nIEZhaWxlZCwgbG9uZyBSdW5uaW5nLCBsb25nIE1hbnVhbCwgbG9uZyBSb3dzKT4KICAgICAgICBBZ2dyZWdhdGVBc3luYyhBcHBEYkNvbnRleHQgZGIpCiAgICB7CiAgICAgICAgdmFyIHN0YXRzID0gYXdhaXQgZGIuU3luY1J1bnMuQXNOb1RyYWNraW5nKCkKICAgICAgICAgICAgLkdyb3VwQnkoXyA9PiAxKQogICAgICAgICAgICAuU2VsZWN0KGcgPT4gbmV3CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIFRvdGFsID0gZy5Mb25nQ291bnQoKSwKICAgICAgICAgICAgICAgIFN1Y2Nlc3MgPSBnLkxvbmdDb3VudChyID0+IHIuU3RhdHVzID09IFN5bmNSdW5TdGF0dXMuU3VjY2VzcyksCiAgICAgICAgICAgICAgICBGYWlsZWQgPSBnLkxvbmdDb3VudChyID0+IHIuU3RhdHVzID09IFN5bmNSdW5TdGF0dXMuRmFpbGVkKSwKICAgICAgICAgICAgICAgIFJ1bm5pbmcgPSBnLkxvbmdDb3VudChyID0+IHIuU3RhdHVzID09IFN5bmNSdW5TdGF0dXMuUnVubmluZyksCiAgICAgICAgICAgICAgICBNYW51YWwgPSBnLkxvbmdDb3VudChyID0+IHIuVHJpZ2dlcmVkQnkgPT0gU3luY1RyaWdnZXJLaW5kLk1hbnVhbCksCiAgICAgICAgICAgICAgICBSb3dzID0gZy5TdW0ociA9PiAobG9uZz8pci5Sb3dzQWZmZWN0ZWQpID8/IDBMCiAgICAgICAgICAgIH0pCiAgICAgICAgICAgIC5GaXJzdE9yRGVmYXVsdEFzeW5jKCk7CiAgICAgICAgcmV0dXJuIChzdGF0cz8uVG90YWwgPz8gMCwgc3RhdHM/LlN1Y2Nlc3MgPz8gMCwgc3RhdHM/LkZhaWxlZCA/PyAwLAogICAgICAgICAgICBzdGF0cz8uUnVubmluZyA/PyAwLCBzdGF0cz8uTWFudWFsID8/IDAsIHN0YXRzPy5Sb3dzID8/IDBMKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIEdyb3VwZWRBZ2dyZWdhdGlvbl9FbXB0eVRhYmxlX1JldHVybnNaZXJvcygpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbm5lY3Rpb24gPSBuZXcgU3FsaXRlQ29ubmVjdGlvbigiRGF0YSBTb3VyY2U9Om1lbW9yeToiKTsKICAgICAgICBhd2FpdCBjb25uZWN0aW9uLk9wZW5Bc3luYygpOwogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoY29ubmVjdGlvbik7CgogICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBBZ2dyZWdhdGVBc3luYyhkYik7CgogICAgICAgIEFzc2VydC5FcXVhbCgoMEwsIDBMLCAwTCwgMEwsIDBMLCAwTCksIHJlc3VsdCk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzayBHcm91cGVkQWdncmVnYXRpb25fTWF0Y2hlc1NlcGFyYXRlUXVlcmllcygpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbm5lY3Rpb24gPSBuZXcgU3FsaXRlQ29ubmVjdGlvbigiRGF0YSBTb3VyY2U9Om1lbW9yeToiKTsKICAgICAgICBhd2FpdCBjb25uZWN0aW9uLk9wZW5Bc3luYygpOwogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoY29ubmVjdGlvbik7CgogICAgICAgIGRiLlN5bmNKb2JzLkFkZFJhbmdlKAogICAgICAgICAgICBuZXcgU3luY0pvYiB7IEpvYktleSA9ICJqb2ItYSIsIERpc3BsYXlOYW1lID0gIkEiIH0sCiAgICAgICAgICAgIG5ldyBTeW5jSm9iIHsgSm9iS2V5ID0gImpvYi1iIiwgRGlzcGxheU5hbWUgPSAiQiIgfSk7CiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYygpOwogICAgICAgIHZhciBqb2JBID0gZGIuU3luY0pvYnMuTG9jYWwuRmlyc3QoaiA9PiBqLkpvYktleSA9PSAiam9iLWEiKS5JZDsKICAgICAgICB2YXIgam9iQiA9IGRiLlN5bmNKb2JzLkxvY2FsLkZpcnN0KGogPT4gai5Kb2JLZXkgPT0gImpvYi1iIikuSWQ7CgogICAgICAgIGRiLlN5bmNSdW5zLkFkZFJhbmdlKAogICAgICAgICAgICBuZXcgU3luY1J1biB7IEpvYklkID0gam9iQSwgU3RhdHVzID0gU3luY1J1blN0YXR1cy5TdWNjZXNzLCBUcmlnZ2VyZWRCeSA9IFN5bmNUcmlnZ2VyS2luZC5NYW51YWwsIFJvd3NBZmZlY3RlZCA9IDEwIH0sCiAgICAgICAgICAgIG5ldyBTeW5jUnVuIHsgSm9iSWQgPSBqb2JBLCBTdGF0dXMgPSBTeW5jUnVuU3RhdHVzLkZhaWxlZCwgVHJpZ2dlcmVkQnkgPSBTeW5jVHJpZ2dlcktpbmQuU2NoZWR1bGVkLCBSb3dzQWZmZWN0ZWQgPSAwIH0sCiAgICAgICAgICAgIG5ldyBTeW5jUnVuIHsgSm9iSWQgPSBqb2JCLCBTdGF0dXMgPSBTeW5jUnVuU3RhdHVzLlN1Y2Nlc3MsIFRyaWdnZXJlZEJ5ID0gU3luY1RyaWdnZXJLaW5kLlNjaGVkdWxlZCwgUm93c0FmZmVjdGVkID0gMjUgfSwKICAgICAgICAgICAgbmV3IFN5bmNSdW4geyBKb2JJZCA9IGpvYkIsIFN0YXR1cyA9IFN5bmNSdW5TdGF0dXMuUnVubmluZywgVHJpZ2dlcmVkQnkgPSBTeW5jVHJpZ2dlcktpbmQuTWFudWFsLCBSb3dzQWZmZWN0ZWQgPSA1IH0pOwogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoKTsKCiAgICAgICAgdmFyIGdyb3VwZWQgPSBhd2FpdCBBZ2dyZWdhdGVBc3luYyhkYik7CgogICAgICAgIHZhciBxID0gZGIuU3luY1J1bnMuQXNOb1RyYWNraW5nKCk7CiAgICAgICAgdmFyIGV4cGVjdGVkID0gKAogICAgICAgICAgICBUb3RhbDogYXdhaXQgcS5Mb25nQ291bnRBc3luYygpLAogICAgICAgICAgICBTdWNjZXNzOiBhd2FpdCBxLkxvbmdDb3VudEFzeW5jKHIgPT4gci5TdGF0dXMgPT0gU3luY1J1blN0YXR1cy5TdWNjZXNzKSwKICAgICAgICAgICAgRmFpbGVkOiBhd2FpdCBxLkxvbmdDb3VudEFzeW5jKHIgPT4gci5TdGF0dXMgPT0gU3luY1J1blN0YXR1cy5GYWlsZWQpLAogICAgICAgICAgICBSdW5uaW5nOiBhd2FpdCBxLkxvbmdDb3VudEFzeW5jKHIgPT4gci5TdGF0dXMgPT0gU3luY1J1blN0YXR1cy5SdW5uaW5nKSwKICAgICAgICAgICAgTWFudWFsOiBhd2FpdCBxLkxvbmdDb3VudEFzeW5jKHIgPT4gci5UcmlnZ2VyZWRCeSA9PSBTeW5jVHJpZ2dlcktpbmQuTWFudWFsKSwKICAgICAgICAgICAgUm93czogYXdhaXQgcS5TdW1Bc3luYyhyID0+IChsb25nPylyLlJvd3NBZmZlY3RlZCkgPz8gMEwpOwogICAgICAgIEFzc2VydC5FcXVhbChleHBlY3RlZCwgZ3JvdXBlZCk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBEYXRhc2V0VG90YWxSb3dzX1VzZXNPbmx5QmFzZURhdGFzZXRzKCkKICAgIHsKICAgICAgICAvLyDkuI4gR2V0U3RhdHMg5Lit55qE5Y+j5b6E5LiA6Ie077yaSm9iS2V5IOWcqOWfuuehgOaVsOaNrumbhuaYoOWwhOWGheS4lOS4jeS7pSB0dXNoYXJlLmFwaV8g5byA5aS044CCCiAgICAgICAgdmFyIGpvYnMgPSBuZXdbXQogICAgICAgIHsKICAgICAgICAgICAgbmV3IFN5bmNKb2IgeyBKb2JLZXkgPSAidHVzaGFyZS5zdG9ja19iYXNpYyIsIFJvd0NvdW50ID0gMTAwIH0sCiAgICAgICAgICAgIG5ldyBTeW5jSm9iIHsgSm9iS2V5ID0gInR1c2hhcmUuc3RrX3Jld2FyZHMiLCBSb3dDb3VudCA9IDIwMCB9LAogICAgICAgICAgICBuZXcgU3luY0pvYiB7IEpvYktleSA9ICJ0dXNoYXJlLmFwaV9kYWlseSIsIFJvd0NvdW50ID0gOTk5OSB9LAogICAgICAgICAgICBuZXcgU3luY0pvYiB7IEpvYktleSA9ICJsaXhpbmdlci5jbl9jb21wYW55IiwgUm93Q291bnQgPSA4ODg4IH0KICAgICAgICB9OwoKICAgICAgICB2YXIgZGF0YXNldFRvdGFsUm93cyA9IGpvYnMKICAgICAgICAgICAgLldoZXJlKGogPT4gU3FsaXRlVGFibGVTdGF0c1NlcnZpY2UuRGF0YXNldFRhYmxlQnlKb2JLZXkuQ29udGFpbnNLZXkoai5Kb2JLZXkpCiAgICAgICAgICAgICAgICAmJiAhai5Kb2JLZXkuU3RhcnRzV2l0aCgidHVzaGFyZS5hcGlfIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKSkKICAgICAgICAgICAgLlN1bShqID0+IGouUm93Q291bnQgPz8gMCk7CgogICAgICAgIEFzc2VydC5FcXVhbCgzMDAsIGRhdGFzZXRUb3RhbFJvd3MpOwogICAgfQp9Cg==
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+using QuantHub.Api.Services.Sync;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// Locks the single-round-trip aggregation used by AdminSyncController.GetStats:
+/// runs 的 6 次 count/sum 收敛为一次 GroupBy 聚合，数值必须与逐次查询一致（含空表）；
+/// 数据集总行数只统计 14 张基础数据集的物化 RowCount，不含 Tushare 接口独立表。
+/// </summary>
+public class SyncStatsAggregationTests
+{
+    private static async Task<AppDbContext> CreateDbAsync(SqliteConnection connection)
+    {
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connection)
+            .Options;
+        var db = new AppDbContext(options);
+        await db.Database.EnsureCreatedAsync();
+        return db;
+    }
+
+    private static async Task<(long Total, long Success, long Failed, long Running, long Manual, long Rows)>
+        AggregateAsync(AppDbContext db)
+    {
+        var stats = await db.SyncRuns.AsNoTracking()
+            .GroupBy(_ => 1)
+            .Select(g => new
+            {
+                Total = g.LongCount(),
+                Success = g.LongCount(r => r.Status == SyncRunStatus.Success),
+                Failed = g.LongCount(r => r.Status == SyncRunStatus.Failed),
+                Running = g.LongCount(r => r.Status == SyncRunStatus.Running),
+                Manual = g.LongCount(r => r.TriggeredBy == SyncTriggerKind.Manual),
+                Rows = g.Sum(r => (long?)r.RowsAffected) ?? 0L
+            })
+            .FirstOrDefaultAsync();
+        return (stats?.Total ?? 0, stats?.Success ?? 0, stats?.Failed ?? 0,
+            stats?.Running ?? 0, stats?.Manual ?? 0, stats?.Rows ?? 0L);
+    }
+
+    [Fact]
+    public async Task GroupedAggregation_EmptyTable_ReturnsZeros()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using var db = await CreateDbAsync(connection);
+
+        var result = await AggregateAsync(db);
+
+        Assert.Equal((0L, 0L, 0L, 0L, 0L, 0L), result);
+    }
+
+    [Fact]
+    public async Task GroupedAggregation_MatchesSeparateQueries()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using var db = await CreateDbAsync(connection);
+
+        db.SyncJobs.AddRange(
+            new SyncJob { JobKey = "job-a", DisplayName = "A" },
+            new SyncJob { JobKey = "job-b", DisplayName = "B" });
+        await db.SaveChangesAsync();
+        var jobA = db.SyncJobs.Local.First(j => j.JobKey == "job-a").Id;
+        var jobB = db.SyncJobs.Local.First(j => j.JobKey == "job-b").Id;
+
+        db.SyncRuns.AddRange(
+            new SyncRun { JobId = jobA, Status = SyncRunStatus.Success, TriggeredBy = SyncTriggerKind.Manual, RowsAffected = 10 },
+            new SyncRun { JobId = jobA, Status = SyncRunStatus.Failed, TriggeredBy = SyncTriggerKind.Scheduled, RowsAffected = 0 },
+            new SyncRun { JobId = jobB, Status = SyncRunStatus.Success, TriggeredBy = SyncTriggerKind.Scheduled, RowsAffected = 25 },
+            new SyncRun { JobId = jobB, Status = SyncRunStatus.Running, TriggeredBy = SyncTriggerKind.Manual, RowsAffected = 5 });
+        await db.SaveChangesAsync();
+
+        var grouped = await AggregateAsync(db);
+
+        var q = db.SyncRuns.AsNoTracking();
+        var expected = (
+            Total: await q.LongCountAsync(),
+            Success: await q.LongCountAsync(r => r.Status == SyncRunStatus.Success),
+            Failed: await q.LongCountAsync(r => r.Status == SyncRunStatus.Failed),
+            Running: await q.LongCountAsync(r => r.Status == SyncRunStatus.Running),
+            Manual: await q.LongCountAsync(r => r.TriggeredBy == SyncTriggerKind.Manual),
+            Rows: await q.SumAsync(r => (long?)r.RowsAffected) ?? 0L);
+        Assert.Equal(expected, grouped);
+    }
+
+    [Fact]
+    public void DatasetTotalRows_UsesOnlyBaseDatasets()
+    {
+        // 与 GetStats 中的口径一致：JobKey 在基础数据集映射内且不以 tushare.api_ 开头。
+        var jobs = new[]
+        {
+            new SyncJob { JobKey = "tushare.stock_basic", RowCount = 100 },
+            new SyncJob { JobKey = "tushare.stk_rewards", RowCount = 200 },
+            new SyncJob { JobKey = "tushare.api_daily", RowCount = 9999 },
+            new SyncJob { JobKey = "lixinger.cn_company", RowCount = 8888 }
+        };
+
+        var datasetTotalRows = jobs
+            .Where(j => SqliteTableStatsService.DatasetTableByJobKey.ContainsKey(j.JobKey)
+                && !j.JobKey.StartsWith("tushare.api_", StringComparison.Ordinal))
+            .Sum(j => j.RowCount ?? 0);
+
+        Assert.Equal(300, datasetTotalRows);
+    }
+}

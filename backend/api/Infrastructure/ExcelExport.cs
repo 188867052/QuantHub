@@ -1,1 +1,115 @@
-dXNpbmcgU3lzdGVtLkdsb2JhbGl6YXRpb247CnVzaW5nIENsb3NlZFhNTC5FeGNlbDsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuSW5mcmFzdHJ1Y3R1cmU7CgovLy8gPHN1bW1hcnk+Ci8vLyBFeGNlbCDlr7zlh7rnmoTnu5/kuIDmnoTlu7rlhaXlj6PvvJrlt6XkvZzooajlkI3muIXmtJfjgIHooajlpLTlhpnlhaXjgIHliJflrr3kvLDnrpfjgIHljZXlhYPmoLzlhpnlhaXjgIHmoLflvI/lpZfnlKjkuI7mtYHkv53lrZjjgIIKLy8vIOaVsOaNrumbhuWvvOWHuuOAgeaVsOaNruW6k+ihqOWvvOWHuuS4juiuouWNleWvvOWHuuWFseeUqOi/meS4gOWxgu+8m+mcgOimgeaVsOWAvC/ml6XmnJ/moLzlvI/nmoTljZXlhYPmoLzlj6/lnKjlhpnlhaXlkI7oh6rooYzopobnm5bmoLflvI/jgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHN0YXRpYyBjbGFzcyBFeGNlbEV4cG9ydAp7CiAgICBwdWJsaWMgY29uc3Qgc3RyaW5nIENvbnRlbnRUeXBlID0gRXhjZWxUYWJsZVN0eWxlLkNvbnRlbnRUeXBlOwoKICAgIC8vLyA8c3VtbWFyeT7liJvlu7rlt6XkvZznsL/lubbmt7vliqDkuIDlvKDlt7Llhpnlpb3ooajlpLTnmoTlt6XkvZzooajvvIzlkIzml7bov5Tlm57liJ3lp4vliJflrr3kvpvlhpnlhaXmlbDmja7ooYzml7bmm7TmlrDjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIChJWExXb3Jrc2hlZXQgU2hlZXQsIGludFtdIFdpZHRocykgQWRkU2hlZXQoCiAgICAgICAgWExXb3JrYm9vayB3b3JrYm9vaywKICAgICAgICBzdHJpbmcgbmFtZSwKICAgICAgICBJUmVhZE9ubHlMaXN0PHN0cmluZz4gaGVhZGVycykKICAgIHsKICAgICAgICB2YXIgc2hlZXQgPSB3b3JrYm9vay5Xb3Jrc2hlZXRzLkFkZChTYWZlU2hlZXROYW1lKG5hbWUpKTsKICAgICAgICB2YXIgd2lkdGhzID0gbmV3IGludFtoZWFkZXJzLkNvdW50XTsKICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGhlYWRlcnMuQ291bnQ7IGkrKykKICAgICAgICB7CiAgICAgICAgICAgIHNoZWV0LkNlbGwoMSwgaSArIDEpLlZhbHVlID0gaGVhZGVyc1tpXTsKICAgICAgICAgICAgd2lkdGhzW2ldID0gQ2xhbXBXaWR0aChEaXNwbGF5V2lkdGgoaGVhZGVyc1tpXSkgKyA0KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIChzaGVldCwgd2lkdGhzKTsKICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+5oyJ5paH5pys5YaZ5YWl5LiA6KGM77yI5L+d55WZ6IKh56Wo5Luj56CB5YmN5a+86Zu25LiO5Y6f5aeL57K+5bqm77yJ77yM5bm25ZCM5q2l5pu05paw5YiX5a6944CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyB2b2lkIFdyaXRlVGV4dFJvdygKICAgICAgICBJWExXb3Jrc2hlZXQgc2hlZXQsCiAgICAgICAgaW50IHJvdywKICAgICAgICBJUmVhZE9ubHlMaXN0PG9iamVjdD8+IHZhbHVlcywKICAgICAgICBpbnRbXSB3aWR0aHMpCiAgICB7CiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCB2YWx1ZXMuQ291bnQgJiYgaSA8IHdpZHRocy5MZW5ndGg7IGkrKykKICAgICAgICAgICAgd2lkdGhzW2ldID0gTWF0aC5NYXgod2lkdGhzW2ldLCBXcml0ZVRleHRDZWxsKHNoZWV0LkNlbGwocm93LCBpICsgMSksIHZhbHVlc1tpXSkpOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7mjInmlofmnKzlhpnlhaXljZXkuKrljZXlhYPmoLzvvIzov5Tlm57kvLDnrpfliJflrr3vvJvnqbrlgLzov5Tlm54gMOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgaW50IFdyaXRlVGV4dENlbGwoSVhMQ2VsbCBjZWxsLCBvYmplY3Q/IHZhbHVlKQogICAgewogICAgICAgIHZhciB0ZXh0ID0gQ29udmVydC5Ub1N0cmluZyh2YWx1ZSwgQ3VsdHVyZUluZm8uSW52YXJpYW50Q3VsdHVyZSkgPz8gc3RyaW5nLkVtcHR5OwogICAgICAgIGNlbGwuVmFsdWUgPSB0ZXh0OwogICAgICAgIHJldHVybiB0ZXh0Lkxlbmd0aCA9PSAwID8gMCA6IENsYW1wV2lkdGgoRGlzcGxheVdpZHRoKHRleHQpICsgMik7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWll+eUqOe7n+S4gOeJiOW8j+W5tuS/neWtmOS4uuWPr+ebtOaOpei/lOWbnue7meWuouaIt+err+eahCB4bHN4IOa1geOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgTWVtb3J5U3RyZWFtIFNhdmUoCiAgICAgICAgWExXb3JrYm9vayB3b3JrYm9vaywKICAgICAgICBJWExXb3Jrc2hlZXQgc2hlZXQsCiAgICAgICAgaW50IGNvbHVtbkNvdW50LAogICAgICAgIElSZWFkT25seUxpc3Q8aW50PiB3aWR0aHMsCiAgICAgICAgaW50IGxhc3RSb3cpCiAgICB7CiAgICAgICAgQXBwbHlTdHlsZShzaGVldCwgY29sdW1uQ291bnQsIHdpZHRocywgbGFzdFJvdyk7CiAgICAgICAgcmV0dXJuIFNhdmVUb1N0cmVhbSh3b3JrYm9vayk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWkmuW3peS9nOihqOWvvOWHuuaXtumAkOW8oOWll+eUqOeJiOW8j++8jOacgOWQjue7n+S4gOS/neWtmOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgdm9pZCBBcHBseVN0eWxlKAogICAgICAgIElYTFdvcmtzaGVldCBzaGVldCwKICAgICAgICBpbnQgY29sdW1uQ291bnQsCiAgICAgICAgSVJlYWRPbmx5TGlzdDxpbnQ+IHdpZHRocywKICAgICAgICBpbnQgbGFzdFJvdykKICAgICAgICA9PiBFeGNlbFRhYmxlU3R5bGUuQXBwbHkoc2hlZXQsIGNvbHVtbkNvdW50LCB3aWR0aHMsIGxhc3RSb3cpOwoKICAgIC8vLyA8c3VtbWFyeT7miorlt6XkvZznsL/kv53lrZjmiJDmtYHvvJvlvILluLjml7blm57mlLblt7LliIbphY3nmoTmtYHjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIE1lbW9yeVN0cmVhbSBTYXZlVG9TdHJlYW0oWExXb3JrYm9vayB3b3JrYm9vaykKICAgIHsKICAgICAgICB2YXIgc3RyZWFtID0gbmV3IE1lbW9yeVN0cmVhbSgpOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgd29ya2Jvb2suU2F2ZUFzKHN0cmVhbSk7CiAgICAgICAgICAgIHN0cmVhbS5Qb3NpdGlvbiA9IDA7CiAgICAgICAgICAgIHJldHVybiBzdHJlYW07CiAgICAgICAgfQogICAgICAgIGNhdGNoCiAgICAgICAgewogICAgICAgICAgICBzdHJlYW0uRGlzcG9zZSgpOwogICAgICAgICAgICB0aHJvdzsKICAgICAgICB9CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5Pua4hea0lyBFeGNlbCDlt6XkvZzooajlkI3vvJrmm7/mjaLpnZ7ms5XlrZfnrKbjgIHljrvnqbrlubbmiKrmlq3oh7MgMzEg5a2X56ym44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBzdHJpbmcgU2FmZVNoZWV0TmFtZShzdHJpbmcgbmFtZSkKICAgIHsKICAgICAgICB2YXIgaW52YWxpZCA9IG5ld1tdIHsgJ1xcJywgJy8nLCAnPycsICcqJywgJ1snLCAnXScsICc6JyB9OwogICAgICAgIHZhciBjbGVhbmVkID0gbmV3IHN0cmluZyhuYW1lLlNlbGVjdChjID0+IGludmFsaWQuQ29udGFpbnMoYykgPyAnXycgOiBjKS5Ub0FycmF5KCkpOwogICAgICAgIGlmIChjbGVhbmVkLkxlbmd0aCA9PSAwKSBjbGVhbmVkID0gImRhdGEiOwogICAgICAgIHJldHVybiBjbGVhbmVkWy4uTWF0aC5NaW4oY2xlYW5lZC5MZW5ndGgsIDMxKV07CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuS8sOeulyBFeGNlbCDliJflrr3vvJrkuK3mlofnrYnlhajop5LlrZfnrKbmjIkgMiDkuKrlrZfnrKborqHvvIzmjaLooYzmjInmnIDplb/kuIDooYzorqHvvIzlpLnlnKggMTDigJM0OCDkuYvpl7TjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIGludCBEaXNwbGF5V2lkdGgoc3RyaW5nIHRleHQpCiAgICB7CiAgICAgICAgdmFyIGJlc3QgPSAwOwogICAgICAgIHZhciBjdXJyZW50ID0gMDsKICAgICAgICBmb3JlYWNoICh2YXIgY2ggaW4gdGV4dCkKICAgICAgICB7CiAgICAgICAgICAgIGlmIChjaCA9PSAnXG4nIHx8IGNoID09ICdccicpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGJlc3QgPSBNYXRoLk1heChiZXN0LCBjdXJyZW50KTsKICAgICAgICAgICAgICAgIGN1cnJlbnQgPSAwOwogICAgICAgICAgICAgICAgY29udGludWU7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgY3VycmVudCArPSBjaCA+IDB4MkU3RiA/IDIgOiAxOwogICAgICAgICAgICBpZiAoY3VycmVudCA+IDQ4KSByZXR1cm4gNDg7CiAgICAgICAgfQogICAgICAgIHJldHVybiBNYXRoLk1heChiZXN0LCBjdXJyZW50KTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBpbnQgQ2xhbXBXaWR0aChpbnQgd2lkdGgpID0+IE1hdGguQ2xhbXAod2lkdGgsIDEwLCA0OCk7Cn0K
+using System.Globalization;
+using ClosedXML.Excel;
+
+namespace QuantHub.Api.Infrastructure;
+
+/// <summary>
+/// Excel 导出的统一构建入口：工作表名清洗、表头写入、列宽估算、单元格写入、样式套用与流保存。
+/// 数据集导出、数据库表导出与订单导出共用这一层；需要数值/日期格式的单元格可在写入后自行覆盖样式。
+/// </summary>
+public static class ExcelExport
+{
+    public const string ContentType = ExcelTableStyle.ContentType;
+
+    /// <summary>创建工作簿并添加一张已写好表头的工作表，同时返回初始列宽供写入数据行时更新。</summary>
+    public static (IXLWorksheet Sheet, int[] Widths) AddSheet(
+        XLWorkbook workbook,
+        string name,
+        IReadOnlyList<string> headers)
+    {
+        var sheet = workbook.Worksheets.Add(SafeSheetName(name));
+        var widths = new int[headers.Count];
+        for (var i = 0; i < headers.Count; i++)
+        {
+            sheet.Cell(1, i + 1).Value = headers[i];
+            widths[i] = ClampWidth(DisplayWidth(headers[i]) + 4);
+        }
+        return (sheet, widths);
+    }
+
+    /// <summary>按文本写入一行（保留股票代码前导零与原始精度），并同步更新列宽。</summary>
+    public static void WriteTextRow(
+        IXLWorksheet sheet,
+        int row,
+        IReadOnlyList<object?> values,
+        int[] widths)
+    {
+        for (var i = 0; i < values.Count && i < widths.Length; i++)
+            widths[i] = Math.Max(widths[i], WriteTextCell(sheet.Cell(row, i + 1), values[i]));
+    }
+
+    /// <summary>按文本写入单个单元格，返回估算列宽；空值返回 0。</summary>
+    public static int WriteTextCell(IXLCell cell, object? value)
+    {
+        var text = Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
+        cell.Value = text;
+        return text.Length == 0 ? 0 : ClampWidth(DisplayWidth(text) + 2);
+    }
+
+    /// <summary>套用统一版式并保存为可直接返回给客户端的 xlsx 流。</summary>
+    public static MemoryStream Save(
+        XLWorkbook workbook,
+        IXLWorksheet sheet,
+        int columnCount,
+        IReadOnlyList<int> widths,
+        int lastRow)
+    {
+        ApplyStyle(sheet, columnCount, widths, lastRow);
+        return SaveToStream(workbook);
+    }
+
+    /// <summary>多工作表导出时逐张套用版式，最后统一保存。</summary>
+    public static void ApplyStyle(
+        IXLWorksheet sheet,
+        int columnCount,
+        IReadOnlyList<int> widths,
+        int lastRow)
+        => ExcelTableStyle.Apply(sheet, columnCount, widths, lastRow);
+
+    /// <summary>把工作簿保存成流；异常时回收已分配的流。</summary>
+    public static MemoryStream SaveToStream(XLWorkbook workbook)
+    {
+        var stream = new MemoryStream();
+        try
+        {
+            workbook.SaveAs(stream);
+            stream.Position = 0;
+            return stream;
+        }
+        catch
+        {
+            stream.Dispose();
+            throw;
+        }
+    }
+
+    /// <summary>清洗 Excel 工作表名：替换非法字符、去空并截断至 31 字符。</summary>
+    public static string SafeSheetName(string name)
+    {
+        var invalid = new[] { '\\', '/', '?', '*', '[', ']', ':' };
+        var cleaned = new string(name.Select(c => invalid.Contains(c) ? '_' : c).ToArray());
+        if (cleaned.Length == 0) cleaned = "data";
+        return cleaned[..Math.Min(cleaned.Length, 31)];
+    }
+
+    /// <summary>估算 Excel 列宽：中文等全角字符按 2 个字符计，换行按最长一行计，夹在 10–48 之间。</summary>
+    public static int DisplayWidth(string text)
+    {
+        var best = 0;
+        var current = 0;
+        foreach (var ch in text)
+        {
+            if (ch == '\n' || ch == '\r')
+            {
+                best = Math.Max(best, current);
+                current = 0;
+                continue;
+            }
+            current += ch > 0x2E7F ? 2 : 1;
+            if (current > 48) return 48;
+        }
+        return Math.Max(best, current);
+    }
+
+    private static int ClampWidth(int width) => Math.Clamp(width, 10, 48);
+}

@@ -1,1 +1,94 @@
-dXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmMuSm9iczsKCi8vLyA8c3VtbWFyeT4KLy8vIOWQjOatpSBUdXNoYXJlIDxjPm5hbWVjaGFuZ2U8L2M+77yIZG9jX2lkPTEwMO+8jOiCoeelqOabvueUqOWQje+8ieOAggovLy8g5o6l5Y+j5rKh5pyJ5YiG6aG15L+d6Zqc77yM5oyJ5YWs5ZGK5bm05Lu95YiG54mH77yIMTk5MCDlubToh7Pku4rvvInmi4nlj5bvvIzmjIkgKFRzQ29kZSwgU3RhcnREYXRlLCBOYW1lKSDluYLnrYkgdXBzZXJ044CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgTmFtZUNoYW5nZVN5bmNKb2IgOiBJU3luY0pvYgp7CiAgICBwcml2YXRlIGNvbnN0IGludCBTdGFydFllYXIgPSAxOTkwOwoKICAgIHB1YmxpYyBzdHJpbmcgSm9iS2V5ID0+ICJ0dXNoYXJlLm5hbWVjaGFuZ2UiOwogICAgcHVibGljIHN0cmluZyBBcGlOYW1lID0+ICJuYW1lY2hhbmdlIjsKICAgIHB1YmxpYyBzdHJpbmcgRGlzcGxheU5hbWUgPT4gIuiCoeelqOabvueUqOWQje+8iFR1c2hhcmUgbmFtZWNoYW5nZe+8iSI7CgogICAgcHJpdmF0ZSByZWFkb25seSBUdXNoYXJlQ2xpZW50IF9jbGllbnQ7CiAgICBwdWJsaWMgTmFtZUNoYW5nZVN5bmNKb2IoVHVzaGFyZUNsaWVudCBjbGllbnQpID0+IF9jbGllbnQgPSBjbGllbnQ7CgogICAgcHVibGljIGFzeW5jIFRhc2s8aW50PiBFeGVjdXRlQXN5bmMoU3luY1J1bkNvbnRleHQgY3R4LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCLlvIDlp4vosIPnlKggVHVzaGFyZSBuYW1lY2hhbmdlIOaOpeWPo++8iOaMieWFrOWRiuW5tOS7veWIhueJh++8iS4uLiIpOwogICAgICAgIHZhciBjb25uZWN0aW9uID0gYXdhaXQgY3R4LlZhcmlhYmxlcy5HZXRUdXNoYXJlQ29ubmVjdGlvbkFzeW5jKGN0KTsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5o6l5Y+j5Zyw5Z2A77yae2Nvbm5lY3Rpb24uQmFzZVVybH3vvIzljZXpobXkuIrpmZDvvJp7Y29ubmVjdGlvbi5QYWdlTGltaXR977yM6LaF5pe277yae2Nvbm5lY3Rpb24uVGltZW91dFNlY29uZHN9c+OAgiIpOwoKICAgICAgICB2YXIgc3luY2VkQXQgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgdmFyIHJvd3MgPSBuZXcgTGlzdDxOYW1lQ2hhbmdlPigpOwogICAgICAgIHZhciByYW5nZXMgPSBUdXNoYXJlU3luY0hlbHBlcnMuWWVhclJhbmdlcyhTdGFydFllYXIsIERhdGVUaW1lLlV0Y05vdy5ZZWFyKS5Ub0xpc3QoKTsKCiAgICAgICAgZm9yZWFjaCAodmFyIChzdGFydCwgZW5kKSBpbiByYW5nZXMpCiAgICAgICAgewogICAgICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgX2NsaWVudC5RdWVyeUFsbEFzeW5jKEFwaU5hbWUsIG5ldyBEaWN0aW9uYXJ5PHN0cmluZywgb2JqZWN0Pz4KICAgICAgICAgICAgewogICAgICAgICAgICAgICAgWyJzdGFydF9kYXRlIl0gPSBzdGFydCwKICAgICAgICAgICAgICAgIFsiZW5kX2RhdGUiXSA9IGVuZAogICAgICAgICAgICB9LCBjb25uZWN0aW9uLCBjdCk7CgogICAgICAgICAgICBpZiAocmVzdWx0Lkl0ZW1zLkNvdW50ID49IGNvbm5lY3Rpb24uUGFnZUxpbWl0KQogICAgICAgICAgICAgICAgYXdhaXQgY3R4Lldhcm5Bc3luYygkIntzdGFydFsuLjRdfSDlubTov5Tlm54ge3Jlc3VsdC5JdGVtcy5Db3VudH0g6KGM77yM5bey6L6+5Y2V6aG15LiK6ZmQ77yM5pWw5o2u5Y+v6IO96KKr5oiq5pat44CCIik7CgogICAgICAgICAgICB2YXIgaWR4ID0gVHVzaGFyZUNsaWVudC5JbmRleEZpZWxkcyhyZXN1bHQuRmllbGRzKTsKICAgICAgICAgICAgZm9yZWFjaCAodmFyIGl0ZW0gaW4gcmVzdWx0Lkl0ZW1zKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICB2YXIgdHNDb2RlID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgInRzX2NvZGUiKTsKICAgICAgICAgICAgICAgIHZhciBzdGFydERhdGUgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAic3RhcnRfZGF0ZSIpOwogICAgICAgICAgICAgICAgdmFyIG5hbWUgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAibmFtZSIpOwogICAgICAgICAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UodHNDb2RlKSB8fCBzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHN0YXJ0RGF0ZSkgfHwgc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShuYW1lKSkKICAgICAgICAgICAgICAgICAgICBjb250aW51ZTsKCiAgICAgICAgICAgICAgICByb3dzLkFkZChuZXcgTmFtZUNoYW5nZQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIFRzQ29kZSA9IHRzQ29kZSwKICAgICAgICAgICAgICAgICAgICBTdGFydERhdGUgPSBzdGFydERhdGUsCiAgICAgICAgICAgICAgICAgICAgTmFtZSA9IG5hbWUsCiAgICAgICAgICAgICAgICAgICAgRW5kRGF0ZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJlbmRfZGF0ZSIpLAogICAgICAgICAgICAgICAgICAgIEFubkRhdGUgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAiYW5uX2RhdGUiKSwKICAgICAgICAgICAgICAgICAgICBDaGFuZ2VSZWFzb24gPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAiY2hhbmdlX3JlYXNvbiIpLAogICAgICAgICAgICAgICAgICAgIFN5bmNlZEF0VXRjID0gc3luY2VkQXQKICAgICAgICAgICAgICAgIH0pOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5ouJ5Y+W5a6M5oiQ77ya5YWxIHtyb3dzLkNvdW50fSDooYzvvIh7cmFuZ2VzLkNvdW50fSDkuKrlubTluqbliIbniYfvvInjgIIiKTsKICAgICAgICBpZiAocm93cy5Db3VudCA9PSAwKQogICAgICAgIHsKICAgICAgICAgICAgYXdhaXQgY3R4Lldhcm5Bc3luYygi5o6l5Y+j6L+U5ZueIDAg6KGM77yM5pys5qyh5LiN5YaZ5YWl5pWw5o2u5bqT44CCIik7CiAgICAgICAgICAgIHJldHVybiAwOwogICAgICAgIH0KCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuW8gOWni+WGmeWFpe+8muacrOWcsOeOsOWtmCB7YXdhaXQgY3R4LkRiLk5hbWVDaGFuZ2VzLkNvdW50QXN5bmMoY3QpfSDooYzvvIh1cHNlcnTvvIkuLi4iKTsKCiAgICAgICAgdmFyIChpbnNlcnRlZCwgdXBkYXRlZCkgPSBhd2FpdCBUdXNoYXJlU3luY0hlbHBlcnMuVXBzZXJ0QXN5bmMoCiAgICAgICAgICAgIGN0eC5EYiwKICAgICAgICAgICAgY3R4LkRiLk5hbWVDaGFuZ2VzLAogICAgICAgICAgICByb3dzLAogICAgICAgICAgICByID0+IFR1c2hhcmVTeW5jSGVscGVycy5LZXkoci5Uc0NvZGUsIHIuU3RhcnREYXRlLCByLk5hbWUpLAogICAgICAgICAgICBlID0+IFR1c2hhcmVTeW5jSGVscGVycy5LZXkoZS5Uc0NvZGUsIGUuU3RhcnREYXRlLCBlLk5hbWUpLAogICAgICAgICAgICByID0+IHIsCiAgICAgICAgICAgIEFwcGx5LAogICAgICAgICAgICBjdCk7CgogICAgICAgIGF3YWl0IGN0eC5JbmZvQXN5bmMoJCLlkIzmraXlrozmiJDvvJrmlrDlop4ge2luc2VydGVkfSDooYzvvIzmm7TmlrAge3VwZGF0ZWR9IOihjOOAgiIpOwogICAgICAgIHJldHVybiBpbnNlcnRlZCArIHVwZGF0ZWQ7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgdm9pZCBBcHBseShOYW1lQ2hhbmdlIHRhcmdldCwgTmFtZUNoYW5nZSBzcmMpCiAgICB7CiAgICAgICAgdGFyZ2V0LkVuZERhdGUgPSBzcmMuRW5kRGF0ZTsKICAgICAgICB0YXJnZXQuQW5uRGF0ZSA9IHNyYy5Bbm5EYXRlOwogICAgICAgIHRhcmdldC5DaGFuZ2VSZWFzb24gPSBzcmMuQ2hhbmdlUmVhc29uOwogICAgICAgIHRhcmdldC5TeW5jZWRBdFV0YyA9IHNyYy5TeW5jZWRBdFV0YzsKICAgIH0KfQo=
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步 Tushare <c>namechange</c>（doc_id=100，股票曾用名）。
+/// 接口没有分页保障，按公告年份分片（1990 年至今）拉取，按 (TsCode, StartDate, Name) 幂等 upsert。
+/// </summary>
+public sealed class NameChangeSyncJob : ISyncJob
+{
+    private const int StartYear = 1990;
+
+    public string JobKey => "tushare.namechange";
+    public string ApiName => "namechange";
+    public string DisplayName => "股票曾用名（Tushare namechange）";
+
+    private readonly TushareClient _client;
+    public NameChangeSyncJob(TushareClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync("开始调用 Tushare namechange 接口（按公告年份分片）...");
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        await ctx.InfoAsync($"接口地址：{connection.BaseUrl}，单页上限：{connection.PageLimit}，超时：{connection.TimeoutSeconds}s。");
+
+        var syncedAt = DateTime.UtcNow;
+        var rows = new List<NameChange>();
+        var ranges = TushareSyncHelpers.YearRanges(StartYear, DateTime.UtcNow.Year).ToList();
+
+        foreach (var (start, end) in ranges)
+        {
+            var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>
+            {
+                ["start_date"] = start,
+                ["end_date"] = end
+            }, connection, ct);
+
+            if (result.Items.Count >= connection.PageLimit)
+                await ctx.WarnAsync($"{start[..4]} 年返回 {result.Items.Count} 行，已达单页上限，数据可能被截断。");
+
+            var idx = TushareClient.IndexFields(result.Fields);
+            foreach (var item in result.Items)
+            {
+                var tsCode = TushareClient.GetCell(item, idx, "ts_code");
+                var startDate = TushareClient.GetCell(item, idx, "start_date");
+                var name = TushareClient.GetCell(item, idx, "name");
+                if (string.IsNullOrWhiteSpace(tsCode) || string.IsNullOrWhiteSpace(startDate) || string.IsNullOrWhiteSpace(name))
+                    continue;
+
+                rows.Add(new NameChange
+                {
+                    TsCode = tsCode,
+                    StartDate = startDate,
+                    Name = name,
+                    EndDate = TushareClient.GetCell(item, idx, "end_date"),
+                    AnnDate = TushareClient.GetCell(item, idx, "ann_date"),
+                    ChangeReason = TushareClient.GetCell(item, idx, "change_reason"),
+                    SyncedAtUtc = syncedAt
+                });
+            }
+        }
+
+        await ctx.InfoAsync($"拉取完成：共 {rows.Count} 行（{ranges.Count} 个年度分片）。");
+        if (rows.Count == 0)
+        {
+            await ctx.WarnAsync("接口返回 0 行，本次不写入数据库。");
+            return 0;
+        }
+
+        await ctx.InfoAsync($"开始写入：本地现存 {await ctx.Db.NameChanges.CountAsync(ct)} 行（upsert）...");
+
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.NameChanges,
+            rows,
+            r => TushareSyncHelpers.Key(r.TsCode, r.StartDate, r.Name),
+            e => TushareSyncHelpers.Key(e.TsCode, e.StartDate, e.Name),
+            r => r,
+            Apply,
+            ct);
+
+        await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(NameChange target, NameChange src)
+    {
+        target.EndDate = src.EndDate;
+        target.AnnDate = src.AnnDate;
+        target.ChangeReason = src.ChangeReason;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+}

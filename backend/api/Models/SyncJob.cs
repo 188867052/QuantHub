@@ -1,1 +1,29 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpwdWJsaWMgc2VhbGVkIGNsYXNzIFN5bmNKb2IKewogICAgcHVibGljIGludCBJZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nIEpvYktleSB7IGdldDsgc2V0OyB9ID0gc3RyaW5nLkVtcHR5OwogICAgcHVibGljIHN0cmluZyBEaXNwbGF5TmFtZSB7IGdldDsgc2V0OyB9ID0gc3RyaW5nLkVtcHR5OwogICAgcHVibGljIHN0cmluZyBBcGlOYW1lIHsgZ2V0OyBzZXQ7IH0gPSBzdHJpbmcuRW1wdHk7CiAgICBwdWJsaWMgYm9vbCBJc0VuYWJsZWQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZyBEYWlseVJ1bkF0IHsgZ2V0OyBzZXQ7IH0gPSAiMDI6MDAiOwogICAgcHVibGljIERhdGVUaW1lPyBOZXh0UnVuQXRVdGMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gTGFzdFN0YXR1cyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgRGF0ZVRpbWU/IExhc3RTdGFydGVkQXRVdGMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lPyBMYXN0RmluaXNoZWRBdFV0YyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgaW50PyBMYXN0Um93c0FmZmVjdGVkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IExhc3RFcnJvck1lc3NhZ2UgeyBnZXQ7IHNldDsgfQoKICAgIC8vIOaVsOaNruebkeaOp+mhteeJqeWMlue7n+iuoe+8mueUseWQr+WKqOaXtuS4juWQjOatpeaIkOWKn+WQjuWGmeWFpe+8jOmhtemdouebtOaOpeivu+WPlu+8jOmBv+WFjemAkOihqCBNQVgvUFJBR01BIOafpeivouOAggogICAgcHVibGljIGxvbmc/IFJvd0NvdW50IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBpbnQ/IENvbHVtbkNvdW50IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IExhdGVzdERhdGUgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gRWFybGllc3REYXRlIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZT8gRGF0YVN5bmNlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0KCiAgICBwdWJsaWMgRGF0ZVRpbWUgQ3JlYXRlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZSBVcGRhdGVkQXRVdGMgeyBnZXQ7IHNldDsgfQoKICAgIHB1YmxpYyBMaXN0PFN5bmNSdW4+IFJ1bnMgeyBnZXQ7IHNldDsgfSA9IG5ldygpOwp9Cg==
+namespace QuantHub.Api.Models;
+
+public sealed class SyncJob
+{
+    public int Id { get; set; }
+    public string JobKey { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
+    public string ApiName { get; set; } = string.Empty;
+    public bool IsEnabled { get; set; }
+    public string DailyRunAt { get; set; } = "02:00";
+    public DateTime? NextRunAtUtc { get; set; }
+    public string? LastStatus { get; set; }
+    public DateTime? LastStartedAtUtc { get; set; }
+    public DateTime? LastFinishedAtUtc { get; set; }
+    public int? LastRowsAffected { get; set; }
+    public string? LastErrorMessage { get; set; }
+
+    // 数据监控页物化统计：由启动时与同步成功后写入，页面直接读取，避免逐表 MAX/PRAGMA 查询。
+    public long? RowCount { get; set; }
+    public int? ColumnCount { get; set; }
+    public string? LatestDate { get; set; }
+    public string? EarliestDate { get; set; }
+    public DateTime? DataSyncedAtUtc { get; set; }
+
+    public DateTime CreatedAtUtc { get; set; }
+    public DateTime UpdatedAtUtc { get; set; }
+
+    public List<SyncRun> Runs { get; set; } = new();
+}

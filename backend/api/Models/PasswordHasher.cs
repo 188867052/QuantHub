@@ -1,1 +1,38 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNyeXB0b2dyYXBoeTsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCnB1YmxpYyBpbnRlcmZhY2UgSVBhc3N3b3JkSGFzaGVyPFRVc2VyPg0Kew0KICAgIHN0cmluZyBIYXNoUGFzc3dvcmQoVFVzZXIgdXNlciwgc3RyaW5nIHBhc3N3b3JkKTsNCiAgICBib29sIFZlcmlmeUhhc2hlZFBhc3N3b3JkKFRVc2VyIHVzZXIsIHN0cmluZyBoYXNoZWRQYXNzd29yZCwgc3RyaW5nIHByb3ZpZGVkUGFzc3dvcmQpOw0KfQ0KDQpwdWJsaWMgc2VhbGVkIGNsYXNzIFBhc3N3b3JkSGFzaGVyPFRVc2VyPiA6IElQYXNzd29yZEhhc2hlcjxUVXNlcj4NCnsNCiAgICBwdWJsaWMgc3RyaW5nIEhhc2hQYXNzd29yZChUVXNlciB1c2VyLCBzdHJpbmcgcGFzc3dvcmQpDQogICAgew0KICAgICAgICB2YXIgc2FsdCA9IFJhbmRvbU51bWJlckdlbmVyYXRvci5HZXRCeXRlcygxNik7DQogICAgICAgIHZhciBoYXNoID0gUmZjMjg5OERlcml2ZUJ5dGVzLlBia2RmMihwYXNzd29yZCwgc2FsdCwgMzEwXzAwMCwgSGFzaEFsZ29yaXRobU5hbWUuU0hBMjU2LCAzMik7DQogICAgICAgIHJldHVybiAkInYxLntDb252ZXJ0LlRvQmFzZTY0U3RyaW5nKHNhbHQpfS57Q29udmVydC5Ub0Jhc2U2NFN0cmluZyhoYXNoKX0iOw0KICAgIH0NCg0KICAgIHB1YmxpYyBib29sIFZlcmlmeUhhc2hlZFBhc3N3b3JkKFRVc2VyIHVzZXIsIHN0cmluZyBoYXNoZWRQYXNzd29yZCwgc3RyaW5nIHByb3ZpZGVkUGFzc3dvcmQpDQogICAgew0KICAgICAgICB2YXIgcGFydHMgPSBoYXNoZWRQYXNzd29yZC5TcGxpdCgnLicpOw0KICAgICAgICBpZiAocGFydHMuTGVuZ3RoICE9IDMgfHwgcGFydHNbMF0gIT0gInYxIikNCiAgICAgICAgICAgIHJldHVybiBmYWxzZTsNCg0KICAgICAgICB0cnkNCiAgICAgICAgew0KICAgICAgICAgICAgdmFyIHNhbHQgPSBDb252ZXJ0LkZyb21CYXNlNjRTdHJpbmcocGFydHNbMV0pOw0KICAgICAgICAgICAgdmFyIGV4cGVjdGVkID0gQ29udmVydC5Gcm9tQmFzZTY0U3RyaW5nKHBhcnRzWzJdKTsNCiAgICAgICAgICAgIHZhciBhY3R1YWwgPSBSZmMyODk4RGVyaXZlQnl0ZXMuUGJrZGYyKHByb3ZpZGVkUGFzc3dvcmQsIHNhbHQsIDMxMF8wMDAsIEhhc2hBbGdvcml0aG1OYW1lLlNIQTI1NiwgZXhwZWN0ZWQuTGVuZ3RoKTsNCiAgICAgICAgICAgIHJldHVybiBDcnlwdG9ncmFwaGljT3BlcmF0aW9ucy5GaXhlZFRpbWVFcXVhbHMoYWN0dWFsLCBleHBlY3RlZCk7DQogICAgICAgIH0NCiAgICAgICAgY2F0Y2ggKEZvcm1hdEV4Y2VwdGlvbikNCiAgICAgICAgew0KICAgICAgICAgICAgcmV0dXJuIGZhbHNlOw0KICAgICAgICB9DQogICAgfQ0KfQ0K
+using System.Security.Cryptography;
+
+namespace QuantHub.Api.Models;
+
+public interface IPasswordHasher<TUser>
+{
+    string HashPassword(TUser user, string password);
+    bool VerifyHashedPassword(TUser user, string hashedPassword, string providedPassword);
+}
+
+public sealed class PasswordHasher<TUser> : IPasswordHasher<TUser>
+{
+    public string HashPassword(TUser user, string password)
+    {
+        var salt = RandomNumberGenerator.GetBytes(16);
+        var hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 310_000, HashAlgorithmName.SHA256, 32);
+        return $"v1.{Convert.ToBase64String(salt)}.{Convert.ToBase64String(hash)}";
+    }
+
+    public bool VerifyHashedPassword(TUser user, string hashedPassword, string providedPassword)
+    {
+        var parts = hashedPassword.Split('.');
+        if (parts.Length != 3 || parts[0] != "v1")
+            return false;
+
+        try
+        {
+            var salt = Convert.FromBase64String(parts[1]);
+            var expected = Convert.FromBase64String(parts[2]);
+            var actual = Rfc2898DeriveBytes.Pbkdf2(providedPassword, salt, 310_000, HashAlgorithmName.SHA256, expected.Length);
+            return CryptographicOperations.FixedTimeEquals(actual, expected);
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
+    }
+}

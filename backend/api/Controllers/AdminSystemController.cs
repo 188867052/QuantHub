@@ -1,1 +1,40 @@
-dXNpbmcgU3lzdGVtLlJ1bnRpbWUuSW50ZXJvcFNlcnZpY2VzOwp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5NdmM7CnVzaW5nIFF1YW50SHViLkFwaS5EYXRhOwp1c2luZyBRdWFudEh1Yi5BcGkuTW9uaXRvcmluZzsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKdXNpbmcgUXVhbnRIdWIuQXBpLlNlY3VyaXR5OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Db250cm9sbGVyczsKCi8vLyA8c3VtbWFyeT5MaXZlIGhvc3QgcmVzb3VyY2UgbWV0cmljcyBhbmQgU1FMaXRlIGZpbGUgc2l6ZXMgZm9yIHRoZSBhZG1pbiBkYXNoYm9hcmQuPC9zdW1tYXJ5PgpbQXBpQ29udHJvbGxlcl0KW1JvdXRlKCJhcGkvYWRtaW4vc3lzdGVtIildCnB1YmxpYyBzZWFsZWQgY2xhc3MgQWRtaW5TeXN0ZW1Db250cm9sbGVyKAogICAgU3lzdGVtTWV0cmljc1NlcnZpY2UgbWV0cmljcywKICAgIEFwcERiQ29udGV4dCBkYiwKICAgIElDb25maWd1cmF0aW9uIGNvbmZpZ3VyYXRpb24pIDogQ29udHJvbGxlckJhc2UKewogICAgW0h0dHBHZXRdCiAgICBbUmVxdWlyZVBlcm1pc3Npb24oInN5c3RlbS5tb25pdG9yIildCiAgICBwdWJsaWMgQWN0aW9uUmVzdWx0PFN5c3RlbVN0YXR1c1Jlc3BvbnNlPiBHZXRTdGF0dXMoKQogICAgewogICAgICAgIHZhciBzbmFwc2hvdCA9IG1ldHJpY3MuR2V0U25hcHNob3QoKTsKICAgICAgICB2YXIgcHJvdmlkZXIgPSBjb25maWd1cmF0aW9uWyJEYXRhYmFzZTpQcm92aWRlciJdID8/ICJTcWxpdGUiOwogICAgICAgIHZhciBkYXRhYmFzZSA9IG1ldHJpY3MuQnVpbGREYXRhYmFzZU1ldHJpY3MocHJvdmlkZXIsIGRiKTsKCiAgICAgICAgcmV0dXJuIE9rKG5ldyBTeXN0ZW1TdGF0dXNSZXNwb25zZSgKICAgICAgICAgICAgc25hcHNob3QuQ29sbGVjdGVkQXRVdGMsCiAgICAgICAgICAgIE9wZXJhdGluZ1N5c3RlbS5Jc0xpbnV4KCkgPyAiTGludXgiIDogT3BlcmF0aW5nU3lzdGVtLklzV2luZG93cygpID8gIldpbmRvd3MiIDogIk90aGVyIiwKICAgICAgICAgICAgJCJ7UnVudGltZUluZm9ybWF0aW9uLk9TRGVzY3JpcHRpb259ICh7UnVudGltZUluZm9ybWF0aW9uLk9TQXJjaGl0ZWN0dXJlfSkiLAogICAgICAgICAgICBNYXRoLlJvdW5kKG1ldHJpY3MuVXB0aW1lU2Vjb25kcywgMSksCiAgICAgICAgICAgIFN5c3RlbU1ldHJpY3NTZXJ2aWNlLlNhbXBsZUludGVydmFsU2Vjb25kcywKICAgICAgICAgICAgc25hcHNob3QuQ3B1LAogICAgICAgICAgICBzbmFwc2hvdC5NZW1vcnksCiAgICAgICAgICAgIHNuYXBzaG90Lk5ldHdvcmssCiAgICAgICAgICAgIGRhdGFiYXNlLAogICAgICAgICAgICBtZXRyaWNzLkdldFNlbGZQcm9jZXNzTWV0cmljcygpLAogICAgICAgICAgICBzbmFwc2hvdC5Ub3BQcm9jZXNzZXMsCiAgICAgICAgICAgIHNuYXBzaG90Lkhpc3RvcnkpKTsKICAgIH0KfQo=
+using System.Runtime.InteropServices;
+using Microsoft.AspNetCore.Mvc;
+using QuantHub.Api.Data;
+using QuantHub.Api.Monitoring;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Controllers;
+
+/// <summary>Live host resource metrics and SQLite file sizes for the admin dashboard.</summary>
+[ApiController]
+[Route("api/admin/system")]
+public sealed class AdminSystemController(
+    SystemMetricsService metrics,
+    AppDbContext db,
+    IConfiguration configuration) : ControllerBase
+{
+    [HttpGet]
+    [RequirePermission("system.monitor")]
+    public ActionResult<SystemStatusResponse> GetStatus()
+    {
+        var snapshot = metrics.GetSnapshot();
+        var provider = configuration["Database:Provider"] ?? "Sqlite";
+        var database = metrics.BuildDatabaseMetrics(provider, db);
+
+        return Ok(new SystemStatusResponse(
+            snapshot.CollectedAtUtc,
+            OperatingSystem.IsLinux() ? "Linux" : OperatingSystem.IsWindows() ? "Windows" : "Other",
+            $"{RuntimeInformation.OSDescription} ({RuntimeInformation.OSArchitecture})",
+            Math.Round(metrics.UptimeSeconds, 1),
+            SystemMetricsService.SampleIntervalSeconds,
+            snapshot.Cpu,
+            snapshot.Memory,
+            snapshot.Network,
+            database,
+            metrics.GetSelfProcessMetrics(),
+            snapshot.TopProcesses,
+            snapshot.History));
+    }
+}
