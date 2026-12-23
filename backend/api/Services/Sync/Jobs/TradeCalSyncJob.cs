@@ -1,1 +1,90 @@
-dXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmMuSm9iczsKCi8vLyA8c3VtbWFyeT4KLy8vIOWQjOatpSBUdXNoYXJlIDxjPnRyYWRlX2NhbDwvYz7vvIhkb2NfaWQ9MjbvvIzkuqTmmJPml6XljobvvInjgIIKLy8vIOS7o+eQhuWNlemhteS4iumZkCA2MDAwIOihjOS4lOS4jeWbnuS8oCBoYXNfbW9yZe+8jOWboOatpOaMieiHqueEtuW5tOWIhueJh+aLieWPlu+8iDE5OTAg5bm06Iez5LuKICsg5LiL5LiA5bm077yJ77yMCi8vLyDnu5PmnpzmjIkgKEV4Y2hhbmdlLCBDYWxEYXRlKSDluYLnrYkgdXBzZXJ044CC5YyX5Lqk5omA5Lqk5piT5pel5Y6G5LiO5LiK5Lqk5omA5LiA6Ie077yM5pWF5Y+q5Y+WIFNTReOAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIGNsYXNzIFRyYWRlQ2FsU3luY0pvYiA6IElTeW5jSm9iCnsKICAgIHByaXZhdGUgY29uc3QgaW50IFN0YXJ0WWVhciA9IDE5OTA7CgogICAgcHVibGljIHN0cmluZyBKb2JLZXkgPT4gInR1c2hhcmUudHJhZGVfY2FsIjsKICAgIHB1YmxpYyBzdHJpbmcgQXBpTmFtZSA9PiAidHJhZGVfY2FsIjsKICAgIHB1YmxpYyBzdHJpbmcgRGlzcGxheU5hbWUgPT4gIuS6pOaYk+aXpeWOhu+8iFR1c2hhcmUgdHJhZGVfY2Fs77yJIjsKCiAgICBwcml2YXRlIHJlYWRvbmx5IFR1c2hhcmVDbGllbnQgX2NsaWVudDsKICAgIHB1YmxpYyBUcmFkZUNhbFN5bmNKb2IoVHVzaGFyZUNsaWVudCBjbGllbnQpID0+IF9jbGllbnQgPSBjbGllbnQ7CgogICAgcHVibGljIGFzeW5jIFRhc2s8aW50PiBFeGVjdXRlQXN5bmMoU3luY1J1bkNvbnRleHQgY3R4LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCLlvIDlp4vosIPnlKggVHVzaGFyZSB0cmFkZV9jYWwg5o6l5Y+j77yI5Lqk5piT5omAIFNTRe+8jOaMieW5tOW6puWIhueJh++8iS4uLiIpOwogICAgICAgIHZhciBjb25uZWN0aW9uID0gYXdhaXQgY3R4LlZhcmlhYmxlcy5HZXRUdXNoYXJlQ29ubmVjdGlvbkFzeW5jKGN0KTsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5o6l5Y+j5Zyw5Z2A77yae2Nvbm5lY3Rpb24uQmFzZVVybH3vvIzljZXpobXkuIrpmZDvvJp7Y29ubmVjdGlvbi5QYWdlTGltaXR977yM6LaF5pe277yae2Nvbm5lY3Rpb24uVGltZW91dFNlY29uZHN9c+OAgiIpOwoKICAgICAgICB2YXIgc3luY2VkQXQgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgdmFyIHJvd3MgPSBuZXcgTGlzdDxUcmFkZUNhbD4oKTsKICAgICAgICB2YXIgcmFuZ2VzID0gVHVzaGFyZVN5bmNIZWxwZXJzLlllYXJSYW5nZXMoU3RhcnRZZWFyLCBEYXRlVGltZS5VdGNOb3cuWWVhciArIDEpLlRvTGlzdCgpOwoKICAgICAgICBmb3JlYWNoICh2YXIgKHN0YXJ0LCBlbmQpIGluIHJhbmdlcykKICAgICAgICB7CiAgICAgICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBfY2xpZW50LlF1ZXJ5QWxsQXN5bmMoQXBpTmFtZSwgbmV3IERpY3Rpb25hcnk8c3RyaW5nLCBvYmplY3Q/PgogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBbImV4Y2hhbmdlIl0gPSAiU1NFIiwKICAgICAgICAgICAgICAgIFsic3RhcnRfZGF0ZSJdID0gc3RhcnQsCiAgICAgICAgICAgICAgICBbImVuZF9kYXRlIl0gPSBlbmQKICAgICAgICAgICAgfSwgY29ubmVjdGlvbiwgY3QpOwoKICAgICAgICAgICAgaWYgKHJlc3VsdC5JdGVtcy5Db3VudCA+PSBjb25uZWN0aW9uLlBhZ2VMaW1pdCkKICAgICAgICAgICAgICAgIGF3YWl0IGN0eC5XYXJuQXN5bmMoJCJ7c3RhcnRbLi40XX0g5bm06L+U5ZueIHtyZXN1bHQuSXRlbXMuQ291bnR9IOihjO+8jOW3sui+vuWNlemhteS4iumZkO+8jOaVsOaNruWPr+iDveiiq+aIquaWreOAgiIpOwoKICAgICAgICAgICAgdmFyIGlkeCA9IFR1c2hhcmVDbGllbnQuSW5kZXhGaWVsZHMocmVzdWx0LkZpZWxkcyk7CiAgICAgICAgICAgIGZvcmVhY2ggKHZhciBpdGVtIGluIHJlc3VsdC5JdGVtcykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdmFyIGNhbERhdGUgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAiY2FsX2RhdGUiKTsKICAgICAgICAgICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKGNhbERhdGUpKSBjb250aW51ZTsKCiAgICAgICAgICAgICAgICByb3dzLkFkZChuZXcgVHJhZGVDYWwKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICBFeGNoYW5nZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJleGNoYW5nZSIpID8/ICJTU0UiLAogICAgICAgICAgICAgICAgICAgIENhbERhdGUgPSBjYWxEYXRlLAogICAgICAgICAgICAgICAgICAgIElzT3BlbiA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJpc19vcGVuIiksCiAgICAgICAgICAgICAgICAgICAgUHJldHJhZGVEYXRlID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgInByZXRyYWRlX2RhdGUiKSwKICAgICAgICAgICAgICAgICAgICBTeW5jZWRBdFV0YyA9IHN5bmNlZEF0CiAgICAgICAgICAgICAgICB9KTsKICAgICAgICAgICAgfQogICAgICAgIH0KCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuaLieWPluWujOaIkO+8muWFsSB7cm93cy5Db3VudH0g6KGM77yIe3Jhbmdlcy5Db3VudH0g5Liq5bm05bqm5YiG54mH77yJ44CCIik7CiAgICAgICAgaWYgKHJvd3MuQ291bnQgPT0gMCkKICAgICAgICB7CiAgICAgICAgICAgIGF3YWl0IGN0eC5XYXJuQXN5bmMoIuaOpeWPo+i/lOWbniAwIOihjO+8jOacrOasoeS4jeWGmeWFpeaVsOaNruW6k+OAgiIpOwogICAgICAgICAgICByZXR1cm4gMDsKICAgICAgICB9CgogICAgICAgIGF3YWl0IGN0eC5JbmZvQXN5bmMoJCLlvIDlp4vlhpnlhaXvvJrmnKzlnLDnjrDlrZgge2F3YWl0IGN0eC5EYi5UcmFkZUNhbHMuQ291bnRBc3luYyhjdCl9IOihjO+8iHVwc2VydO+8iS4uLiIpOwoKICAgICAgICB2YXIgKGluc2VydGVkLCB1cGRhdGVkKSA9IGF3YWl0IFR1c2hhcmVTeW5jSGVscGVycy5VcHNlcnRBc3luYygKICAgICAgICAgICAgY3R4LkRiLAogICAgICAgICAgICBjdHguRGIuVHJhZGVDYWxzLAogICAgICAgICAgICByb3dzLAogICAgICAgICAgICByID0+IFR1c2hhcmVTeW5jSGVscGVycy5LZXkoci5FeGNoYW5nZSwgci5DYWxEYXRlKSwKICAgICAgICAgICAgZSA9PiBUdXNoYXJlU3luY0hlbHBlcnMuS2V5KGUuRXhjaGFuZ2UsIGUuQ2FsRGF0ZSksCiAgICAgICAgICAgIHIgPT4gciwKICAgICAgICAgICAgQXBwbHksCiAgICAgICAgICAgIGN0KTsKCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuWQjOatpeWujOaIkO+8muaWsOWiniB7aW5zZXJ0ZWR9IOihjO+8jOabtOaWsCB7dXBkYXRlZH0g6KGM44CCIik7CiAgICAgICAgcmV0dXJuIGluc2VydGVkICsgdXBkYXRlZDsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIEFwcGx5KFRyYWRlQ2FsIHRhcmdldCwgVHJhZGVDYWwgc3JjKQogICAgewogICAgICAgIHRhcmdldC5Jc09wZW4gPSBzcmMuSXNPcGVuOwogICAgICAgIHRhcmdldC5QcmV0cmFkZURhdGUgPSBzcmMuUHJldHJhZGVEYXRlOwogICAgICAgIHRhcmdldC5TeW5jZWRBdFV0YyA9IHNyYy5TeW5jZWRBdFV0YzsKICAgIH0KfQo=
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步 Tushare <c>trade_cal</c>（doc_id=26，交易日历）。
+/// 代理单页上限 6000 行且不回传 has_more，因此按自然年分片拉取（1990 年至今 + 下一年），
+/// 结果按 (Exchange, CalDate) 幂等 upsert。北交所交易日历与上交所一致，故只取 SSE。
+/// </summary>
+public sealed class TradeCalSyncJob : ISyncJob
+{
+    private const int StartYear = 1990;
+
+    public string JobKey => "tushare.trade_cal";
+    public string ApiName => "trade_cal";
+    public string DisplayName => "交易日历（Tushare trade_cal）";
+
+    private readonly TushareClient _client;
+    public TradeCalSyncJob(TushareClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync("开始调用 Tushare trade_cal 接口（交易所 SSE，按年度分片）...");
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        await ctx.InfoAsync($"接口地址：{connection.BaseUrl}，单页上限：{connection.PageLimit}，超时：{connection.TimeoutSeconds}s。");
+
+        var syncedAt = DateTime.UtcNow;
+        var rows = new List<TradeCal>();
+        var ranges = TushareSyncHelpers.YearRanges(StartYear, DateTime.UtcNow.Year + 1).ToList();
+
+        foreach (var (start, end) in ranges)
+        {
+            var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>
+            {
+                ["exchange"] = "SSE",
+                ["start_date"] = start,
+                ["end_date"] = end
+            }, connection, ct);
+
+            if (result.Items.Count >= connection.PageLimit)
+                await ctx.WarnAsync($"{start[..4]} 年返回 {result.Items.Count} 行，已达单页上限，数据可能被截断。");
+
+            var idx = TushareClient.IndexFields(result.Fields);
+            foreach (var item in result.Items)
+            {
+                var calDate = TushareClient.GetCell(item, idx, "cal_date");
+                if (string.IsNullOrWhiteSpace(calDate)) continue;
+
+                rows.Add(new TradeCal
+                {
+                    Exchange = TushareClient.GetCell(item, idx, "exchange") ?? "SSE",
+                    CalDate = calDate,
+                    IsOpen = TushareClient.GetCell(item, idx, "is_open"),
+                    PretradeDate = TushareClient.GetCell(item, idx, "pretrade_date"),
+                    SyncedAtUtc = syncedAt
+                });
+            }
+        }
+
+        await ctx.InfoAsync($"拉取完成：共 {rows.Count} 行（{ranges.Count} 个年度分片）。");
+        if (rows.Count == 0)
+        {
+            await ctx.WarnAsync("接口返回 0 行，本次不写入数据库。");
+            return 0;
+        }
+
+        await ctx.InfoAsync($"开始写入：本地现存 {await ctx.Db.TradeCals.CountAsync(ct)} 行（upsert）...");
+
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.TradeCals,
+            rows,
+            r => TushareSyncHelpers.Key(r.Exchange, r.CalDate),
+            e => TushareSyncHelpers.Key(e.Exchange, e.CalDate),
+            r => r,
+            Apply,
+            ct);
+
+        await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(TradeCal target, TradeCal src)
+    {
+        target.IsOpen = src.IsOpen;
+        target.PretradeDate = src.PretradeDate;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+}

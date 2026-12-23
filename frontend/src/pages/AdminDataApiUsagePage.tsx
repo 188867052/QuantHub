@@ -1,1 +1,155 @@
-aW1wb3J0IHsgdXNlQ2FsbGJhY2ssIHVzZVN0YXRlIH0gZnJvbSAicmVhY3QiOw0KaW1wb3J0IHsgYXBpUmVxdWVzdCB9IGZyb20gIi4uL2FwaSI7DQppbXBvcnQgeyB1c2VBdXRoIH0gZnJvbSAiLi4vYXBwLWNvbnRleHQiOw0KaW1wb3J0IHsgTEFSR0VfUEFHRV9TSVpFX09QVElPTlMsIGZvcm1hdENvdW50LCBmb3JtYXRUaW1lIH0gZnJvbSAiLi4vbGliL2Zvcm1hdCI7DQppbXBvcnQgeyBBZG1pbkZlZWRiYWNrLCBBZG1pblBhZ2luYXRpb24sIEFkbWluUGVybWlzc2lvbk5vdGljZSwgQWRtaW5TZWFyY2hGb3JtLCBQYWdlU2l6ZVNlbGVjdCwgU3RhdENhcmRzLCBBZG1pbkhlYWRpbmcgfSBmcm9tICIuLi9jb21wb25lbnRzL2FkbWluLXVpIjsNCmltcG9ydCB7IHVzZUFkbWluTGlzdCB9IGZyb20gIi4uL2hvb2tzL3VzZS1hZG1pbi1saXN0IjsNCg0KZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQWRtaW5EYXRhQXBpVXNhZ2VQYWdlKCkgew0KICBjb25zdCB7IGlzQXV0aGVudGljYXRlZCwgaGFzUGVybWlzc2lvbiB9ID0gdXNlQXV0aCgpOw0KICBjb25zdCBjYW5NYW5hZ2UgPSBpc0F1dGhlbnRpY2F0ZWQgJiYgaGFzUGVybWlzc2lvbigibG9ncy5tYW5hZ2UiKTsNCiAgY29uc3QgW29ubHlMaW1pdGVkLCBzZXRPbmx5TGltaXRlZF0gPSB1c2VTdGF0ZShmYWxzZSk7DQogIGNvbnN0IFtkcmFmdExpbWl0cywgc2V0RHJhZnRMaW1pdHNdID0gdXNlU3RhdGUoe30pOw0KICBjb25zdCBbc2F2aW5nRW1haWwsIHNldFNhdmluZ0VtYWlsXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgW25vdGljZSwgc2V0Tm90aWNlXSA9IHVzZVN0YXRlKCIiKTsNCiAgLy8g6K+l5o6l5Y+j5oqK5a6i5oi35YiG6aG15pWw5o2u5YyF5ZyoIGN1c3RvbWVycyDph4zvvIznlKggc2VsZWN0IOe7n+S4gOaIkCBpdGVtcy90b3RhbC9wYWdl44CCDQogIGNvbnN0IGxpc3QgPSB1c2VBZG1pbkxpc3Qoew0KICAgIHBhdGg6ICIvYWRtaW4vZGF0YS1hcGktdXNhZ2UiLA0KICAgIGVuYWJsZWQ6IGNhbk1hbmFnZSwNCiAgICBmaWx0ZXJzOiB7IG9ubHlMaW1pdGVkOiBvbmx5TGltaXRlZCA/ICJ0cnVlIiA6ICIiIH0sDQogICAgc2VsZWN0OiAocmVzcG9uc2UpID0+ICh7DQogICAgICBpdGVtczogcmVzcG9uc2U/LmN1c3RvbWVycz8uaXRlbXMgPz8gW10sDQogICAgICB0b3RhbDogcmVzcG9uc2U/LmN1c3RvbWVycz8udG90YWwgPz8gMCwNCiAgICAgIHBhZ2U6IHJlc3BvbnNlPy5jdXN0b21lcnM/LnBhZ2UNCiAgICB9KQ0KICB9KTsNCiAgY29uc3QgeyBkYXRhLCBwYWdlLCBwYWdlU2l6ZSwgc2V0UGFnZSwgc2V0UGFnZVNpemUsIHNlYXJjaCwgc2V0U2VhcmNoLCBzdWJtaXRTZWFyY2gsIHRvdGFsUGFnZXMsIGJ1c3ksIGVycm9yLCBzZXRFcnJvciwgcmVsb2FkIH0gPSBsaXN0Ow0KDQogIGNvbnN0IHNhdmVRdW90YSA9IHVzZUNhbGxiYWNrKGFzeW5jIChlbWFpbCwgY3VycmVudExpbWl0KSA9PiB7DQogICAgY29uc3QgcmF3ID0gZHJhZnRMaW1pdHNbZW1haWxdOw0KICAgIGNvbnN0IHZhbHVlID0gcmF3ID09PSB1bmRlZmluZWQgPyBjdXJyZW50TGltaXQgOiBOdW1iZXIocmF3KTsNCiAgICBpZiAoIU51bWJlci5pc0ludGVnZXIodmFsdWUpIHx8IHZhbHVlIDwgMCkgew0KICAgICAgc2V0RXJyb3IoIuavj+aXpeS4iumZkOmhu+S4uuS4jeWwj+S6jiAwIOeahOaVtOaVsO+8iDAg6KGo56S65LiN6ZmQ77yJ44CCIik7DQogICAgICByZXR1cm47DQogICAgfQ0KICAgIHNldFNhdmluZ0VtYWlsKGVtYWlsKTsNCiAgICBzZXRFcnJvcigiIik7DQogICAgc2V0Tm90aWNlKCIiKTsNCiAgICB0cnkgew0KICAgICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgYXBpUmVxdWVzdCgiL2FkbWluL2RhdGEtYXBpLXVzYWdlL3F1b3RhcyIsIHsNCiAgICAgICAgbWV0aG9kOiAiUFVUIiwNCiAgICAgICAgYm9keTogSlNPTi5zdHJpbmdpZnkoeyBlbWFpbCwgZGFpbHlMaW1pdDogdmFsdWUgfSkNCiAgICAgIH0pOw0KICAgICAgc2V0Tm90aWNlKGDlt7LlsIYgJHtyZXN1bHQudXNlckVtYWlsfSDnmoTmr4/ml6XkuIrpmZDorr7nva7kuLogJHtyZXN1bHQuZGFpbHlMaW1pdCA9PT0gMCA/ICLkuI3pmZAiIDogYCR7cmVzdWx0LmRhaWx5TGltaXR9IOasoWB944CCYCk7DQogICAgICBzZXREcmFmdExpbWl0cygoY3VycmVudCkgPT4gew0KICAgICAgICBjb25zdCBuZXh0ID0geyAuLi5jdXJyZW50IH07DQogICAgICAgIGRlbGV0ZSBuZXh0W2VtYWlsXTsNCiAgICAgICAgcmV0dXJuIG5leHQ7DQogICAgICB9KTsNCiAgICAgIHJlbG9hZCgpOw0KICAgIH0gY2F0Y2ggKHJlcXVlc3RFcnJvcikgew0KICAgICAgc2V0RXJyb3IocmVxdWVzdEVycm9yLm1lc3NhZ2UpOw0KICAgIH0gZmluYWxseSB7DQogICAgICBzZXRTYXZpbmdFbWFpbCgiIik7DQogICAgfQ0KICB9LCBbZHJhZnRMaW1pdHMsIHJlbG9hZF0pOw0KDQogIGNvbnN0IG92ZXJ2aWV3ID0gZGF0YT8ub3ZlcnZpZXc7DQogIGNvbnN0IGN1c3RvbWVycyA9IGRhdGE/LmN1c3RvbWVyczsNCiAgY29uc3QgYXBpcyA9IGRhdGE/LmFwaXMgPz8gW107DQoNCiAgcmV0dXJuIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1zaGVsbCBsb2dzLWFkbWluLXNoZWxsIj4NCiAgICA8QWRtaW5IZWFkaW5nIGV5ZWJyb3c9IlFVQU5USFVCIEFETUlOIMK3IENVU1RPTUVSIEFQSSBVU0FHRSIgdGl0bGU9ezw+55So5oi3QVBJ57uf6K6hPC8+fSBkZXNjcmlwdGlvbj17PD7nu5/orqEgQVBJIOaWh+aho+mhteOAjOWcqOe6v+iwg+eUqOa1i+ivleOAje+8iC9hcGkvZGF0YS97J3trZXl9J30vcmVjb3Jkc++8ieeahOiwg+eUqOasoeaVsO+8jOWPr+aMieWuouaIt+iuvue9ruavj+aXpeS4iumZkO+8jOi2hemZkOi/lOWbniA0MjnjgII8Lz59IGJhY2tUbz0iL2FkbWluIiAvPg0KDQogICAgPEFkbWluUGVybWlzc2lvbk5vdGljZSBzaWduZWRJbj17aXNBdXRoZW50aWNhdGVkfSBhbGxvd2VkPXtjYW5NYW5hZ2V9IGZlYXR1cmU9IueUqOaIt0FQSee7n+iuoSINCiAgICAgIGRlbmllZFRleHQ9IuW9k+WJjei0puaIt+ayoeaciSBBUEkg5pel5b+X566h55CG5p2D6ZmQ44CC5aaC6ZyA5byA6YCa77yM6K+36IGU57O7566h55CG5ZGY44CCIiAvPg0KDQogICAge2Nhbk1hbmFnZSAmJiA8Pg0KICAgICAgPEFkbWluRmVlZGJhY2sgZXJyb3I9e2Vycm9yfSBub3RpY2U9e25vdGljZX0gLz4NCg0KICAgICAgPFN0YXRDYXJkcyBpdGVtcz17Ww0KICAgICAgICB7IGxhYmVsOiAi5LuK5pel6LCD55SoIiwgdmFsdWU6IGZvcm1hdENvdW50KG92ZXJ2aWV3Py50b2RheUNhbGxzKSB9LA0KICAgICAgICB7IGxhYmVsOiAi57Sv6K6h6LCD55SoIiwgdmFsdWU6IGZvcm1hdENvdW50KG92ZXJ2aWV3Py50b3RhbENhbGxzKSB9LA0KICAgICAgICB7IGxhYmVsOiAi5LuK5pel5a6i5oi35pWwIiwgdmFsdWU6IGZvcm1hdENvdW50KG92ZXJ2aWV3Py50b2RheUN1c3RvbWVycykgfSwNCiAgICAgICAgeyBsYWJlbDogIuS7iuaXpei2hemZkOaLkue7nSIsIHZhbHVlOiBmb3JtYXRDb3VudChvdmVydmlldz8ucmVqZWN0ZWRUb2RheSkgfQ0KICAgICAgXX0gLz4NCg0KICAgICAgPGRpdiBjbGFzc05hbWU9ImxvZ3MtYWRtaW4tdG9vbGJhciI+DQogICAgICAgIDxBZG1pblNlYXJjaEZvcm0gdmFsdWU9e3NlYXJjaH0gb25DaGFuZ2U9e3NldFNlYXJjaH0gb25TdWJtaXQ9e3N1Ym1pdFNlYXJjaH0NCiAgICAgICAgICBwbGFjZWhvbGRlcj0i5pCc57Si5a6i5oi36YKu566xIiBidXN5PXtidXN5fSAvPg0KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibG9ncy1hZG1pbi1maWx0ZXJzIj4NCiAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsb2dzLWZpbHRlciI+6IyD5Zu0DQogICAgICAgICAgICA8c2VsZWN0IHZhbHVlPXtvbmx5TGltaXRlZCA/ICJsaW1pdGVkIiA6ICJhbGwifSBvbkNoYW5nZT17KGV2ZW50KSA9PiB7IHNldE9ubHlMaW1pdGVkKGV2ZW50LnRhcmdldC52YWx1ZSA9PT0gImxpbWl0ZWQiKTsgc2V0UGFnZSgxKTsgfX0+DQogICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9ImFsbCI+5YWo6YOo5a6i5oi3PC9vcHRpb24+DQogICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9ImxpbWl0ZWQiPuS7heW3suiuvuS4iumZkDwvb3B0aW9uPg0KICAgICAgICAgICAgPC9zZWxlY3Q+DQogICAgICAgICAgPC9sYWJlbD4NCiAgICAgICAgICA8UGFnZVNpemVTZWxlY3QgdmFsdWU9e3BhZ2VTaXplfSBvbkNoYW5nZT17c2V0UGFnZVNpemV9IG9wdGlvbnM9e0xBUkdFX1BBR0VfU0laRV9PUFRJT05TfSAvPg0KICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ1dHRvbiBidXR0b24tb3V0bGluZSIgZGlzYWJsZWQ9e2J1c3l9IG9uQ2xpY2s9e3JlbG9hZH0+5Yi35pawPC9idXR0b24+DQogICAgICAgIDwvZGl2Pg0KICAgICAgPC9kaXY+DQoNCiAgICAgIHtidXN5ICYmIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1sb2FkaW5nIj7mraPlnKjliqDovb3nu5/orqHmlbDmja7igKY8L2Rpdj59DQogICAgICB7IWJ1c3kgJiYgY3VzdG9tZXJzICYmIGN1c3RvbWVycy5pdGVtcy5sZW5ndGggPT09IDAgJiYgPGRpdiBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj7mmoLml6DlrqLmiLfosIPnlKjorrDlvZXjgII8L2Rpdj59DQoNCiAgICAgIHtjdXN0b21lcnMgJiYgY3VzdG9tZXJzLml0ZW1zLmxlbmd0aCA+IDAgJiYgPD4NCiAgICAgICAgPGRpdiBjbGFzc05hbWU9InRhYmxlLXNjcm9sbCI+DQogICAgICAgICAgPHRhYmxlIGNsYXNzTmFtZT0iZGF0YS10YWJsZSI+DQogICAgICAgICAgICA8dGhlYWQ+DQogICAgICAgICAgICAgIDx0cj48dGg+5a6i5oi3PC90aD48dGg+5LuK5pel6LCD55SoPC90aD48dGg+57Sv6K6h6LCD55SoPC90aD48dGg+5LuK5pel6LaF6ZmQPC90aD48dGg+5q+P5pel5LiK6ZmQPC90aD48dGg+5pyA6L+R6LCD55SoPC90aD48L3RyPg0KICAgICAgICAgICAgPC90aGVhZD4NCiAgICAgICAgICAgIDx0Ym9keT4NCiAgICAgICAgICAgICAge2N1c3RvbWVycy5pdGVtcy5tYXAoKGl0ZW0pID0+IDx0ciBrZXk9e2l0ZW0uZW1haWx9Pg0KICAgICAgICAgICAgICAgIDx0ZD57aXRlbS5zaWduZWRJbiA/IDxjb2RlPntpdGVtLmVtYWlsfTwvY29kZT4gOiA8c3BhbiBjbGFzc05hbWU9ImFkbWluLWNvdW50Ij57aXRlbS5lbWFpbH08L3NwYW4+fTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLnRvZGF5Q2FsbHMpfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLnRvdGFsQ2FsbHMpfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLnJlamVjdGVkVG9kYXkpfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPg0KICAgICAgICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBkaXNwbGF5OiAiZmxleCIsIGZsZXhEaXJlY3Rpb246ICJjb2x1bW4iLCBnYXA6IDYgfX0+DQogICAgICAgICAgICAgICAgICAgIDxzcGFuPntpdGVtLmRhaWx5TGltaXQgPiAwID8gYCR7Zm9ybWF0Q291bnQoaXRlbS5kYWlseUxpbWl0KX0g5qyhL+aXpWAgOiAi5LiN6ZmQIn08L3NwYW4+DQogICAgICAgICAgICAgICAgICAgIHtpdGVtLnNpZ25lZEluICYmIDxzcGFuIHN0eWxlPXt7IGRpc3BsYXk6ICJmbGV4IiwgZ2FwOiA2IH19Pg0KICAgICAgICAgICAgICAgICAgICAgIDxpbnB1dCB0eXBlPSJudW1iZXIiIG1pbj17MH0gc3RlcD17MX0gc3R5bGU9e3sgd2lkdGg6IDg0IH19DQogICAgICAgICAgICAgICAgICAgICAgICBhcmlhLWxhYmVsPXtgJHtpdGVtLmVtYWlsfSDmr4/ml6XkuIrpmZBgfQ0KICAgICAgICAgICAgICAgICAgICAgICAgdmFsdWU9e2RyYWZ0TGltaXRzW2l0ZW0uZW1haWxdID8/IFN0cmluZyhpdGVtLmRhaWx5TGltaXQpfQ0KICAgICAgICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhldmVudCkgPT4gc2V0RHJhZnRMaW1pdHMoKGN1cnJlbnQpID0+ICh7IC4uLmN1cnJlbnQsIFtpdGVtLmVtYWlsXTogZXZlbnQudGFyZ2V0LnZhbHVlIH0pKX0gLz4NCiAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidXR0b24gYnV0dG9uLW91dGxpbmUiDQogICAgICAgICAgICAgICAgICAgICAgICBkaXNhYmxlZD17c2F2aW5nRW1haWwgPT09IGl0ZW0uZW1haWwgfHwgKGRyYWZ0TGltaXRzW2l0ZW0uZW1haWxdID8/IFN0cmluZyhpdGVtLmRhaWx5TGltaXQpKSA9PT0gU3RyaW5nKGl0ZW0uZGFpbHlMaW1pdCl9DQogICAgICAgICAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzYXZlUXVvdGEoaXRlbS5lbWFpbCwgaXRlbS5kYWlseUxpbWl0KX0+DQogICAgICAgICAgICAgICAgICAgICAgICB7c2F2aW5nRW1haWwgPT09IGl0ZW0uZW1haWwgPyAi5L+d5a2Y5Lit4oCmIiA6ICLkv53lrZgifQ0KICAgICAgICAgICAgICAgICAgICAgIDwvYnV0dG9uPg0KICAgICAgICAgICAgICAgICAgICA8L3NwYW4+fQ0KICAgICAgICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgICAgICAgPC90ZD4NCiAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPSJvcmRlci10aW1lLWNlbGwiPntmb3JtYXRUaW1lKGl0ZW0ubGFzdENhbGxlZEF0VXRjKX08L3RkPg0KICAgICAgICAgICAgICA8L3RyPil9DQogICAgICAgICAgICA8L3Rib2R5Pg0KICAgICAgICAgIDwvdGFibGU+DQogICAgICAgIDwvZGl2Pg0KICAgICAgICA8QWRtaW5QYWdpbmF0aW9uIGluZm89e2DnrKwgJHtjdXN0b21lcnMucGFnZX0gLyAke3RvdGFsUGFnZXN9IOmhtSDCtyDlhbEgJHtmb3JtYXRDb3VudChjdXN0b21lcnMudG90YWwpfSDkuKrlrqLmiLdgfQ0KICAgICAgICAgIHBhZ2U9e3BhZ2V9IHRvdGFsUGFnZXM9e3RvdGFsUGFnZXN9IGJ1c3k9e2J1c3l9IG9uUGFnZUNoYW5nZT17c2V0UGFnZX0gLz4NCiAgICAgIDwvPn0NCg0KICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJhZG1pbi1wYW5lbCI+DQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1wYW5lbC1oZWFkaW5nIj4NCiAgICAgICAgICA8aDI+5oyJ5o6l5Y+j57uf6K6h77yI5LuK5pel77yJPC9oMj4NCiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImFkbWluLWNvdW50Ij57YXBpcy5sZW5ndGh9IOS4quaOpeWPozwvc3Bhbj4NCiAgICAgICAgPC9kaXY+DQogICAgICAgIHthcGlzLmxlbmd0aCA9PT0gMCAmJiA8cCBjbGFzc05hbWU9ImFkbWluLWVtcHR5Ij7mmoLml6DmjqXlj6PosIPnlKjorrDlvZXjgII8L3A+fQ0KICAgICAgICB7YXBpcy5sZW5ndGggPiAwICYmIDxkaXYgY2xhc3NOYW1lPSJ0YWJsZS1zY3JvbGwiPg0KICAgICAgICAgIDx0YWJsZSBjbGFzc05hbWU9ImRhdGEtdGFibGUiPg0KICAgICAgICAgICAgPHRoZWFkPjx0cj48dGg+5o6l5Y+jPC90aD48dGg+5LuK5pel6LCD55SoPC90aD48dGg+57Sv6K6h6LCD55SoPC90aD48dGg+5LuK5pel6LaF6ZmQPC90aD48dGg+5pyA6L+R6LCD55SoPC90aD48L3RyPjwvdGhlYWQ+DQogICAgICAgICAgICA8dGJvZHk+DQogICAgICAgICAgICAgIHthcGlzLm1hcCgoaXRlbSkgPT4gPHRyIGtleT17aXRlbS5rZXl9Pg0KICAgICAgICAgICAgICAgIDx0ZD48Y29kZT57aXRlbS5rZXl9PC9jb2RlPjwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLnRvZGF5Q2FsbHMpfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLnRvdGFsQ2FsbHMpfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChpdGVtLnJlamVjdGVkVG9kYXkpfTwvdGQ+DQogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ib3JkZXItdGltZS1jZWxsIj57Zm9ybWF0VGltZShpdGVtLmxhc3RDYWxsZWRBdFV0Yyl9PC90ZD4NCiAgICAgICAgICAgICAgPC90cj4pfQ0KICAgICAgICAgICAgPC90Ym9keT4NCiAgICAgICAgICA8L3RhYmxlPg0KICAgICAgICA8L2Rpdj59DQogICAgICA8L3NlY3Rpb24+DQogICAgPC8+fQ0KICA8L2Rpdj47DQp9DQo=
+import { useCallback, useState } from "react";
+import { apiRequest } from "../api";
+import { useAuth } from "../app-context";
+import { LARGE_PAGE_SIZE_OPTIONS, formatCount, formatTime } from "../lib/format";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards, AdminHeading } from "../components/admin-ui";
+import { useAdminList } from "../hooks/use-admin-list";
+
+export default function AdminDataApiUsagePage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canManage = isAuthenticated && hasPermission("logs.manage");
+  const [onlyLimited, setOnlyLimited] = useState(false);
+  const [draftLimits, setDraftLimits] = useState({});
+  const [savingEmail, setSavingEmail] = useState("");
+  const [notice, setNotice] = useState("");
+  // 该接口把客户分页数据包在 customers 里，用 select 统一成 items/total/page。
+  const list = useAdminList({
+    path: "/admin/data-api-usage",
+    enabled: canManage,
+    filters: { onlyLimited: onlyLimited ? "true" : "" },
+    select: (response) => ({
+      items: response?.customers?.items ?? [],
+      total: response?.customers?.total ?? 0,
+      page: response?.customers?.page
+    })
+  });
+  const { data, page, pageSize, setPage, setPageSize, search, setSearch, submitSearch, totalPages, busy, error, setError, reload } = list;
+
+  const saveQuota = useCallback(async (email, currentLimit) => {
+    const raw = draftLimits[email];
+    const value = raw === undefined ? currentLimit : Number(raw);
+    if (!Number.isInteger(value) || value < 0) {
+      setError("每日上限须为不小于 0 的整数（0 表示不限）。");
+      return;
+    }
+    setSavingEmail(email);
+    setError("");
+    setNotice("");
+    try {
+      const result = await apiRequest("/admin/data-api-usage/quotas", {
+        method: "PUT",
+        body: JSON.stringify({ email, dailyLimit: value })
+      });
+      setNotice(`已将 ${result.userEmail} 的每日上限设置为 ${result.dailyLimit === 0 ? "不限" : `${result.dailyLimit} 次`}。`);
+      setDraftLimits((current) => {
+        const next = { ...current };
+        delete next[email];
+        return next;
+      });
+      reload();
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSavingEmail("");
+    }
+  }, [draftLimits, reload]);
+
+  const overview = data?.overview;
+  const customers = data?.customers;
+  const apis = data?.apis ?? [];
+
+  return <div className="admin-shell logs-admin-shell">
+    <AdminHeading eyebrow="QUANTHUB ADMIN · CUSTOMER API USAGE" title={<>用户API统计</>} description={<>统计 API 文档页「在线调用测试」（/api/data/{'{key}'}/records）的调用次数，可按客户设置每日上限，超限返回 429。</>} backTo="/admin" />
+
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="用户API统计"
+      deniedText="当前账户没有 API 日志管理权限。如需开通，请联系管理员。" />
+
+    {canManage && <>
+      <AdminFeedback error={error} notice={notice} />
+
+      <StatCards items={[
+        { label: "今日调用", value: formatCount(overview?.todayCalls) },
+        { label: "累计调用", value: formatCount(overview?.totalCalls) },
+        { label: "今日客户数", value: formatCount(overview?.todayCustomers) },
+        { label: "今日超限拒绝", value: formatCount(overview?.rejectedToday) }
+      ]} />
+
+      <div className="logs-admin-toolbar">
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索客户邮箱" busy={busy} />
+        <div className="logs-admin-filters">
+          <label className="logs-filter">范围
+            <select value={onlyLimited ? "limited" : "all"} onChange={(event) => { setOnlyLimited(event.target.value === "limited"); setPage(1); }}>
+              <option value="all">全部客户</option>
+              <option value="limited">仅已设上限</option>
+            </select>
+          </label>
+          <PageSizeSelect value={pageSize} onChange={setPageSize} options={LARGE_PAGE_SIZE_OPTIONS} />
+          <button type="button" className="button button-outline" disabled={busy} onClick={reload}>刷新</button>
+        </div>
+      </div>
+
+      {busy && <div className="admin-loading">正在加载统计数据…</div>}
+      {!busy && customers && customers.items.length === 0 && <div className="empty-state">暂无客户调用记录。</div>}
+
+      {customers && customers.items.length > 0 && <>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
+              <tr><th>客户</th><th>今日调用</th><th>累计调用</th><th>今日超限</th><th>每日上限</th><th>最近调用</th></tr>
+            </thead>
+            <tbody>
+              {customers.items.map((item) => <tr key={item.email}>
+                <td>{item.signedIn ? <code>{item.email}</code> : <span className="admin-count">{item.email}</span>}</td>
+                <td>{formatCount(item.todayCalls)}</td>
+                <td>{formatCount(item.totalCalls)}</td>
+                <td>{formatCount(item.rejectedToday)}</td>
+                <td>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    <span>{item.dailyLimit > 0 ? `${formatCount(item.dailyLimit)} 次/日` : "不限"}</span>
+                    {item.signedIn && <span style={{ display: "flex", gap: 6 }}>
+                      <input type="number" min={0} step={1} style={{ width: 84 }}
+                        aria-label={`${item.email} 每日上限`}
+                        value={draftLimits[item.email] ?? String(item.dailyLimit)}
+                        onChange={(event) => setDraftLimits((current) => ({ ...current, [item.email]: event.target.value }))} />
+                      <button type="button" className="button button-outline"
+                        disabled={savingEmail === item.email || (draftLimits[item.email] ?? String(item.dailyLimit)) === String(item.dailyLimit)}
+                        onClick={() => saveQuota(item.email, item.dailyLimit)}>
+                        {savingEmail === item.email ? "保存中…" : "保存"}
+                      </button>
+                    </span>}
+                  </div>
+                </td>
+                <td className="order-time-cell">{formatTime(item.lastCalledAtUtc)}</td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+        <AdminPagination info={`第 ${customers.page} / ${totalPages} 页 · 共 ${formatCount(customers.total)} 个客户`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
+      </>}
+
+      <section className="admin-panel">
+        <div className="admin-panel-heading">
+          <h2>按接口统计（今日）</h2>
+          <span className="admin-count">{apis.length} 个接口</span>
+        </div>
+        {apis.length === 0 && <p className="admin-empty">暂无接口调用记录。</p>}
+        {apis.length > 0 && <div className="table-scroll">
+          <table className="data-table">
+            <thead><tr><th>接口</th><th>今日调用</th><th>累计调用</th><th>今日超限</th><th>最近调用</th></tr></thead>
+            <tbody>
+              {apis.map((item) => <tr key={item.key}>
+                <td><code>{item.key}</code></td>
+                <td>{formatCount(item.todayCalls)}</td>
+                <td>{formatCount(item.totalCalls)}</td>
+                <td>{formatCount(item.rejectedToday)}</td>
+                <td className="order-time-cell">{formatTime(item.lastCalledAtUtc)}</td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>}
+      </section>
+    </>}
+  </div>;
+}

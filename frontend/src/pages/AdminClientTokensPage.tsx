@@ -1,1 +1,226 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IGFwaVJlcXVlc3QgfSBmcm9tICIuLi9hcGkiOwppbXBvcnQgeyB1c2VBdXRoIH0gZnJvbSAiLi4vYXBwLWNvbnRleHQiOwppbXBvcnQgeyBjb3B5VGV4dCB9IGZyb20gIi4uL2xpYi9jbGlwYm9hcmQiOwppbXBvcnQgeyBmb3JtYXRDb3VudCwgZm9ybWF0VGltZSwgbWFza1Rva2VuIH0gZnJvbSAiLi4vbGliL2Zvcm1hdCI7CmltcG9ydCB7IHVzZUNvcGllZEtleSwgdXNlRmxhc2hOb3RpY2UgfSBmcm9tICIuLi9ob29rcy91c2UtZmxhc2gtbm90aWNlIjsKaW1wb3J0IHsgdXNlQWRtaW5MaXN0IH0gZnJvbSAiLi4vaG9va3MvdXNlLWFkbWluLWxpc3QiOwppbXBvcnQgeyB1c2VFc2NhcGVLZXkgfSBmcm9tICIuLi9ob29rcy91c2UtZXNjYXBlLWtleSI7CmltcG9ydCB7IEFkbWluRmVlZGJhY2ssIEFkbWluSGVhZGluZywgQWRtaW5Nb2RhbCwgQWRtaW5QYWdpbmF0aW9uLCBBZG1pblBlcm1pc3Npb25Ob3RpY2UsIEFkbWluU2VhcmNoRm9ybSwgUGFnZVNpemVTZWxlY3QgfSBmcm9tICIuLi9jb21wb25lbnRzL2FkbWluLXVpIjsKaW1wb3J0IHsgVG9rZW5UZXN0UmVzdWx0VmlldywgdXNlVG9rZW5UZXN0IH0gZnJvbSAiLi4vY29tcG9uZW50cy90b2tlbi10ZXN0IjsKCmNvbnN0IFJFUVVFU1RfU1RBVFVTID0geyBQZW5kaW5nOiAi5b6F5a6h5om5IiwgQXBwcm92ZWQ6ICLlt7LpgJrov4ciLCBSZWplY3RlZDogIuW3suaLkue7nSIgfTsKCmZ1bmN0aW9uIHRva2VuU3RhdGUocm93KSB7CiAgaWYgKCFyb3cuaXNFbmFibGVkKSByZXR1cm4gPHNwYW4gY2xhc3NOYW1lPSJjbGllbnQtdG9rZW4tYmFkZ2UgaXMtb2ZmIj7lt7LlgZznlKg8L3NwYW4+OwogIGlmICghcm93LmlzQWN0aXZlKSByZXR1cm4gPHNwYW4gY2xhc3NOYW1lPSJjbGllbnQtdG9rZW4tYmFkZ2UgaXMtZXhwaXJlZCI+5bey6L+H5pyfPC9zcGFuPjsKICByZXR1cm4gPHNwYW4gY2xhc3NOYW1lPSJjbGllbnQtdG9rZW4tYmFkZ2UgaXMtb24iPuacieaViDwvc3Bhbj47Cn0KCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFkbWluQ2xpZW50VG9rZW5zUGFnZSgpIHsKICBjb25zdCB7IGlzQXV0aGVudGljYXRlZCwgaGFzUGVybWlzc2lvbiwgc2lnbk91dCB9ID0gdXNlQXV0aCgpOwogIGNvbnN0IGNhbk1hbmFnZSA9IGlzQXV0aGVudGljYXRlZCAmJiBoYXNQZXJtaXNzaW9uKCJjbGllbnQtdG9rZW5zLm1hbmFnZSIpOwogIGNvbnN0IFtub3RpY2UsIGZsYXNoXSA9IHVzZUZsYXNoTm90aWNlKCk7CiAgY29uc3QgW2NvcGllZEtleSwgbWFya0NvcGllZF0gPSB1c2VDb3BpZWRLZXkoKTsKICBjb25zdCBbaXNzdWVkLCBzZXRJc3N1ZWRdID0gdXNlU3RhdGUobnVsbCk7CiAgY29uc3QgW2J1c3ksIHNldEJ1c3ldID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFt0ZXN0aW5nUm93LCBzZXRUZXN0aW5nUm93XSA9IHVzZVN0YXRlKG51bGwpOwogIGNvbnN0IHRva2VuVGVzdCA9IHVzZVRva2VuVGVzdCgpOwoKICBjb25zdCByZXF1ZXN0cyA9IHVzZUFkbWluTGlzdCh7CiAgICBwYXRoOiAiL2FkbWluL2NsaWVudC10b2tlbnMvcmVxdWVzdHMiLAogICAgZW5hYmxlZDogY2FuTWFuYWdlLAogICAgZmlsdGVyczogeyBzdGF0dXM6ICJQZW5kaW5nIiB9LAogICAgaW5pdGlhbFBhZ2VTaXplOiAxMCwKICAgIG9uVW5hdXRob3JpemVkOiBzaWduT3V0CiAgfSk7CiAgY29uc3QgdG9rZW5zID0gdXNlQWRtaW5MaXN0KHsKICAgIHBhdGg6ICIvYWRtaW4vY2xpZW50LXRva2VucyIsCiAgICBlbmFibGVkOiBjYW5NYW5hZ2UsCiAgICBpbml0aWFsUGFnZVNpemU6IDEwLAogICAgb25VbmF1dGhvcml6ZWQ6IHNpZ25PdXQKICB9KTsKICBjb25zdCB1c2FnZSA9IHVzZUFkbWluTGlzdCh7CiAgICBwYXRoOiAiL2FkbWluL2NsaWVudC10b2tlbnMvdXNhZ2UiLAogICAgZW5hYmxlZDogY2FuTWFuYWdlLAogICAgaW5pdGlhbFBhZ2VTaXplOiAxMCwKICAgIG9uVW5hdXRob3JpemVkOiBzaWduT3V0CiAgfSk7CgogIHVzZUVzY2FwZUtleShCb29sZWFuKGlzc3VlZCksICgpID0+IHNldElzc3VlZChudWxsKSk7CiAgdXNlRXNjYXBlS2V5KEJvb2xlYW4odGVzdGluZ1JvdyksICgpID0+IHsgc2V0VGVzdGluZ1JvdyhudWxsKTsgdG9rZW5UZXN0LnJlc2V0KCk7IH0pOwoKICBjb25zdCBhcHByb3ZlID0gYXN5bmMgKGlkKSA9PiB7CiAgICBzZXRCdXN5KHRydWUpOwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgYXBpUmVxdWVzdChgL2FkbWluL2NsaWVudC10b2tlbnMvcmVxdWVzdHMvJHtpZH0vYXBwcm92ZWAsIHsKICAgICAgICBtZXRob2Q6ICJQT1NUIiwgYm9keTogSlNPTi5zdHJpbmdpZnkoe30pCiAgICAgIH0pOwogICAgICBzZXRJc3N1ZWQocmVzdWx0KTsKICAgICAgcmVxdWVzdHMucmVsb2FkKCk7IHRva2Vucy5yZWxvYWQoKTsKICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgIGZsYXNoKGDlrqHmibnlpLHotKXvvJoke2Vycm9yLm1lc3NhZ2V9YCk7CiAgICB9IGZpbmFsbHkgewogICAgICBzZXRCdXN5KGZhbHNlKTsKICAgIH0KICB9OwoKICBjb25zdCByZWplY3QgPSBhc3luYyAoaWQpID0+IHsKICAgIHNldEJ1c3kodHJ1ZSk7CiAgICB0cnkgewogICAgICBhd2FpdCBhcGlSZXF1ZXN0KGAvYWRtaW4vY2xpZW50LXRva2Vucy9yZXF1ZXN0cy8ke2lkfS9yZWplY3RgLCB7CiAgICAgICAgbWV0aG9kOiAiUE9TVCIsIGJvZHk6IEpTT04uc3RyaW5naWZ5KHt9KQogICAgICB9KTsKICAgICAgZmxhc2goIuW3suaLkue7neeUs+ivt+OAgiIpOwogICAgICByZXF1ZXN0cy5yZWxvYWQoKTsKICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgIGZsYXNoKGDmk43kvZzlpLHotKXvvJoke2Vycm9yLm1lc3NhZ2V9YCk7CiAgICB9IGZpbmFsbHkgewogICAgICBzZXRCdXN5KGZhbHNlKTsKICAgIH0KICB9OwoKICBjb25zdCB0b2dnbGUgPSBhc3luYyAoaWQsIGVuYWJsZWQpID0+IHsKICAgIHNldEJ1c3kodHJ1ZSk7CiAgICB0cnkgewogICAgICBhd2FpdCBhcGlSZXF1ZXN0KGAvYWRtaW4vY2xpZW50LXRva2Vucy8ke2lkfS9lbmFibGVkYCwgewogICAgICAgIG1ldGhvZDogIlBVVCIsIGJvZHk6IEpTT04uc3RyaW5naWZ5KHsgZW5hYmxlZCB9KQogICAgICB9KTsKICAgICAgZmxhc2goZW5hYmxlZCA/ICLlt7LlkK/nlKggdG9rZW7jgIIiIDogIuW3suWBnOeUqCB0b2tlbuOAgiIpOwogICAgICB0b2tlbnMucmVsb2FkKCk7CiAgICB9IGNhdGNoIChlcnJvcikgewogICAgICBmbGFzaChg5pON5L2c5aSx6LSl77yaJHtlcnJvci5tZXNzYWdlfWApOwogICAgfSBmaW5hbGx5IHsKICAgICAgc2V0QnVzeShmYWxzZSk7CiAgICB9CiAgfTsKCiAgY29uc3QgY29weVRva2VuID0gYXN5bmMgKHZhbHVlLCBrZXkgPSAiaXNzdWVkLXRva2VuIikgPT4gewogICAgaWYgKGF3YWl0IGNvcHlUZXh0KHZhbHVlKSkgewogICAgICBtYXJrQ29waWVkKGtleSk7CiAgICB9IGVsc2UgewogICAgICBmbGFzaCgi5aSN5Yi25aSx6LSl77yM6K+35omL5Yqo6YCJ5oup5aSN5Yi244CCIik7CiAgICB9CiAgfTsKCiAgY29uc3Qgb3BlblRlc3QgPSAocm93KSA9PiB7CiAgICBzZXRUZXN0aW5nUm93KHJvdyk7CiAgICB0b2tlblRlc3QucmVzZXQoKTsKICAgIHRva2VuVGVzdC50ZXN0KCIvYWRtaW4vY2xpZW50LXRva2Vucy90ZXN0IiwgeyBpZDogcm93LmlkIH0pOwogIH07CgogIGNvbnN0IGNsb3NlVGVzdCA9ICgpID0+IHsgc2V0VGVzdGluZ1JvdyhudWxsKTsgdG9rZW5UZXN0LnJlc2V0KCk7IH07CgogIHJldHVybiA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tc2hlbGwgY2xpZW50LXRva2Vucy1hZG1pbi1zaGVsbCI+CiAgICA8QWRtaW5IZWFkaW5nIGV5ZWJyb3c9IlFVQU5USFVCIEFETUlOIMK3IENMSUVOVCBUT0tFTlMiIHRpdGxlPXs8PuWuouaItyBUb2tlbiDnrqHnkIY8Lz59CiAgICAgIGRlc2NyaXB0aW9uPXs8PuWuoeaJueivleeUqOeUs+ivt++8jOeuoeeQhuWuouaItyBBUEkgdG9rZW4g55qE5ZCv55So54q25oCB5LiO5Yiw5pyf5pe26Ze077yM5p+l55yL5ZCE5a6i5oi355qE5o6l5Y+j6LCD55So57uf6K6h44CCPC8+fSBiYWNrVG89Ii9hZG1pbiIgLz4KICAgIDxBZG1pblBlcm1pc3Npb25Ob3RpY2Ugc2lnbmVkSW49e2lzQXV0aGVudGljYXRlZH0gYWxsb3dlZD17Y2FuTWFuYWdlfSBmZWF0dXJlPSLlrqLmiLcgVG9rZW4g566h55CGIiAvPgoKICAgIHtjYW5NYW5hZ2UgJiYgPD4KICAgICAgPEFkbWluRmVlZGJhY2sgZXJyb3I9e3JlcXVlc3RzLmVycm9yIHx8IHRva2Vucy5lcnJvciB8fCB1c2FnZS5lcnJvcn0gbm90aWNlPXtub3RpY2V9IC8+CgogICAgICA8c2VjdGlvbiBjbGFzc05hbWU9ImFkbWluLXBhbmVsIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tcGFuZWwtaGVhZCI+CiAgICAgICAgICA8c3Ryb25nPuW+heWuoeaJueeUs+ivtzwvc3Ryb25nPgogICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJjbGllbnQtdG9rZW5zLWNvdW50Ij57Zm9ybWF0Q291bnQocmVxdWVzdHMudG90YWwpfSDmnaHlvoXlpITnkIY8L3NwYW4+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9InRhYmxlLXNjcm9sbCI+CiAgICAgICAgICA8dGFibGUgY2xhc3NOYW1lPSJkYXRhLXRhYmxlIj4KICAgICAgICAgICAgPHRoZWFkPjx0cj48dGg+6YKu566xPC90aD48dGg+5YWs5Y+4IC8g5Zui6ZifPC90aD48dGg+55So6YCUPC90aD48dGg+55Sz6K+35pe26Ze0PC90aD48dGg+5pON5L2cPC90aD48L3RyPjwvdGhlYWQ+CiAgICAgICAgICAgIDx0Ym9keT4KICAgICAgICAgICAgICB7cmVxdWVzdHMuaXRlbXMubWFwKChyb3cpID0+IDx0ciBrZXk9e3Jvdy5pZH0+CiAgICAgICAgICAgICAgICA8dGQ+e3Jvdy5lbWFpbH08L3RkPgogICAgICAgICAgICAgICAgPHRkPntyb3cuY29tcGFueSB8fCAi4oCUIn08L3RkPgogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0iY2xpZW50LXRva2Vucy1wdXJwb3NlIiB0aXRsZT17cm93LnB1cnBvc2UgfHwgIiJ9Pntyb3cucHVycG9zZSB8fCAi4oCUIn08L3RkPgogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ib3JkZXItdGltZS1jZWxsIj57Zm9ybWF0VGltZShyb3cuY3JlYXRlZEF0VXRjKX08L3RkPgogICAgICAgICAgICAgICAgPHRkPgogICAgICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJkZXRhaWwtbGluayIgZGlzYWJsZWQ9e2J1c3l9IG9uQ2xpY2s9eygpID0+IGFwcHJvdmUocm93LmlkKX0+6YCa6L+HPC9idXR0b24+CiAgICAgICAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImRldGFpbC1saW5rIGRldGFpbC1saW5rLWRhbmdlciIgZGlzYWJsZWQ9e2J1c3l9IG9uQ2xpY2s9eygpID0+IHJlamVjdChyb3cuaWQpfT7mi5Lnu508L2J1dHRvbj4KICAgICAgICAgICAgICAgIDwvdGQ+CiAgICAgICAgICAgICAgPC90cj4pfQogICAgICAgICAgICAgIHtyZXF1ZXN0cy5pdGVtcy5sZW5ndGggPT09IDAgJiYgPHRyPjx0ZCBjb2xTcGFuPXs1fSBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj7mmoLml6DlvoXlrqHmibnnlLPor7fjgII8L3RkPjwvdHI+fQogICAgICAgICAgICA8L3Rib2R5PgogICAgICAgICAgPC90YWJsZT4KICAgICAgICA8L2Rpdj4KICAgICAgICB7cmVxdWVzdHMudG90YWwgPiByZXF1ZXN0cy5wYWdlU2l6ZSAmJiA8QWRtaW5QYWdpbmF0aW9uIGluZm89e2DnrKwgJHtyZXF1ZXN0cy5wYWdlfSDpobUgwrcg5YWxICR7cmVxdWVzdHMudG90YWx9IOadoWB9CiAgICAgICAgICBwYWdlPXtyZXF1ZXN0cy5wYWdlfSB0b3RhbFBhZ2VzPXtNYXRoLmNlaWwocmVxdWVzdHMudG90YWwgLyByZXF1ZXN0cy5wYWdlU2l6ZSl9IGJ1c3k9e3JlcXVlc3RzLmJ1c3l9CiAgICAgICAgICBvblBhZ2VDaGFuZ2U9e3JlcXVlc3RzLnNldFBhZ2V9IC8+fQogICAgICA8L3NlY3Rpb24+CgogICAgICA8c2VjdGlvbiBjbGFzc05hbWU9ImFkbWluLXBhbmVsIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tcGFuZWwtaGVhZCI+PHN0cm9uZz7lt7Lnrb7lj5EgVG9rZW48L3N0cm9uZz48c3BhbiBjbGFzc05hbWU9ImNsaWVudC10b2tlbnMtY291bnQiPntmb3JtYXRDb3VudCh0b2tlbnMudG90YWwpfSDkuKo8L3NwYW4+PC9kaXY+CiAgICAgICAgPEFkbWluU2VhcmNoRm9ybSB2YWx1ZT17dG9rZW5zLnNlYXJjaH0gb25DaGFuZ2U9e3Rva2Vucy5zZXRTZWFyY2h9IG9uU3VibWl0PXt0b2tlbnMuc3VibWl0U2VhcmNofQogICAgICAgICAgcGxhY2Vob2xkZXI9IuaQnOe0ouWuouaIt+mCrueuseKApiIgaW5wdXRMYWJlbD0i5pCc57Si5a6i5oi3IiBidXN5PXt0b2tlbnMuYnVzeX0gLz4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idGFibGUtc2Nyb2xsIj4KICAgICAgICAgIDx0YWJsZSBjbGFzc05hbWU9ImRhdGEtdGFibGUiPgogICAgICAgICAgICA8dGhlYWQ+PHRyPjx0aD7lrqLmiLfpgq7nrrE8L3RoPjx0aD5Ub2tlbjwvdGg+PHRoPueKtuaAgTwvdGg+PHRoPuetvuWPkeaXtumXtDwvdGg+PHRoPuWIsOacn+aXtumXtDwvdGg+PHRoPuiwg+eUqOasoeaVsDwvdGg+PHRoPuacgOi/keiwg+eUqDwvdGg+PHRoPuaTjeS9nDwvdGg+PC90cj48L3RoZWFkPgogICAgICAgICAgICA8dGJvZHk+CiAgICAgICAgICAgICAge3Rva2Vucy5pdGVtcy5tYXAoKHJvdykgPT4gPHRyIGtleT17cm93LmlkfT4KICAgICAgICAgICAgICAgIDx0ZD57cm93LmVtYWlsfTwvdGQ+CiAgICAgICAgICAgICAgICA8dGQ+CiAgICAgICAgICAgICAgICAgIHtyb3cudG9rZW4KICAgICAgICAgICAgICAgICAgICA/IDxzcGFuIGNsYXNzTmFtZT0iY2xpZW50LXRva2VuLXZhbHVlIj48Y29kZSB0aXRsZT17cm93LnRva2VufT57bWFza1Rva2VuKHJvdy50b2tlbil9PC9jb2RlPgogICAgICAgICAgICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJkZXRhaWwtbGluayIgb25DbGljaz17KCkgPT4gY29weVRva2VuKHJvdy50b2tlbiwgYHRva2VuLSR7cm93LmlkfWApfT4KICAgICAgICAgICAgICAgICAgICAgICAgICB7Y29waWVkS2V5ID09PSBgdG9rZW4tJHtyb3cuaWR9YCA/ICLlt7LlpI3liLYiIDogIuWkjeWItiJ9PC9idXR0b24+PC9zcGFuPgogICAgICAgICAgICAgICAgICAgIDogPGNvZGUgY2xhc3NOYW1lPSJjbGllbnQtdG9rZW4tcHJlZml4Ij57cm93LnRva2VuUHJlZml4feKApu+8iOWOhuWPsuaXoOaYjuaWh++8iTwvY29kZT59CiAgICAgICAgICAgICAgICA8L3RkPgogICAgICAgICAgICAgICAgPHRkPnt0b2tlblN0YXRlKHJvdyl9PC90ZD4KICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9Im9yZGVyLXRpbWUtY2VsbCI+e2Zvcm1hdFRpbWUocm93Lmlzc3VlZEF0VXRjKX08L3RkPgogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ib3JkZXItdGltZS1jZWxsIj57Zm9ybWF0VGltZShyb3cuZXhwaXJlc0F0VXRjKX08L3RkPgogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChyb3cuY2FsbENvdW50KX08L3RkPgogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ib3JkZXItdGltZS1jZWxsIj57cm93Lmxhc3RDYWxsZWRBdFV0YyA/IGZvcm1hdFRpbWUocm93Lmxhc3RDYWxsZWRBdFV0YykgOiAi4oCUIn08L3RkPgogICAgICAgICAgICAgICAgPHRkPgogICAgICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJkZXRhaWwtbGluayIgZGlzYWJsZWQ9e2J1c3l9IG9uQ2xpY2s9eygpID0+IG9wZW5UZXN0KHJvdyl9Pua1i+ivlTwvYnV0dG9uPgogICAgICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJkZXRhaWwtbGluayIgZGlzYWJsZWQ9e2J1c3l9CiAgICAgICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gdG9nZ2xlKHJvdy5pZCwgIXJvdy5pc0VuYWJsZWQpfT57cm93LmlzRW5hYmxlZCA/ICLlgZznlKgiIDogIuWQr+eUqCJ9PC9idXR0b24+CiAgICAgICAgICAgICAgICA8L3RkPgogICAgICAgICAgICAgIDwvdHI+KX0KICAgICAgICAgICAgICB7dG9rZW5zLml0ZW1zLmxlbmd0aCA9PT0gMCAmJiA8dHI+PHRkIGNvbFNwYW49ezh9IGNsYXNzTmFtZT0iZW1wdHktc3RhdGUiPuaaguaXoOW3suetvuWPkeeahCB0b2tlbuOAgjwvdGQ+PC90cj59CiAgICAgICAgICAgIDwvdGJvZHk+CiAgICAgICAgICA8L3RhYmxlPgogICAgICAgIDwvZGl2PgogICAgICAgIDxBZG1pblBhZ2luYXRpb24gaW5mbz17YOesrCAke3Rva2Vucy5wYWdlfSDpobUgwrcg5YWxICR7dG9rZW5zLnRvdGFsfSDkuKpgfQogICAgICAgICAgcGFnZT17dG9rZW5zLnBhZ2V9IHRvdGFsUGFnZXM9e01hdGguY2VpbCh0b2tlbnMudG90YWwgLyB0b2tlbnMucGFnZVNpemUpfSBidXN5PXt0b2tlbnMuYnVzeX0KICAgICAgICAgIG9uUGFnZUNoYW5nZT17dG9rZW5zLnNldFBhZ2V9IHBhZ2VTaXplPXt0b2tlbnMucGFnZVNpemV9IG9uUGFnZVNpemVDaGFuZ2U9e3Rva2Vucy5zZXRQYWdlU2l6ZX0gLz4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJhZG1pbi1wYW5lbCI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9ImFkbWluLXBhbmVsLWhlYWQiPjxzdHJvbmc+5a6i5oi36LCD55So57uf6K6hPC9zdHJvbmc+PC9kaXY+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9InRhYmxlLXNjcm9sbCI+CiAgICAgICAgICA8dGFibGUgY2xhc3NOYW1lPSJkYXRhLXRhYmxlIj4KICAgICAgICAgICAgPHRoZWFkPjx0cj48dGg+5a6i5oi36YKu566xPC90aD48dGg+5LuK5pel6LCD55SoPC90aD48dGg+57Sv6K6h6LCD55SoPC90aD48dGg+5LuK5pel5ouS57udPC90aD48dGg+5pyA6L+R6LCD55SoPC90aD48L3RyPjwvdGhlYWQ+CiAgICAgICAgICAgIDx0Ym9keT4KICAgICAgICAgICAgICB7dXNhZ2UuaXRlbXMubWFwKChyb3cpID0+IDx0ciBrZXk9e3Jvdy5lbWFpbH0+CiAgICAgICAgICAgICAgICA8dGQ+e3Jvdy5lbWFpbH08L3RkPgogICAgICAgICAgICAgICAgPHRkPntmb3JtYXRDb3VudChyb3cudG9kYXlDYWxscyl9PC90ZD4KICAgICAgICAgICAgICAgIDx0ZD57Zm9ybWF0Q291bnQocm93LnRvdGFsQ2FsbHMpfTwvdGQ+CiAgICAgICAgICAgICAgICA8dGQ+e2Zvcm1hdENvdW50KHJvdy5yZWplY3RlZFRvZGF5KX08L3RkPgogICAgICAgICAgICAgICAgPHRkIGNsYXNzTmFtZT0ib3JkZXItdGltZS1jZWxsIj57Zm9ybWF0VGltZShyb3cubGFzdENhbGxlZEF0VXRjKX08L3RkPgogICAgICAgICAgICAgIDwvdHI+KX0KICAgICAgICAgICAgICB7dXNhZ2UuaXRlbXMubGVuZ3RoID09PSAwICYmIDx0cj48dGQgY29sU3Bhbj17NX0gY2xhc3NOYW1lPSJlbXB0eS1zdGF0ZSI+5pqC5peg6LCD55So6K6w5b2V44CCPC90ZD48L3RyPn0KICAgICAgICAgICAgPC90Ym9keT4KICAgICAgICAgIDwvdGFibGU+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPEFkbWluUGFnaW5hdGlvbiBpbmZvPXtg56ysICR7dXNhZ2UucGFnZX0g6aG1IMK3IOWFsSAke3VzYWdlLnRvdGFsfSDkuKrlrqLmiLdgfQogICAgICAgICAgcGFnZT17dXNhZ2UucGFnZX0gdG90YWxQYWdlcz17TWF0aC5jZWlsKHVzYWdlLnRvdGFsIC8gdXNhZ2UucGFnZVNpemUpfSBidXN5PXt1c2FnZS5idXN5fQogICAgICAgICAgb25QYWdlQ2hhbmdlPXt1c2FnZS5zZXRQYWdlfSAvPgogICAgICA8L3NlY3Rpb24+CiAgICA8Lz59CgogICAge2lzc3VlZCAmJiA8QWRtaW5Nb2RhbCBjbGFzc05hbWU9ImNsaWVudC10b2tlbi1pc3N1ZWQtbW9kYWwiIHRpdGxlPSJUb2tlbiDlt7Lnrb7lj5EiIG9uQ2xvc2U9eygpID0+IHNldElzc3VlZChudWxsKX0KICAgICAgaGVhZEFjdGlvbnM9ezxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImRldGFpbC1saW5rIiBvbkNsaWNrPXsoKSA9PiBjb3B5VG9rZW4oaXNzdWVkLnRva2VuKX0+CiAgICAgICAge2NvcGllZEtleSA9PT0gImlzc3VlZC10b2tlbiIgPyAi5bey5aSN5Yi2IiA6ICLlpI3liLYifTwvYnV0dG9uPn0+CiAgICAgIDxwIGNsYXNzTmFtZT0iY2xpZW50LXRva2VuLWlzc3VlZC1oaW50Ij7mraQgdG9rZW4g5Y+v6K6/6Zeu5YWo6YOo5pWw5o2u5o6l5Y+j77yb566h55CG5ZGY5Y+v5Zyo5YiX6KGo44CB5a6i5oi35Y+v5Zyo44CM5oiR55qE6LSm5oi344CN6ZqP5pe25p+l55yL5a6M5pW05piO5paH77yM6K+35o+Q6YaS5a6i5oi35aal5ZaE5L+d566h44CCPC9wPgogICAgICA8Y29kZSBjbGFzc05hbWU9ImNsaWVudC10b2tlbi1pc3N1ZWQtdmFsdWUiIHRpdGxlPXtpc3N1ZWQudG9rZW59PnttYXNrVG9rZW4oaXNzdWVkLnRva2VuKX08L2NvZGU+CiAgICAgIDx1bCBjbGFzc05hbWU9ImxvZy1kZXRhaWwtbGlzdCI+CiAgICAgICAgPGxpPjxzcGFuPuWuouaIt+mCrueusTwvc3Bhbj48ZW0+e2lzc3VlZC5lbWFpbH08L2VtPjwvbGk+CiAgICAgICAgPGxpPjxzcGFuPuWIsOacn+aXtumXtDwvc3Bhbj48ZW0+e2Zvcm1hdFRpbWUoaXNzdWVkLmV4cGlyZXNBdFV0Yyl9PC9lbT48L2xpPgogICAgICA8L3VsPgogICAgPC9BZG1pbk1vZGFsPn0KCiAgICB7dGVzdGluZ1JvdyAmJiA8QWRtaW5Nb2RhbCBjbGFzc05hbWU9ImNsaWVudC10b2tlbi10ZXN0LW1vZGFsIiB0aXRsZT0i5rWL6K+VIFRva2VuIiBvbkNsb3NlPXtjbG9zZVRlc3R9PgogICAgICA8cCBjbGFzc05hbWU9ImNsaWVudC10b2tlbi1pc3N1ZWQtaGludCI+5q2j5Zyo5rWL6K+VIDxjb2RlIGNsYXNzTmFtZT0iY2xpZW50LXRva2VuLXByZWZpeCI+e3Rlc3RpbmdSb3cudG9rZW5QcmVmaXh94oCmPC9jb2RlPu+8iHt0ZXN0aW5nUm93LmVtYWlsfe+8ieeahOacieaViOaAp+OAgua1i+ivleS4uuWPquivu++8jOS4jeS8mua2iOiAl+WuouaIt+iwg+eUqOmineW6puOAgjwvcD4KICAgICAgPFRva2VuVGVzdFJlc3VsdFZpZXcgcmVzdWx0PXt0b2tlblRlc3QucmVzdWx0fSBlcnJvcj17dG9rZW5UZXN0LmVycm9yfSB0ZXN0aW5nPXt0b2tlblRlc3QudGVzdGluZ30gLz4KICAgIDwvQWRtaW5Nb2RhbD59CiAgPC9kaXY+Owp9Cg==
+import { useState } from "react";
+import { apiRequest } from "../api";
+import { useAuth } from "../app-context";
+import { copyText } from "../lib/clipboard";
+import { formatCount, formatTime, maskToken } from "../lib/format";
+import { useCopiedKey, useFlashNotice } from "../hooks/use-flash-notice";
+import { useAdminList } from "../hooks/use-admin-list";
+import { useEscapeKey } from "../hooks/use-escape-key";
+import { AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect } from "../components/admin-ui";
+import { TokenTestResultView, useTokenTest } from "../components/token-test";
+
+const REQUEST_STATUS = { Pending: "待审批", Approved: "已通过", Rejected: "已拒绝" };
+
+function tokenState(row) {
+  if (!row.isEnabled) return <span className="client-token-badge is-off">已停用</span>;
+  if (!row.isActive) return <span className="client-token-badge is-expired">已过期</span>;
+  return <span className="client-token-badge is-on">有效</span>;
+}
+
+export default function AdminClientTokensPage() {
+  const { isAuthenticated, hasPermission, signOut } = useAuth();
+  const canManage = isAuthenticated && hasPermission("client-tokens.manage");
+  const [notice, flash] = useFlashNotice();
+  const [copiedKey, markCopied] = useCopiedKey();
+  const [issued, setIssued] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [testingRow, setTestingRow] = useState(null);
+  const tokenTest = useTokenTest();
+
+  const requests = useAdminList({
+    path: "/admin/client-tokens/requests",
+    enabled: canManage,
+    filters: { status: "Pending" },
+    initialPageSize: 10,
+    onUnauthorized: signOut
+  });
+  const tokens = useAdminList({
+    path: "/admin/client-tokens",
+    enabled: canManage,
+    initialPageSize: 10,
+    onUnauthorized: signOut
+  });
+  const usage = useAdminList({
+    path: "/admin/client-tokens/usage",
+    enabled: canManage,
+    initialPageSize: 10,
+    onUnauthorized: signOut
+  });
+
+  useEscapeKey(Boolean(issued), () => setIssued(null));
+  useEscapeKey(Boolean(testingRow), () => { setTestingRow(null); tokenTest.reset(); });
+
+  const approve = async (id) => {
+    setBusy(true);
+    try {
+      const result = await apiRequest(`/admin/client-tokens/requests/${id}/approve`, {
+        method: "POST", body: JSON.stringify({})
+      });
+      setIssued(result);
+      requests.reload(); tokens.reload();
+    } catch (error) {
+      flash(`审批失败：${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const reject = async (id) => {
+    setBusy(true);
+    try {
+      await apiRequest(`/admin/client-tokens/requests/${id}/reject`, {
+        method: "POST", body: JSON.stringify({})
+      });
+      flash("已拒绝申请。");
+      requests.reload();
+    } catch (error) {
+      flash(`操作失败：${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const toggle = async (id, enabled) => {
+    setBusy(true);
+    try {
+      await apiRequest(`/admin/client-tokens/${id}/enabled`, {
+        method: "PUT", body: JSON.stringify({ enabled })
+      });
+      flash(enabled ? "已启用 token。" : "已停用 token。");
+      tokens.reload();
+    } catch (error) {
+      flash(`操作失败：${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const copyToken = async (value, key = "issued-token") => {
+    if (await copyText(value)) {
+      markCopied(key);
+    } else {
+      flash("复制失败，请手动选择复制。");
+    }
+  };
+
+  const openTest = (row) => {
+    setTestingRow(row);
+    tokenTest.reset();
+    tokenTest.test("/admin/client-tokens/test", { id: row.id });
+  };
+
+  const closeTest = () => { setTestingRow(null); tokenTest.reset(); };
+
+  return <div className="admin-shell client-tokens-admin-shell">
+    <AdminHeading eyebrow="QUANTHUB ADMIN · CLIENT TOKENS" title={<>客户 Token 管理</>}
+      description={<>审批试用申请，管理客户 API token 的启用状态与到期时间，查看各客户的接口调用统计。</>} backTo="/admin" />
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="客户 Token 管理" />
+
+    {canManage && <>
+      <AdminFeedback error={requests.error || tokens.error || usage.error} notice={notice} />
+
+      <section className="admin-panel">
+        <div className="admin-panel-head">
+          <strong>待审批申请</strong>
+          <span className="client-tokens-count">{formatCount(requests.total)} 条待处理</span>
+        </div>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead><tr><th>邮箱</th><th>公司 / 团队</th><th>用途</th><th>申请时间</th><th>操作</th></tr></thead>
+            <tbody>
+              {requests.items.map((row) => <tr key={row.id}>
+                <td>{row.email}</td>
+                <td>{row.company || "—"}</td>
+                <td className="client-tokens-purpose" title={row.purpose || ""}>{row.purpose || "—"}</td>
+                <td className="order-time-cell">{formatTime(row.createdAtUtc)}</td>
+                <td>
+                  <button type="button" className="detail-link" disabled={busy} onClick={() => approve(row.id)}>通过</button>
+                  <button type="button" className="detail-link detail-link-danger" disabled={busy} onClick={() => reject(row.id)}>拒绝</button>
+                </td>
+              </tr>)}
+              {requests.items.length === 0 && <tr><td colSpan={5} className="empty-state">暂无待审批申请。</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        {requests.total > requests.pageSize && <AdminPagination info={`第 ${requests.page} 页 · 共 ${requests.total} 条`}
+          page={requests.page} totalPages={Math.ceil(requests.total / requests.pageSize)} busy={requests.busy}
+          onPageChange={requests.setPage} />}
+      </section>
+
+      <section className="admin-panel">
+        <div className="admin-panel-head"><strong>已签发 Token</strong><span className="client-tokens-count">{formatCount(tokens.total)} 个</span></div>
+        <AdminSearchForm value={tokens.search} onChange={tokens.setSearch} onSubmit={tokens.submitSearch}
+          placeholder="搜索客户邮箱…" inputLabel="搜索客户" busy={tokens.busy} />
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead><tr><th>客户邮箱</th><th>Token</th><th>状态</th><th>签发时间</th><th>到期时间</th><th>调用次数</th><th>最近调用</th><th>操作</th></tr></thead>
+            <tbody>
+              {tokens.items.map((row) => <tr key={row.id}>
+                <td>{row.email}</td>
+                <td>
+                  {row.token
+                    ? <span className="client-token-value"><code title={row.token}>{maskToken(row.token)}</code>
+                        <button type="button" className="detail-link" onClick={() => copyToken(row.token, `token-${row.id}`)}>
+                          {copiedKey === `token-${row.id}` ? "已复制" : "复制"}</button></span>
+                    : <code className="client-token-prefix">{row.tokenPrefix}…（历史无明文）</code>}
+                </td>
+                <td>{tokenState(row)}</td>
+                <td className="order-time-cell">{formatTime(row.issuedAtUtc)}</td>
+                <td className="order-time-cell">{formatTime(row.expiresAtUtc)}</td>
+                <td>{formatCount(row.callCount)}</td>
+                <td className="order-time-cell">{row.lastCalledAtUtc ? formatTime(row.lastCalledAtUtc) : "—"}</td>
+                <td>
+                  <button type="button" className="detail-link" disabled={busy} onClick={() => openTest(row)}>测试</button>
+                  <button type="button" className="detail-link" disabled={busy}
+                    onClick={() => toggle(row.id, !row.isEnabled)}>{row.isEnabled ? "停用" : "启用"}</button>
+                </td>
+              </tr>)}
+              {tokens.items.length === 0 && <tr><td colSpan={8} className="empty-state">暂无已签发的 token。</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <AdminPagination info={`第 ${tokens.page} 页 · 共 ${tokens.total} 个`}
+          page={tokens.page} totalPages={Math.ceil(tokens.total / tokens.pageSize)} busy={tokens.busy}
+          onPageChange={tokens.setPage} pageSize={tokens.pageSize} onPageSizeChange={tokens.setPageSize} />
+      </section>
+
+      <section className="admin-panel">
+        <div className="admin-panel-head"><strong>客户调用统计</strong></div>
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead><tr><th>客户邮箱</th><th>今日调用</th><th>累计调用</th><th>今日拒绝</th><th>最近调用</th></tr></thead>
+            <tbody>
+              {usage.items.map((row) => <tr key={row.email}>
+                <td>{row.email}</td>
+                <td>{formatCount(row.todayCalls)}</td>
+                <td>{formatCount(row.totalCalls)}</td>
+                <td>{formatCount(row.rejectedToday)}</td>
+                <td className="order-time-cell">{formatTime(row.lastCalledAtUtc)}</td>
+              </tr>)}
+              {usage.items.length === 0 && <tr><td colSpan={5} className="empty-state">暂无调用记录。</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <AdminPagination info={`第 ${usage.page} 页 · 共 ${usage.total} 个客户`}
+          page={usage.page} totalPages={Math.ceil(usage.total / usage.pageSize)} busy={usage.busy}
+          onPageChange={usage.setPage} />
+      </section>
+    </>}
+
+    {issued && <AdminModal className="client-token-issued-modal" title="Token 已签发" onClose={() => setIssued(null)}
+      headActions={<button type="button" className="detail-link" onClick={() => copyToken(issued.token)}>
+        {copiedKey === "issued-token" ? "已复制" : "复制"}</button>}>
+      <p className="client-token-issued-hint">此 token 可访问全部数据接口；管理员可在列表、客户可在「我的账户」随时查看完整明文，请提醒客户妥善保管。</p>
+      <code className="client-token-issued-value" title={issued.token}>{maskToken(issued.token)}</code>
+      <ul className="log-detail-list">
+        <li><span>客户邮箱</span><em>{issued.email}</em></li>
+        <li><span>到期时间</span><em>{formatTime(issued.expiresAtUtc)}</em></li>
+      </ul>
+    </AdminModal>}
+
+    {testingRow && <AdminModal className="client-token-test-modal" title="测试 Token" onClose={closeTest}>
+      <p className="client-token-issued-hint">正在测试 <code className="client-token-prefix">{testingRow.tokenPrefix}…</code>（{testingRow.email}）的有效性。测试为只读，不会消耗客户调用额度。</p>
+      <TokenTestResultView result={tokenTest.result} error={tokenTest.error} testing={tokenTest.testing} />
+    </AdminModal>}
+  </div>;
+}

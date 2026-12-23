@@ -1,1 +1,88 @@
-dXNpbmcgTWljcm9zb2Z0LkV4dGVuc2lvbnMuQ2FjaGluZy5NZW1vcnk7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlY3VyaXR5OwoKLy8vIDxzdW1tYXJ5PgovLy8g55m75b2V5aSx6LSl6YCA6YG/77yI6LSm5Y+357u05bqm77yJ77ya5ZCM5LiA6YKu566x6L+e57ut5aSx6LSl6L6+5Yiw6ZiI5YC85ZCO5oyJ5oyH5pWw6YCA6YG/6ZSB5a6a77yM5oiQ5Yqf55m75b2V56uL5Y2z5riF6Zu244CCCi8vLyDkuI7mjIkgSVAg55qEIFJhdGVMaW1pdGVyIOetlueVpeS6kuihpe+8mklQIOe7tOW6puaMoeaJuemHj+eIhuegtO+8jOi0puWPt+e7tOW6puaMoemSiOWvueWNlei0puWPt+eahCBQQktERjIg6YeN6K6h566X44CCCi8vLyDnirbmgIHmlL7lhoXlrZjnvJPlrZjvvIjluKbmnaHnm67kuIrpmZDvvInvvIzph43lkK/lkI7lpLHmlYjvvIzkuI3okL3lupPjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBMb2dpblRocm90dGxlKElNZW1vcnlDYWNoZSBjYWNoZSkKewogICAgcHJpdmF0ZSBjb25zdCBpbnQgRmFpbHVyZXNCZWZvcmVMb2NrID0gNTsKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IFRpbWVTcGFuIEZhaWx1cmVXaW5kb3cgPSBUaW1lU3Bhbi5Gcm9tTWludXRlcygxNSk7CiAgICBwcml2YXRlIHN0YXRpYyByZWFkb25seSBUaW1lU3BhbiBCYXNlTG9ja291dCA9IFRpbWVTcGFuLkZyb21TZWNvbmRzKDMwKTsKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IFRpbWVTcGFuIE1heExvY2tvdXQgPSBUaW1lU3Bhbi5Gcm9tTWludXRlcygxNSk7CgogICAgLy8vIDxzdW1tYXJ5PuaYr+WQpuWFgeiuuOacrOasoeeZu+W9leWwneivle+8m+S4jeWFgeiuuOaXtue7meWHuuW7uuiurueahCBSZXRyeS1BZnRlcuOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBib29sIFRyeUFjcXVpcmUoc3RyaW5nIGVtYWlsLCBvdXQgVGltZVNwYW4gcmV0cnlBZnRlcikKICAgIHsKICAgICAgICByZXRyeUFmdGVyID0gVGltZVNwYW4uWmVybzsKICAgICAgICBpZiAoIVRyeUdldFN0YXRlKGVtYWlsLCBvdXQgdmFyIHN0YXRlKSkKICAgICAgICAgICAgcmV0dXJuIHRydWU7CgogICAgICAgIGxvY2sgKHN0YXRlKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIG5vdyA9IERhdGVUaW1lT2Zmc2V0LlV0Y05vdzsKICAgICAgICAgICAgaWYgKG5vdyAtIHN0YXRlLkxhc3RGYWlsdXJlQXRVdGMgPiBGYWlsdXJlV2luZG93IHx8IHN0YXRlLkxvY2tlZFVudGlsVXRjIDw9IG5vdykKICAgICAgICAgICAgICAgIHJldHVybiB0cnVlOwoKICAgICAgICAgICAgcmV0cnlBZnRlciA9IHN0YXRlLkxvY2tlZFVudGlsVXRjIC0gbm93OwogICAgICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyB2b2lkIFJlZ2lzdGVyRmFpbHVyZShzdHJpbmcgZW1haWwpCiAgICB7CiAgICAgICAgaWYgKCFUcnlHZXRTdGF0ZShlbWFpbCwgb3V0IHZhciBzdGF0ZSkpCiAgICAgICAgewogICAgICAgICAgICBzdGF0ZSA9IG5ldyBBdHRlbXB0U3RhdGUoKTsKICAgICAgICAgICAgY2FjaGUuU2V0KFN0YXRlS2V5KGVtYWlsKSwgc3RhdGUsIG5ldyBNZW1vcnlDYWNoZUVudHJ5T3B0aW9ucwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBTbGlkaW5nRXhwaXJhdGlvbiA9IEZhaWx1cmVXaW5kb3csCiAgICAgICAgICAgICAgICBTaXplID0gMQogICAgICAgICAgICB9KTsKICAgICAgICB9CgogICAgICAgIGxvY2sgKHN0YXRlKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIG5vdyA9IERhdGVUaW1lT2Zmc2V0LlV0Y05vdzsKICAgICAgICAgICAgaWYgKG5vdyAtIHN0YXRlLkxhc3RGYWlsdXJlQXRVdGMgPiBGYWlsdXJlV2luZG93KQogICAgICAgICAgICAgICAgc3RhdGUuRmFpbHVyZXMgPSAwOwoKICAgICAgICAgICAgc3RhdGUuRmFpbHVyZXMrKzsKICAgICAgICAgICAgc3RhdGUuTGFzdEZhaWx1cmVBdFV0YyA9IG5vdzsKCiAgICAgICAgICAgIGlmIChzdGF0ZS5GYWlsdXJlcyA+PSBGYWlsdXJlc0JlZm9yZUxvY2spCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIC8vIDMwc+OAgTFt44CBMm0g4oCmIOacgOWkmiAxNSDliIbpkp/jgIIKICAgICAgICAgICAgICAgIHZhciBzdGVwID0gTWF0aC5NaW4oc3RhdGUuRmFpbHVyZXMgLSBGYWlsdXJlc0JlZm9yZUxvY2ssIDUpOwogICAgICAgICAgICAgICAgdmFyIGxvY2tvdXRUaWNrcyA9IE1hdGguTWluKEJhc2VMb2Nrb3V0LlRpY2tzICogKDFMIDw8IHN0ZXApLCBNYXhMb2Nrb3V0LlRpY2tzKTsKICAgICAgICAgICAgICAgIHN0YXRlLkxvY2tlZFVudGlsVXRjID0gbm93LkFkZFRpY2tzKGxvY2tvdXRUaWNrcyk7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgcHVibGljIHZvaWQgUmVnaXN0ZXJTdWNjZXNzKHN0cmluZyBlbWFpbCkgPT4gY2FjaGUuUmVtb3ZlKFN0YXRlS2V5KGVtYWlsKSk7CgogICAgcHJpdmF0ZSBib29sIFRyeUdldFN0YXRlKHN0cmluZyBlbWFpbCwgW1N5c3RlbS5EaWFnbm9zdGljcy5Db2RlQW5hbHlzaXMuTm90TnVsbFdoZW4odHJ1ZSldIG91dCBBdHRlbXB0U3RhdGU/IHN0YXRlKQogICAgewogICAgICAgIGlmIChjYWNoZS5UcnlHZXRWYWx1ZShTdGF0ZUtleShlbWFpbCksIG91dCBBdHRlbXB0U3RhdGU/IGZvdW5kKSAmJiBmb3VuZCBpcyBub3QgbnVsbCkKICAgICAgICB7CiAgICAgICAgICAgIHN0YXRlID0gZm91bmQ7CiAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgIH0KCiAgICAgICAgc3RhdGUgPSBudWxsOwogICAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBzdHJpbmcgU3RhdGVLZXkoc3RyaW5nIGVtYWlsKSA9PiAibG9naW4tdGhyb3R0bGU6IiArIGVtYWlsOwoKICAgIHByaXZhdGUgc2VhbGVkIGNsYXNzIEF0dGVtcHRTdGF0ZQogICAgewogICAgICAgIHB1YmxpYyBpbnQgRmFpbHVyZXM7CiAgICAgICAgcHVibGljIERhdGVUaW1lT2Zmc2V0IExhc3RGYWlsdXJlQXRVdGM7CiAgICAgICAgcHVibGljIERhdGVUaW1lT2Zmc2V0IExvY2tlZFVudGlsVXRjOwogICAgfQp9Cg==
+using Microsoft.Extensions.Caching.Memory;
+
+namespace QuantHub.Api.Security;
+
+/// <summary>
+/// 登录失败退避（账号维度）：同一邮箱连续失败达到阈值后按指数退避锁定，成功登录立即清零。
+/// 与按 IP 的 RateLimiter 策略互补：IP 维度挡批量爆破，账号维度挡针对单账号的 PBKDF2 重计算。
+/// 状态放内存缓存（带条目上限），重启后失效，不落库。
+/// </summary>
+public sealed class LoginThrottle(IMemoryCache cache)
+{
+    private const int FailuresBeforeLock = 5;
+    private static readonly TimeSpan FailureWindow = TimeSpan.FromMinutes(15);
+    private static readonly TimeSpan BaseLockout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan MaxLockout = TimeSpan.FromMinutes(15);
+
+    /// <summary>是否允许本次登录尝试；不允许时给出建议的 Retry-After。</summary>
+    public bool TryAcquire(string email, out TimeSpan retryAfter)
+    {
+        retryAfter = TimeSpan.Zero;
+        if (!TryGetState(email, out var state))
+            return true;
+
+        lock (state)
+        {
+            var now = DateTimeOffset.UtcNow;
+            if (now - state.LastFailureAtUtc > FailureWindow || state.LockedUntilUtc <= now)
+                return true;
+
+            retryAfter = state.LockedUntilUtc - now;
+            return false;
+        }
+    }
+
+    public void RegisterFailure(string email)
+    {
+        if (!TryGetState(email, out var state))
+        {
+            state = new AttemptState();
+            cache.Set(StateKey(email), state, new MemoryCacheEntryOptions
+            {
+                SlidingExpiration = FailureWindow,
+                Size = 1
+            });
+        }
+
+        lock (state)
+        {
+            var now = DateTimeOffset.UtcNow;
+            if (now - state.LastFailureAtUtc > FailureWindow)
+                state.Failures = 0;
+
+            state.Failures++;
+            state.LastFailureAtUtc = now;
+
+            if (state.Failures >= FailuresBeforeLock)
+            {
+                // 30s、1m、2m … 最多 15 分钟。
+                var step = Math.Min(state.Failures - FailuresBeforeLock, 5);
+                var lockoutTicks = Math.Min(BaseLockout.Ticks * (1L << step), MaxLockout.Ticks);
+                state.LockedUntilUtc = now.AddTicks(lockoutTicks);
+            }
+        }
+    }
+
+    public void RegisterSuccess(string email) => cache.Remove(StateKey(email));
+
+    private bool TryGetState(string email, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out AttemptState? state)
+    {
+        if (cache.TryGetValue(StateKey(email), out AttemptState? found) && found is not null)
+        {
+            state = found;
+            return true;
+        }
+
+        state = null;
+        return false;
+    }
+
+    private static string StateKey(string email) => "login-throttle:" + email;
+
+    private sealed class AttemptState
+    {
+        public int Failures;
+        public DateTimeOffset LastFailureAtUtc;
+        public DateTimeOffset LockedUntilUtc;
+    }
+}

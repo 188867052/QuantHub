@@ -1,1 +1,85 @@
-dXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBNaWNyb3NvZnQuRGF0YS5TcWxpdGU7CnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOwp1c2luZyBBdXRvTWFwcGVyOwp1c2luZyBNaWNyb3NvZnQuRXh0ZW5zaW9ucy5EZXBlbmRlbmN5SW5qZWN0aW9uOwp1c2luZyBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7CnVzaW5nIFF1YW50SHViLkFwaS5EYXRhOwp1c2luZyBRdWFudEh1Yi5BcGkuTW9kZWxzOwp1c2luZyBRdWFudEh1Yi5BcGkuU2VydmljZXMuU3luYzsKdXNpbmcgWHVuaXQ7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlRlc3RzOwoKLy8vIDxzdW1tYXJ5Pui0reS5sOWKn+iDveaAu+W8gOWFs++8mum7mOiupOW8gOWQr++8jOWPr+eUseezu+e7n+WPmOmHj+WFs+mXre+8jOWFrOW8gC/nrqHnkIbmjqXlj6Por7vlj5bkuIDoh7TjgII8L3N1bW1hcnk+CnB1YmxpYyBjbGFzcyBQdXJjaGFzZUVuYWJsZWRUZXN0cwp7CiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrPEFwcERiQ29udGV4dD4gQ3JlYXRlRGJBc3luYygpCiAgICB7CiAgICAgICAgdmFyIGRpcmVjdG9yeSA9IFBhdGguQ29tYmluZShQYXRoLkdldFRlbXBQYXRoKCksICQicXVhbnQtcHVyY2hhc2Ute0d1aWQuTmV3R3VpZCgpOk59Iik7CiAgICAgICAgRGlyZWN0b3J5LkNyZWF0ZURpcmVjdG9yeShkaXJlY3RvcnkpOwogICAgICAgIHZhciBjb25uZWN0aW9uU3RyaW5nID0gJCJEYXRhIFNvdXJjZT17UGF0aC5Db21iaW5lKGRpcmVjdG9yeSwgInB1cmNoYXNlLmRiIil9O1Bvb2xpbmc9RmFsc2UiOwogICAgICAgIHZhciBjb25uZWN0aW9uID0gbmV3IFNxbGl0ZUNvbm5lY3Rpb24oY29ubmVjdGlvblN0cmluZyk7CiAgICAgICAgYXdhaXQgY29ubmVjdGlvbi5PcGVuQXN5bmMoKTsKICAgICAgICB2YXIgbWlncmF0aW9ucyA9IFBhdGguQ29tYmluZShBcHBDb250ZXh0LkJhc2VEaXJlY3RvcnksICJNaWdyYXRpb25zIik7CiAgICAgICAgYXdhaXQgTWlncmF0aW9uUnVubmVyLkFwcGx5QXN5bmMoY29ubmVjdGlvbiwgbWlncmF0aW9ucyk7CgogICAgICAgIHZhciBvcHRpb25zID0gbmV3IERiQ29udGV4dE9wdGlvbnNCdWlsZGVyPEFwcERiQ29udGV4dD4oKS5Vc2VTcWxpdGUoY29ubmVjdGlvblN0cmluZykuT3B0aW9uczsKICAgICAgICByZXR1cm4gbmV3IEFwcERiQ29udGV4dChvcHRpb25zKTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBTeXN0ZW1WYXJpYWJsZVNlcnZpY2UgQ3JlYXRlU2VydmljZShBcHBEYkNvbnRleHQgZGIpCiAgICAgICAgPT4gbmV3KGRiLCBNaWNyb3NvZnQuRXh0ZW5zaW9ucy5PcHRpb25zLk9wdGlvbnMuQ3JlYXRlKG5ldyBUdXNoYXJlT3B0aW9ucygpKSk7CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzayBVbmNvbmZpZ3VyZWRfRGVmYXVsdHNUb0VuYWJsZWQoKQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoKTsKICAgICAgICB2YXIgc2VydmljZSA9IENyZWF0ZVNlcnZpY2UoZGIpOwogICAgICAgIEFzc2VydC5UcnVlKGF3YWl0IHNlcnZpY2UuSXNQdXJjaGFzZUVuYWJsZWRBc3luYygpKTsKICAgIH0KCiAgICBbVGhlb3J5XQogICAgW0lubGluZURhdGEoInRydWUiLCB0cnVlKV0KICAgIFtJbmxpbmVEYXRhKCJmYWxzZSIsIGZhbHNlKV0KICAgIHB1YmxpYyBhc3luYyBUYXNrIFJlYWRzQ29uZmlndXJlZFZhbHVlKHN0cmluZyB2YWx1ZSwgYm9vbCBleHBlY3RlZCkKICAgIHsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7CiAgICAgICAgdmFyIHNlcnZpY2UgPSBDcmVhdGVTZXJ2aWNlKGRiKTsKICAgICAgICBhd2FpdCBzZXJ2aWNlLlNldEFzeW5jKFN5c3RlbVZhcmlhYmxlS2V5cy5QdXJjaGFzZUVuYWJsZWQsIHZhbHVlLCAiYm9vbCIsICLotK3kubDlip/og73mgLvlvIDlhbMiKTsKCiAgICAgICAgQXNzZXJ0LkVxdWFsKGV4cGVjdGVkLCBhd2FpdCBzZXJ2aWNlLklzUHVyY2hhc2VFbmFibGVkQXN5bmMoKSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzayBQdWJsaWNFbmRwb2ludF9SZXR1cm5zRGlzYWJsZWRTdGF0ZSgpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOwogICAgICAgIHZhciBzZXJ2aWNlID0gQ3JlYXRlU2VydmljZShkYik7CiAgICAgICAgYXdhaXQgc2VydmljZS5TZXRBc3luYyhTeXN0ZW1WYXJpYWJsZUtleXMuUHVyY2hhc2VFbmFibGVkLCAiZmFsc2UiLCAiYm9vbCIpOwogICAgICAgIHZhciBjb250cm9sbGVyID0gbmV3IFNpdGVTZXR0aW5nc0NvbnRyb2xsZXIoc2VydmljZSk7CgogICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBjb250cm9sbGVyLkdldFB1cmNoYXNlRW5hYmxlZChDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsKCiAgICAgICAgdmFyIG9rID0gQXNzZXJ0LklzVHlwZTxPa09iamVjdFJlc3VsdD4ocmVzdWx0LlJlc3VsdCk7CiAgICAgICAgdmFyIHJlc3BvbnNlID0gQXNzZXJ0LklzVHlwZTxTaXRlU2V0dGluZ3NSZXNwb25zZT4ob2suVmFsdWUpOwogICAgICAgIEFzc2VydC5GYWxzZShyZXNwb25zZS5FbmFibGVkKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIEFkbWluVXBzZXJ0X1JlamVjdHNOb25Cb29sZWFuVmFsdWUoKQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoKTsKICAgICAgICB2YXIgc2VydmljZSA9IENyZWF0ZVNlcnZpY2UoZGIpOwogICAgICAgIHZhciBzZXJ2aWNlcyA9IG5ldyBTZXJ2aWNlQ29sbGVjdGlvbigpOwogICAgICAgIHNlcnZpY2VzLkFkZExvZ2dpbmcoKTsKICAgICAgICBzZXJ2aWNlcy5BZGRBdXRvTWFwcGVyKGNmZyA9PiBjZmcuQWRkUHJvZmlsZTxRdWFudEh1Yi5BcGkuTWFwcGluZy5BcGlNYXBwaW5nUHJvZmlsZT4oKSk7CiAgICAgICAgdmFyIG1hcHBlciA9IHNlcnZpY2VzLkJ1aWxkU2VydmljZVByb3ZpZGVyKCkuR2V0UmVxdWlyZWRTZXJ2aWNlPElNYXBwZXI+KCk7CiAgICAgICAgdmFyIGNvbnRyb2xsZXIgPSBuZXcgQWRtaW5TeXN0ZW1WYXJpYWJsZXNDb250cm9sbGVyKHNlcnZpY2UsIG1hcHBlcik7CgogICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBjb250cm9sbGVyLlVwc2VydChuZXcgVXBzZXJ0U3lzdGVtVmFyaWFibGVSZXF1ZXN0KAogICAgICAgICAgICBTeXN0ZW1WYXJpYWJsZUtleXMuUHVyY2hhc2VFbmFibGVkLCAibm90LWEtYm9vbCIsICJib29sIiwgbnVsbCwgZmFsc2UpLCBDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsKCiAgICAgICAgQXNzZXJ0LklzVHlwZTxCYWRSZXF1ZXN0T2JqZWN0UmVzdWx0PihyZXN1bHQuUmVzdWx0KTsKICAgIH0KfQo=
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using AutoMapper;
+using Microsoft.Extensions.DependencyInjection;
+using QuantHub.Api.Controllers;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+using QuantHub.Api.Services.Sync;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>购买功能总开关：默认开启，可由系统变量关闭，公开/管理接口读取一致。</summary>
+public class PurchaseEnabledTests
+{
+    private static async Task<AppDbContext> CreateDbAsync()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"quant-purchase-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        var connectionString = $"Data Source={Path.Combine(directory, "purchase.db")};Pooling=False";
+        var connection = new SqliteConnection(connectionString);
+        await connection.OpenAsync();
+        var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
+        await MigrationRunner.ApplyAsync(connection, migrations);
+
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        return new AppDbContext(options);
+    }
+
+    private static SystemVariableService CreateService(AppDbContext db)
+        => new(db, Microsoft.Extensions.Options.Options.Create(new TushareOptions()));
+
+    [Fact]
+    public async Task Unconfigured_DefaultsToEnabled()
+    {
+        await using var db = await CreateDbAsync();
+        var service = CreateService(db);
+        Assert.True(await service.IsPurchaseEnabledAsync());
+    }
+
+    [Theory]
+    [InlineData("true", true)]
+    [InlineData("false", false)]
+    public async Task ReadsConfiguredValue(string value, bool expected)
+    {
+        await using var db = await CreateDbAsync();
+        var service = CreateService(db);
+        await service.SetAsync(SystemVariableKeys.PurchaseEnabled, value, "bool", "购买功能总开关");
+
+        Assert.Equal(expected, await service.IsPurchaseEnabledAsync());
+    }
+
+    [Fact]
+    public async Task PublicEndpoint_ReturnsDisabledState()
+    {
+        await using var db = await CreateDbAsync();
+        var service = CreateService(db);
+        await service.SetAsync(SystemVariableKeys.PurchaseEnabled, "false", "bool");
+        var controller = new SiteSettingsController(service);
+
+        var result = await controller.GetPurchaseEnabled(CancellationToken.None);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var response = Assert.IsType<SiteSettingsResponse>(ok.Value);
+        Assert.False(response.Enabled);
+    }
+
+    [Fact]
+    public async Task AdminUpsert_RejectsNonBooleanValue()
+    {
+        await using var db = await CreateDbAsync();
+        var service = CreateService(db);
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddAutoMapper(cfg => cfg.AddProfile<QuantHub.Api.Mapping.ApiMappingProfile>());
+        var mapper = services.BuildServiceProvider().GetRequiredService<IMapper>();
+        var controller = new AdminSystemVariablesController(service, mapper);
+
+        var result = await controller.Upsert(new UpsertSystemVariableRequest(
+            SystemVariableKeys.PurchaseEnabled, "not-a-bool", "bool", null, false), CancellationToken.None);
+
+        Assert.IsType<BadRequestObjectResult>(result.Result);
+    }
+}

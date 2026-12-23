@@ -1,1 +1,65 @@
-dXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuU2VydmljZXMuU3luYy5Kb2JzOwoKLy8vIDxzdW1tYXJ5PgovLy8g5ZCM5q2lIFR1c2hhcmUgPGM+ZGFpbHk8L2M+77yIZG9jX2lkPTI377yMQeiCoeaXpee6v+ihjOaDhe+8ieOAggovLy8g5LiO5YW25LuW5Lu75Yqh5LiN5ZCM77yM5pys5Lu75Yqh55qE5a6e546w5pivIFB5dGhvbiDohJrmnKwgPGM+cHl0aG9uL2RhaWx5X3N5bmMucHk8L2M+77yaCi8vLyDov5nph4zlj6rotJ/otKPop6PmnpDov5DooYzml7bphY3nva7jgIHlrprkvY0gU1FMaXRlIOaVsOaNruW6k+W5tuaKiuiEmuacrOS6pOe7mQovLy8gPHNlZSBjcmVmPSJQeXRob25TeW5jSm9iUnVubmVyIi8+IOaJp+ihjO+8jOaXpeW/l+S4jui/kOihjOiusOW9leS7jeeUsSAuTkVUIOe7n+S4gOiQveW6k+OAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIGNsYXNzIERhaWx5UXVvdGVTeW5jSm9iIDogSVN5bmNKb2IKewogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgU2NyaXB0RmlsZSA9ICJkYWlseV9zeW5jLnB5IjsKICAgIHByaXZhdGUgY29uc3Qgc3RyaW5nIERheXNWYXJpYWJsZSA9ICJTeW5jLkRhaWx5RGF5cyI7CiAgICBwcml2YXRlIGNvbnN0IHN0cmluZyBTdGFydFZhcmlhYmxlID0gIlN5bmMuRGFpbHlTdGFydERhdGUiOwogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgRW5kVmFyaWFibGUgPSAiU3luYy5EYWlseUVuZERhdGUiOwoKICAgIHB1YmxpYyBzdHJpbmcgSm9iS2V5ID0+ICJ0dXNoYXJlLmRhaWx5IjsKICAgIHB1YmxpYyBzdHJpbmcgQXBpTmFtZSA9PiAiZGFpbHkiOwogICAgcHVibGljIHN0cmluZyBEaXNwbGF5TmFtZSA9PiAiQeiCoeaXpee6v+ihjOaDhe+8iFR1c2hhcmUgZGFpbHkgwrcgUHl0aG9u77yJIjsKICAgIHB1YmxpYyBzdHJpbmcgUnVudGltZSA9PiAicHl0aG9uIjsKCiAgICBwcml2YXRlIHJlYWRvbmx5IFB5dGhvblN5bmNKb2JSdW5uZXIgX3J1bm5lcjsKCiAgICBwdWJsaWMgRGFpbHlRdW90ZVN5bmNKb2IoUHl0aG9uU3luY0pvYlJ1bm5lciBydW5uZXIpID0+IF9ydW5uZXIgPSBydW5uZXI7CgogICAgcHVibGljIGFzeW5jIFRhc2s8aW50PiBFeGVjdXRlQXN5bmMoU3luY1J1bkNvbnRleHQgY3R4LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICAvLyBTeXN0ZW1WYXJpYWJsZVNlcnZpY2UgaXMgc2NvcGVkLCBzbyBpdCBpcyB0YWtlbiBmcm9tIHRoZSBydW4gY29udGV4dCBpbnN0ZWFkIG9mIERJLgogICAgICAgIHZhciBjb25uZWN0aW9uID0gYXdhaXQgY3R4LlZhcmlhYmxlcy5HZXRUdXNoYXJlQ29ubmVjdGlvbkFzeW5jKGN0KTsKICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShjb25uZWN0aW9uLlRva2VuKSkKICAgICAgICAgICAgdGhyb3cgbmV3IEludmFsaWRPcGVyYXRpb25FeGNlcHRpb24oIlR1c2hhcmUgdG9rZW4g5pyq6YWN572u44CC6K+35Zyo566h55CG5ZCO5Y+w44CM57O757uf5Y+Y6YeP44CN6aG16Z2i6K6+572uIFR1c2hhcmUuVG9rZW4g5ZCO6YeN6K+V44CCIik7CgogICAgICAgIHZhciBwcm92aWRlciA9IGN0eC5EYi5EYXRhYmFzZS5Qcm92aWRlck5hbWUgPz8gc3RyaW5nLkVtcHR5OwogICAgICAgIGlmICghcHJvdmlkZXIuQ29udGFpbnMoIlNxbGl0ZSIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpKQogICAgICAgICAgICB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigkIlB5dGhvbiDlkIzmraXku7vliqHlvZPliY3ku4XmlK/mjIEgU1FMaXRl77yM5b2T5YmN5pWw5o2u5bqT5o+Q5L6b56iL5bqP5Li6IHtwcm92aWRlcn3jgIIiKTsKCiAgICAgICAgdmFyIGNvbm5lY3Rpb25TdHJpbmcgPSBjdHguRGIuRGF0YWJhc2UuR2V0Q29ubmVjdGlvblN0cmluZygpOwogICAgICAgIHZhciBkYlBhdGggPSBuZXcgU3FsaXRlQ29ubmVjdGlvblN0cmluZ0J1aWxkZXIoY29ubmVjdGlvblN0cmluZykuRGF0YVNvdXJjZTsKICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShkYlBhdGgpKQogICAgICAgICAgICB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigi5peg5rOV5LuO6L+e5o6l5a2X56ym5Liy6Kej5p6QIFNRTGl0ZSDmlbDmja7lupPot6/lvoTjgIIiKTsKCiAgICAgICAgdmFyIHZhbHVlcyA9IGF3YWl0IGN0eC5WYXJpYWJsZXMuR2V0VmFsdWVzQXN5bmMobmV3W10geyBEYXlzVmFyaWFibGUsIFN0YXJ0VmFyaWFibGUsIEVuZFZhcmlhYmxlIH0sIGN0KTsKICAgICAgICBzdHJpbmcgVmFsdWUoc3RyaW5nIGtleSwgc3RyaW5nIGZhbGxiYWNrKQogICAgICAgICAgICA9PiB2YWx1ZXMuVHJ5R2V0VmFsdWUoa2V5LCBvdXQgdmFyIHYpID8gdi5UcmltKCkgOiBmYWxsYmFjazsKCiAgICAgICAgdmFyIGVudiA9IG5ldyBEaWN0aW9uYXJ5PHN0cmluZywgc3RyaW5nPihTdHJpbmdDb21wYXJlci5PcmRpbmFsKQogICAgICAgIHsKICAgICAgICAgICAgWyJRRENfVFVTSEFSRV9UT0tFTiJdID0gY29ubmVjdGlvbi5Ub2tlbiwKICAgICAgICAgICAgWyJRRENfVFVTSEFSRV9CQVNFX1VSTCJdID0gY29ubmVjdGlvbi5CYXNlVXJsLAogICAgICAgICAgICBbIlFEQ19UVVNIQVJFX1BBR0VfTElNSVQiXSA9IGNvbm5lY3Rpb24uUGFnZUxpbWl0LlRvU3RyaW5nKCksCiAgICAgICAgICAgIFsiUURDX1RVU0hBUkVfVElNRU9VVCJdID0gY29ubmVjdGlvbi5UaW1lb3V0U2Vjb25kcy5Ub1N0cmluZygpLAogICAgICAgICAgICBbIlFEQ19EQl9QQVRIIl0gPSBkYlBhdGgsCiAgICAgICAgICAgIFsiUURDX0RBSUxZX0RBWVMiXSA9IFZhbHVlKERheXNWYXJpYWJsZSwgIjUiKSwKICAgICAgICAgICAgWyJRRENfREFJTFlfU1RBUlRfREFURSJdID0gVmFsdWUoU3RhcnRWYXJpYWJsZSwgc3RyaW5nLkVtcHR5KSwKICAgICAgICAgICAgWyJRRENfREFJTFlfRU5EX0RBVEUiXSA9IFZhbHVlKEVuZFZhcmlhYmxlLCBzdHJpbmcuRW1wdHkpCiAgICAgICAgfTsKCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygKICAgICAgICAgICAgJCLlh4blpIfmiafooYwgUHl0aG9uIOS7u+WKoSB7U2NyaXB0RmlsZX3vvJrmjqXlj6Mge2Nvbm5lY3Rpb24uQmFzZVVybH3vvIzljZXpobUge2Nvbm5lY3Rpb24uUGFnZUxpbWl0fSDooYzvvIwiCiAgICAgICAgICAgICsgJCLkuqTmmJPml6XmlbAge2VudlsiUURDX0RBSUxZX0RBWVMiXX3vvIzmlbDmja7lupMge2RiUGF0aH3jgIIiKTsKICAgICAgICByZXR1cm4gYXdhaXQgX3J1bm5lci5SdW5Bc3luYyhTY3JpcHRGaWxlLCBlbnYsIGN0eCwgY3QpOwogICAgfQp9Cg==
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步 Tushare <c>daily</c>（doc_id=27，A股日线行情）。
+/// 与其他任务不同，本任务的实现是 Python 脚本 <c>python/daily_sync.py</c>：
+/// 这里只负责解析运行时配置、定位 SQLite 数据库并把脚本交给
+/// <see cref="PythonSyncJobRunner"/> 执行，日志与运行记录仍由 .NET 统一落库。
+/// </summary>
+public sealed class DailyQuoteSyncJob : ISyncJob
+{
+    private const string ScriptFile = "daily_sync.py";
+    private const string DaysVariable = "Sync.DailyDays";
+    private const string StartVariable = "Sync.DailyStartDate";
+    private const string EndVariable = "Sync.DailyEndDate";
+
+    public string JobKey => "tushare.daily";
+    public string ApiName => "daily";
+    public string DisplayName => "A股日线行情（Tushare daily · Python）";
+    public string Runtime => "python";
+
+    private readonly PythonSyncJobRunner _runner;
+
+    public DailyQuoteSyncJob(PythonSyncJobRunner runner) => _runner = runner;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        // SystemVariableService is scoped, so it is taken from the run context instead of DI.
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        if (string.IsNullOrWhiteSpace(connection.Token))
+            throw new InvalidOperationException("Tushare token 未配置。请在管理后台「系统变量」页面设置 Tushare.Token 后重试。");
+
+        var provider = ctx.Db.Database.ProviderName ?? string.Empty;
+        if (!provider.Contains("Sqlite", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException($"Python 同步任务当前仅支持 SQLite，当前数据库提供程序为 {provider}。");
+
+        var connectionString = ctx.Db.Database.GetConnectionString();
+        var dbPath = new SqliteConnectionStringBuilder(connectionString).DataSource;
+        if (string.IsNullOrWhiteSpace(dbPath))
+            throw new InvalidOperationException("无法从连接字符串解析 SQLite 数据库路径。");
+
+        var values = await ctx.Variables.GetValuesAsync(new[] { DaysVariable, StartVariable, EndVariable }, ct);
+        string Value(string key, string fallback)
+            => values.TryGetValue(key, out var v) ? v.Trim() : fallback;
+
+        var env = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["QDC_TUSHARE_TOKEN"] = connection.Token,
+            ["QDC_TUSHARE_BASE_URL"] = connection.BaseUrl,
+            ["QDC_TUSHARE_PAGE_LIMIT"] = connection.PageLimit.ToString(),
+            ["QDC_TUSHARE_TIMEOUT"] = connection.TimeoutSeconds.ToString(),
+            ["QDC_DB_PATH"] = dbPath,
+            ["QDC_DAILY_DAYS"] = Value(DaysVariable, "5"),
+            ["QDC_DAILY_START_DATE"] = Value(StartVariable, string.Empty),
+            ["QDC_DAILY_END_DATE"] = Value(EndVariable, string.Empty)
+        };
+
+        await ctx.InfoAsync(
+            $"准备执行 Python 任务 {ScriptFile}：接口 {connection.BaseUrl}，单页 {connection.PageLimit} 行，"
+            + $"交易日数 {env["QDC_DAILY_DAYS"]}，数据库 {dbPath}。");
+        return await _runner.RunAsync(ScriptFile, env, ctx, ct);
+    }
+}

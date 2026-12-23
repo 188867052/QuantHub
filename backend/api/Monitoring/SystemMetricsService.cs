@@ -1,1 +1,550 @@
-dXNpbmcgU3lzdGVtLkRpYWdub3N0aWNzOwp1c2luZyBTeXN0ZW0uR2xvYmFsaXphdGlvbjsKdXNpbmcgU3lzdGVtLk5ldC5OZXR3b3JrSW5mb3JtYXRpb247CnVzaW5nIFN5c3RlbS5SdW50aW1lLkludGVyb3BTZXJ2aWNlczsKdXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsKdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLk1vbml0b3Jpbmc7CgovLy8gPHN1bW1hcnk+Ci8vLyBTYW1wbGVzIGhvc3QgQ1BVLCBtZW1vcnkgYW5kIG5ldHdvcmsgY291bnRlcnMgb24gYSBmaXhlZCBpbnRlcnZhbCBhbmQga2VlcHMgYSBzaG9ydAovLy8gaW4tbWVtb3J5IGhpc3RvcnkuIExpbnV4IHJlYWRzIC9wcm9jLCBXaW5kb3dzIHVzZXMga2VybmVsMzIgYW5kIG5ldHdvcmsgaW50ZXJmYWNlCi8vLyBzdGF0aXN0aWNzOyB1bnN1cHBvcnRlZCBwbGF0Zm9ybXMgZGVncmFkZSBncmFjZWZ1bGx5IGluc3RlYWQgb2YgZmFpbGluZyB0aGUgQVBJLgovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc2VhbGVkIGNsYXNzIFN5c3RlbU1ldHJpY3NTZXJ2aWNlIDogQmFja2dyb3VuZFNlcnZpY2UKewogICAgcHVibGljIGNvbnN0IGludCBTYW1wbGVJbnRlcnZhbFNlY29uZHMgPSAyOwogICAgcHJpdmF0ZSBjb25zdCBpbnQgTWF4U2FtcGxlcyA9IDYwOwoKICAgIHByaXZhdGUgcmVhZG9ubHkgb2JqZWN0IF9nYXRlID0gbmV3KCk7CiAgICBwcml2YXRlIHJlYWRvbmx5IExpc3Q8TWV0cmljU2FtcGxlPiBfaGlzdG9yeSA9IFtdOwogICAgcHJpdmF0ZSByZWFkb25seSBJQ29uZmlndXJhdGlvbiBfY29uZmlndXJhdGlvbjsKICAgIHByaXZhdGUgcmVhZG9ubHkgSUxvZ2dlcjxTeXN0ZW1NZXRyaWNzU2VydmljZT4gX2xvZ2dlcjsKICAgIHByaXZhdGUgcmVhZG9ubHkgUHJvY2VzcyBfcHJvY2VzcyA9IFByb2Nlc3MuR2V0Q3VycmVudFByb2Nlc3MoKTsKICAgIHByaXZhdGUgcmVhZG9ubHkgRGF0ZVRpbWVPZmZzZXQgX3N0YXJ0ZWRBdCA9IERhdGVUaW1lT2Zmc2V0LlV0Y05vdzsKCiAgICBwcml2YXRlIENwdUNvdW50ZXJzPyBfcHJldmlvdXNDcHU7CiAgICBwcml2YXRlIFRpbWVTcGFuPyBfcHJldmlvdXNQcm9jZXNzQ3B1OwogICAgcHJpdmF0ZSBOZXR3b3JrQ291bnRlcnM/IF9wcmV2aW91c05ldHdvcms7CiAgICBwcml2YXRlIERhdGVUaW1lT2Zmc2V0IF9wcmV2aW91c1NhbXBsZUF0OwogICAgcHJpdmF0ZSBNZXRyaWNzU25hcHNob3QgX3NuYXBzaG90OwoKICAgIHB1YmxpYyBTeXN0ZW1NZXRyaWNzU2VydmljZShJQ29uZmlndXJhdGlvbiBjb25maWd1cmF0aW9uLCBJTG9nZ2VyPFN5c3RlbU1ldHJpY3NTZXJ2aWNlPiBsb2dnZXIpCiAgICB7CiAgICAgICAgX2NvbmZpZ3VyYXRpb24gPSBjb25maWd1cmF0aW9uOwogICAgICAgIF9sb2dnZXIgPSBsb2dnZXI7CiAgICAgICAgX3NuYXBzaG90ID0gbmV3IE1ldHJpY3NTbmFwc2hvdCgKICAgICAgICAgICAgX3N0YXJ0ZWRBdCwKICAgICAgICAgICAgbmV3IENwdU1ldHJpY3MoMCwgMCwgRW52aXJvbm1lbnQuUHJvY2Vzc29yQ291bnQsIFJlc29sdmVDcHVTb3VyY2UoKSksCiAgICAgICAgICAgIG5ldyBNZW1vcnlNZXRyaWNzKDAsIDAsIDAsIDAsIDApLAogICAgICAgICAgICBuZXcgTmV0d29ya01ldHJpY3MoMCwgMCwgMCwgMCwgW10pLAogICAgICAgICAgICBbXSwKICAgICAgICAgICAgW10pOwogICAgfQoKICAgIHB1YmxpYyBNZXRyaWNzU25hcHNob3QgR2V0U25hcHNob3QoKQogICAgewogICAgICAgIGxvY2sgKF9nYXRlKQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIF9zbmFwc2hvdCB3aXRoIHsgSGlzdG9yeSA9IF9oaXN0b3J5LlRvQXJyYXkoKSB9OwogICAgICAgIH0KICAgIH0KCiAgICBwdWJsaWMgZG91YmxlIFVwdGltZVNlY29uZHMgPT4gKERhdGVUaW1lT2Zmc2V0LlV0Y05vdyAtIF9zdGFydGVkQXQpLlRvdGFsU2Vjb25kczsKCiAgICAvLy8gPHN1bW1hcnk+UmVzb2x2ZXMgdGhlIGRhdGFiYXNlIGZpbGUgcGF0aCBmcm9tIHRoZSBjb25maWd1cmVkIGNvbm5lY3Rpb24gc3RyaW5nLjwvc3VtbWFyeT4KICAgIHB1YmxpYyBEYXRhYmFzZU1ldHJpY3MgQnVpbGREYXRhYmFzZU1ldHJpY3Moc3RyaW5nIHByb3ZpZGVyLCBBcHBEYkNvbnRleHQgZGIpCiAgICB7CiAgICAgICAgdmFyIGRhdGFTb3VyY2UgPSBzdHJpbmcuRW1wdHk7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICBpZiAocHJvdmlkZXIuRXF1YWxzKCJzcWxpdGUiLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSkKICAgICAgICAgICAgICAgIGRhdGFTb3VyY2UgPSBuZXcgU3FsaXRlQ29ubmVjdGlvblN0cmluZ0J1aWxkZXIoX2NvbmZpZ3VyYXRpb24uR2V0Q29ubmVjdGlvblN0cmluZygiRGVmYXVsdCIpKS5EYXRhU291cmNlOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIF9sb2dnZXIuTG9nRGVidWcoZXhjZXB0aW9uLCAiVW5hYmxlIHRvIHBhcnNlIFNRTGl0ZSBjb25uZWN0aW9uIHN0cmluZy4iKTsKICAgICAgICB9CgogICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKGRhdGFTb3VyY2UpKQogICAgICAgIHsKICAgICAgICAgICAgdHJ5CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGRhdGFTb3VyY2UgPSBkYi5EYXRhYmFzZS5HZXREYkNvbm5lY3Rpb24oKS5EYXRhU291cmNlOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXhjZXB0aW9uKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBfbG9nZ2VyLkxvZ0RlYnVnKGV4Y2VwdGlvbiwgIlVuYWJsZSB0byByZWFkIGRhdGFiYXNlIGNvbm5lY3Rpb24gZGF0YSBzb3VyY2UuIik7CiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIHZhciBwYXRoID0gZGF0YVNvdXJjZSA/PyBzdHJpbmcuRW1wdHk7CiAgICAgICAgaWYgKHBhdGguTGVuZ3RoID4gMCAmJiAhUGF0aC5Jc1BhdGhSb290ZWQocGF0aCkpCiAgICAgICAgewogICAgICAgICAgICB2YXIgd29ya2luZ0RpcmVjdG9yeUNhbmRpZGF0ZSA9IFBhdGguR2V0RnVsbFBhdGgocGF0aCk7CiAgICAgICAgICAgIHZhciBiYXNlRGlyZWN0b3J5Q2FuZGlkYXRlID0gUGF0aC5HZXRGdWxsUGF0aChQYXRoLkNvbWJpbmUoQXBwQ29udGV4dC5CYXNlRGlyZWN0b3J5LCBwYXRoKSk7CiAgICAgICAgICAgIHBhdGggPSBGaWxlLkV4aXN0cyh3b3JraW5nRGlyZWN0b3J5Q2FuZGlkYXRlKSA/IHdvcmtpbmdEaXJlY3RvcnlDYW5kaWRhdGUKICAgICAgICAgICAgICAgIDogRmlsZS5FeGlzdHMoYmFzZURpcmVjdG9yeUNhbmRpZGF0ZSkgPyBiYXNlRGlyZWN0b3J5Q2FuZGlkYXRlCiAgICAgICAgICAgICAgICA6IHdvcmtpbmdEaXJlY3RvcnlDYW5kaWRhdGU7CiAgICAgICAgfQoKICAgICAgICBsb25nIGZpbGVTaXplID0gMDsKICAgICAgICBsb25nIHdhbFNpemUgPSAwOwogICAgICAgIGxvbmcgc2htU2l6ZSA9IDA7CiAgICAgICAgRGF0ZVRpbWVPZmZzZXQ/IGxhc3RNb2RpZmllZFV0YyA9IG51bGw7CiAgICAgICAgaWYgKHBhdGguTGVuZ3RoID4gMCAmJiBGaWxlLkV4aXN0cyhwYXRoKSkKICAgICAgICB7CiAgICAgICAgICAgIGZpbGVTaXplID0gRmlsZVNpemUocGF0aCk7CiAgICAgICAgICAgIHdhbFNpemUgPSBGaWxlU2l6ZShwYXRoICsgIi13YWwiKTsKICAgICAgICAgICAgc2htU2l6ZSA9IEZpbGVTaXplKHBhdGggKyAiLXNobSIpOwogICAgICAgICAgICB0cnkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgbGFzdE1vZGlmaWVkVXRjID0gbmV3IEZpbGVJbmZvKHBhdGgpLkxhc3RXcml0ZVRpbWVVdGM7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIF9sb2dnZXIuTG9nRGVidWcoZXhjZXB0aW9uLCAiVW5hYmxlIHRvIHJlYWQgZGF0YWJhc2UgZmlsZSB0aW1lc3RhbXAuIik7CiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIGxvbmcgZGlza1RvdGFsID0gMDsKICAgICAgICBsb25nIGRpc2tGcmVlID0gMDsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHZhciByb290ID0gUGF0aC5HZXRQYXRoUm9vdChwYXRoKTsKICAgICAgICAgICAgaWYgKCFzdHJpbmcuSXNOdWxsT3JFbXB0eShyb290KSkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdmFyIGRyaXZlID0gbmV3IERyaXZlSW5mbyhyb290KTsKICAgICAgICAgICAgICAgIGlmIChkcml2ZS5Jc1JlYWR5KQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIGRpc2tUb3RhbCA9IGRyaXZlLlRvdGFsU2l6ZTsKICAgICAgICAgICAgICAgICAgICBkaXNrRnJlZSA9IGRyaXZlLkF2YWlsYWJsZUZyZWVTcGFjZTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIF9sb2dnZXIuTG9nRGVidWcoZXhjZXB0aW9uLCAiVW5hYmxlIHRvIHJlYWQgZGlzayBjYXBhY2l0eS4iKTsKICAgICAgICB9CgogICAgICAgIHJldHVybiBuZXcgRGF0YWJhc2VNZXRyaWNzKAogICAgICAgICAgICBwcm92aWRlciwKICAgICAgICAgICAgcGF0aCwKICAgICAgICAgICAgZmlsZVNpemUsCiAgICAgICAgICAgIHdhbFNpemUsCiAgICAgICAgICAgIHNobVNpemUsCiAgICAgICAgICAgIGZpbGVTaXplICsgd2FsU2l6ZSArIHNobVNpemUsCiAgICAgICAgICAgIGxhc3RNb2RpZmllZFV0YywKICAgICAgICAgICAgZGlza1RvdGFsLAogICAgICAgICAgICBkaXNrRnJlZSk7CiAgICB9CgogICAgcHJvdGVjdGVkIG92ZXJyaWRlIGFzeW5jIFRhc2sgRXhlY3V0ZUFzeW5jKENhbmNlbGxhdGlvblRva2VuIHN0b3BwaW5nVG9rZW4pCiAgICB7CiAgICAgICAgU2FtcGxlKCk7CiAgICAgICAgdXNpbmcgdmFyIHRpbWVyID0gbmV3IFBlcmlvZGljVGltZXIoVGltZVNwYW4uRnJvbVNlY29uZHMoU2FtcGxlSW50ZXJ2YWxTZWNvbmRzKSk7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICB3aGlsZSAoYXdhaXQgdGltZXIuV2FpdEZvck5leHRUaWNrQXN5bmMoc3RvcHBpbmdUb2tlbikpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHRyeQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIFNhbXBsZSgpOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pCiAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgX2xvZ2dlci5Mb2dEZWJ1ZyhleGNlcHRpb24sICJTeXN0ZW0gbWV0cmljcyBzYW1wbGluZyBmYWlsZWQ7IGtlZXBpbmcgcHJldmlvdXMgc25hcHNob3QuIik7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgY2F0Y2ggKE9wZXJhdGlvbkNhbmNlbGVkRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgLy8gTm9ybWFsIHNodXRkb3duLgogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHZvaWQgU2FtcGxlKCkKICAgIHsKICAgICAgICBfcHJvY2Vzcy5SZWZyZXNoKCk7CiAgICAgICAgdmFyIG5vdyA9IERhdGVUaW1lT2Zmc2V0LlV0Y05vdzsKICAgICAgICB2YXIgZWxhcHNlZFNlY29uZHMgPSBfcHJldmlvdXNTYW1wbGVBdCA9PSBkZWZhdWx0CiAgICAgICAgICAgID8gU2FtcGxlSW50ZXJ2YWxTZWNvbmRzCiAgICAgICAgICAgIDogTWF0aC5NYXgoMC4wMDEsIChub3cgLSBfcHJldmlvdXNTYW1wbGVBdCkuVG90YWxTZWNvbmRzKTsKCiAgICAgICAgdmFyIGNwdUNvdW50ZXJzID0gUmVhZENwdUNvdW50ZXJzKCk7CiAgICAgICAgdmFyIHByb2Nlc3NDcHUgPSBfcHJvY2Vzcy5Ub3RhbFByb2Nlc3NvclRpbWU7CiAgICAgICAgdmFyIG1lbW9yeSA9IFJlYWRNZW1vcnkoKTsKICAgICAgICB2YXIgbmV0d29yayA9IFJlYWROZXR3b3JrKCk7CgogICAgICAgIGRvdWJsZSBjcHVQZXJjZW50ID0gMDsKICAgICAgICBpZiAoX3ByZXZpb3VzQ3B1IGlzIG5vdCBudWxsICYmIGNwdUNvdW50ZXJzIGlzIG5vdCBudWxsKQogICAgICAgICAgICBjcHVQZXJjZW50ID0gUGVyY2VudGFnZSgxIC0gUmF0aW8oY3B1Q291bnRlcnMuSWRsZSAtIF9wcmV2aW91c0NwdS5JZGxlLCBjcHVDb3VudGVycy5Ub3RhbCAtIF9wcmV2aW91c0NwdS5Ub3RhbCkpOwoKICAgICAgICBkb3VibGUgcHJvY2Vzc0NwdVBlcmNlbnQgPSAwOwogICAgICAgIGlmIChfcHJldmlvdXNQcm9jZXNzQ3B1IGlzIG5vdCBudWxsKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIGRlbHRhID0gKHByb2Nlc3NDcHUgLSBfcHJldmlvdXNQcm9jZXNzQ3B1LlZhbHVlKS5Ub3RhbFNlY29uZHM7CiAgICAgICAgICAgIHByb2Nlc3NDcHVQZXJjZW50ID0gUGVyY2VudGFnZShNYXRoLk1heCgwLCBkZWx0YSAvIGVsYXBzZWRTZWNvbmRzKSAvIE1hdGguTWF4KDEsIEVudmlyb25tZW50LlByb2Nlc3NvckNvdW50KSk7CiAgICAgICAgfQoKICAgICAgICBkb3VibGUgcmVjZWl2ZVJhdGUgPSAwOwogICAgICAgIGRvdWJsZSBzZW5kUmF0ZSA9IDA7CiAgICAgICAgaWYgKF9wcmV2aW91c05ldHdvcmsgaXMgbm90IG51bGwgJiYgbmV0d29yay5Db3VudGVycyBpcyBub3QgbnVsbCkKICAgICAgICB7CiAgICAgICAgICAgIHJlY2VpdmVSYXRlID0gTWF0aC5NYXgoMCwgKG5ldHdvcmsuQ291bnRlcnMuUmVjZWl2ZWRCeXRlcyAtIF9wcmV2aW91c05ldHdvcmsuUmVjZWl2ZWRCeXRlcykgLyBlbGFwc2VkU2Vjb25kcyk7CiAgICAgICAgICAgIHNlbmRSYXRlID0gTWF0aC5NYXgoMCwgKG5ldHdvcmsuQ291bnRlcnMuU2VudEJ5dGVzIC0gX3ByZXZpb3VzTmV0d29yay5TZW50Qnl0ZXMpIC8gZWxhcHNlZFNlY29uZHMpOwogICAgICAgIH0KCiAgICAgICAgX3ByZXZpb3VzQ3B1ID0gY3B1Q291bnRlcnM7CiAgICAgICAgX3ByZXZpb3VzUHJvY2Vzc0NwdSA9IHByb2Nlc3NDcHU7CiAgICAgICAgX3ByZXZpb3VzTmV0d29yayA9IG5ldHdvcmsuQ291bnRlcnM7CiAgICAgICAgX3ByZXZpb3VzU2FtcGxlQXQgPSBub3c7CgogICAgICAgIHZhciBtZW1vcnlQZXJjZW50ID0gbWVtb3J5LlRvdGFsQnl0ZXMgPiAwCiAgICAgICAgICAgID8gUGVyY2VudGFnZShSYXRpbyhtZW1vcnkuVXNlZEJ5dGVzLCBtZW1vcnkuVG90YWxCeXRlcykpCiAgICAgICAgICAgIDogMDsKICAgICAgICB2YXIgY3B1ID0gbmV3IENwdU1ldHJpY3MoCiAgICAgICAgICAgIFJvdW5kKGNwdUNvdW50ZXJzIGlzIG51bGwgPyBwcm9jZXNzQ3B1UGVyY2VudCA6IGNwdVBlcmNlbnQpLAogICAgICAgICAgICBSb3VuZChwcm9jZXNzQ3B1UGVyY2VudCksCiAgICAgICAgICAgIEVudmlyb25tZW50LlByb2Nlc3NvckNvdW50LAogICAgICAgICAgICBSZXNvbHZlQ3B1U291cmNlKGNwdUNvdW50ZXJzIGlzIG5vdCBudWxsKSk7CiAgICAgICAgdmFyIG1lbW9yeU1ldHJpY3MgPSBuZXcgTWVtb3J5TWV0cmljcygKICAgICAgICAgICAgbWVtb3J5LlRvdGFsQnl0ZXMsCiAgICAgICAgICAgIG1lbW9yeS5Vc2VkQnl0ZXMsCiAgICAgICAgICAgIG1lbW9yeS5BdmFpbGFibGVCeXRlcywKICAgICAgICAgICAgUm91bmQobWVtb3J5UGVyY2VudCksCiAgICAgICAgICAgIF9wcm9jZXNzLldvcmtpbmdTZXQ2NCk7CiAgICAgICAgdmFyIG5ldHdvcmtNZXRyaWNzID0gbmV3IE5ldHdvcmtNZXRyaWNzKAogICAgICAgICAgICByZWNlaXZlUmF0ZSwKICAgICAgICAgICAgc2VuZFJhdGUsCiAgICAgICAgICAgIG5ldHdvcmsuQ291bnRlcnM/LlJlY2VpdmVkQnl0ZXMgPz8gMCwKICAgICAgICAgICAgbmV0d29yay5Db3VudGVycz8uU2VudEJ5dGVzID8/IDAsCiAgICAgICAgICAgIG5ldHdvcmsuSW50ZXJmYWNlcyk7CiAgICAgICAgdmFyIHNhbXBsZSA9IG5ldyBNZXRyaWNTYW1wbGUobm93LCBjcHUuVXNhZ2VQZXJjZW50LCBtZW1vcnlNZXRyaWNzLlVzYWdlUGVyY2VudCwgcmVjZWl2ZVJhdGUsIHNlbmRSYXRlKTsKCiAgICAgICAgbG9jayAoX2dhdGUpCiAgICAgICAgewogICAgICAgICAgICBfaGlzdG9yeS5BZGQoc2FtcGxlKTsKICAgICAgICAgICAgaWYgKF9oaXN0b3J5LkNvdW50ID4gTWF4U2FtcGxlcykKICAgICAgICAgICAgICAgIF9oaXN0b3J5LlJlbW92ZVJhbmdlKDAsIF9oaXN0b3J5LkNvdW50IC0gTWF4U2FtcGxlcyk7CiAgICAgICAgICAgIF9zbmFwc2hvdCA9IG5ldyBNZXRyaWNzU25hcHNob3QoCiAgICAgICAgICAgICAgICBub3csIGNwdSwgbWVtb3J5TWV0cmljcywgbmV0d29ya01ldHJpY3MsIFNhbXBsZVRvcFByb2Nlc3NlcygpLCBfaGlzdG9yeS5Ub0FycmF5KCkpOwogICAgICAgIH0KICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+VG9wIDEwIHByb2Nlc3NlcyBieSB3b3JraW5nIHNldCBzbyBhIG1lbW9yeSBzcGlrZSBjYW4gYmUgdHJhY2VkIHRvIGl0cyBvd25lci48L3N1bW1hcnk+CiAgICBwcml2YXRlIElSZWFkT25seUxpc3Q8UHJvY2Vzc01lbW9yeVN0YXQ+IFNhbXBsZVRvcFByb2Nlc3NlcygpCiAgICB7CiAgICAgICAgdmFyIHJlc3VsdHMgPSBuZXcgTGlzdDxQcm9jZXNzTWVtb3J5U3RhdD4oKTsKICAgICAgICBmb3JlYWNoICh2YXIgcHJvY2VzcyBpbiBQcm9jZXNzLkdldFByb2Nlc3NlcygpKQogICAgICAgIHsKICAgICAgICAgICAgdHJ5CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHJlc3VsdHMuQWRkKG5ldyBQcm9jZXNzTWVtb3J5U3RhdCgKICAgICAgICAgICAgICAgICAgICBwcm9jZXNzLklkLAogICAgICAgICAgICAgICAgICAgIHByb2Nlc3MuUHJvY2Vzc05hbWUsCiAgICAgICAgICAgICAgICAgICAgcHJvY2Vzcy5Xb3JraW5nU2V0NjQsCiAgICAgICAgICAgICAgICAgICAgcHJvY2Vzcy5Qcml2YXRlTWVtb3J5U2l6ZTY0LAogICAgICAgICAgICAgICAgICAgIHByb2Nlc3MuVGhyZWFkcy5Db3VudCkpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhdGNoIChFeGNlcHRpb24pCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIC8vIFRoZSBwcm9jZXNzIGV4aXRlZCBtZWFud2hpbGUgb3IgaXMgcHJvdGVjdGVkOyBza2lwIGl0IGZvciB0aGlzIHNhbXBsZS4KICAgICAgICAgICAgfQogICAgICAgICAgICBmaW5hbGx5CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHByb2Nlc3MuRGlzcG9zZSgpOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICByZXR1cm4gcmVzdWx0cwogICAgICAgICAgICAuT3JkZXJCeURlc2NlbmRpbmcoaXRlbSA9PiBpdGVtLldvcmtpbmdTZXRCeXRlcykKICAgICAgICAgICAgLlRoZW5CeShpdGVtID0+IGl0ZW0uUGlkKQogICAgICAgICAgICAuVGFrZSgxMCkKICAgICAgICAgICAgLlRvQXJyYXkoKTsKICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+TGl2ZSB0aHJlYWQgLyBoZWFwIGNvdW50ZXJzIGZvciB0aGlzIEFQSSBwcm9jZXNzLjwvc3VtbWFyeT4KICAgIHB1YmxpYyBTZWxmUHJvY2Vzc01ldHJpY3MgR2V0U2VsZlByb2Nlc3NNZXRyaWNzKCkKICAgIHsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIF9wcm9jZXNzLlJlZnJlc2goKTsKICAgICAgICAgICAgcmV0dXJuIG5ldyBTZWxmUHJvY2Vzc01ldHJpY3MoCiAgICAgICAgICAgICAgICBfcHJvY2Vzcy5JZCwKICAgICAgICAgICAgICAgIF9wcm9jZXNzLlByb2Nlc3NOYW1lLAogICAgICAgICAgICAgICAgX3Byb2Nlc3MuV29ya2luZ1NldDY0LAogICAgICAgICAgICAgICAgX3Byb2Nlc3MuUHJpdmF0ZU1lbW9yeVNpemU2NCwKICAgICAgICAgICAgICAgIF9wcm9jZXNzLlRocmVhZHMuQ291bnQsCiAgICAgICAgICAgICAgICBHQy5HZXRUb3RhbE1lbW9yeShmb3JjZUZ1bGxDb2xsZWN0aW9uOiBmYWxzZSkpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIF9sb2dnZXIuTG9nRGVidWcoZXhjZXB0aW9uLCAi5peg5rOV6K+75Y+WIEFQSSDov5vnqIvmjIfmoIfjgIIiKTsKICAgICAgICAgICAgcmV0dXJuIG5ldyBTZWxmUHJvY2Vzc01ldHJpY3MoX3Byb2Nlc3MuSWQsICJxdWFudCIsIDAsIDAsIDAsIDApOwogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBkb3VibGUgUmF0aW8oZG91YmxlIG51bWVyYXRvciwgZG91YmxlIGRlbm9taW5hdG9yKSA9PgogICAgICAgIGRlbm9taW5hdG9yIDw9IDAgPyAwIDogbnVtZXJhdG9yIC8gZGVub21pbmF0b3I7CgogICAgcHJpdmF0ZSBzdGF0aWMgZG91YmxlIFBlcmNlbnRhZ2UoZG91YmxlIHJhdGlvKSA9PiBNYXRoLkNsYW1wKHJhdGlvICogMTAwLCAwLCAxMDApOwoKICAgIHByaXZhdGUgc3RhdGljIGRvdWJsZSBSb3VuZChkb3VibGUgdmFsdWUpID0+IE1hdGguUm91bmQodmFsdWUsIDEpOwoKICAgIHByaXZhdGUgc3RhdGljIGxvbmcgRmlsZVNpemUoc3RyaW5nIHBhdGgpCiAgICB7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICByZXR1cm4gRmlsZS5FeGlzdHMocGF0aCkgPyBuZXcgRmlsZUluZm8ocGF0aCkuTGVuZ3RoIDogMDsKICAgICAgICB9CiAgICAgICAgY2F0Y2gKICAgICAgICB7CiAgICAgICAgICAgIHJldHVybiAwOwogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBzdHJpbmcgUmVzb2x2ZUNwdVNvdXJjZShib29sIHN5c3RlbUxldmVsID0gdHJ1ZSkKICAgIHsKICAgICAgICBpZiAoIXN5c3RlbUxldmVsKQogICAgICAgICAgICByZXR1cm4gInByb2Nlc3MiOwogICAgICAgIGlmIChPcGVyYXRpbmdTeXN0ZW0uSXNMaW51eCgpKQogICAgICAgICAgICByZXR1cm4gIi9wcm9jL3N0YXQiOwogICAgICAgIGlmIChPcGVyYXRpbmdTeXN0ZW0uSXNXaW5kb3dzKCkpCiAgICAgICAgICAgIHJldHVybiAiR2V0U3lzdGVtVGltZXMiOwogICAgICAgIHJldHVybiAicHJvY2VzcyI7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgQ3B1Q291bnRlcnM/IFJlYWRDcHVDb3VudGVycygpID0+CiAgICAgICAgT3BlcmF0aW5nU3lzdGVtLklzTGludXgoKSA/IFJlYWRMaW51eENwdSgpIDogT3BlcmF0aW5nU3lzdGVtLklzV2luZG93cygpID8gUmVhZFdpbmRvd3NDcHUoKSA6IG51bGw7CgogICAgcHJpdmF0ZSBzdGF0aWMgQ3B1Q291bnRlcnM/IFJlYWRMaW51eENwdSgpCiAgICB7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICBpZiAoIUZpbGUuRXhpc3RzKCIvcHJvYy9zdGF0IikpCiAgICAgICAgICAgICAgICByZXR1cm4gbnVsbDsKICAgICAgICAgICAgdmFyIGxpbmUgPSBGaWxlLlJlYWRMaW5lcygiL3Byb2Mvc3RhdCIpLkZpcnN0T3JEZWZhdWx0KCk7CiAgICAgICAgICAgIGlmIChsaW5lIGlzIG51bGwgfHwgIWxpbmUuU3RhcnRzV2l0aCgiY3B1ICIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkpCiAgICAgICAgICAgICAgICByZXR1cm4gbnVsbDsKCiAgICAgICAgICAgIHZhciBwYXJ0cyA9IGxpbmUuU3BsaXQoJyAnLCBTdHJpbmdTcGxpdE9wdGlvbnMuUmVtb3ZlRW1wdHlFbnRyaWVzKTsKICAgICAgICAgICAgaWYgKHBhcnRzLkxlbmd0aCA8IDUpCiAgICAgICAgICAgICAgICByZXR1cm4gbnVsbDsKICAgICAgICAgICAgdmFyIHZhbHVlcyA9IG5ldyBsb25nW3BhcnRzLkxlbmd0aCAtIDFdOwogICAgICAgICAgICBmb3IgKHZhciBpbmRleCA9IDA7IGluZGV4IDwgdmFsdWVzLkxlbmd0aDsgaW5kZXgrKykKICAgICAgICAgICAgICAgIGxvbmcuVHJ5UGFyc2UocGFydHNbaW5kZXggKyAxXSwgTnVtYmVyU3R5bGVzLkludGVnZXIsIEN1bHR1cmVJbmZvLkludmFyaWFudEN1bHR1cmUsIG91dCB2YWx1ZXNbaW5kZXhdKTsKICAgICAgICAgICAgdmFyIGlkbGUgPSB2YWx1ZXNbM10gKyAodmFsdWVzLkxlbmd0aCA+IDQgPyB2YWx1ZXNbNF0gOiAwKTsKICAgICAgICAgICAgcmV0dXJuIG5ldyBDcHVDb3VudGVycyh2YWx1ZXMuU3VtKCksIGlkbGUpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIENwdUNvdW50ZXJzPyBSZWFkV2luZG93c0NwdSgpCiAgICB7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICBpZiAoIUdldFN5c3RlbVRpbWVzKG91dCB2YXIgaWRsZSwgb3V0IHZhciBrZXJuZWwsIG91dCB2YXIgdXNlcikpCiAgICAgICAgICAgICAgICByZXR1cm4gbnVsbDsKICAgICAgICAgICAgLy8gS2VybmVsIHRpbWUgYWxyZWFkeSBjb250YWlucyBpZGxlIHRpbWUsIHNvIHRvdGFsID0ga2VybmVsICsgdXNlci4KICAgICAgICAgICAgcmV0dXJuIG5ldyBDcHVDb3VudGVycygobG9uZykoa2VybmVsLlZhbHVlICsgdXNlci5WYWx1ZSksIChsb25nKWlkbGUuVmFsdWUpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIE1lbW9yeVJlYWRpbmcgUmVhZE1lbW9yeSgpCiAgICB7CiAgICAgICAgaWYgKE9wZXJhdGluZ1N5c3RlbS5Jc0xpbnV4KCkpCiAgICAgICAgewogICAgICAgICAgICB2YXIgbGludXggPSBSZWFkTGludXhNZW1vcnkoKTsKICAgICAgICAgICAgaWYgKGxpbnV4IGlzIG5vdCBudWxsKQogICAgICAgICAgICAgICAgcmV0dXJuIGxpbnV4OwogICAgICAgIH0KICAgICAgICBpZiAoT3BlcmF0aW5nU3lzdGVtLklzV2luZG93cygpKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIHdpbmRvd3MgPSBSZWFkV2luZG93c01lbW9yeSgpOwogICAgICAgICAgICBpZiAod2luZG93cyBpcyBub3QgbnVsbCkKICAgICAgICAgICAgICAgIHJldHVybiB3aW5kb3dzOwogICAgICAgIH0KICAgICAgICByZXR1cm4gbmV3IE1lbW9yeVJlYWRpbmcoMCwgMCwgMCk7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgTWVtb3J5UmVhZGluZz8gUmVhZExpbnV4TWVtb3J5KCkKICAgIHsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIGlmICghRmlsZS5FeGlzdHMoIi9wcm9jL21lbWluZm8iKSkKICAgICAgICAgICAgICAgIHJldHVybiBudWxsOwogICAgICAgICAgICBsb25nIHRvdGFsID0gMDsKICAgICAgICAgICAgbG9uZyBhdmFpbGFibGUgPSAwOwogICAgICAgICAgICBmb3JlYWNoICh2YXIgbGluZSBpbiBGaWxlLlJlYWRMaW5lcygiL3Byb2MvbWVtaW5mbyIpKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBpZiAobGluZS5TdGFydHNXaXRoKCJNZW1Ub3RhbDoiLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWwpKQogICAgICAgICAgICAgICAgICAgIHRvdGFsID0gUGFyc2VLaWxvYnl0ZXMobGluZSk7CiAgICAgICAgICAgICAgICBlbHNlIGlmIChsaW5lLlN0YXJ0c1dpdGgoIk1lbUF2YWlsYWJsZToiLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWwpKQogICAgICAgICAgICAgICAgICAgIGF2YWlsYWJsZSA9IFBhcnNlS2lsb2J5dGVzKGxpbmUpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGlmICh0b3RhbCA8PSAwKQogICAgICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgICAgIGF2YWlsYWJsZSA9IE1hdGguQ2xhbXAoYXZhaWxhYmxlLCAwLCB0b3RhbCk7CiAgICAgICAgICAgIHJldHVybiBuZXcgTWVtb3J5UmVhZGluZyh0b3RhbCAqIDEwMjQsICh0b3RhbCAtIGF2YWlsYWJsZSkgKiAxMDI0LCBhdmFpbGFibGUgKiAxMDI0KTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIHJldHVybiBudWxsOwogICAgICAgIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBsb25nIFBhcnNlS2lsb2J5dGVzKHN0cmluZyBsaW5lKQogICAgewogICAgICAgIHZhciBwYXJ0cyA9IGxpbmUuU3BsaXQoJyAnLCBTdHJpbmdTcGxpdE9wdGlvbnMuUmVtb3ZlRW1wdHlFbnRyaWVzKTsKICAgICAgICByZXR1cm4gcGFydHMuTGVuZ3RoID4gMSAmJiBsb25nLlRyeVBhcnNlKHBhcnRzWzFdLCBOdW1iZXJTdHlsZXMuSW50ZWdlciwgQ3VsdHVyZUluZm8uSW52YXJpYW50Q3VsdHVyZSwgb3V0IHZhciB2YWx1ZSkKICAgICAgICAgICAgPyB2YWx1ZQogICAgICAgICAgICA6IDA7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgTWVtb3J5UmVhZGluZz8gUmVhZFdpbmRvd3NNZW1vcnkoKQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgdmFyIHN0YXR1cyA9IG5ldyBNZW1vcnlTdGF0dXNFeCB7IER3TGVuZ3RoID0gKHVpbnQpTWFyc2hhbC5TaXplT2Y8TWVtb3J5U3RhdHVzRXg+KCkgfTsKICAgICAgICAgICAgaWYgKCFHbG9iYWxNZW1vcnlTdGF0dXNFeChyZWYgc3RhdHVzKSB8fCBzdGF0dXMuVWxsVG90YWxQaHlzID09IDApCiAgICAgICAgICAgICAgICByZXR1cm4gbnVsbDsKICAgICAgICAgICAgdmFyIHRvdGFsID0gKGxvbmcpc3RhdHVzLlVsbFRvdGFsUGh5czsKICAgICAgICAgICAgdmFyIGF2YWlsYWJsZSA9IChsb25nKU1hdGguTWluKHN0YXR1cy5VbGxBdmFpbFBoeXMsIHN0YXR1cy5VbGxUb3RhbFBoeXMpOwogICAgICAgICAgICByZXR1cm4gbmV3IE1lbW9yeVJlYWRpbmcodG90YWwsIHRvdGFsIC0gYXZhaWxhYmxlLCBhdmFpbGFibGUpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIE5ldHdvcmtSZWFkaW5nIFJlYWROZXR3b3JrKCkgPT4KICAgICAgICBPcGVyYXRpbmdTeXN0ZW0uSXNMaW51eCgpID8gUmVhZExpbnV4TmV0d29yaygpID8/IFJlYWRXaW5kb3dzTmV0d29yaygpIDogUmVhZFdpbmRvd3NOZXR3b3JrKCk7CgogICAgcHJpdmF0ZSBzdGF0aWMgTmV0d29ya1JlYWRpbmc/IFJlYWRMaW51eE5ldHdvcmsoKQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgaWYgKCFGaWxlLkV4aXN0cygiL3Byb2MvbmV0L2RldiIpKQogICAgICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgICAgIGxvbmcgcmVjZWl2ZWQgPSAwOwogICAgICAgICAgICBsb25nIHNlbnQgPSAwOwogICAgICAgICAgICB2YXIgaW50ZXJmYWNlcyA9IG5ldyBMaXN0PE5ldHdvcmtJbnRlcmZhY2VTdGF0PigpOwogICAgICAgICAgICBmb3JlYWNoICh2YXIgbGluZSBpbiBGaWxlLlJlYWRMaW5lcygiL3Byb2MvbmV0L2RldiIpLlNraXAoMikpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHZhciBjb2xvbiA9IGxpbmUuSW5kZXhPZignOicpOwogICAgICAgICAgICAgICAgaWYgKGNvbG9uIDwgMCkKICAgICAgICAgICAgICAgICAgICBjb250aW51ZTsKICAgICAgICAgICAgICAgIHZhciBuYW1lID0gbGluZVsuLmNvbG9uXS5UcmltKCk7CiAgICAgICAgICAgICAgICAvLyBWaXJ0dWFsL2NvbnRhaW5lciBpbnRlcmZhY2VzIHdvdWxkIGRvdWJsZSBjb3VudCBob3N0IHRyYWZmaWMuCiAgICAgICAgICAgICAgICBpZiAobmFtZS5MZW5ndGggPT0gMCB8fCBuYW1lID09ICJsbyIgfHwgbmFtZS5TdGFydHNXaXRoKCJ2ZXRoIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKQogICAgICAgICAgICAgICAgICAgIHx8IG5hbWUuU3RhcnRzV2l0aCgiZG9ja2VyIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKQogICAgICAgICAgICAgICAgICAgIHx8IG5hbWUuU3RhcnRzV2l0aCgiYnItIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKQogICAgICAgICAgICAgICAgICAgIHx8IG5hbWUuU3RhcnRzV2l0aCgidmlyYnIiLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWwpKQogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlOwogICAgICAgICAgICAgICAgdmFyIGZpZWxkcyA9IGxpbmVbKGNvbG9uICsgMSkuLl0uU3BsaXQoJyAnLCBTdHJpbmdTcGxpdE9wdGlvbnMuUmVtb3ZlRW1wdHlFbnRyaWVzKTsKICAgICAgICAgICAgICAgIGlmIChmaWVsZHMuTGVuZ3RoIDwgOSkKICAgICAgICAgICAgICAgICAgICBjb250aW51ZTsKICAgICAgICAgICAgICAgIGxvbmcuVHJ5UGFyc2UoZmllbGRzWzBdLCBOdW1iZXJTdHlsZXMuSW50ZWdlciwgQ3VsdHVyZUluZm8uSW52YXJpYW50Q3VsdHVyZSwgb3V0IHZhciByeCk7CiAgICAgICAgICAgICAgICBsb25nLlRyeVBhcnNlKGZpZWxkc1s4XSwgTnVtYmVyU3R5bGVzLkludGVnZXIsIEN1bHR1cmVJbmZvLkludmFyaWFudEN1bHR1cmUsIG91dCB2YXIgdHgpOwogICAgICAgICAgICAgICAgcmVjZWl2ZWQgKz0gcng7CiAgICAgICAgICAgICAgICBzZW50ICs9IHR4OwogICAgICAgICAgICAgICAgaW50ZXJmYWNlcy5BZGQobmV3IE5ldHdvcmtJbnRlcmZhY2VTdGF0KG5hbWUsIHJ4LCB0eCkpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJldHVybiBuZXcgTmV0d29ya1JlYWRpbmcobmV3IE5ldHdvcmtDb3VudGVycyhyZWNlaXZlZCwgc2VudCksIGludGVyZmFjZXMpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIG51bGw7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIE5ldHdvcmtSZWFkaW5nIFJlYWRXaW5kb3dzTmV0d29yaygpCiAgICB7CiAgICAgICAgbG9uZyByZWNlaXZlZCA9IDA7CiAgICAgICAgbG9uZyBzZW50ID0gMDsKICAgICAgICB2YXIgaW50ZXJmYWNlcyA9IG5ldyBMaXN0PE5ldHdvcmtJbnRlcmZhY2VTdGF0PigpOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgZm9yZWFjaCAodmFyIG5pYyBpbiBOZXR3b3JrSW50ZXJmYWNlLkdldEFsbE5ldHdvcmtJbnRlcmZhY2VzKCkpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGlmIChuaWMuTmV0d29ya0ludGVyZmFjZVR5cGUgPT0gTmV0d29ya0ludGVyZmFjZVR5cGUuTG9vcGJhY2sKICAgICAgICAgICAgICAgICAgICB8fCBuaWMuT3BlcmF0aW9uYWxTdGF0dXMgIT0gT3BlcmF0aW9uYWxTdGF0dXMuVXApCiAgICAgICAgICAgICAgICAgICAgY29udGludWU7CiAgICAgICAgICAgICAgICB0cnkKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICB2YXIgc3RhdHMgPSBuaWMuR2V0SVB2NFN0YXRpc3RpY3MoKTsKICAgICAgICAgICAgICAgICAgICByZWNlaXZlZCArPSBzdGF0cy5CeXRlc1JlY2VpdmVkOwogICAgICAgICAgICAgICAgICAgIHNlbnQgKz0gc3RhdHMuQnl0ZXNTZW50OwogICAgICAgICAgICAgICAgICAgIGludGVyZmFjZXMuQWRkKG5ldyBOZXR3b3JrSW50ZXJmYWNlU3RhdChuaWMuTmFtZSwgc3RhdHMuQnl0ZXNSZWNlaXZlZCwgc3RhdHMuQnl0ZXNTZW50KSk7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIC8vIFNvbWUgdmlydHVhbCBhZGFwdGVycyBkbyBub3QgZXhwb3NlIElQdjQgc3RhdGlzdGljcy4KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgLy8gS2VlcCB3aGF0ZXZlciB3YXMgY29sbGVjdGVkIHNvIGZhci4KICAgICAgICB9CiAgICAgICAgcmV0dXJuIG5ldyBOZXR3b3JrUmVhZGluZyhuZXcgTmV0d29ya0NvdW50ZXJzKHJlY2VpdmVkLCBzZW50KSwgaW50ZXJmYWNlcyk7CiAgICB9CgogICAgW0RsbEltcG9ydCgia2VybmVsMzIuZGxsIiwgU2V0TGFzdEVycm9yID0gdHJ1ZSldCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gYm9vbCBHZXRTeXN0ZW1UaW1lcyhvdXQgRmlsZVRpbWUgaWRsZVRpbWUsIG91dCBGaWxlVGltZSBrZXJuZWxUaW1lLCBvdXQgRmlsZVRpbWUgdXNlclRpbWUpOwoKICAgIFtEbGxJbXBvcnQoImtlcm5lbDMyLmRsbCIsIFNldExhc3RFcnJvciA9IHRydWUpXQogICAgcHJpdmF0ZSBzdGF0aWMgZXh0ZXJuIGJvb2wgR2xvYmFsTWVtb3J5U3RhdHVzRXgocmVmIE1lbW9yeVN0YXR1c0V4IHN0YXR1cyk7CgogICAgW1N0cnVjdExheW91dChMYXlvdXRLaW5kLlNlcXVlbnRpYWwpXQogICAgcHJpdmF0ZSBzdHJ1Y3QgRmlsZVRpbWUKICAgIHsKICAgICAgICBwdWJsaWMgdWludCBEd0xvd0RhdGVUaW1lOwogICAgICAgIHB1YmxpYyB1aW50IER3SGlnaERhdGVUaW1lOwoKICAgICAgICBwdWJsaWMgcmVhZG9ubHkgdWxvbmcgVmFsdWUgPT4gKCh1bG9uZylEd0hpZ2hEYXRlVGltZSA8PCAzMikgfCBEd0xvd0RhdGVUaW1lOwogICAgfQoKICAgIFtTdHJ1Y3RMYXlvdXQoTGF5b3V0S2luZC5TZXF1ZW50aWFsKV0KICAgIHByaXZhdGUgc3RydWN0IE1lbW9yeVN0YXR1c0V4CiAgICB7CiAgICAgICAgcHVibGljIHVpbnQgRHdMZW5ndGg7CiAgICAgICAgcHVibGljIHVpbnQgRHdNZW1vcnlMb2FkOwogICAgICAgIHB1YmxpYyB1bG9uZyBVbGxUb3RhbFBoeXM7CiAgICAgICAgcHVibGljIHVsb25nIFVsbEF2YWlsUGh5czsKICAgICAgICBwdWJsaWMgdWxvbmcgVWxsVG90YWxQYWdlRmlsZTsKICAgICAgICBwdWJsaWMgdWxvbmcgVWxsQXZhaWxQYWdlRmlsZTsKICAgICAgICBwdWJsaWMgdWxvbmcgVWxsVG90YWxWaXJ0dWFsOwogICAgICAgIHB1YmxpYyB1bG9uZyBVbGxBdmFpbFZpcnR1YWw7CiAgICAgICAgcHVibGljIHVsb25nIFVsbEF2YWlsRXh0ZW5kZWRWaXJ0dWFsOwogICAgfQoKICAgIHByaXZhdGUgc2VhbGVkIHJlY29yZCBDcHVDb3VudGVycyhsb25nIFRvdGFsLCBsb25nIElkbGUpOwoKICAgIHByaXZhdGUgc2VhbGVkIHJlY29yZCBOZXR3b3JrQ291bnRlcnMobG9uZyBSZWNlaXZlZEJ5dGVzLCBsb25nIFNlbnRCeXRlcyk7CgogICAgcHJpdmF0ZSBzZWFsZWQgcmVjb3JkIE1lbW9yeVJlYWRpbmcobG9uZyBUb3RhbEJ5dGVzLCBsb25nIFVzZWRCeXRlcywgbG9uZyBBdmFpbGFibGVCeXRlcyk7CgogICAgcHJpdmF0ZSBzZWFsZWQgcmVjb3JkIE5ldHdvcmtSZWFkaW5nKE5ldHdvcmtDb3VudGVycz8gQ291bnRlcnMsIElSZWFkT25seUxpc3Q8TmV0d29ya0ludGVyZmFjZVN0YXQ+IEludGVyZmFjZXMpOwp9CgovLy8gPHN1bW1hcnk+TGF0ZXN0IHNhbXBsZWQgdmFsdWVzIHBsdXMgYSBjb3B5IG9mIHRoZSBzaG9ydCBoaXN0b3J5Ljwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCByZWNvcmQgTWV0cmljc1NuYXBzaG90KAogICAgRGF0ZVRpbWVPZmZzZXQgQ29sbGVjdGVkQXRVdGMsCiAgICBDcHVNZXRyaWNzIENwdSwKICAgIE1lbW9yeU1ldHJpY3MgTWVtb3J5LAogICAgTmV0d29ya01ldHJpY3MgTmV0d29yaywKICAgIElSZWFkT25seUxpc3Q8UHJvY2Vzc01lbW9yeVN0YXQ+IFRvcFByb2Nlc3NlcywKICAgIElSZWFkT25seUxpc3Q8TWV0cmljU2FtcGxlPiBIaXN0b3J5KTsK
+using System.Diagnostics;
+using System.Globalization;
+using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Monitoring;
+
+/// <summary>
+/// Samples host CPU, memory and network counters on a fixed interval and keeps a short
+/// in-memory history. Linux reads /proc, Windows uses kernel32 and network interface
+/// statistics; unsupported platforms degrade gracefully instead of failing the API.
+/// </summary>
+public sealed class SystemMetricsService : BackgroundService
+{
+    public const int SampleIntervalSeconds = 2;
+    private const int MaxSamples = 60;
+
+    private readonly object _gate = new();
+    private readonly List<MetricSample> _history = [];
+    private readonly IConfiguration _configuration;
+    private readonly ILogger<SystemMetricsService> _logger;
+    private readonly Process _process = Process.GetCurrentProcess();
+    private readonly DateTimeOffset _startedAt = DateTimeOffset.UtcNow;
+
+    private CpuCounters? _previousCpu;
+    private TimeSpan? _previousProcessCpu;
+    private NetworkCounters? _previousNetwork;
+    private DateTimeOffset _previousSampleAt;
+    private MetricsSnapshot _snapshot;
+
+    public SystemMetricsService(IConfiguration configuration, ILogger<SystemMetricsService> logger)
+    {
+        _configuration = configuration;
+        _logger = logger;
+        _snapshot = new MetricsSnapshot(
+            _startedAt,
+            new CpuMetrics(0, 0, Environment.ProcessorCount, ResolveCpuSource()),
+            new MemoryMetrics(0, 0, 0, 0, 0),
+            new NetworkMetrics(0, 0, 0, 0, []),
+            [],
+            []);
+    }
+
+    public MetricsSnapshot GetSnapshot()
+    {
+        lock (_gate)
+        {
+            return _snapshot with { History = _history.ToArray() };
+        }
+    }
+
+    public double UptimeSeconds => (DateTimeOffset.UtcNow - _startedAt).TotalSeconds;
+
+    /// <summary>Resolves the database file path from the configured connection string.</summary>
+    public DatabaseMetrics BuildDatabaseMetrics(string provider, AppDbContext db)
+    {
+        var dataSource = string.Empty;
+        try
+        {
+            if (provider.Equals("sqlite", StringComparison.OrdinalIgnoreCase))
+                dataSource = new SqliteConnectionStringBuilder(_configuration.GetConnectionString("Default")).DataSource;
+        }
+        catch (Exception exception)
+        {
+            _logger.LogDebug(exception, "Unable to parse SQLite connection string.");
+        }
+
+        if (string.IsNullOrWhiteSpace(dataSource))
+        {
+            try
+            {
+                dataSource = db.Database.GetDbConnection().DataSource;
+            }
+            catch (Exception exception)
+            {
+                _logger.LogDebug(exception, "Unable to read database connection data source.");
+            }
+        }
+
+        var path = dataSource ?? string.Empty;
+        if (path.Length > 0 && !Path.IsPathRooted(path))
+        {
+            var workingDirectoryCandidate = Path.GetFullPath(path);
+            var baseDirectoryCandidate = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, path));
+            path = File.Exists(workingDirectoryCandidate) ? workingDirectoryCandidate
+                : File.Exists(baseDirectoryCandidate) ? baseDirectoryCandidate
+                : workingDirectoryCandidate;
+        }
+
+        long fileSize = 0;
+        long walSize = 0;
+        long shmSize = 0;
+        DateTimeOffset? lastModifiedUtc = null;
+        if (path.Length > 0 && File.Exists(path))
+        {
+            fileSize = FileSize(path);
+            walSize = FileSize(path + "-wal");
+            shmSize = FileSize(path + "-shm");
+            try
+            {
+                lastModifiedUtc = new FileInfo(path).LastWriteTimeUtc;
+            }
+            catch (Exception exception)
+            {
+                _logger.LogDebug(exception, "Unable to read database file timestamp.");
+            }
+        }
+
+        long diskTotal = 0;
+        long diskFree = 0;
+        try
+        {
+            var root = Path.GetPathRoot(path);
+            if (!string.IsNullOrEmpty(root))
+            {
+                var drive = new DriveInfo(root);
+                if (drive.IsReady)
+                {
+                    diskTotal = drive.TotalSize;
+                    diskFree = drive.AvailableFreeSpace;
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            _logger.LogDebug(exception, "Unable to read disk capacity.");
+        }
+
+        return new DatabaseMetrics(
+            provider,
+            path,
+            fileSize,
+            walSize,
+            shmSize,
+            fileSize + walSize + shmSize,
+            lastModifiedUtc,
+            diskTotal,
+            diskFree);
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        Sample();
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(SampleIntervalSeconds));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(stoppingToken))
+            {
+                try
+                {
+                    Sample();
+                }
+                catch (Exception exception)
+                {
+                    _logger.LogDebug(exception, "System metrics sampling failed; keeping previous snapshot.");
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Normal shutdown.
+        }
+    }
+
+    private void Sample()
+    {
+        _process.Refresh();
+        var now = DateTimeOffset.UtcNow;
+        var elapsedSeconds = _previousSampleAt == default
+            ? SampleIntervalSeconds
+            : Math.Max(0.001, (now - _previousSampleAt).TotalSeconds);
+
+        var cpuCounters = ReadCpuCounters();
+        var processCpu = _process.TotalProcessorTime;
+        var memory = ReadMemory();
+        var network = ReadNetwork();
+
+        double cpuPercent = 0;
+        if (_previousCpu is not null && cpuCounters is not null)
+            cpuPercent = Percentage(1 - Ratio(cpuCounters.Idle - _previousCpu.Idle, cpuCounters.Total - _previousCpu.Total));
+
+        double processCpuPercent = 0;
+        if (_previousProcessCpu is not null)
+        {
+            var delta = (processCpu - _previousProcessCpu.Value).TotalSeconds;
+            processCpuPercent = Percentage(Math.Max(0, delta / elapsedSeconds) / Math.Max(1, Environment.ProcessorCount));
+        }
+
+        double receiveRate = 0;
+        double sendRate = 0;
+        if (_previousNetwork is not null && network.Counters is not null)
+        {
+            receiveRate = Math.Max(0, (network.Counters.ReceivedBytes - _previousNetwork.ReceivedBytes) / elapsedSeconds);
+            sendRate = Math.Max(0, (network.Counters.SentBytes - _previousNetwork.SentBytes) / elapsedSeconds);
+        }
+
+        _previousCpu = cpuCounters;
+        _previousProcessCpu = processCpu;
+        _previousNetwork = network.Counters;
+        _previousSampleAt = now;
+
+        var memoryPercent = memory.TotalBytes > 0
+            ? Percentage(Ratio(memory.UsedBytes, memory.TotalBytes))
+            : 0;
+        var cpu = new CpuMetrics(
+            Round(cpuCounters is null ? processCpuPercent : cpuPercent),
+            Round(processCpuPercent),
+            Environment.ProcessorCount,
+            ResolveCpuSource(cpuCounters is not null));
+        var memoryMetrics = new MemoryMetrics(
+            memory.TotalBytes,
+            memory.UsedBytes,
+            memory.AvailableBytes,
+            Round(memoryPercent),
+            _process.WorkingSet64);
+        var networkMetrics = new NetworkMetrics(
+            receiveRate,
+            sendRate,
+            network.Counters?.ReceivedBytes ?? 0,
+            network.Counters?.SentBytes ?? 0,
+            network.Interfaces);
+        var sample = new MetricSample(now, cpu.UsagePercent, memoryMetrics.UsagePercent, receiveRate, sendRate);
+
+        lock (_gate)
+        {
+            _history.Add(sample);
+            if (_history.Count > MaxSamples)
+                _history.RemoveRange(0, _history.Count - MaxSamples);
+            _snapshot = new MetricsSnapshot(
+                now, cpu, memoryMetrics, networkMetrics, SampleTopProcesses(), _history.ToArray());
+        }
+    }
+
+    /// <summary>Top 10 processes by working set so a memory spike can be traced to its owner.</summary>
+    private IReadOnlyList<ProcessMemoryStat> SampleTopProcesses()
+    {
+        var results = new List<ProcessMemoryStat>();
+        foreach (var process in Process.GetProcesses())
+        {
+            try
+            {
+                results.Add(new ProcessMemoryStat(
+                    process.Id,
+                    process.ProcessName,
+                    process.WorkingSet64,
+                    process.PrivateMemorySize64,
+                    process.Threads.Count));
+            }
+            catch (Exception)
+            {
+                // The process exited meanwhile or is protected; skip it for this sample.
+            }
+            finally
+            {
+                process.Dispose();
+            }
+        }
+
+        return results
+            .OrderByDescending(item => item.WorkingSetBytes)
+            .ThenBy(item => item.Pid)
+            .Take(10)
+            .ToArray();
+    }
+
+    /// <summary>Live thread / heap counters for this API process.</summary>
+    public SelfProcessMetrics GetSelfProcessMetrics()
+    {
+        try
+        {
+            _process.Refresh();
+            return new SelfProcessMetrics(
+                _process.Id,
+                _process.ProcessName,
+                _process.WorkingSet64,
+                _process.PrivateMemorySize64,
+                _process.Threads.Count,
+                GC.GetTotalMemory(forceFullCollection: false));
+        }
+        catch (Exception exception)
+        {
+            _logger.LogDebug(exception, "无法读取 API 进程指标。");
+            return new SelfProcessMetrics(_process.Id, "quant", 0, 0, 0, 0);
+        }
+    }
+
+    private static double Ratio(double numerator, double denominator) =>
+        denominator <= 0 ? 0 : numerator / denominator;
+
+    private static double Percentage(double ratio) => Math.Clamp(ratio * 100, 0, 100);
+
+    private static double Round(double value) => Math.Round(value, 1);
+
+    private static long FileSize(string path)
+    {
+        try
+        {
+            return File.Exists(path) ? new FileInfo(path).Length : 0;
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
+    private static string ResolveCpuSource(bool systemLevel = true)
+    {
+        if (!systemLevel)
+            return "process";
+        if (OperatingSystem.IsLinux())
+            return "/proc/stat";
+        if (OperatingSystem.IsWindows())
+            return "GetSystemTimes";
+        return "process";
+    }
+
+    private static CpuCounters? ReadCpuCounters() =>
+        OperatingSystem.IsLinux() ? ReadLinuxCpu() : OperatingSystem.IsWindows() ? ReadWindowsCpu() : null;
+
+    private static CpuCounters? ReadLinuxCpu()
+    {
+        try
+        {
+            if (!File.Exists("/proc/stat"))
+                return null;
+            var line = File.ReadLines("/proc/stat").FirstOrDefault();
+            if (line is null || !line.StartsWith("cpu ", StringComparison.Ordinal))
+                return null;
+
+            var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 5)
+                return null;
+            var values = new long[parts.Length - 1];
+            for (var index = 0; index < values.Length; index++)
+                long.TryParse(parts[index + 1], NumberStyles.Integer, CultureInfo.InvariantCulture, out values[index]);
+            var idle = values[3] + (values.Length > 4 ? values[4] : 0);
+            return new CpuCounters(values.Sum(), idle);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static CpuCounters? ReadWindowsCpu()
+    {
+        try
+        {
+            if (!GetSystemTimes(out var idle, out var kernel, out var user))
+                return null;
+            // Kernel time already contains idle time, so total = kernel + user.
+            return new CpuCounters((long)(kernel.Value + user.Value), (long)idle.Value);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static MemoryReading ReadMemory()
+    {
+        if (OperatingSystem.IsLinux())
+        {
+            var linux = ReadLinuxMemory();
+            if (linux is not null)
+                return linux;
+        }
+        if (OperatingSystem.IsWindows())
+        {
+            var windows = ReadWindowsMemory();
+            if (windows is not null)
+                return windows;
+        }
+        return new MemoryReading(0, 0, 0);
+    }
+
+    private static MemoryReading? ReadLinuxMemory()
+    {
+        try
+        {
+            if (!File.Exists("/proc/meminfo"))
+                return null;
+            long total = 0;
+            long available = 0;
+            foreach (var line in File.ReadLines("/proc/meminfo"))
+            {
+                if (line.StartsWith("MemTotal:", StringComparison.Ordinal))
+                    total = ParseKilobytes(line);
+                else if (line.StartsWith("MemAvailable:", StringComparison.Ordinal))
+                    available = ParseKilobytes(line);
+            }
+            if (total <= 0)
+                return null;
+            available = Math.Clamp(available, 0, total);
+            return new MemoryReading(total * 1024, (total - available) * 1024, available * 1024);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static long ParseKilobytes(string line)
+    {
+        var parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length > 1 && long.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
+            ? value
+            : 0;
+    }
+
+    private static MemoryReading? ReadWindowsMemory()
+    {
+        try
+        {
+            var status = new MemoryStatusEx { DwLength = (uint)Marshal.SizeOf<MemoryStatusEx>() };
+            if (!GlobalMemoryStatusEx(ref status) || status.UllTotalPhys == 0)
+                return null;
+            var total = (long)status.UllTotalPhys;
+            var available = (long)Math.Min(status.UllAvailPhys, status.UllTotalPhys);
+            return new MemoryReading(total, total - available, available);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static NetworkReading ReadNetwork() =>
+        OperatingSystem.IsLinux() ? ReadLinuxNetwork() ?? ReadWindowsNetwork() : ReadWindowsNetwork();
+
+    private static NetworkReading? ReadLinuxNetwork()
+    {
+        try
+        {
+            if (!File.Exists("/proc/net/dev"))
+                return null;
+            long received = 0;
+            long sent = 0;
+            var interfaces = new List<NetworkInterfaceStat>();
+            foreach (var line in File.ReadLines("/proc/net/dev").Skip(2))
+            {
+                var colon = line.IndexOf(':');
+                if (colon < 0)
+                    continue;
+                var name = line[..colon].Trim();
+                // Virtual/container interfaces would double count host traffic.
+                if (name.Length == 0 || name == "lo" || name.StartsWith("veth", StringComparison.Ordinal)
+                    || name.StartsWith("docker", StringComparison.Ordinal)
+                    || name.StartsWith("br-", StringComparison.Ordinal)
+                    || name.StartsWith("virbr", StringComparison.Ordinal))
+                    continue;
+                var fields = line[(colon + 1)..].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (fields.Length < 9)
+                    continue;
+                long.TryParse(fields[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var rx);
+                long.TryParse(fields[8], NumberStyles.Integer, CultureInfo.InvariantCulture, out var tx);
+                received += rx;
+                sent += tx;
+                interfaces.Add(new NetworkInterfaceStat(name, rx, tx));
+            }
+            return new NetworkReading(new NetworkCounters(received, sent), interfaces);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static NetworkReading ReadWindowsNetwork()
+    {
+        long received = 0;
+        long sent = 0;
+        var interfaces = new List<NetworkInterfaceStat>();
+        try
+        {
+            foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (nic.NetworkInterfaceType == NetworkInterfaceType.Loopback
+                    || nic.OperationalStatus != OperationalStatus.Up)
+                    continue;
+                try
+                {
+                    var stats = nic.GetIPv4Statistics();
+                    received += stats.BytesReceived;
+                    sent += stats.BytesSent;
+                    interfaces.Add(new NetworkInterfaceStat(nic.Name, stats.BytesReceived, stats.BytesSent));
+                }
+                catch (Exception)
+                {
+                    // Some virtual adapters do not expose IPv4 statistics.
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // Keep whatever was collected so far.
+        }
+        return new NetworkReading(new NetworkCounters(received, sent), interfaces);
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetSystemTimes(out FileTime idleTime, out FileTime kernelTime, out FileTime userTime);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GlobalMemoryStatusEx(ref MemoryStatusEx status);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct FileTime
+    {
+        public uint DwLowDateTime;
+        public uint DwHighDateTime;
+
+        public readonly ulong Value => ((ulong)DwHighDateTime << 32) | DwLowDateTime;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MemoryStatusEx
+    {
+        public uint DwLength;
+        public uint DwMemoryLoad;
+        public ulong UllTotalPhys;
+        public ulong UllAvailPhys;
+        public ulong UllTotalPageFile;
+        public ulong UllAvailPageFile;
+        public ulong UllTotalVirtual;
+        public ulong UllAvailVirtual;
+        public ulong UllAvailExtendedVirtual;
+    }
+
+    private sealed record CpuCounters(long Total, long Idle);
+
+    private sealed record NetworkCounters(long ReceivedBytes, long SentBytes);
+
+    private sealed record MemoryReading(long TotalBytes, long UsedBytes, long AvailableBytes);
+
+    private sealed record NetworkReading(NetworkCounters? Counters, IReadOnlyList<NetworkInterfaceStat> Interfaces);
+}
+
+/// <summary>Latest sampled values plus a copy of the short history.</summary>
+public sealed record MetricsSnapshot(
+    DateTimeOffset CollectedAtUtc,
+    CpuMetrics Cpu,
+    MemoryMetrics Memory,
+    NetworkMetrics Network,
+    IReadOnlyList<ProcessMemoryStat> TopProcesses,
+    IReadOnlyList<MetricSample> History);

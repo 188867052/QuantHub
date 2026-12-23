@@ -1,1 +1,259 @@
-dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsLkRhdGFBbm5vdGF0aW9uczsNCnVzaW5nIEF1dG9NYXBwZXI7DQp1c2luZyBBdXRvTWFwcGVyLlF1ZXJ5YWJsZUV4dGVuc2lvbnM7DQp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5NdmM7DQp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsNCnVzaW5nIFF1YW50SHViLkFwaS5EYXRhOw0KdXNpbmcgUXVhbnRIdWIuQXBpLkluZnJhc3RydWN0dXJlOw0KdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsNCnVzaW5nIFF1YW50SHViLkFwaS5TZWN1cml0eTsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Db250cm9sbGVyczsNCg0KW0FwaUNvbnRyb2xsZXJdDQpbUm91dGUoImFwaS9hZG1pbiIpXQ0KcHVibGljIHNlYWxlZCBjbGFzcyBBZG1pbkNvbnRyb2xsZXIoQXBwRGJDb250ZXh0IGRiLCBJTWFwcGVyIG1hcHBlcikgOiBDb250cm9sbGVyQmFzZQ0Kew0KICAgIFtIdHRwR2V0KCJwZXJtaXNzaW9ucyIpXQ0KICAgIFtSZXF1aXJlUGVybWlzc2lvbigicm9sZXMubWFuYWdlIildDQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PElSZWFkT25seUxpc3Q8UGVybWlzc2lvblJlc3BvbnNlPj4+IEdldFBlcm1pc3Npb25zKENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQ0KICAgIHsNCiAgICAgICAgdmFyIHBlcm1pc3Npb25zID0gYXdhaXQgZGIuUGVybWlzc2lvbnMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIC5PcmRlckJ5KHBlcm1pc3Npb24gPT4gcGVybWlzc2lvbi5QZXJtaXNzaW9uS2V5KQ0KICAgICAgICAgICAgLlByb2plY3RUbzxQZXJtaXNzaW9uUmVzcG9uc2U+KG1hcHBlci5Db25maWd1cmF0aW9uUHJvdmlkZXIpDQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICByZXR1cm4gT2socGVybWlzc2lvbnMpOw0KICAgIH0NCg0KICAgIFtIdHRwR2V0KCJyb2xlcyIpXQ0KICAgIFtSZXF1aXJlUGVybWlzc2lvbigicm9sZXMubWFuYWdlIildDQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PElSZWFkT25seUxpc3Q8Um9sZVJlc3BvbnNlPj4+IEdldFJvbGVzKENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQ0KICAgIHsNCiAgICAgICAgdmFyIHJvbGVzID0gYXdhaXQgZGIuUm9sZXMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIC5PcmRlckJ5KHJvbGUgPT4gcm9sZS5Sb2xlS2V5KQ0KICAgICAgICAgICAgLlRvTGlzdEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgdmFyIHJvbGVQZXJtaXNzaW9ucyA9IGF3YWl0IGRiLlJvbGVQZXJtaXNzaW9ucy5Bc05vVHJhY2tpbmcoKQ0KICAgICAgICAgICAgLk9yZGVyQnkoaXRlbSA9PiBpdGVtLlBlcm1pc3Npb25LZXkpDQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICB2YXIgcmVzcG9uc2VzID0gcm9sZXMuU2VsZWN0KHJvbGUgPT4gbmV3IFJvbGVSZXNwb25zZSgNCiAgICAgICAgICAgIHJvbGUuUm9sZUtleSwNCiAgICAgICAgICAgIHJvbGUuRGlzcGxheU5hbWUsDQogICAgICAgICAgICByb2xlLkRlc2NyaXB0aW9uLA0KICAgICAgICAgICAgcm9sZVBlcm1pc3Npb25zLldoZXJlKGl0ZW0gPT4gaXRlbS5Sb2xlS2V5ID09IHJvbGUuUm9sZUtleSkNCiAgICAgICAgICAgICAgICAuU2VsZWN0KGl0ZW0gPT4gaXRlbS5QZXJtaXNzaW9uS2V5KQ0KICAgICAgICAgICAgICAgIC5Ub0FycmF5KCkpKS5Ub0FycmF5KCk7DQogICAgICAgIHJldHVybiBPayhyZXNwb25zZXMpOw0KICAgIH0NCg0KICAgIFtIdHRwUG9zdCgicm9sZXMiKV0NCiAgICBbUmVxdWlyZVBlcm1pc3Npb24oInJvbGVzLm1hbmFnZSIpXQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxSb2xlUmVzcG9uc2U+PiBDcmVhdGVSb2xlKA0KICAgICAgICBDcmVhdGVSb2xlUmVxdWVzdCByZXF1ZXN0LA0KICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikNCiAgICB7DQogICAgICAgIHZhciByb2xlS2V5ID0gcmVxdWVzdC5Sb2xlS2V5LlRyaW0oKS5Ub0xvd2VySW52YXJpYW50KCk7DQogICAgICAgIGlmIChhd2FpdCBkYi5Sb2xlcy5BbnlBc3luYyhyb2xlID0+IHJvbGUuUm9sZUtleSA9PSByb2xlS2V5LCBjYW5jZWxsYXRpb25Ub2tlbikpDQogICAgICAgICAgICByZXR1cm4gQ29uZmxpY3QobmV3IHsgbWVzc2FnZSA9ICLor6Xop5LoibLmoIfor4blt7LlrZjlnKjjgIIiIH0pOw0KDQogICAgICAgIHZhciByb2xlID0gbmV3IEFjY2Vzc1JvbGUNCiAgICAgICAgew0KICAgICAgICAgICAgUm9sZUtleSA9IHJvbGVLZXksDQogICAgICAgICAgICBEaXNwbGF5TmFtZSA9IHJlcXVlc3QuRGlzcGxheU5hbWUuVHJpbSgpLA0KICAgICAgICAgICAgRGVzY3JpcHRpb24gPSByZXF1ZXN0LkRlc2NyaXB0aW9uLlRyaW0oKQ0KICAgICAgICB9Ow0KICAgICAgICBkYi5Sb2xlcy5BZGQocm9sZSk7DQogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICB2YXIgcmVzcG9uc2UgPSBuZXcgUm9sZVJlc3BvbnNlKHJvbGUuUm9sZUtleSwgcm9sZS5EaXNwbGF5TmFtZSwgcm9sZS5EZXNjcmlwdGlvbiwgW10pOw0KICAgICAgICByZXR1cm4gQ3JlYXRlZCgiL2FwaS9hZG1pbi9yb2xlcyIsIHJlc3BvbnNlKTsNCiAgICB9DQoNCiAgICBbSHR0cFB1dCgicm9sZXMve3JvbGVLZXl9L3Blcm1pc3Npb25zIildDQogICAgW1JlcXVpcmVQZXJtaXNzaW9uKCJyb2xlcy5tYW5hZ2UiKV0NCiAgICBwdWJsaWMgYXN5bmMgVGFzazxBY3Rpb25SZXN1bHQ8Um9sZVJlc3BvbnNlPj4gU2V0Um9sZVBlcm1pc3Npb25zKA0KICAgICAgICBzdHJpbmcgcm9sZUtleSwNCiAgICAgICAgU2V0Um9sZVBlcm1pc3Npb25zUmVxdWVzdCByZXF1ZXN0LA0KICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikNCiAgICB7DQogICAgICAgIHZhciByb2xlID0gYXdhaXQgZGIuUm9sZXMuU2luZ2xlT3JEZWZhdWx0QXN5bmMoaXRlbSA9PiBpdGVtLlJvbGVLZXkgPT0gcm9sZUtleSwgY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICBpZiAocm9sZSBpcyBudWxsKQ0KICAgICAgICAgICAgcmV0dXJuIE5vdEZvdW5kKCk7DQoNCiAgICAgICAgdmFyIHBlcm1pc3Npb25LZXlzID0gTm9ybWFsaXplS2V5cyhyZXF1ZXN0LlBlcm1pc3Npb25LZXlzKTsNCiAgICAgICAgaWYgKCFhd2FpdCBBbGxLZXlzS25vd25Bc3luYygNCiAgICAgICAgICAgICAgICBkYi5QZXJtaXNzaW9ucy5TZWxlY3QocGVybWlzc2lvbiA9PiBwZXJtaXNzaW9uLlBlcm1pc3Npb25LZXkpLCBwZXJtaXNzaW9uS2V5cywgY2FuY2VsbGF0aW9uVG9rZW4pKQ0KICAgICAgICAgICAgcmV0dXJuIEJhZFJlcXVlc3QobmV3IHsgbWVzc2FnZSA9ICLmnYPpmZDliJfooajkuK3ljIXlkKvml6DmlYjmnYPpmZDjgIIiIH0pOw0KDQogICAgICAgIGlmICghcGVybWlzc2lvbktleXMuQ29udGFpbnMoInJvbGVzLm1hbmFnZSIsIFN0cmluZ0NvbXBhcmVyLk9yZGluYWwpICYmDQogICAgICAgICAgICBhd2FpdCBXb3VsZFJlbW92ZUxhc3RBZG1pbmlzdHJhdG9yRnJvbVJvbGVBc3luYyhyb2xlS2V5LCBjYW5jZWxsYXRpb25Ub2tlbikpDQogICAgICAgIHsNCiAgICAgICAgICAgIHJldHVybiBDb25mbGljdChuZXcgeyBtZXNzYWdlID0gIuiHs+WwkemcgOimgeS/neeVmeS4gOWQjeinkuiJsueuoeeQhuiAhe+8jOS4jeiDveenu+mZpOatpOadg+mZkOOAgiIgfSk7DQogICAgICAgIH0NCg0KICAgICAgICBhd2FpdCBkYi5Sb2xlUGVybWlzc2lvbnMNCiAgICAgICAgICAgIC5XaGVyZShpdGVtID0+IGl0ZW0uUm9sZUtleSA9PSByb2xlS2V5KQ0KICAgICAgICAgICAgLkV4ZWN1dGVEZWxldGVBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIGRiLlJvbGVQZXJtaXNzaW9ucy5BZGRSYW5nZShwZXJtaXNzaW9uS2V5cy5TZWxlY3Qoa2V5ID0+IG5ldyBSb2xlUGVybWlzc2lvbg0KICAgICAgICB7DQogICAgICAgICAgICBSb2xlS2V5ID0gcm9sZUtleSwNCiAgICAgICAgICAgIFBlcm1pc3Npb25LZXkgPSBrZXkNCiAgICAgICAgfSkpOw0KICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgcmV0dXJuIE9rKG5ldyBSb2xlUmVzcG9uc2Uocm9sZS5Sb2xlS2V5LCByb2xlLkRpc3BsYXlOYW1lLCByb2xlLkRlc2NyaXB0aW9uLCBwZXJtaXNzaW9uS2V5cykpOw0KICAgIH0NCg0KICAgIFtIdHRwR2V0KCJ1c2VycyIpXQ0KICAgIFtSZXF1aXJlUGVybWlzc2lvbigidXNlcnMubWFuYWdlIildDQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PFBhZ2VkUmVzdWx0PFVzZXJBY2Nlc3NSZXNwb25zZT4+PiBHZXRVc2VycygNCiAgICAgICAgW0Zyb21RdWVyeV0gc3RyaW5nPyBzZWFyY2ggPSBudWxsLA0KICAgICAgICBbRnJvbVF1ZXJ5XSBpbnQgcGFnZSA9IDEsDQogICAgICAgIFtGcm9tUXVlcnldIGludCBwYWdlU2l6ZSA9IDIwLA0KICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbiA9IGRlZmF1bHQpDQogICAgew0KICAgICAgICAocGFnZSwgcGFnZVNpemUpID0gUGFnaW5nLk5vcm1hbGl6ZShwYWdlLCBwYWdlU2l6ZSk7DQogICAgICAgIHZhciBzZWFyY2hGaWx0ZXIgPSBzZWFyY2guU2VhcmNoVGVybSgpOw0KDQogICAgICAgIHZhciBxdWVyeSA9IGRiLlVzZXJzLkFzTm9UcmFja2luZygpOw0KICAgICAgICBpZiAoc2VhcmNoRmlsdGVyLkxlbmd0aCA+IDApDQogICAgICAgICAgICBxdWVyeSA9IHF1ZXJ5LldoZXJlKHVzZXIgPT4gdXNlci5FbWFpbC5Db250YWlucyhzZWFyY2hGaWx0ZXIpKTsNCg0KICAgICAgICB2YXIgdXNlcnMgPSBhd2FpdCBxdWVyeQ0KICAgICAgICAgICAgLk9yZGVyQnkodXNlciA9PiB1c2VyLkVtYWlsKQ0KICAgICAgICAgICAgLlNlbGVjdCh1c2VyID0+IG5ldyB7IHVzZXIuSWQsIHVzZXIuRW1haWwgfSkNCiAgICAgICAgICAgIC5Ub1BhZ2VkUmVzdWx0QXN5bmMocGFnZSwgcGFnZVNpemUsIGNhbmNlbGxhdGlvblRva2VuKTsNCg0KICAgICAgICB2YXIgdXNlcklkcyA9IHVzZXJzLkl0ZW1zLlNlbGVjdCh1c2VyID0+IHVzZXIuSWQpLlRvQXJyYXkoKTsNCiAgICAgICAgdmFyIGFzc2lnbm1lbnRzID0gdXNlcklkcy5MZW5ndGggPT0gMA0KICAgICAgICAgICAgPyBuZXcgTGlzdDxVc2VyUm9sZT4oKQ0KICAgICAgICAgICAgOiBhd2FpdCBkYi5Vc2VyUm9sZXMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgICAgICAuV2hlcmUoYXNzaWdubWVudCA9PiB1c2VySWRzLkNvbnRhaW5zKGFzc2lnbm1lbnQuVXNlcklkKSkNCiAgICAgICAgICAgICAgICAuVG9MaXN0QXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KDQogICAgICAgIHZhciBpdGVtcyA9IHVzZXJzLkl0ZW1zLlNlbGVjdCh1c2VyID0+IG5ldyBVc2VyQWNjZXNzUmVzcG9uc2UoDQogICAgICAgICAgICB1c2VyLklkLA0KICAgICAgICAgICAgdXNlci5FbWFpbCwNCiAgICAgICAgICAgIGFzc2lnbm1lbnRzLldoZXJlKGFzc2lnbm1lbnQgPT4gYXNzaWdubWVudC5Vc2VySWQgPT0gdXNlci5JZCkNCiAgICAgICAgICAgICAgICAuU2VsZWN0KGFzc2lnbm1lbnQgPT4gYXNzaWdubWVudC5Sb2xlS2V5KQ0KICAgICAgICAgICAgICAgIC5PcmRlckJ5KHJvbGVLZXkgPT4gcm9sZUtleSkNCiAgICAgICAgICAgICAgICAuVG9BcnJheSgpKSkuVG9BcnJheSgpOw0KDQogICAgICAgIHJldHVybiBPayhuZXcgUGFnZWRSZXN1bHQ8VXNlckFjY2Vzc1Jlc3BvbnNlPihpdGVtcywgdXNlcnMuVG90YWwsIHVzZXJzLlBhZ2UsIHVzZXJzLlBhZ2VTaXplKSk7DQogICAgfQ0KDQogICAgW0h0dHBQdXQoInVzZXJzL3t1c2VySWQ6aW50fS9yb2xlcyIpXQ0KICAgIFtSZXF1aXJlUGVybWlzc2lvbigidXNlcnMubWFuYWdlIildDQogICAgcHVibGljIGFzeW5jIFRhc2s8SUFjdGlvblJlc3VsdD4gU2V0VXNlclJvbGVzKA0KICAgICAgICBpbnQgdXNlcklkLA0KICAgICAgICBTZXRVc2VyUm9sZXNSZXF1ZXN0IHJlcXVlc3QsDQogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQ0KICAgIHsNCiAgICAgICAgaWYgKCFhd2FpdCBkYi5Vc2Vycy5BbnlBc3luYyh1c2VyID0+IHVzZXIuSWQgPT0gdXNlcklkLCBjYW5jZWxsYXRpb25Ub2tlbikpDQogICAgICAgICAgICByZXR1cm4gTm90Rm91bmQoKTsNCg0KICAgICAgICB2YXIgcm9sZUtleXMgPSBOb3JtYWxpemVLZXlzKHJlcXVlc3QuUm9sZUtleXMpOw0KICAgICAgICBpZiAoIWF3YWl0IEFsbEtleXNLbm93bkFzeW5jKA0KICAgICAgICAgICAgICAgIGRiLlJvbGVzLlNlbGVjdChyb2xlID0+IHJvbGUuUm9sZUtleSksIHJvbGVLZXlzLCBjYW5jZWxsYXRpb25Ub2tlbikpDQogICAgICAgICAgICByZXR1cm4gQmFkUmVxdWVzdChuZXcgeyBtZXNzYWdlID0gIuinkuiJsuWIl+ihqOS4reWMheWQq+aXoOaViOinkuiJsuOAgiIgfSk7DQoNCiAgICAgICAgdmFyIGFkbWluUm9sZUtleXMgPSBhd2FpdCBkYi5Sb2xlUGVybWlzc2lvbnMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIC5XaGVyZShpdGVtID0+IGl0ZW0uUGVybWlzc2lvbktleSA9PSAicm9sZXMubWFuYWdlIikNCiAgICAgICAgICAgIC5TZWxlY3QoaXRlbSA9PiBpdGVtLlJvbGVLZXkpDQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICB2YXIgY3VycmVudEFzc2lnbm1lbnRzID0gYXdhaXQgZGIuVXNlclJvbGVzLkFzTm9UcmFja2luZygpLlRvTGlzdEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgdmFyIGFkbWluaXN0cmF0b3JJZHMgPSBjdXJyZW50QXNzaWdubWVudHMNCiAgICAgICAgICAgIC5XaGVyZShhc3NpZ25tZW50ID0+IGFkbWluUm9sZUtleXMuQ29udGFpbnMoYXNzaWdubWVudC5Sb2xlS2V5KSkNCiAgICAgICAgICAgIC5TZWxlY3QoYXNzaWdubWVudCA9PiBhc3NpZ25tZW50LlVzZXJJZCkNCiAgICAgICAgICAgIC5EaXN0aW5jdCgpDQogICAgICAgICAgICAuVG9IYXNoU2V0KCk7DQogICAgICAgIGlmIChhZG1pblJvbGVLZXlzLkFueShyb2xlS2V5cy5Db250YWlucykpDQogICAgICAgICAgICBhZG1pbmlzdHJhdG9ySWRzLkFkZCh1c2VySWQpOw0KICAgICAgICBlbHNlDQogICAgICAgICAgICBhZG1pbmlzdHJhdG9ySWRzLlJlbW92ZSh1c2VySWQpOw0KICAgICAgICBpZiAoYWRtaW5pc3RyYXRvcklkcy5Db3VudCA9PSAwKQ0KICAgICAgICAgICAgcmV0dXJuIENvbmZsaWN0KG5ldyB7IG1lc3NhZ2UgPSAi6Iez5bCR6ZyA6KaB5Li65LiA5ZCN55So5oi35L+d55WZ6KeS6Imy566h55CG5p2D6ZmQ44CCIiB9KTsNCg0KICAgICAgICBhd2FpdCBkYi5Vc2VyUm9sZXMNCiAgICAgICAgICAgIC5XaGVyZShhc3NpZ25tZW50ID0+IGFzc2lnbm1lbnQuVXNlcklkID09IHVzZXJJZCkNCiAgICAgICAgICAgIC5FeGVjdXRlRGVsZXRlQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICBkYi5Vc2VyUm9sZXMuQWRkUmFuZ2Uocm9sZUtleXMuU2VsZWN0KGtleSA9PiBuZXcgVXNlclJvbGUgeyBVc2VySWQgPSB1c2VySWQsIFJvbGVLZXkgPSBrZXkgfSkpOw0KICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgcmV0dXJuIE5vQ29udGVudCgpOw0KICAgIH0NCg0KICAgIC8vLyA8c3VtbWFyeT7lpJbpg6jkvKDlhaXnmoTplK7nu5/kuIDljrvpppblsL7nqbrmoLzjgIHmjInlpKflsI/lhpnmlY/mhJ/ljrvph43jgII8L3N1bW1hcnk+DQogICAgcHJpdmF0ZSBzdGF0aWMgc3RyaW5nW10gTm9ybWFsaXplS2V5cyhJRW51bWVyYWJsZTxzdHJpbmc+IGtleXMpDQogICAgICAgID0+IGtleXMuU2VsZWN0KGtleSA9PiBrZXkuVHJpbSgpKS5EaXN0aW5jdChTdHJpbmdDb21wYXJlci5PcmRpbmFsKS5Ub0FycmF5KCk7DQoNCiAgICAvLy8gPHN1bW1hcnk+5qCh6aqM5Lyg5YWl55qE6ZSu5piv5ZCm5YWo6YOo5a2Y5Zyo77yb56m66ZuG5ZCI6KeG5Li65ZCI5rOV77yI562J5Lu35LqO5riF56m65YiG6YWN77yJ44CCPC9zdW1tYXJ5Pg0KICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8Ym9vbD4gQWxsS2V5c0tub3duQXN5bmMoDQogICAgICAgIElRdWVyeWFibGU8c3RyaW5nPiBrbm93bktleXMsDQogICAgICAgIHN0cmluZ1tdIGtleXMsDQogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQ0KICAgIHsNCiAgICAgICAgaWYgKGtleXMuTGVuZ3RoID09IDApIHJldHVybiB0cnVlOw0KICAgICAgICB2YXIgY291bnQgPSBhd2FpdCBrbm93bktleXMuQ291bnRBc3luYyhrZXkgPT4ga2V5cy5Db250YWlucyhrZXkpLCBjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIHJldHVybiBjb3VudCA9PSBrZXlzLkxlbmd0aDsNCiAgICB9DQoNCiAgICBwcml2YXRlIGFzeW5jIFRhc2s8Ym9vbD4gV291bGRSZW1vdmVMYXN0QWRtaW5pc3RyYXRvckZyb21Sb2xlQXN5bmMoDQogICAgICAgIHN0cmluZyByb2xlS2V5LA0KICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikNCiAgICB7DQogICAgICAgIHZhciB1c2Vyc1dpdGhSb2xlID0gYXdhaXQgZGIuVXNlclJvbGVzLkFzTm9UcmFja2luZygpDQogICAgICAgICAgICAuV2hlcmUoYXNzaWdubWVudCA9PiBhc3NpZ25tZW50LlJvbGVLZXkgPT0gcm9sZUtleSkNCiAgICAgICAgICAgIC5TZWxlY3QoYXNzaWdubWVudCA9PiBhc3NpZ25tZW50LlVzZXJJZCkNCiAgICAgICAgICAgIC5Ub0xpc3RBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIGlmICh1c2Vyc1dpdGhSb2xlLkNvdW50ID09IDApDQogICAgICAgICAgICByZXR1cm4gZmFsc2U7DQoNCiAgICAgICAgdmFyIGFkbWluUm9sZUtleXMgPSBhd2FpdCBkYi5Sb2xlUGVybWlzc2lvbnMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIC5XaGVyZShpdGVtID0+IGl0ZW0uUGVybWlzc2lvbktleSA9PSAicm9sZXMubWFuYWdlIikNCiAgICAgICAgICAgIC5TZWxlY3QoaXRlbSA9PiBpdGVtLlJvbGVLZXkpDQogICAgICAgICAgICAuV2hlcmUoa2V5ID0+IGtleSAhPSByb2xlS2V5KQ0KICAgICAgICAgICAgLlRvQXJyYXlBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIHZhciB0b3RhbEFkbWluQ291bnQgPSBhd2FpdCBkYi5Vc2VyUm9sZXMuQXNOb1RyYWNraW5nKCkNCiAgICAgICAgICAgIC5XaGVyZShhc3NpZ25tZW50ID0+IGFkbWluUm9sZUtleXMuQ29udGFpbnMoYXNzaWdubWVudC5Sb2xlS2V5KSkNCiAgICAgICAgICAgIC5TZWxlY3QoYXNzaWdubWVudCA9PiBhc3NpZ25tZW50LlVzZXJJZCkNCiAgICAgICAgICAgIC5EaXN0aW5jdCgpDQogICAgICAgICAgICAuQ291bnRBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQoNCiAgICAgICAgcmV0dXJuIHRvdGFsQWRtaW5Db3VudCA9PSAwOw0KICAgIH0NCn0NCg0KLy8vIDxzdW1tYXJ5PlJvbGUgYW5kIGl0cyBhc3NpZ25lZCBwZXJtaXNzaW9uIGtleXMuPC9zdW1tYXJ5Pg0KcHVibGljIHNlYWxlZCByZWNvcmQgUm9sZVJlc3BvbnNlKA0KICAgIHN0cmluZyBSb2xlS2V5LA0KICAgIHN0cmluZyBEaXNwbGF5TmFtZSwNCiAgICBzdHJpbmcgRGVzY3JpcHRpb24sDQogICAgSVJlYWRPbmx5TGlzdDxzdHJpbmc+IFBlcm1pc3Npb25LZXlzKTsNCg0KLy8vIDxzdW1tYXJ5PlBlcm1pc3Npb24gdGhhdCBjYW4gYmUgYXNzaWduZWQgdG8gYSByb2xlLjwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgcmVjb3JkIFBlcm1pc3Npb25SZXNwb25zZShzdHJpbmcgUGVybWlzc2lvbktleSwgc3RyaW5nIERpc3BsYXlOYW1lLCBzdHJpbmcgRGVzY3JpcHRpb24pOw0KDQovLy8gPHN1bW1hcnk+UGF5bG9hZCBmb3IgY3JlYXRpbmcgYSByb2xlLjwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgcmVjb3JkIENyZWF0ZVJvbGVSZXF1ZXN0DQp7DQogICAgW1JlcXVpcmVkLCBSZWd1bGFyRXhwcmVzc2lvbigiXlthLXpdW2EtejAtOS1dezEsNjN9JCIpXQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgUm9sZUtleSB7IGdldDsgaW5pdDsgfQ0KDQogICAgW1JlcXVpcmVkLCBNYXhMZW5ndGgoMTIwKV0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIERpc3BsYXlOYW1lIHsgZ2V0OyBpbml0OyB9DQoNCiAgICBbUmVxdWlyZWQsIE1heExlbmd0aCg1MDApXQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgRGVzY3JpcHRpb24geyBnZXQ7IGluaXQ7IH0NCn0NCg0KLy8vIDxzdW1tYXJ5PlBheWxvYWQgZm9yIHJlcGxhY2luZyBhIHJvbGUncyBwZXJtaXNzaW9uIGFzc2lnbm1lbnRzLjwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgcmVjb3JkIFNldFJvbGVQZXJtaXNzaW9uc1JlcXVlc3QNCnsNCiAgICBwdWJsaWMgcmVxdWlyZWQgSVJlYWRPbmx5TGlzdDxzdHJpbmc+IFBlcm1pc3Npb25LZXlzIHsgZ2V0OyBpbml0OyB9DQp9DQoNCi8vLyA8c3VtbWFyeT5Vc2VyIGFjY291bnQgd2l0aCBpdHMgYXNzaWduZWQgcm9sZXMuPC9zdW1tYXJ5Pg0KcHVibGljIHNlYWxlZCByZWNvcmQgVXNlckFjY2Vzc1Jlc3BvbnNlKGludCBJZCwgc3RyaW5nIEVtYWlsLCBJUmVhZE9ubHlMaXN0PHN0cmluZz4gUm9sZUtleXMpOw0KDQovLy8gPHN1bW1hcnk+UGF5bG9hZCBmb3IgcmVwbGFjaW5nIGEgdXNlcidzIHJvbGUgYXNzaWdubWVudHMuPC9zdW1tYXJ5Pg0KcHVibGljIHNlYWxlZCByZWNvcmQgU2V0VXNlclJvbGVzUmVxdWVzdA0Kew0KICAgIHB1YmxpYyByZXF1aXJlZCBJUmVhZE9ubHlMaXN0PHN0cmluZz4gUm9sZUtleXMgeyBnZXQ7IGluaXQ7IH0NCn0NCg==
+using System.ComponentModel.DataAnnotations;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Route("api/admin")]
+public sealed class AdminController(AppDbContext db, IMapper mapper) : ControllerBase
+{
+    [HttpGet("permissions")]
+    [RequirePermission("roles.manage")]
+    public async Task<ActionResult<IReadOnlyList<PermissionResponse>>> GetPermissions(CancellationToken cancellationToken)
+    {
+        var permissions = await db.Permissions.AsNoTracking()
+            .OrderBy(permission => permission.PermissionKey)
+            .ProjectTo<PermissionResponse>(mapper.ConfigurationProvider)
+            .ToListAsync(cancellationToken);
+        return Ok(permissions);
+    }
+
+    [HttpGet("roles")]
+    [RequirePermission("roles.manage")]
+    public async Task<ActionResult<IReadOnlyList<RoleResponse>>> GetRoles(CancellationToken cancellationToken)
+    {
+        var roles = await db.Roles.AsNoTracking()
+            .OrderBy(role => role.RoleKey)
+            .ToListAsync(cancellationToken);
+        var rolePermissions = await db.RolePermissions.AsNoTracking()
+            .OrderBy(item => item.PermissionKey)
+            .ToListAsync(cancellationToken);
+        var responses = roles.Select(role => new RoleResponse(
+            role.RoleKey,
+            role.DisplayName,
+            role.Description,
+            rolePermissions.Where(item => item.RoleKey == role.RoleKey)
+                .Select(item => item.PermissionKey)
+                .ToArray())).ToArray();
+        return Ok(responses);
+    }
+
+    [HttpPost("roles")]
+    [RequirePermission("roles.manage")]
+    public async Task<ActionResult<RoleResponse>> CreateRole(
+        CreateRoleRequest request,
+        CancellationToken cancellationToken)
+    {
+        var roleKey = request.RoleKey.Trim().ToLowerInvariant();
+        if (await db.Roles.AnyAsync(role => role.RoleKey == roleKey, cancellationToken))
+            return Conflict(new { message = "该角色标识已存在。" });
+
+        var role = new AccessRole
+        {
+            RoleKey = roleKey,
+            DisplayName = request.DisplayName.Trim(),
+            Description = request.Description.Trim()
+        };
+        db.Roles.Add(role);
+        await db.SaveChangesAsync(cancellationToken);
+        var response = new RoleResponse(role.RoleKey, role.DisplayName, role.Description, []);
+        return Created("/api/admin/roles", response);
+    }
+
+    [HttpPut("roles/{roleKey}/permissions")]
+    [RequirePermission("roles.manage")]
+    public async Task<ActionResult<RoleResponse>> SetRolePermissions(
+        string roleKey,
+        SetRolePermissionsRequest request,
+        CancellationToken cancellationToken)
+    {
+        var role = await db.Roles.SingleOrDefaultAsync(item => item.RoleKey == roleKey, cancellationToken);
+        if (role is null)
+            return NotFound();
+
+        var permissionKeys = NormalizeKeys(request.PermissionKeys);
+        if (!await AllKeysKnownAsync(
+                db.Permissions.Select(permission => permission.PermissionKey), permissionKeys, cancellationToken))
+            return BadRequest(new { message = "权限列表中包含无效权限。" });
+
+        if (!permissionKeys.Contains("roles.manage", StringComparer.Ordinal) &&
+            await WouldRemoveLastAdministratorFromRoleAsync(roleKey, cancellationToken))
+        {
+            return Conflict(new { message = "至少需要保留一名角色管理者，不能移除此权限。" });
+        }
+
+        await db.RolePermissions
+            .Where(item => item.RoleKey == roleKey)
+            .ExecuteDeleteAsync(cancellationToken);
+        db.RolePermissions.AddRange(permissionKeys.Select(key => new RolePermission
+        {
+            RoleKey = roleKey,
+            PermissionKey = key
+        }));
+        await db.SaveChangesAsync(cancellationToken);
+        return Ok(new RoleResponse(role.RoleKey, role.DisplayName, role.Description, permissionKeys));
+    }
+
+    [HttpGet("users")]
+    [RequirePermission("users.manage")]
+    public async Task<ActionResult<PagedResult<UserAccessResponse>>> GetUsers(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var searchFilter = search.SearchTerm();
+
+        var query = db.Users.AsNoTracking();
+        if (searchFilter.Length > 0)
+            query = query.Where(user => user.Email.Contains(searchFilter));
+
+        var users = await query
+            .OrderBy(user => user.Email)
+            .Select(user => new { user.Id, user.Email })
+            .ToPagedResultAsync(page, pageSize, cancellationToken);
+
+        var userIds = users.Items.Select(user => user.Id).ToArray();
+        var assignments = userIds.Length == 0
+            ? new List<UserRole>()
+            : await db.UserRoles.AsNoTracking()
+                .Where(assignment => userIds.Contains(assignment.UserId))
+                .ToListAsync(cancellationToken);
+
+        var items = users.Items.Select(user => new UserAccessResponse(
+            user.Id,
+            user.Email,
+            assignments.Where(assignment => assignment.UserId == user.Id)
+                .Select(assignment => assignment.RoleKey)
+                .OrderBy(roleKey => roleKey)
+                .ToArray())).ToArray();
+
+        return Ok(new PagedResult<UserAccessResponse>(items, users.Total, users.Page, users.PageSize));
+    }
+
+    [HttpPut("users/{userId:int}/roles")]
+    [RequirePermission("users.manage")]
+    public async Task<IActionResult> SetUserRoles(
+        int userId,
+        SetUserRolesRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (!await db.Users.AnyAsync(user => user.Id == userId, cancellationToken))
+            return NotFound();
+
+        var roleKeys = NormalizeKeys(request.RoleKeys);
+        if (!await AllKeysKnownAsync(
+                db.Roles.Select(role => role.RoleKey), roleKeys, cancellationToken))
+            return BadRequest(new { message = "角色列表中包含无效角色。" });
+
+        var adminRoleKeys = await db.RolePermissions.AsNoTracking()
+            .Where(item => item.PermissionKey == "roles.manage")
+            .Select(item => item.RoleKey)
+            .ToListAsync(cancellationToken);
+        var currentAssignments = await db.UserRoles.AsNoTracking().ToListAsync(cancellationToken);
+        var administratorIds = currentAssignments
+            .Where(assignment => adminRoleKeys.Contains(assignment.RoleKey))
+            .Select(assignment => assignment.UserId)
+            .Distinct()
+            .ToHashSet();
+        if (adminRoleKeys.Any(roleKeys.Contains))
+            administratorIds.Add(userId);
+        else
+            administratorIds.Remove(userId);
+        if (administratorIds.Count == 0)
+            return Conflict(new { message = "至少需要为一名用户保留角色管理权限。" });
+
+        await db.UserRoles
+            .Where(assignment => assignment.UserId == userId)
+            .ExecuteDeleteAsync(cancellationToken);
+        db.UserRoles.AddRange(roleKeys.Select(key => new UserRole { UserId = userId, RoleKey = key }));
+        await db.SaveChangesAsync(cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>外部传入的键统一去首尾空格、按大小写敏感去重。</summary>
+    private static string[] NormalizeKeys(IEnumerable<string> keys)
+        => keys.Select(key => key.Trim()).Distinct(StringComparer.Ordinal).ToArray();
+
+    /// <summary>校验传入的键是否全部存在；空集合视为合法（等价于清空分配）。</summary>
+    private static async Task<bool> AllKeysKnownAsync(
+        IQueryable<string> knownKeys,
+        string[] keys,
+        CancellationToken cancellationToken)
+    {
+        if (keys.Length == 0) return true;
+        var count = await knownKeys.CountAsync(key => keys.Contains(key), cancellationToken);
+        return count == keys.Length;
+    }
+
+    private async Task<bool> WouldRemoveLastAdministratorFromRoleAsync(
+        string roleKey,
+        CancellationToken cancellationToken)
+    {
+        var usersWithRole = await db.UserRoles.AsNoTracking()
+            .Where(assignment => assignment.RoleKey == roleKey)
+            .Select(assignment => assignment.UserId)
+            .ToListAsync(cancellationToken);
+        if (usersWithRole.Count == 0)
+            return false;
+
+        var adminRoleKeys = await db.RolePermissions.AsNoTracking()
+            .Where(item => item.PermissionKey == "roles.manage")
+            .Select(item => item.RoleKey)
+            .Where(key => key != roleKey)
+            .ToArrayAsync(cancellationToken);
+        var totalAdminCount = await db.UserRoles.AsNoTracking()
+            .Where(assignment => adminRoleKeys.Contains(assignment.RoleKey))
+            .Select(assignment => assignment.UserId)
+            .Distinct()
+            .CountAsync(cancellationToken);
+
+        return totalAdminCount == 0;
+    }
+}
+
+/// <summary>Role and its assigned permission keys.</summary>
+public sealed record RoleResponse(
+    string RoleKey,
+    string DisplayName,
+    string Description,
+    IReadOnlyList<string> PermissionKeys);
+
+/// <summary>Permission that can be assigned to a role.</summary>
+public sealed record PermissionResponse(string PermissionKey, string DisplayName, string Description);
+
+/// <summary>Payload for creating a role.</summary>
+public sealed record CreateRoleRequest
+{
+    [Required, RegularExpression("^[a-z][a-z0-9-]{1,63}$")]
+    public required string RoleKey { get; init; }
+
+    [Required, MaxLength(120)]
+    public required string DisplayName { get; init; }
+
+    [Required, MaxLength(500)]
+    public required string Description { get; init; }
+}
+
+/// <summary>Payload for replacing a role's permission assignments.</summary>
+public sealed record SetRolePermissionsRequest
+{
+    public required IReadOnlyList<string> PermissionKeys { get; init; }
+}
+
+/// <summary>User account with its assigned roles.</summary>
+public sealed record UserAccessResponse(int Id, string Email, IReadOnlyList<string> RoleKeys);
+
+/// <summary>Payload for replacing a user's role assignments.</summary>
+public sealed record SetUserRolesRequest
+{
+    public required IReadOnlyList<string> RoleKeys { get; init; }
+}

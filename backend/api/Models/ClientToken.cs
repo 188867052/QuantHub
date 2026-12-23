@@ -1,1 +1,45 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgovLy8gPHN1bW1hcnk+Ci8vLyDlrqLmiLfor5XnlKgv5q2j5byPIEFQSSB0b2tlbiDnmoTnlLPor7fljZXjgILlrqHmibnpgJrov4fml7bnrb7lj5HkuIDkuKogQ2xpZW50VG9rZW7jgIIKLy8vIFN0YXR1czogUGVuZGluZyAvIEFwcHJvdmVkIC8gUmVqZWN0ZWTjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBUcmlhbFJlcXVlc3QKewogICAgcHVibGljIGludCBJZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIEVtYWlsIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IENvbXBhbnkgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHN0cmluZz8gUHVycG9zZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIFN0YXR1cyB7IGdldDsgc2V0OyB9ID0gIlBlbmRpbmciOwogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0PyBSZXZpZXdlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IFJldmlld05vdGUgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludD8gVG9rZW5JZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgRGF0ZVRpbWVPZmZzZXQgQ3JlYXRlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0KfQoKLy8vIDxzdW1tYXJ5PgovLy8g562+5Y+R57uZ5a6i5oi355qEIEFQSSB0b2tlbuOAguWPquWtmOWTiOW4jO+8jOaYjuaWh+S7heWcqOWuoeaJuemAmui/h+aXtuWxleekuuS4gOasoeOAggovLy8g6LCD55So5qyh5pWw5LiO5pyA6L+R6LCD55So5pe26Ze055Sx5pWw5o2uIEFQSSDor7fmsYLntK/np6/vvIznlKjkuo7lkI7lj7Dnu5/orqHjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBDbGllbnRUb2tlbgp7CiAgICBwdWJsaWMgaW50IElkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgRW1haWwgeyBnZXQ7IHNldDsgfQoKICAgIC8vLyA8c3VtbWFyeT50b2tlbiDnmoQgU0hBLTI1NiDlk4jluIzvvIjljYHlha3ov5vliLbvvInvvIznlKjkuo7pibTmnYPmr5Tlr7njgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIFRva2VuSGFzaCB7IGdldDsgc2V0OyB9CgogICAgLy8vIDxzdW1tYXJ5PuaYjuaWh+WJjee8gO+8iOWmgiBxZl94eHh4eHh4eO+8ie+8jOS7heeUqOS6juWQjuWPsOWxleekuuivhuWIq++8jOS4jeazhOmcsuWujOaVtCB0b2tlbuOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgVG9rZW5QcmVmaXggeyBnZXQ7IHNldDsgfQoKICAgIC8vLyA8c3VtbWFyeT7lrozmlbTmmI7mlocgdG9rZW4g55qE5Y+v6YCG5a+G5paH77yIQUVTLUdDTe+8ie+8jOeUqOS6juOAjOaIkeeahOi0puaIt+OAjemhteWxleekuuOAguWOhuWPsuaVsOaNruWPr+iDveS4uuepuuOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdHJpbmc/IFRva2VuQ2lwaGVyIHsgZ2V0OyBzZXQ7IH0KCiAgICBwdWJsaWMgaW50PyBUcmlhbFJlcXVlc3RJZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgRGF0ZVRpbWVPZmZzZXQgSXNzdWVkQXRVdGMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0IEV4cGlyZXNBdFV0YyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgYm9vbCBJc0VuYWJsZWQgeyBnZXQ7IHNldDsgfSA9IHRydWU7CiAgICBwdWJsaWMgbG9uZyBDYWxsQ291bnQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0PyBMYXN0Q2FsbGVkQXRVdGMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0PyBSZXZva2VkQXRVdGMgeyBnZXQ7IHNldDsgfQp9Cg==
+namespace QuantHub.Api.Models;
+
+/// <summary>
+/// 客户试用/正式 API token 的申请单。审批通过时签发一个 ClientToken。
+/// Status: Pending / Approved / Rejected。
+/// </summary>
+public sealed class TrialRequest
+{
+    public int Id { get; set; }
+    public required string Email { get; set; }
+    public string? Company { get; set; }
+    public string? Purpose { get; set; }
+    public required string Status { get; set; } = "Pending";
+    public DateTimeOffset? ReviewedAtUtc { get; set; }
+    public string? ReviewNote { get; set; }
+    public int? TokenId { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+}
+
+/// <summary>
+/// 签发给客户的 API token。只存哈希，明文仅在审批通过时展示一次。
+/// 调用次数与最近调用时间由数据 API 请求累积，用于后台统计。
+/// </summary>
+public sealed class ClientToken
+{
+    public int Id { get; set; }
+    public required string Email { get; set; }
+
+    /// <summary>token 的 SHA-256 哈希（十六进制），用于鉴权比对。</summary>
+    public required string TokenHash { get; set; }
+
+    /// <summary>明文前缀（如 qf_xxxxxxxx），仅用于后台展示识别，不泄露完整 token。</summary>
+    public required string TokenPrefix { get; set; }
+
+    /// <summary>完整明文 token 的可逆密文（AES-GCM），用于「我的账户」页展示。历史数据可能为空。</summary>
+    public string? TokenCipher { get; set; }
+
+    public int? TrialRequestId { get; set; }
+    public DateTimeOffset IssuedAtUtc { get; set; }
+    public DateTimeOffset ExpiresAtUtc { get; set; }
+    public bool IsEnabled { get; set; } = true;
+    public long CallCount { get; set; }
+    public DateTimeOffset? LastCalledAtUtc { get; set; }
+    public DateTimeOffset? RevokedAtUtc { get; set; }
+}

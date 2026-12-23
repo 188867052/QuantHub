@@ -1,1 +1,110 @@
-dXNpbmcgU3lzdGVtLlRleHQuSnNvbjsKdXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmMuSm9iczsKCi8vLyA8c3VtbWFyeT4KLy8vIOWQjOatpeeQhuadj+S7geOAjOe+juiCoeaMh+aVsOi3n+i4quWfuumHkeOAjSh1cy9pbmRleC90cmFja2luZy1mdW5kKeOAggovLy8g6YGN5Y6G5pys5Zyw5bey5ZCM5q2l55qE5oyH5pWw5Luj56CB77yM6YCQ5Liq5ouJ5Y+W5YW26Lef6Liq5Z+66YeR77yM5oyJICjmjIfmlbAsIOWfuumHkSkg5aSN5ZCI5Li76ZSu5bmC562JIHVwc2VydOOAggovLy8g5L6d6LWW44CM576O6IKh5oyH5pWw5Z+656GA5L+h5oGv44CN5Lu75Yqh5YWI6LeR6L+H5LiA5qyh77yb6Iul5oyH5pWw6KGo5Li656m65YiZ57uZ5Ye65o+Q56S65bm26L+U5ZueIDDjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBMaXhpbmdlclVzSW5kZXhUcmFja2luZ0Z1bmRTeW5jSm9iIDogSVN5bmNKb2IKewogICAgcHVibGljIHN0cmluZyBKb2JLZXkgPT4gImxpeGluZ2VyLnVzX2luZGV4X3RyYWNraW5nX2Z1bmQiOwogICAgcHVibGljIHN0cmluZyBBcGlOYW1lID0+ICJ1cy9pbmRleC90cmFja2luZy1mdW5k77yI55CG5p2P5LuB77yJIjsKICAgIHB1YmxpYyBzdHJpbmcgRGlzcGxheU5hbWUgPT4gIue+juiCoeaMh+aVsOi3n+i4quWfuumHke+8iOeQhuadj+S7gSB0cmFja2luZy1mdW5k77yJIjsKCiAgICBwcml2YXRlIHJlYWRvbmx5IExpeGluZ2VyQ2xpZW50IF9jbGllbnQ7CiAgICBwdWJsaWMgTGl4aW5nZXJVc0luZGV4VHJhY2tpbmdGdW5kU3luY0pvYihMaXhpbmdlckNsaWVudCBjbGllbnQpID0+IF9jbGllbnQgPSBjbGllbnQ7CgogICAgcHVibGljIGFzeW5jIFRhc2s8aW50PiBFeGVjdXRlQXN5bmMoU3luY1J1bkNvbnRleHQgY3R4LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCLlvIDlp4vlkIzmraXnkIbmnY/ku4EgdXMvaW5kZXgvdHJhY2tpbmctZnVuZO+8iOe+juiCoeaMh+aVsOi3n+i4quWfuumHke+8iS4uLiIpOwogICAgICAgIHZhciBjb25uZWN0aW9uID0gYXdhaXQgY3R4LlZhcmlhYmxlcy5HZXRMaXhpbmdlckNvbm5lY3Rpb25Bc3luYyhjdCk7CgogICAgICAgIHZhciBpbmRleENvZGVzID0gYXdhaXQgY3R4LkRiLkxpeGluZ2VyVXNJbmRleGVzCiAgICAgICAgICAgIC5Bc05vVHJhY2tpbmcoKQogICAgICAgICAgICAuU2VsZWN0KGkgPT4gaS5TdG9ja0NvZGUpCiAgICAgICAgICAgIC5XaGVyZShjID0+IGMgIT0gbnVsbCAmJiBjICE9ICIiKQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY3QpOwoKICAgICAgICBpZiAoaW5kZXhDb2Rlcy5Db3VudCA9PSAwKQogICAgICAgIHsKICAgICAgICAgICAgYXdhaXQgY3R4Lldhcm5Bc3luYygi5pys5Zyw5oyH5pWw6KGo5Li656m677yM6K+35YWI6L+Q6KGM44CM576O6IKh5oyH5pWw5Z+656GA5L+h5oGv44CN5ZCM5q2l5Lu75Yqh77yM5YaN6L+Q6KGM5pys5Lu75Yqh44CCIik7CiAgICAgICAgICAgIHJldHVybiAwOwogICAgICAgIH0KCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuW+heWkhOeQhuaMh+aVsCB7aW5kZXhDb2Rlcy5Db3VudH0g5Liq77yae3N0cmluZy5Kb2luKCIsICIsIGluZGV4Q29kZXMpfSIpOwoKICAgICAgICB2YXIgc3luY2VkQXQgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgdmFyIHJvd3MgPSBuZXcgTGlzdDxMaXhpbmdlclVzSW5kZXhUcmFja2luZ0Z1bmQ+KCk7CiAgICAgICAgZm9yZWFjaCAodmFyIGluZGV4Q29kZSBpbiBpbmRleENvZGVzKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIChfLCByYXdSb3dzKSA9IGF3YWl0IF9jbGllbnQuUXVlcnlBc3luYygKICAgICAgICAgICAgICAgIGNvbm5lY3Rpb24sCiAgICAgICAgICAgICAgICAidXMvaW5kZXgvdHJhY2tpbmctZnVuZCIsCiAgICAgICAgICAgICAgICBuZXcgRGljdGlvbmFyeTxzdHJpbmcsIG9iamVjdD8+IHsgWyJzdG9ja0NvZGUiXSA9IGluZGV4Q29kZSB9LAogICAgICAgICAgICAgICAgY3QpOwoKICAgICAgICAgICAgdmFyIGNvdW50ID0gMDsKICAgICAgICAgICAgZm9yZWFjaCAodmFyIGUgaW4gcmF3Um93cykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdmFyIGZ1bmRDb2RlID0gTGl4aW5nZXJVc0luZGV4U3luY0pvYi5TdHIoZSwgInN0b2NrQ29kZSIpOwogICAgICAgICAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UoZnVuZENvZGUpKSBjb250aW51ZTsKICAgICAgICAgICAgICAgIHJvd3MuQWRkKG5ldyBMaXhpbmdlclVzSW5kZXhUcmFja2luZ0Z1bmQKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICBJbmRleENvZGUgPSBpbmRleENvZGUsCiAgICAgICAgICAgICAgICAgICAgU3RvY2tDb2RlID0gZnVuZENvZGUsCiAgICAgICAgICAgICAgICAgICAgTmFtZSA9IExpeGluZ2VyVXNJbmRleFN5bmNKb2IuU3RyKGUsICJuYW1lIiksCiAgICAgICAgICAgICAgICAgICAgU2hvcnROYW1lID0gTGl4aW5nZXJVc0luZGV4U3luY0pvYi5TdHIoZSwgInNob3J0TmFtZSIpLAogICAgICAgICAgICAgICAgICAgIEFyZWFDb2RlID0gTGl4aW5nZXJVc0luZGV4U3luY0pvYi5TdHIoZSwgImFyZWFDb2RlIiksCiAgICAgICAgICAgICAgICAgICAgTWFya2V0ID0gTGl4aW5nZXJVc0luZGV4U3luY0pvYi5TdHIoZSwgIm1hcmtldCIpLAogICAgICAgICAgICAgICAgICAgIEV4Y2hhbmdlID0gTGl4aW5nZXJVc0luZGV4U3luY0pvYi5TdHIoZSwgImV4Y2hhbmdlIiksCiAgICAgICAgICAgICAgICAgICAgRXhjaGFuZ2VUeXBlID0gTGl4aW5nZXJVc0luZGV4U3luY0pvYi5TdHIoZSwgImV4Y2hhbmdlVHlwZSIpLAogICAgICAgICAgICAgICAgICAgIEFzc2V0U2NhbGUgPSBOdW0oZSwgImFzc2V0U2NhbGUiKSwKICAgICAgICAgICAgICAgICAgICBTeW5jZWRBdFV0YyA9IHN5bmNlZEF0CiAgICAgICAgICAgICAgICB9KTsKICAgICAgICAgICAgICAgIGNvdW50Kys7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuaMh+aVsCB7aW5kZXhDb2Rlfe+8muaLieWPliB7Y291bnR9IOWPqui3n+i4quWfuumHkeOAgiIpOwogICAgICAgIH0KCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuaLieWPluWujOaIkO+8muWFsSB7cm93cy5Db3VudH0g6KGM77yI5Y+v6IO95ZCr6Leo5oyH5pWw6YeN5aSN5Z+66YeR77yM5bCG5oyJ5aSN5ZCI5Li76ZSu5Y676YeN77yJ44CCIik7CiAgICAgICAgaWYgKHJvd3MuQ291bnQgPT0gMCkKICAgICAgICB7CiAgICAgICAgICAgIGF3YWl0IGN0eC5XYXJuQXN5bmMoIuaOpeWPo+i/lOWbniAwIOihjO+8jOacrOasoeS4jeWGmeWFpeaVsOaNruW6k+OAgiIpOwogICAgICAgICAgICByZXR1cm4gMDsKICAgICAgICB9CgogICAgICAgIHZhciAoaW5zZXJ0ZWQsIHVwZGF0ZWQpID0gYXdhaXQgVHVzaGFyZVN5bmNIZWxwZXJzLlVwc2VydEFzeW5jKAogICAgICAgICAgICBjdHguRGIsCiAgICAgICAgICAgIGN0eC5EYi5MaXhpbmdlclVzSW5kZXhUcmFja2luZ0Z1bmRzLAogICAgICAgICAgICByb3dzLAogICAgICAgICAgICByID0+IFR1c2hhcmVTeW5jSGVscGVycy5LZXkoci5JbmRleENvZGUsIHIuU3RvY2tDb2RlKSwKICAgICAgICAgICAgZSA9PiBUdXNoYXJlU3luY0hlbHBlcnMuS2V5KGUuSW5kZXhDb2RlLCBlLlN0b2NrQ29kZSksCiAgICAgICAgICAgIHIgPT4gciwKICAgICAgICAgICAgQXBwbHksCiAgICAgICAgICAgIGN0KTsKCiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygkIuWQjOatpeWujOaIkO+8muaWsOWiniB7aW5zZXJ0ZWR9IOihjO+8jOabtOaWsCB7dXBkYXRlZH0g6KGM44CCIik7CiAgICAgICAgcmV0dXJuIGluc2VydGVkICsgdXBkYXRlZDsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIEFwcGx5KExpeGluZ2VyVXNJbmRleFRyYWNraW5nRnVuZCB0YXJnZXQsIExpeGluZ2VyVXNJbmRleFRyYWNraW5nRnVuZCBzcmMpCiAgICB7CiAgICAgICAgdGFyZ2V0Lk5hbWUgPSBzcmMuTmFtZTsKICAgICAgICB0YXJnZXQuU2hvcnROYW1lID0gc3JjLlNob3J0TmFtZTsKICAgICAgICB0YXJnZXQuQXJlYUNvZGUgPSBzcmMuQXJlYUNvZGU7CiAgICAgICAgdGFyZ2V0Lk1hcmtldCA9IHNyYy5NYXJrZXQ7CiAgICAgICAgdGFyZ2V0LkV4Y2hhbmdlID0gc3JjLkV4Y2hhbmdlOwogICAgICAgIHRhcmdldC5FeGNoYW5nZVR5cGUgPSBzcmMuRXhjaGFuZ2VUeXBlOwogICAgICAgIHRhcmdldC5Bc3NldFNjYWxlID0gc3JjLkFzc2V0U2NhbGU7CiAgICAgICAgdGFyZ2V0LlN5bmNlZEF0VXRjID0gc3JjLlN5bmNlZEF0VXRjOwogICAgfQoKICAgIGludGVybmFsIHN0YXRpYyBkb3VibGU/IE51bShKc29uRWxlbWVudCBlLCBzdHJpbmcgbmFtZSkKICAgICAgICA9PiBlLlRyeUdldFByb3BlcnR5KG5hbWUsIG91dCB2YXIgdikgJiYgdi5WYWx1ZUtpbmQgPT0gSnNvblZhbHVlS2luZC5OdW1iZXIgJiYgdi5UcnlHZXREb3VibGUob3V0IHZhciBkKQogICAgICAgICAgICA/IGQKICAgICAgICAgICAgOiBudWxsOwp9Cg==
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步理杏仁「美股指数跟踪基金」(us/index/tracking-fund)。
+/// 遍历本地已同步的指数代码，逐个拉取其跟踪基金，按 (指数, 基金) 复合主键幂等 upsert。
+/// 依赖「美股指数基础信息」任务先跑过一次；若指数表为空则给出提示并返回 0。
+/// </summary>
+public sealed class LixingerUsIndexTrackingFundSyncJob : ISyncJob
+{
+    public string JobKey => "lixinger.us_index_tracking_fund";
+    public string ApiName => "us/index/tracking-fund（理杏仁）";
+    public string DisplayName => "美股指数跟踪基金（理杏仁 tracking-fund）";
+
+    private readonly LixingerClient _client;
+    public LixingerUsIndexTrackingFundSyncJob(LixingerClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync("开始同步理杏仁 us/index/tracking-fund（美股指数跟踪基金）...");
+        var connection = await ctx.Variables.GetLixingerConnectionAsync(ct);
+
+        var indexCodes = await ctx.Db.LixingerUsIndexes
+            .AsNoTracking()
+            .Select(i => i.StockCode)
+            .Where(c => c != null && c != "")
+            .ToListAsync(ct);
+
+        if (indexCodes.Count == 0)
+        {
+            await ctx.WarnAsync("本地指数表为空，请先运行「美股指数基础信息」同步任务，再运行本任务。");
+            return 0;
+        }
+
+        await ctx.InfoAsync($"待处理指数 {indexCodes.Count} 个：{string.Join(", ", indexCodes)}");
+
+        var syncedAt = DateTime.UtcNow;
+        var rows = new List<LixingerUsIndexTrackingFund>();
+        foreach (var indexCode in indexCodes)
+        {
+            var (_, rawRows) = await _client.QueryAsync(
+                connection,
+                "us/index/tracking-fund",
+                new Dictionary<string, object?> { ["stockCode"] = indexCode },
+                ct);
+
+            var count = 0;
+            foreach (var e in rawRows)
+            {
+                var fundCode = LixingerUsIndexSyncJob.Str(e, "stockCode");
+                if (string.IsNullOrWhiteSpace(fundCode)) continue;
+                rows.Add(new LixingerUsIndexTrackingFund
+                {
+                    IndexCode = indexCode,
+                    StockCode = fundCode,
+                    Name = LixingerUsIndexSyncJob.Str(e, "name"),
+                    ShortName = LixingerUsIndexSyncJob.Str(e, "shortName"),
+                    AreaCode = LixingerUsIndexSyncJob.Str(e, "areaCode"),
+                    Market = LixingerUsIndexSyncJob.Str(e, "market"),
+                    Exchange = LixingerUsIndexSyncJob.Str(e, "exchange"),
+                    ExchangeType = LixingerUsIndexSyncJob.Str(e, "exchangeType"),
+                    AssetScale = Num(e, "assetScale"),
+                    SyncedAtUtc = syncedAt
+                });
+                count++;
+            }
+            await ctx.InfoAsync($"指数 {indexCode}：拉取 {count} 只跟踪基金。");
+        }
+
+        await ctx.InfoAsync($"拉取完成：共 {rows.Count} 行（可能含跨指数重复基金，将按复合主键去重）。");
+        if (rows.Count == 0)
+        {
+            await ctx.WarnAsync("接口返回 0 行，本次不写入数据库。");
+            return 0;
+        }
+
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.LixingerUsIndexTrackingFunds,
+            rows,
+            r => TushareSyncHelpers.Key(r.IndexCode, r.StockCode),
+            e => TushareSyncHelpers.Key(e.IndexCode, e.StockCode),
+            r => r,
+            Apply,
+            ct);
+
+        await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(LixingerUsIndexTrackingFund target, LixingerUsIndexTrackingFund src)
+    {
+        target.Name = src.Name;
+        target.ShortName = src.ShortName;
+        target.AreaCode = src.AreaCode;
+        target.Market = src.Market;
+        target.Exchange = src.Exchange;
+        target.ExchangeType = src.ExchangeType;
+        target.AssetScale = src.AssetScale;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+
+    internal static double? Num(JsonElement e, string name)
+        => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out var d)
+            ? d
+            : null;
+}

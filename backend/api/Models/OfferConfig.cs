@@ -1,1 +1,17 @@
-dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsLkRhdGFBbm5vdGF0aW9uczsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCi8vLyA8c3VtbWFyeT4NCi8vLyDnrqHnkIblkI7lj7Dlr7nmn5DkuKrllYblk4HvvIjlpZfppJAgLyDljZXpobnmlbDmja7vvInnmoTov5DooYzml7bopobnm5bphY3nva7jgIINCi8vLyDmnKrphY3nva7nmoTooYzku6UgT2ZmZXJDYXRhbG9nIOmdmeaAgeWumuS5ieS4uuWfuuW6le+8m+mFjee9ruS6huWImeimhuebluS7t+agvOOAgeWOn+S7t+S4juS4iuS4i+aetueKtuaAgeOAgg0KLy8vIDwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgY2xhc3MgT2ZmZXJDb25maWcNCnsNCiAgICBbS2V5XQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgT2ZmZXJJZCB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIGRlY2ltYWw/IFByaWNlIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgZGVjaW1hbD8gT3JpZ2luYWxQcmljZSB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIGJvb2wgSXNBY3RpdmUgeyBnZXQ7IHNldDsgfSA9IHRydWU7DQogICAgcHVibGljIERhdGVUaW1lIFVwZGF0ZWRBdFV0YyB7IGdldDsgc2V0OyB9DQp9DQo=
+using System.ComponentModel.DataAnnotations;
+
+namespace QuantHub.Api.Models;
+
+/// <summary>
+/// 管理后台对某个商品（套餐 / 单项数据）的运行时覆盖配置。
+/// 未配置的行以 OfferCatalog 静态定义为基底；配置了则覆盖价格、原价与上下架状态。
+/// </summary>
+public sealed class OfferConfig
+{
+    [Key]
+    public required string OfferId { get; set; }
+    public decimal? Price { get; set; }
+    public decimal? OriginalPrice { get; set; }
+    public bool IsActive { get; set; } = true;
+    public DateTime UpdatedAtUtc { get; set; }
+}

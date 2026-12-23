@@ -1,1 +1,85 @@
-dXNpbmcgU3lzdGVtLlRleHQuSnNvbjsKdXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmMuSm9iczsKCi8vLyA8c3VtbWFyeT4KLy8vIOWQjOatpeeQhuadj+S7geOAjOe+juiCoeaMh+aVsOWfuuehgOS/oeaBr+OAjSh1cy9pbmRleCnjgIIKLy8vIOWFqOmHj+aLieWPlu+8jOaMiSBzdG9ja0NvZGUg5bmC562JIHVwc2VydO+8m+WPquaPkuWFpS/mm7TmlrDvvIzkuI3liKDpmaTmnKzlnLDlrZjph4/jgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBMaXhpbmdlclVzSW5kZXhTeW5jSm9iIDogSVN5bmNKb2IKewogICAgcHVibGljIHN0cmluZyBKb2JLZXkgPT4gImxpeGluZ2VyLnVzX2luZGV4IjsKICAgIHB1YmxpYyBzdHJpbmcgQXBpTmFtZSA9PiAidXMvaW5kZXjvvIjnkIbmnY/ku4HvvIkiOwogICAgcHVibGljIHN0cmluZyBEaXNwbGF5TmFtZSA9PiAi576O6IKh5oyH5pWw5Z+656GA5L+h5oGv77yI55CG5p2P5LuBIHVzL2luZGV477yJIjsKCiAgICBwcml2YXRlIHJlYWRvbmx5IExpeGluZ2VyQ2xpZW50IF9jbGllbnQ7CiAgICBwdWJsaWMgTGl4aW5nZXJVc0luZGV4U3luY0pvYihMaXhpbmdlckNsaWVudCBjbGllbnQpID0+IF9jbGllbnQgPSBjbGllbnQ7CgogICAgcHVibGljIGFzeW5jIFRhc2s8aW50PiBFeGVjdXRlQXN5bmMoU3luY1J1bkNvbnRleHQgY3R4LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCLlvIDlp4vlkIzmraXnkIbmnY/ku4EgdXMvaW5kZXjvvIjnvo7ogqHmjIfmlbDln7rnoYDkv6Hmga/vvIkuLi4iKTsKICAgICAgICB2YXIgY29ubmVjdGlvbiA9IGF3YWl0IGN0eC5WYXJpYWJsZXMuR2V0TGl4aW5nZXJDb25uZWN0aW9uQXN5bmMoY3QpOwoKICAgICAgICB2YXIgKF8sIHJhd1Jvd3MpID0gYXdhaXQgX2NsaWVudC5RdWVyeUFzeW5jKAogICAgICAgICAgICBjb25uZWN0aW9uLCAidXMvaW5kZXgiLCBuZXcgRGljdGlvbmFyeTxzdHJpbmcsIG9iamVjdD8+IHsgWyJwYWdlSW5kZXgiXSA9IDAgfSwgY3QpOwoKICAgICAgICB2YXIgc3luY2VkQXQgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgdmFyIHJvd3MgPSBuZXcgTGlzdDxMaXhpbmdlclVzSW5kZXg+KCk7CiAgICAgICAgZm9yZWFjaCAodmFyIGUgaW4gcmF3Um93cykKICAgICAgICB7CiAgICAgICAgICAgIHZhciBjb2RlID0gU3RyKGUsICJzdG9ja0NvZGUiKTsKICAgICAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UoY29kZSkpIGNvbnRpbnVlOwogICAgICAgICAgICByb3dzLkFkZChuZXcgTGl4aW5nZXJVc0luZGV4CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIFN0b2NrQ29kZSA9IGNvZGUsCiAgICAgICAgICAgICAgICBOYW1lID0gU3RyKGUsICJuYW1lIiksCiAgICAgICAgICAgICAgICBBcmVhQ29kZSA9IFN0cihlLCAiYXJlYUNvZGUiKSwKICAgICAgICAgICAgICAgIE1hcmtldCA9IFN0cihlLCAibWFya2V0IiksCiAgICAgICAgICAgICAgICBDdXJyZW5jeSA9IFN0cihlLCAiY3VycmVuY3kiKSwKICAgICAgICAgICAgICAgIEZzVGFibGVUeXBlID0gU3RyKGUsICJmc1RhYmxlVHlwZSIpLAogICAgICAgICAgICAgICAgU291cmNlID0gU3RyKGUsICJzb3VyY2UiKSwKICAgICAgICAgICAgICAgIExhdW5jaERhdGUgPSBTdHIoZSwgImxhdW5jaERhdGUiKSwKICAgICAgICAgICAgICAgIENhbGN1bGF0aW9uTWV0aG9kID0gU3RyKGUsICJjYWxjdWxhdGlvbk1ldGhvZCIpLAogICAgICAgICAgICAgICAgU3luY2VkQXRVdGMgPSBzeW5jZWRBdAogICAgICAgICAgICB9KTsKICAgICAgICB9CgogICAgICAgIGF3YWl0IGN0eC5JbmZvQXN5bmMoJCLmi4nlj5blrozmiJDvvJp7cm93cy5Db3VudH0g6KGM44CCIik7CiAgICAgICAgaWYgKHJvd3MuQ291bnQgPT0gMCkKICAgICAgICB7CiAgICAgICAgICAgIGF3YWl0IGN0eC5XYXJuQXN5bmMoIuaOpeWPo+i/lOWbniAwIOihjO+8jOacrOasoeS4jeWGmeWFpeaVsOaNruW6k+OAgiIpOwogICAgICAgICAgICByZXR1cm4gMDsKICAgICAgICB9CgogICAgICAgIHZhciAoaW5zZXJ0ZWQsIHVwZGF0ZWQpID0gYXdhaXQgVHVzaGFyZVN5bmNIZWxwZXJzLlVwc2VydEFzeW5jKAogICAgICAgICAgICBjdHguRGIsCiAgICAgICAgICAgIGN0eC5EYi5MaXhpbmdlclVzSW5kZXhlcywKICAgICAgICAgICAgcm93cywKICAgICAgICAgICAgciA9PiBUdXNoYXJlU3luY0hlbHBlcnMuS2V5KHIuU3RvY2tDb2RlKSwKICAgICAgICAgICAgZSA9PiBUdXNoYXJlU3luY0hlbHBlcnMuS2V5KGUuU3RvY2tDb2RlKSwKICAgICAgICAgICAgciA9PiByLAogICAgICAgICAgICBBcHBseSwKICAgICAgICAgICAgY3QpOwoKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5ZCM5q2l5a6M5oiQ77ya5paw5aKeIHtpbnNlcnRlZH0g6KGM77yM5pu05pawIHt1cGRhdGVkfSDooYzjgIIiKTsKICAgICAgICByZXR1cm4gaW5zZXJ0ZWQgKyB1cGRhdGVkOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIHZvaWQgQXBwbHkoTGl4aW5nZXJVc0luZGV4IHRhcmdldCwgTGl4aW5nZXJVc0luZGV4IHNyYykKICAgIHsKICAgICAgICB0YXJnZXQuTmFtZSA9IHNyYy5OYW1lOwogICAgICAgIHRhcmdldC5BcmVhQ29kZSA9IHNyYy5BcmVhQ29kZTsKICAgICAgICB0YXJnZXQuTWFya2V0ID0gc3JjLk1hcmtldDsKICAgICAgICB0YXJnZXQuQ3VycmVuY3kgPSBzcmMuQ3VycmVuY3k7CiAgICAgICAgdGFyZ2V0LkZzVGFibGVUeXBlID0gc3JjLkZzVGFibGVUeXBlOwogICAgICAgIHRhcmdldC5Tb3VyY2UgPSBzcmMuU291cmNlOwogICAgICAgIHRhcmdldC5MYXVuY2hEYXRlID0gc3JjLkxhdW5jaERhdGU7CiAgICAgICAgdGFyZ2V0LkNhbGN1bGF0aW9uTWV0aG9kID0gc3JjLkNhbGN1bGF0aW9uTWV0aG9kOwogICAgICAgIHRhcmdldC5TeW5jZWRBdFV0YyA9IHNyYy5TeW5jZWRBdFV0YzsKICAgIH0KCiAgICBpbnRlcm5hbCBzdGF0aWMgc3RyaW5nPyBTdHIoSnNvbkVsZW1lbnQgZSwgc3RyaW5nIG5hbWUpCiAgICAgICAgPT4gZS5UcnlHZXRQcm9wZXJ0eShuYW1lLCBvdXQgdmFyIHYpICYmIHYuVmFsdWVLaW5kID09IEpzb25WYWx1ZUtpbmQuU3RyaW5nID8gdi5HZXRTdHJpbmcoKSA6IG51bGw7Cn0K
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 同步理杏仁「美股指数基础信息」(us/index)。
+/// 全量拉取，按 stockCode 幂等 upsert；只插入/更新，不删除本地存量。
+/// </summary>
+public sealed class LixingerUsIndexSyncJob : ISyncJob
+{
+    public string JobKey => "lixinger.us_index";
+    public string ApiName => "us/index（理杏仁）";
+    public string DisplayName => "美股指数基础信息（理杏仁 us/index）";
+
+    private readonly LixingerClient _client;
+    public LixingerUsIndexSyncJob(LixingerClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync("开始同步理杏仁 us/index（美股指数基础信息）...");
+        var connection = await ctx.Variables.GetLixingerConnectionAsync(ct);
+
+        var (_, rawRows) = await _client.QueryAsync(
+            connection, "us/index", new Dictionary<string, object?> { ["pageIndex"] = 0 }, ct);
+
+        var syncedAt = DateTime.UtcNow;
+        var rows = new List<LixingerUsIndex>();
+        foreach (var e in rawRows)
+        {
+            var code = Str(e, "stockCode");
+            if (string.IsNullOrWhiteSpace(code)) continue;
+            rows.Add(new LixingerUsIndex
+            {
+                StockCode = code,
+                Name = Str(e, "name"),
+                AreaCode = Str(e, "areaCode"),
+                Market = Str(e, "market"),
+                Currency = Str(e, "currency"),
+                FsTableType = Str(e, "fsTableType"),
+                Source = Str(e, "source"),
+                LaunchDate = Str(e, "launchDate"),
+                CalculationMethod = Str(e, "calculationMethod"),
+                SyncedAtUtc = syncedAt
+            });
+        }
+
+        await ctx.InfoAsync($"拉取完成：{rows.Count} 行。");
+        if (rows.Count == 0)
+        {
+            await ctx.WarnAsync("接口返回 0 行，本次不写入数据库。");
+            return 0;
+        }
+
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.LixingerUsIndexes,
+            rows,
+            r => TushareSyncHelpers.Key(r.StockCode),
+            e => TushareSyncHelpers.Key(e.StockCode),
+            r => r,
+            Apply,
+            ct);
+
+        await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(LixingerUsIndex target, LixingerUsIndex src)
+    {
+        target.Name = src.Name;
+        target.AreaCode = src.AreaCode;
+        target.Market = src.Market;
+        target.Currency = src.Currency;
+        target.FsTableType = src.FsTableType;
+        target.Source = src.Source;
+        target.LaunchDate = src.LaunchDate;
+        target.CalculationMethod = src.CalculationMethod;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+
+    internal static string? Str(JsonElement e, string name)
+        => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+}

@@ -1,1 +1,94 @@
-dXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOwp1c2luZyBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7CnVzaW5nIFh1bml0OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsKCi8vLyA8c3VtbWFyeT4KLy8vIExvY2tzIHRoZSBEREwgcmVhZCB1c2VkIGJ5IEFkbWluRGF0YWJhc2VDb250cm9sbGVyLkdldERkbDoKLy8vIENSRUFURSBUQUJMRSBwbHVzIHVzZXIgaW5kZXhlcyBhcmUgcmV0dXJuZWQsIHdoaWxlIHNxbGl0ZV9hdXRvaW5kZXhfKiAoc3FsIElTIE5VTEwpCi8vLyBhbmQgb3RoZXIgdGFibGVzJyBpbmRleGVzIGFyZSBleGNsdWRlZC4KLy8vIDwvc3VtbWFyeT4KcHVibGljIGNsYXNzIEFkbWluRGF0YWJhc2VEZGxUZXN0cwp7CiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIFJlYWREZGxfUmV0dXJuc0NyZWF0ZVRhYmxlQW5kVXNlckluZGV4ZXMoKQogICAgewogICAgICAgIHVzaW5nIHZhciBjb25uZWN0aW9uID0gbmV3IFNxbGl0ZUNvbm5lY3Rpb24oIkRhdGEgU291cmNlPTptZW1vcnk6Iik7CiAgICAgICAgYXdhaXQgY29ubmVjdGlvbi5PcGVuQXN5bmMoKTsKICAgICAgICBhd2FpdCBFeGVjQXN5bmMoY29ubmVjdGlvbiwgIkNSRUFURSBUQUJMRSBbU2FtcGxlXSAoW0lkXSBJTlRFR0VSIFBSSU1BUlkgS0VZLCBbTmFtZV0gVEVYVCBOT1QgTlVMTCkiKTsKICAgICAgICBhd2FpdCBFeGVjQXN5bmMoY29ubmVjdGlvbiwgIkNSRUFURSBJTkRFWCBbSVhfU2FtcGxlX05hbWVdIE9OIFtTYW1wbGVdIChbTmFtZV0pIik7CgogICAgICAgIHZhciBkZGwgPSBhd2FpdCBBZG1pbkRhdGFiYXNlQ29udHJvbGxlci5SZWFkRGRsQXN5bmMoY29ubmVjdGlvbiwgIlNhbXBsZSIsIGRlZmF1bHQpOwoKICAgICAgICBBc3NlcnQuTm90TnVsbChkZGwpOwogICAgICAgIEFzc2VydC5Db250YWlucygiQ1JFQVRFIFRBQkxFIiwgZGRsIS5WYWx1ZS5DcmVhdGVTcWwsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpOwogICAgICAgIEFzc2VydC5Db250YWlucygiW1NhbXBsZV0iLCBkZGwuVmFsdWUuQ3JlYXRlU3FsKTsKICAgICAgICBBc3NlcnQuU2luZ2xlKGRkbC5WYWx1ZS5JbmRleGVzKTsKICAgICAgICBBc3NlcnQuQ29udGFpbnMoIklYX1NhbXBsZV9OYW1lIiwgZGRsLlZhbHVlLkluZGV4ZXNbMF0sIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgUmVhZERkbF9FeGNsdWRlc0F1dG9JbmRleGVzQW5kT3RoZXJUYWJsZXMoKQogICAgewogICAgICAgIHVzaW5nIHZhciBjb25uZWN0aW9uID0gbmV3IFNxbGl0ZUNvbm5lY3Rpb24oIkRhdGEgU291cmNlPTptZW1vcnk6Iik7CiAgICAgICAgYXdhaXQgY29ubmVjdGlvbi5PcGVuQXN5bmMoKTsKICAgICAgICAvLyBVTklRVUUg57qm5p2f5Lya6Ieq5Yqo5Yib5bu6IHNxbGl0ZV9hdXRvaW5kZXhfKu+8jOWFtiBzcWwg5Li6IE5VTEzvvIzlupTooqvov4fmu6TjgIIKICAgICAgICBhd2FpdCBFeGVjQXN5bmMoY29ubmVjdGlvbiwgIkNSRUFURSBUQUJMRSBbVF0gKFtJZF0gSU5URUdFUiBQUklNQVJZIEtFWSwgW0NvZGVdIFRFWFQgVU5JUVVFKSIpOwogICAgICAgIGF3YWl0IEV4ZWNBc3luYyhjb25uZWN0aW9uLCAiQ1JFQVRFIFRBQkxFIFtPdGhlcl0gKFtJZF0gSU5URUdFUikiKTsKICAgICAgICBhd2FpdCBFeGVjQXN5bmMoY29ubmVjdGlvbiwgIkNSRUFURSBJTkRFWCBbSVhfT3RoZXJfSWRdIE9OIFtPdGhlcl0gKFtJZF0pIik7CgogICAgICAgIHZhciBkZGwgPSBhd2FpdCBBZG1pbkRhdGFiYXNlQ29udHJvbGxlci5SZWFkRGRsQXN5bmMoY29ubmVjdGlvbiwgIlQiLCBkZWZhdWx0KTsKCiAgICAgICAgQXNzZXJ0Lk5vdE51bGwoZGRsKTsKICAgICAgICBBc3NlcnQuRW1wdHkoZGRsIS5WYWx1ZS5JbmRleGVzKTsKICAgICAgICBBc3NlcnQuRG9lc05vdENvbnRhaW4oIk90aGVyIiwgZGRsLlZhbHVlLkNyZWF0ZVNxbCwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsSWdub3JlQ2FzZSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzayBSZWFkRGRsX09uTWlzc2luZ1RhYmxlX1JldHVybnNOdWxsKCkKICAgIHsKICAgICAgICB1c2luZyB2YXIgY29ubmVjdGlvbiA9IG5ldyBTcWxpdGVDb25uZWN0aW9uKCJEYXRhIFNvdXJjZT06bWVtb3J5OiIpOwogICAgICAgIGF3YWl0IGNvbm5lY3Rpb24uT3BlbkFzeW5jKCk7CgogICAgICAgIHZhciBkZGwgPSBhd2FpdCBBZG1pbkRhdGFiYXNlQ29udHJvbGxlci5SZWFkRGRsQXN5bmMoY29ubmVjdGlvbiwgIk1pc3NpbmciLCBkZWZhdWx0KTsKCiAgICAgICAgQXNzZXJ0Lk51bGwoZGRsKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIFJlYWREZGxfTm9ybWFsaXplc0RvdWJsZVF1b3RlZElkZW50aWZpZXJzVG9CcmFja2V0cygpCiAgICB7CiAgICAgICAgdXNpbmcgdmFyIGNvbm5lY3Rpb24gPSBuZXcgU3FsaXRlQ29ubmVjdGlvbigiRGF0YSBTb3VyY2U9Om1lbW9yeToiKTsKICAgICAgICBhd2FpdCBjb25uZWN0aW9uLk9wZW5Bc3luYygpOwogICAgICAgIC8vIEVGIENvcmUg5bu66KGo55So5Y+M5byV5Y+377yM6K+75Y+W5pe25bqU57uf5LiA5Li65pa55ous5Y+377yM5LiOIFRhYmxlcyDohJrmnKzpo47moLzkuIDoh7TjgIIKICAgICAgICBhd2FpdCBFeGVjQXN5bmMoY29ubmVjdGlvbiwKICAgICAgICAgICAgIkNSRUFURSBUQUJMRSBcIlVzZXJzXCIgKFwiSWRcIiBJTlRFR0VSIFBSSU1BUlkgS0VZLCBcIkVtYWlsXCIgVEVYVCBOT1QgTlVMTCkiKTsKICAgICAgICBhd2FpdCBFeGVjQXN5bmMoY29ubmVjdGlvbiwgIkNSRUFURSBJTkRFWCBcIklYX1VzZXJzX0VtYWlsXCIgT04gXCJVc2Vyc1wiIChcIkVtYWlsXCIpIik7CgogICAgICAgIHZhciBkZGwgPSBhd2FpdCBBZG1pbkRhdGFiYXNlQ29udHJvbGxlci5SZWFkRGRsQXN5bmMoY29ubmVjdGlvbiwgIlVzZXJzIiwgZGVmYXVsdCk7CgogICAgICAgIEFzc2VydC5Ob3ROdWxsKGRkbCk7CiAgICAgICAgQXNzZXJ0LkNvbnRhaW5zKCJbVXNlcnNdIiwgZGRsIS5WYWx1ZS5DcmVhdGVTcWwpOwogICAgICAgIEFzc2VydC5Db250YWlucygiW0VtYWlsXSIsIGRkbC5WYWx1ZS5DcmVhdGVTcWwpOwogICAgICAgIEFzc2VydC5Eb2VzTm90Q29udGFpbignIicsIGRkbC5WYWx1ZS5DcmVhdGVTcWwpOwogICAgICAgIEFzc2VydC5Db250YWlucygiW0lYX1VzZXJzX0VtYWlsXSIsIGRkbC5WYWx1ZS5JbmRleGVzWzBdKTsKICAgICAgICBBc3NlcnQuRG9lc05vdENvbnRhaW4oJyInLCBkZGwuVmFsdWUuSW5kZXhlc1swXSk7CiAgICB9CgogICAgW1RoZW9yeV0KICAgIFtJbmxpbmVEYXRhKCJDUkVBVEUgVEFCTEUgXCJUXCIgKFwiTmFtZVwiIFRFWFQgREVGQVVMVCAnYVwiYicpIiwgIkNSRUFURSBUQUJMRSBbVF0gKFtOYW1lXSBURVhUIERFRkFVTFQgJ2FcImInKSIpXQogICAgW0lubGluZURhdGEoIkNSRUFURSBUQUJMRSBbVF0gKFtJZF0gSU5URUdFUikiLCAiQ1JFQVRFIFRBQkxFIFtUXSAoW0lkXSBJTlRFR0VSKSIpXQogICAgW0lubGluZURhdGEoIkNSRUFURSBUQUJMRSBcIlRcIiAoXCJBXCIgVEVYVCwgXCJCXCIgVEVYVCkiLCAiQ1JFQVRFIFRBQkxFIFtUXSAoW0FdIFRFWFQsIFtCXSBURVhUKSIpXQogICAgcHVibGljIHZvaWQgTm9ybWFsaXplSWRlbnRpZmllclF1b3Rlc19Pbmx5Q29udmVydHNJZGVudGlmaWVycyhzdHJpbmcgaW5wdXQsIHN0cmluZyBleHBlY3RlZCkKICAgIHsKICAgICAgICBBc3NlcnQuRXF1YWwoZXhwZWN0ZWQsIEFkbWluRGF0YWJhc2VDb250cm9sbGVyLk5vcm1hbGl6ZUlkZW50aWZpZXJRdW90ZXMoaW5wdXQpKTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrIEV4ZWNBc3luYyhTcWxpdGVDb25uZWN0aW9uIGNvbm5lY3Rpb24sIHN0cmluZyBzcWwpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNtZCA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpOwogICAgICAgIGNtZC5Db21tYW5kVGV4dCA9IHNxbDsKICAgICAgICBhd2FpdCBjbWQuRXhlY3V0ZU5vblF1ZXJ5QXN5bmMoKTsKICAgIH0KfQo=
+using Microsoft.Data.Sqlite;
+using QuantHub.Api.Controllers;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// Locks the DDL read used by AdminDatabaseController.GetDdl:
+/// CREATE TABLE plus user indexes are returned, while sqlite_autoindex_* (sql IS NULL)
+/// and other tables' indexes are excluded.
+/// </summary>
+public class AdminDatabaseDdlTests
+{
+    [Fact]
+    public async Task ReadDdl_ReturnsCreateTableAndUserIndexes()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await ExecAsync(connection, "CREATE TABLE [Sample] ([Id] INTEGER PRIMARY KEY, [Name] TEXT NOT NULL)");
+        await ExecAsync(connection, "CREATE INDEX [IX_Sample_Name] ON [Sample] ([Name])");
+
+        var ddl = await AdminDatabaseController.ReadDdlAsync(connection, "Sample", default);
+
+        Assert.NotNull(ddl);
+        Assert.Contains("CREATE TABLE", ddl!.Value.CreateSql, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("[Sample]", ddl.Value.CreateSql);
+        Assert.Single(ddl.Value.Indexes);
+        Assert.Contains("IX_Sample_Name", ddl.Value.Indexes[0], StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task ReadDdl_ExcludesAutoIndexesAndOtherTables()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        // UNIQUE 约束会自动创建 sqlite_autoindex_*，其 sql 为 NULL，应被过滤。
+        await ExecAsync(connection, "CREATE TABLE [T] ([Id] INTEGER PRIMARY KEY, [Code] TEXT UNIQUE)");
+        await ExecAsync(connection, "CREATE TABLE [Other] ([Id] INTEGER)");
+        await ExecAsync(connection, "CREATE INDEX [IX_Other_Id] ON [Other] ([Id])");
+
+        var ddl = await AdminDatabaseController.ReadDdlAsync(connection, "T", default);
+
+        Assert.NotNull(ddl);
+        Assert.Empty(ddl!.Value.Indexes);
+        Assert.DoesNotContain("Other", ddl.Value.CreateSql, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task ReadDdl_OnMissingTable_ReturnsNull()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+
+        var ddl = await AdminDatabaseController.ReadDdlAsync(connection, "Missing", default);
+
+        Assert.Null(ddl);
+    }
+
+    [Fact]
+    public async Task ReadDdl_NormalizesDoubleQuotedIdentifiersToBrackets()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        // EF Core 建表用双引号，读取时应统一为方括号，与 Tables 脚本风格一致。
+        await ExecAsync(connection,
+            "CREATE TABLE \"Users\" (\"Id\" INTEGER PRIMARY KEY, \"Email\" TEXT NOT NULL)");
+        await ExecAsync(connection, "CREATE INDEX \"IX_Users_Email\" ON \"Users\" (\"Email\")");
+
+        var ddl = await AdminDatabaseController.ReadDdlAsync(connection, "Users", default);
+
+        Assert.NotNull(ddl);
+        Assert.Contains("[Users]", ddl!.Value.CreateSql);
+        Assert.Contains("[Email]", ddl.Value.CreateSql);
+        Assert.DoesNotContain('"', ddl.Value.CreateSql);
+        Assert.Contains("[IX_Users_Email]", ddl.Value.Indexes[0]);
+        Assert.DoesNotContain('"', ddl.Value.Indexes[0]);
+    }
+
+    [Theory]
+    [InlineData("CREATE TABLE \"T\" (\"Name\" TEXT DEFAULT 'a\"b')", "CREATE TABLE [T] ([Name] TEXT DEFAULT 'a\"b')")]
+    [InlineData("CREATE TABLE [T] ([Id] INTEGER)", "CREATE TABLE [T] ([Id] INTEGER)")]
+    [InlineData("CREATE TABLE \"T\" (\"A\" TEXT, \"B\" TEXT)", "CREATE TABLE [T] ([A] TEXT, [B] TEXT)")]
+    public void NormalizeIdentifierQuotes_OnlyConvertsIdentifiers(string input, string expected)
+    {
+        Assert.Equal(expected, AdminDatabaseController.NormalizeIdentifierQuotes(input));
+    }
+
+    private static async Task ExecAsync(SqliteConnection connection, string sql)
+    {
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = sql;
+        await cmd.ExecuteNonQueryAsync();
+    }
+}

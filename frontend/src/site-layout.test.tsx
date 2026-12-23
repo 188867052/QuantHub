@@ -1,1 +1,56 @@
-aW1wb3J0IHsgZmlyZUV2ZW50LCByZW5kZXIsIHNjcmVlbiB9IGZyb20gIkB0ZXN0aW5nLWxpYnJhcnkvcmVhY3QiOwppbXBvcnQgeyBNZW1vcnlSb3V0ZXIgfSBmcm9tICJyZWFjdC1yb3V0ZXItZG9tIjsKaW1wb3J0IHsgZGVzY3JpYmUsIGV4cGVjdCwgaXQgfSBmcm9tICJ2aXRlc3QiOwppbXBvcnQgeyBCcmFuZCB9IGZyb20gIi4vc2l0ZS1sYXlvdXQiOwppbXBvcnQgeyBTU09fU0lURVMgfSBmcm9tICIuL2xpYi9zaXRlcyI7Cgpjb25zdCByZW5kZXJCcmFuZCA9ICgpID0+IHJlbmRlcig8TWVtb3J5Um91dGVyPjxCcmFuZCAvPjwvTWVtb3J5Um91dGVyPik7CgpkZXNjcmliZSgi5bem5LiK6KeS5ZOB54mM5ZCN56uZ54K55YiH5o2iIiwgKCkgPT4gewogIGl0KCLpu5jorqTmlLbotbfvvIzlj6rmnInkuIDkuKrliIfmjaLnq5nngrnmjInpkq7vvIzlk4HniYzlkI3kuLogcXVhbnRodWIiLCAoKSA9PiB7CiAgICByZW5kZXJCcmFuZCgpOwogICAgZXhwZWN0KHNjcmVlbi5nZXRCeVJvbGUoImJ1dHRvbiIsIHsgbmFtZTogIuWIh+aNouermeeCuSIgfSkpLnRvSGF2ZUF0dHJpYnV0ZSgiYXJpYS1leHBhbmRlZCIsICJmYWxzZSIpOwogICAgZXhwZWN0KHNjcmVlbi5nZXRCeVJvbGUoImJ1dHRvbiIsIHsgbmFtZTogIuWIh+aNouermeeCuSIgfSkpLnRvSGF2ZVRleHRDb250ZW50KCJxdWFudGh1YiIpOwogICAgZXhwZWN0KHNjcmVlbi5xdWVyeUJ5Um9sZSgibWVudSIsIHsgbmFtZTogIuWIh+aNouermeeCuSIgfSkpLm5vdC50b0JlSW5UaGVEb2N1bWVudCgpOwogIH0pOwoKICBpdCgi54K55Ye75bGV5byA5LiL5ouJ77yM5YiX5Ye6IFNTT19TSVRFUyDph4znmoTnq5nngrkiLCAoKSA9PiB7CiAgICByZW5kZXJCcmFuZCgpOwogICAgZmlyZUV2ZW50LmNsaWNrKHNjcmVlbi5nZXRCeVJvbGUoImJ1dHRvbiIsIHsgbmFtZTogIuWIh+aNouermeeCuSIgfSkpOwogICAgZXhwZWN0KHNjcmVlbi5nZXRCeVJvbGUoImJ1dHRvbiIsIHsgbmFtZTogIuWIh+aNouermeeCuSIgfSkpLnRvSGF2ZUF0dHJpYnV0ZSgiYXJpYS1leHBhbmRlZCIsICJ0cnVlIik7CiAgICBleHBlY3Qoc2NyZWVuLmdldEJ5Um9sZSgibWVudSIsIHsgbmFtZTogIuWIh+aNouermeeCuSIgfSkpLnRvQmVJblRoZURvY3VtZW50KCk7CiAgICBTU09fU0lURVMuZm9yRWFjaCgoc2l0ZSkgPT4gewogICAgICBleHBlY3Qoc2NyZWVuLmdldEJ5VGV4dChzaXRlLm5hbWUpKS50b0JlSW5UaGVEb2N1bWVudCgpOwogICAgICBleHBlY3Qoc2NyZWVuLmdldEJ5VGV4dChzaXRlLmRlc2NyaXB0aW9uKSkudG9CZUluVGhlRG9jdW1lbnQoKTsKICAgIH0pOwogIH0pOwoKICBpdCgi5pys56uZ5qCH6K6w5Li65b2T5YmN44CB55So56uZ5YaF6ZO+5o6l77yb5YW25LuW56uZ54K55paw56qX5Y+j5omT5byAIiwgKCkgPT4gewogICAgcmVuZGVyQnJhbmQoKTsKICAgIGZpcmVFdmVudC5jbGljayhzY3JlZW4uZ2V0QnlSb2xlKCJidXR0b24iLCB7IG5hbWU6ICLliIfmjaLnq5nngrkiIH0pKTsKICAgIGNvbnN0IGN1cnJlbnQgPSBzY3JlZW4uZ2V0QnlUZXh0KCLlvZPliY0iKS5jbG9zZXN0KCJhIik7CiAgICBleHBlY3QoY3VycmVudCkudG9IYXZlQXR0cmlidXRlKCJocmVmIiwgIi8iKTsKICAgIGNvbnN0IGppcmEgPSBzY3JlZW4uZ2V0QnlUZXh0KCJBZ2VudCBQaWxvdCIpLmNsb3Nlc3QoImEiKTsKICAgIGV4cGVjdChqaXJhKS50b0hhdmVBdHRyaWJ1dGUoImhyZWYiLCAiaHR0cDovLzEyMi41MS4zMi44MTo4MDgyLyIpOwogICAgZXhwZWN0KGppcmEpLnRvSGF2ZUF0dHJpYnV0ZSgidGFyZ2V0IiwgIl9ibGFuayIpOwogICAgZXhwZWN0KGppcmEpLnRvSGF2ZUF0dHJpYnV0ZSgicmVsIiwgIm5vcmVmZXJyZXIiKTsKICAgIGNvbnN0IHNzbyA9IHNjcmVlbi5nZXRCeVRleHQoIlNTTyIpLmNsb3Nlc3QoImEiKTsKICAgIGV4cGVjdChzc28pLnRvSGF2ZUF0dHJpYnV0ZSgiaHJlZiIsICJodHRwOi8vMTIyLjUxLjMyLjgxOjgwODMvIik7CiAgICBleHBlY3Qoc3NvKS50b0hhdmVBdHRyaWJ1dGUoInRhcmdldCIsICJfYmxhbmsiKTsKICAgIGV4cGVjdChzc28pLnRvSGF2ZUF0dHJpYnV0ZSgicmVsIiwgIm5vcmVmZXJyZXIiKTsKICB9KTsKCiAgaXQoIueCueWHu+ermeeCueWQjuaUtui1t+S4i+aLiSIsICgpID0+IHsKICAgIHJlbmRlckJyYW5kKCk7CiAgICBmaXJlRXZlbnQuY2xpY2soc2NyZWVuLmdldEJ5Um9sZSgiYnV0dG9uIiwgeyBuYW1lOiAi5YiH5o2i56uZ54K5IiB9KSk7CiAgICBmaXJlRXZlbnQuY2xpY2soc2NyZWVuLmdldEJ5VGV4dCgi5b2T5YmNIikuY2xvc2VzdCgiYSIpKTsKICAgIGV4cGVjdChzY3JlZW4ucXVlcnlCeVJvbGUoIm1lbnUiLCB7IG5hbWU6ICLliIfmjaLnq5nngrkiIH0pKS5ub3QudG9CZUluVGhlRG9jdW1lbnQoKTsKICB9KTsKCiAgaXQoIuaMiSBFc2NhcGUg5pS26LW35LiL5ouJIiwgKCkgPT4gewogICAgcmVuZGVyQnJhbmQoKTsKICAgIGZpcmVFdmVudC5jbGljayhzY3JlZW4uZ2V0QnlSb2xlKCJidXR0b24iLCB7IG5hbWU6ICLliIfmjaLnq5nngrkiIH0pKTsKICAgIGZpcmVFdmVudC5rZXlEb3duKGRvY3VtZW50LCB7IGtleTogIkVzY2FwZSIgfSk7CiAgICBleHBlY3Qoc2NyZWVuLnF1ZXJ5QnlSb2xlKCJtZW51IiwgeyBuYW1lOiAi5YiH5o2i56uZ54K5IiB9KSkubm90LnRvQmVJblRoZURvY3VtZW50KCk7CiAgfSk7Cn0pOwo=
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+import { Brand } from "./site-layout";
+import { SSO_SITES } from "./lib/sites";
+
+const renderBrand = () => render(<MemoryRouter><Brand /></MemoryRouter>);
+
+describe("左上角品牌名站点切换", () => {
+  it("默认收起，只有一个切换站点按钮，品牌名为 quanthub", () => {
+    renderBrand();
+    expect(screen.getByRole("button", { name: "切换站点" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "切换站点" })).toHaveTextContent("quanthub");
+    expect(screen.queryByRole("menu", { name: "切换站点" })).not.toBeInTheDocument();
+  });
+
+  it("点击展开下拉，列出 SSO_SITES 里的站点", () => {
+    renderBrand();
+    fireEvent.click(screen.getByRole("button", { name: "切换站点" }));
+    expect(screen.getByRole("button", { name: "切换站点" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("menu", { name: "切换站点" })).toBeInTheDocument();
+    SSO_SITES.forEach((site) => {
+      expect(screen.getByText(site.name)).toBeInTheDocument();
+      expect(screen.getByText(site.description)).toBeInTheDocument();
+    });
+  });
+
+  it("本站标记为当前、用站内链接；其他站点新窗口打开", () => {
+    renderBrand();
+    fireEvent.click(screen.getByRole("button", { name: "切换站点" }));
+    const current = screen.getByText("当前").closest("a");
+    expect(current).toHaveAttribute("href", "/");
+    const jira = screen.getByText("Agent Pilot").closest("a");
+    expect(jira).toHaveAttribute("href", "http://122.51.32.81:8082/");
+    expect(jira).toHaveAttribute("target", "_blank");
+    expect(jira).toHaveAttribute("rel", "noreferrer");
+    const sso = screen.getByText("SSO").closest("a");
+    expect(sso).toHaveAttribute("href", "http://122.51.32.81:8083/");
+    expect(sso).toHaveAttribute("target", "_blank");
+    expect(sso).toHaveAttribute("rel", "noreferrer");
+  });
+
+  it("点击站点后收起下拉", () => {
+    renderBrand();
+    fireEvent.click(screen.getByRole("button", { name: "切换站点" }));
+    fireEvent.click(screen.getByText("当前").closest("a"));
+    expect(screen.queryByRole("menu", { name: "切换站点" })).not.toBeInTheDocument();
+  });
+
+  it("按 Escape 收起下拉", () => {
+    renderBrand();
+    fireEvent.click(screen.getByRole("button", { name: "切换站点" }));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("menu", { name: "切换站点" })).not.toBeInTheDocument();
+  });
+});

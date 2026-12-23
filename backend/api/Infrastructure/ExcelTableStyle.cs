@@ -1,1 +1,42 @@
-dXNpbmcgQ2xvc2VkWE1MLkV4Y2VsOwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKCi8vLyA8c3VtbWFyeT4KLy8vIEV4Y2VsIOWvvOWHuuWFseeUqOeahOW3peS9nOihqOeJiOW8j++8mua3see7v+ihqOWktOOAgeWGu+e7k+mmluihjOOAgeiHquWKqOetm+mAieOAgee7hui+ueahhuS4jua1heiJsuaWkemprOW6leOAggovLy8g55SxIEV4Y2VsRXhwb3J0IOe7n+S4gOWll+eUqO+8jOaJgOacieWvvOWHuuaOpeWPo+WFseS6q+WQjOS4gOWll+agt+W8j+OAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc3RhdGljIGNsYXNzIEV4Y2VsVGFibGVTdHlsZQp7CiAgICBwdWJsaWMgY29uc3Qgc3RyaW5nIENvbnRlbnRUeXBlID0gImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1vZmZpY2Vkb2N1bWVudC5zcHJlYWRzaGVldG1sLnNoZWV0IjsKCiAgICBwdWJsaWMgc3RhdGljIHZvaWQgQXBwbHkoSVhMV29ya3NoZWV0IHNoZWV0LCBpbnQgY29sdW1uQ291bnQsIElSZWFkT25seUxpc3Q8aW50PiB3aWR0aHMsIGludCBsYXN0Um93KQogICAgewogICAgICAgIHZhciBoZWFkZXIgPSBzaGVldC5SYW5nZSgxLCAxLCAxLCBjb2x1bW5Db3VudCk7CiAgICAgICAgaGVhZGVyLlN0eWxlLkZvbnQuQm9sZCA9IHRydWU7CiAgICAgICAgaGVhZGVyLlN0eWxlLkZvbnQuRm9udENvbG9yID0gWExDb2xvci5XaGl0ZTsKICAgICAgICBoZWFkZXIuU3R5bGUuRmlsbC5CYWNrZ3JvdW5kQ29sb3IgPSBYTENvbG9yLkZyb21IdG1sKCIjMkY0QTIyIik7CiAgICAgICAgaGVhZGVyLlN0eWxlLkFsaWdubWVudC5WZXJ0aWNhbCA9IFhMQWxpZ25tZW50VmVydGljYWxWYWx1ZXMuQ2VudGVyOwogICAgICAgIGhlYWRlci5TdHlsZS5BbGlnbm1lbnQuSG9yaXpvbnRhbCA9IFhMQWxpZ25tZW50SG9yaXpvbnRhbFZhbHVlcy5DZW50ZXI7CiAgICAgICAgc2hlZXQuUm93KDEpLkhlaWdodCA9IDI0OwoKICAgICAgICB2YXIgZGF0YSA9IHNoZWV0LlJhbmdlKDEsIDEsIE1hdGguTWF4KGxhc3RSb3csIDEpLCBjb2x1bW5Db3VudCk7CiAgICAgICAgZGF0YS5TdHlsZS5Gb250LkZvbnROYW1lID0gIk1pY3Jvc29mdCBZYUhlaSI7CiAgICAgICAgZGF0YS5TdHlsZS5Gb250LkZvbnRTaXplID0gMTA7CiAgICAgICAgZGF0YS5TdHlsZS5Cb3JkZXIuSW5zaWRlQm9yZGVyID0gWExCb3JkZXJTdHlsZVZhbHVlcy5UaGluOwogICAgICAgIGRhdGEuU3R5bGUuQm9yZGVyLkluc2lkZUJvcmRlckNvbG9yID0gWExDb2xvci5Gcm9tSHRtbCgiI0RDRTVENiIpOwogICAgICAgIGRhdGEuU3R5bGUuQm9yZGVyLk91dHNpZGVCb3JkZXIgPSBYTEJvcmRlclN0eWxlVmFsdWVzLlRoaW47CiAgICAgICAgZGF0YS5TdHlsZS5Cb3JkZXIuT3V0c2lkZUJvcmRlckNvbG9yID0gWExDb2xvci5Gcm9tSHRtbCgiI0M5RDZDMSIpOwogICAgICAgIGlmIChsYXN0Um93ID4gMSkKICAgICAgICB7CiAgICAgICAgICAgIGRhdGEuU3R5bGUuQWxpZ25tZW50LlZlcnRpY2FsID0gWExBbGlnbm1lbnRWZXJ0aWNhbFZhbHVlcy5DZW50ZXI7CiAgICAgICAgICAgIHNoZWV0LlJhbmdlKDIsIDEsIGxhc3RSb3csIGNvbHVtbkNvdW50KS5TdHlsZS5GaWxsLkJhY2tncm91bmRDb2xvciA9IFhMQ29sb3IuRnJvbUh0bWwoIiNGNUY4RjIiKTsKICAgICAgICB9CgogICAgICAgIGZvciAodmFyIGNvbHVtbiA9IDA7IGNvbHVtbiA8IHdpZHRocy5Db3VudDsgY29sdW1uKyspCiAgICAgICAgICAgIHNoZWV0LkNvbHVtbihjb2x1bW4gKyAxKS5XaWR0aCA9IHdpZHRoc1tjb2x1bW5dOwoKICAgICAgICBzaGVldC5TaGVldFZpZXcuRnJlZXplUm93cygxKTsKICAgICAgICBzaGVldC5SYW5nZSgxLCAxLCBNYXRoLk1heChsYXN0Um93LCAxKSwgY29sdW1uQ291bnQpLlNldEF1dG9GaWx0ZXIoKTsKICAgIH0KfQo=
+using ClosedXML.Excel;
+
+namespace QuantHub.Api.Infrastructure;
+
+/// <summary>
+/// Excel 导出共用的工作表版式：深绿表头、冻结首行、自动筛选、细边框与浅色斑马底。
+/// 由 ExcelExport 统一套用，所有导出接口共享同一套样式。
+/// </summary>
+public static class ExcelTableStyle
+{
+    public const string ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+    public static void Apply(IXLWorksheet sheet, int columnCount, IReadOnlyList<int> widths, int lastRow)
+    {
+        var header = sheet.Range(1, 1, 1, columnCount);
+        header.Style.Font.Bold = true;
+        header.Style.Font.FontColor = XLColor.White;
+        header.Style.Fill.BackgroundColor = XLColor.FromHtml("#2F4A22");
+        header.Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+        header.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        sheet.Row(1).Height = 24;
+
+        var data = sheet.Range(1, 1, Math.Max(lastRow, 1), columnCount);
+        data.Style.Font.FontName = "Microsoft YaHei";
+        data.Style.Font.FontSize = 10;
+        data.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+        data.Style.Border.InsideBorderColor = XLColor.FromHtml("#DCE5D6");
+        data.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+        data.Style.Border.OutsideBorderColor = XLColor.FromHtml("#C9D6C1");
+        if (lastRow > 1)
+        {
+            data.Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            sheet.Range(2, 1, lastRow, columnCount).Style.Fill.BackgroundColor = XLColor.FromHtml("#F5F8F2");
+        }
+
+        for (var column = 0; column < widths.Count; column++)
+            sheet.Column(column + 1).Width = widths[column];
+
+        sheet.SheetView.FreezeRows(1);
+        sheet.Range(1, 1, Math.Max(lastRow, 1), columnCount).SetAutoFilter();
+    }
+}

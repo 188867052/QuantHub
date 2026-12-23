@@ -1,1 +1,11 @@
-IyDpg6jnvbLnuqblrpoKCj4gUXVhbnRIdWIg5Y+R5biD5rWB56iL5LiO5YmN572u5qOA5p+l44CC5LuO5qC555uu5b2VIGBpbnN0cnVjdGlvbi5tZGAg5ouG5YiG77yM6YOo572y5YmN5b+F6aG75a6M5pW06ZiF6K+75pys5paH44CCCj4g6L+U5ZueW+aMh+S7pOe0ouW8lV0oLi9pbnN0cnVjdGlvbi5tZCnjgIIKCiMjIDEuIOWPkeW4g+aWueW8jwoKLSDlkb3ku6TvvJpgLlxkZXBsb3lcZGVwbG95LnBzMWDvvIhQb3dlclNoZWxs77yJ5oiWIGBERVBMT1lfUEFTUz0nPHB3ZD4nIGJhc2ggLi9kZXBsb3kvZGVwbG95LnNoYO+8iEdpdCBCYXNoIC8gQ0nvvInjgIIKLSDnm67moIfvvJpgcm9vdEAxMjIuNTEuMzIuODE6ODA4MGDvvIxTU0gg5a+G56CB5Lqk5LqS6L6T5YWl5oiW546v5aKD5Y+Y6YeP5Lyg5YWl77yI5LiN5YaZ5YWl5LuT5bqT77yJ44CCCi0g6YOo572y5Lya5p6E5bu6IFJlYWN044CB5Y+R5biDIExpbnV4IHg2NCDoh6rljIXlkKsgQVBJ44CBU0NQIOS4iuS8oOOAgemFjee9riBzeXN0ZW1kIGBxZGNkYXRhYCDkuI7mjIHkuYXljJYgU1FMaXRl44CCCi0g6YOo572y5YmN5YWI6LeR6YCaW+a1i+ivlee6puWuml0oLi9pbnN0cnVjdGlvbi10ZXN0aW5nLm1kKeesrCAxIOiKgueahOWFqOmDqOa1i+ivleOAggo=
+# 部署约定
+
+> QuantHub 发布流程与前置检查。从根目录 `instruction.md` 拆分，部署前必须完整阅读本文。
+> 返回[指令索引](./instruction.md)。
+
+## 1. 发布方式
+
+- 命令：`.\deploy\deploy.ps1`（PowerShell）或 `DEPLOY_PASS='<pwd>' bash ./deploy/deploy.sh`（Git Bash / CI）。
+- 目标：`root@122.51.32.81:8080`，SSH 密码交互输入或环境变量传入（不写入仓库）。
+- 部署会构建 React、发布 Linux x64 自包含 API、SCP 上传、配置 systemd `qdcdata` 与持久化 SQLite。
+- 部署前先跑通[测试约定](./instruction-testing.md)第 1 节的全部测试。

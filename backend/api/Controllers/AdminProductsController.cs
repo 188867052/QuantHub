@@ -1,1 +1,226 @@
-dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsLkRhdGFBbm5vdGF0aW9uczsKdXNpbmcgQXV0b01hcHBlcjsKdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsKdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKdXNpbmcgUXVhbnRIdWIuQXBpLlNlY3VyaXR5OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Db250cm9sbGVyczsKCltBcGlDb250cm9sbGVyXQpbUm91dGUoImFwaS9hZG1pbi9wcm9kdWN0cyIpXQpbUmVxdWlyZVBlcm1pc3Npb24oInByb2R1Y3RzLm1hbmFnZSIpXQpwdWJsaWMgc2VhbGVkIGNsYXNzIEFkbWluUHJvZHVjdHNDb250cm9sbGVyKEFwcERiQ29udGV4dCBkYiwgSU1hcHBlciBtYXBwZXIpIDogQ29udHJvbGxlckJhc2UKewogICAgLy8vIDxzdW1tYXJ5PuWFqOmDqOWVhuWTge+8iOWQq+S4i+aetu+8ie+8jOS+m+WQjuWPsOWVhuWTgeeuoeeQhumhteWxleekuuOAgjwvc3VtbWFyeT4KICAgIFtIdHRwR2V0XQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PFByb2R1Y3RQYWdlUmVzcG9uc2U+PiBMaXN0KAogICAgICAgIFtGcm9tUXVlcnldIHN0cmluZz8gc2VhcmNoID0gbnVsbCwKICAgICAgICBbRnJvbVF1ZXJ5XSBpbnQgcGFnZSA9IDEsCiAgICAgICAgW0Zyb21RdWVyeV0gaW50IHBhZ2VTaXplID0gMjAsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY3QgPSBkZWZhdWx0KQogICAgewogICAgICAgIChwYWdlLCBwYWdlU2l6ZSkgPSBQYWdpbmcuTm9ybWFsaXplKHBhZ2UsIHBhZ2VTaXplKTsKICAgICAgICB2YXIgdGVybSA9IHNlYXJjaC5TZWFyY2hUZXJtKCkuVG9Mb3dlcigpOwogICAgICAgIHZhciBxdWVyeSA9IGRiLk9mZmVycy5Bc05vVHJhY2tpbmcoKS5Bc1F1ZXJ5YWJsZSgpOwogICAgICAgIGlmICh0ZXJtLkxlbmd0aCA+IDApCiAgICAgICAgewogICAgICAgICAgICBxdWVyeSA9IHF1ZXJ5LldoZXJlKG9mZmVyID0+CiAgICAgICAgICAgICAgICBvZmZlci5JZC5Ub0xvd2VyKCkuQ29udGFpbnModGVybSkKICAgICAgICAgICAgICAgIHx8IG9mZmVyLk5hbWUuVG9Mb3dlcigpLkNvbnRhaW5zKHRlcm0pCiAgICAgICAgICAgICAgICB8fCBvZmZlci5DYXRlZ29yeS5Ub0xvd2VyKCkuQ29udGFpbnModGVybSkKICAgICAgICAgICAgICAgIHx8IG9mZmVyLktpbmQuVG9TdHJpbmcoKS5Ub0xvd2VyKCkuQ29udGFpbnModGVybSkKICAgICAgICAgICAgICAgIHx8IG9mZmVyLkRlc2NyaXB0aW9uLlRvTG93ZXIoKS5Db250YWlucyh0ZXJtKQogICAgICAgICAgICAgICAgfHwgb2ZmZXIuQ292ZXJhZ2UuVG9Mb3dlcigpLkNvbnRhaW5zKHRlcm0pCiAgICAgICAgICAgICAgICB8fCBvZmZlci5CaWxsaW5nLlRvTG93ZXIoKS5Db250YWlucyh0ZXJtKQogICAgICAgICAgICAgICAgfHwgKG9mZmVyLlRhZyAhPSBudWxsICYmIG9mZmVyLlRhZy5Ub0xvd2VyKCkuQ29udGFpbnModGVybSkpKTsKICAgICAgICB9CgogICAgICAgIHZhciB0b3RhbCA9IGF3YWl0IHF1ZXJ5LkNvdW50QXN5bmMoY3QpOwogICAgICAgIHZhciBwYWNrYWdlQ291bnQgPSBhd2FpdCBxdWVyeS5Db3VudEFzeW5jKG9mZmVyID0+IG9mZmVyLktpbmQgPT0gT2ZmZXJLaW5kLlBhY2thZ2UsIGN0KTsKICAgICAgICB2YXIgaXRlbUNvdW50ID0gdG90YWwgLSBwYWNrYWdlQ291bnQ7CiAgICAgICAgcGFnZSA9IFBhZ2luZy5DbGFtcFBhZ2UocGFnZSwgdG90YWwsIHBhZ2VTaXplKTsKICAgICAgICB2YXIgb2ZmZXJzID0gYXdhaXQgcXVlcnkKICAgICAgICAgICAgLk9yZGVyQnkob2ZmZXIgPT4gb2ZmZXIuS2luZCA9PSBPZmZlcktpbmQuUGFja2FnZSA/IDAgOiAxKQogICAgICAgICAgICAuVGhlbkJ5KG9mZmVyID0+IG9mZmVyLlNvcnRPcmRlcikKICAgICAgICAgICAgLlRoZW5CeShvZmZlciA9PiBvZmZlci5JZCkKICAgICAgICAgICAgLlNraXAoKHBhZ2UgLSAxKSAqIHBhZ2VTaXplKQogICAgICAgICAgICAuVGFrZShwYWdlU2l6ZSkKICAgICAgICAgICAgLlRvTGlzdEFzeW5jKGN0KTsKICAgICAgICByZXR1cm4gT2sobmV3IFByb2R1Y3RQYWdlUmVzcG9uc2Uob2ZmZXJzLlNlbGVjdChtYXBwZXIuTWFwPFByb2R1Y3REdG8+KS5Ub0FycmF5KCksIHRvdGFsLCBwYWdlLCBwYWdlU2l6ZSwgcGFja2FnZUNvdW50LCBpdGVtQ291bnQpKTsKICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+5paw5aKe5ZWG5ZOB44CCSWQg5YWo5bGA5ZSv5LiA77yM6YeN5aSN6L+U5ZueIDQwOeOAgjwvc3VtbWFyeT4KICAgIFtIdHRwUG9zdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxQcm9kdWN0RHRvPj4gQ3JlYXRlKAogICAgICAgIFtGcm9tQm9keV0gU2F2ZVByb2R1Y3RSZXF1ZXN0IHJlcXVlc3QsIENhbmNlbGxhdGlvblRva2VuIGN0KQogICAgewogICAgICAgIHZhciB2YWxpZGF0aW9uID0gVmFsaWRhdGUocmVxdWVzdCwgb3V0IHZhciBpZCk7CiAgICAgICAgaWYgKHZhbGlkYXRpb24gaXMgbm90IG51bGwpIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSB2YWxpZGF0aW9uIH0pOwogICAgICAgIGlmIChhd2FpdCBkYi5PZmZlcnMuQW55QXN5bmMoeCA9PiB4LklkID09IGlkLCBjdCkpCiAgICAgICAgICAgIHJldHVybiBDb25mbGljdChuZXcgeyBtZXNzYWdlID0gIuWVhuWTgee8luWPt+W3suWtmOWcqOOAgiIgfSk7CgogICAgICAgIHZhciBvZmZlciA9IG5ldyBPZmZlciB7IElkID0gaWQsIE5hbWUgPSBzdHJpbmcuRW1wdHksIEtpbmQgPSBPZmZlcktpbmQuSXRlbSwgVXBkYXRlZEF0VXRjID0gRGF0ZVRpbWUuVXRjTm93IH07CiAgICAgICAgQXBwbHkob2ZmZXIsIHJlcXVlc3QpOwogICAgICAgIGRiLk9mZmVycy5BZGQob2ZmZXIpOwogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY3QpOwogICAgICAgIHJldHVybiBPayhtYXBwZXIuTWFwPFByb2R1Y3REdG8+KG9mZmVyKSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuabtOaWsOWVhuWTgeWFqOmDqOWtl+aute+8iOWQq+S7t+agvOOAgeS4iuS4i+aetu+8ieOAguS4jeWtmOWcqOi/lOWbniA0MDTjgII8L3N1bW1hcnk+CiAgICBbSHR0cFB1dCgie29mZmVySWR9IildCiAgICBwdWJsaWMgYXN5bmMgVGFzazxBY3Rpb25SZXN1bHQ8UHJvZHVjdER0bz4+IFVwZGF0ZSgKICAgICAgICBbRnJvbVJvdXRlXSBzdHJpbmcgb2ZmZXJJZCwKICAgICAgICBbRnJvbUJvZHldIFNhdmVQcm9kdWN0UmVxdWVzdCByZXF1ZXN0LAogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGN0KQogICAgewogICAgICAgIHZhciBpZCA9IChvZmZlcklkID8/IHN0cmluZy5FbXB0eSkuVHJpbSgpOwogICAgICAgIHZhciBvZmZlciA9IGF3YWl0IGRiLk9mZmVycy5GaXJzdE9yRGVmYXVsdEFzeW5jKHggPT4geC5JZCA9PSBpZCwgY3QpOwogICAgICAgIGlmIChvZmZlciBpcyBudWxsKSByZXR1cm4gTm90Rm91bmQobmV3IHsgbWVzc2FnZSA9ICLllYblk4HkuI3lrZjlnKjjgIIiIH0pOwoKICAgICAgICB2YXIgdmFsaWRhdGlvbiA9IFZhbGlkYXRlKHJlcXVlc3QsIG91dCBfKTsKICAgICAgICBpZiAodmFsaWRhdGlvbiBpcyBub3QgbnVsbCkgcmV0dXJuIEJhZFJlcXVlc3QobmV3IHsgbWVzc2FnZSA9IHZhbGlkYXRpb24gfSk7CgogICAgICAgIEFwcGx5KG9mZmVyLCByZXF1ZXN0KTsKICAgICAgICBvZmZlci5VcGRhdGVkQXRVdGMgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYyhjdCk7CiAgICAgICAgcmV0dXJuIE9rKG1hcHBlci5NYXA8UHJvZHVjdER0bz4ob2ZmZXIpKTsKICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+5LuF5YiH5o2i5LiK5p6254q25oCB77yM5L6/5LqO5YiX6KGo6aG15b+r6YCf5LiK5LiL5p6244CCPC9zdW1tYXJ5PgogICAgW0h0dHBQYXRjaCgie29mZmVySWR9L2FjdGl2ZSIpXQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PFByb2R1Y3REdG8+PiBTZXRBY3RpdmUoCiAgICAgICAgW0Zyb21Sb3V0ZV0gc3RyaW5nIG9mZmVySWQsCiAgICAgICAgW0Zyb21Cb2R5XSBTZXRBY3RpdmVSZXF1ZXN0IHJlcXVlc3QsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY3QpCiAgICB7CiAgICAgICAgdmFyIGlkID0gKG9mZmVySWQgPz8gc3RyaW5nLkVtcHR5KS5UcmltKCk7CiAgICAgICAgdmFyIG9mZmVyID0gYXdhaXQgZGIuT2ZmZXJzLkZpcnN0T3JEZWZhdWx0QXN5bmMoeCA9PiB4LklkID09IGlkLCBjdCk7CiAgICAgICAgaWYgKG9mZmVyIGlzIG51bGwpIHJldHVybiBOb3RGb3VuZChuZXcgeyBtZXNzYWdlID0gIuWVhuWTgeS4jeWtmOWcqOOAgiIgfSk7CiAgICAgICAgb2ZmZXIuSXNBY3RpdmUgPSByZXF1ZXN0LklzQWN0aXZlOwogICAgICAgIG9mZmVyLlVwZGF0ZWRBdFV0YyA9IERhdGVUaW1lLlV0Y05vdzsKICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGN0KTsKICAgICAgICByZXR1cm4gT2sobWFwcGVyLk1hcDxQcm9kdWN0RHRvPihvZmZlcikpOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7liKDpmaTllYblk4HjgILljoblj7LorqLljZXlt7Lkv53lrZjllYblk4Hlv6vnhafvvIzkuI3lj5flvbHlk43jgII8L3N1bW1hcnk+CiAgICBbSHR0cERlbGV0ZSgie29mZmVySWR9IildCiAgICBwdWJsaWMgYXN5bmMgVGFzazxJQWN0aW9uUmVzdWx0PiBEZWxldGUoW0Zyb21Sb3V0ZV0gc3RyaW5nIG9mZmVySWQsIENhbmNlbGxhdGlvblRva2VuIGN0KQogICAgewogICAgICAgIHZhciBpZCA9IChvZmZlcklkID8/IHN0cmluZy5FbXB0eSkuVHJpbSgpOwogICAgICAgIHZhciBvZmZlciA9IGF3YWl0IGRiLk9mZmVycy5GaXJzdE9yRGVmYXVsdEFzeW5jKHggPT4geC5JZCA9PSBpZCwgY3QpOwogICAgICAgIGlmIChvZmZlciBpcyBudWxsKSByZXR1cm4gTm9Db250ZW50KCk7CiAgICAgICAgZGIuT2ZmZXJzLlJlbW92ZShvZmZlcik7CiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYyhjdCk7CiAgICAgICAgcmV0dXJuIE5vQ29udGVudCgpOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIHN0cmluZz8gVmFsaWRhdGUoU2F2ZVByb2R1Y3RSZXF1ZXN0IHJlcXVlc3QsIG91dCBzdHJpbmcgaWQpCiAgICB7CiAgICAgICAgaWQgPSAocmVxdWVzdC5JZCA/PyBzdHJpbmcuRW1wdHkpLlRyaW0oKTsKICAgICAgICBpZiAoaWQuTGVuZ3RoID09IDAgfHwgaWQuTGVuZ3RoID4gNjQpCiAgICAgICAgICAgIHJldHVybiAi5ZWG5ZOB57yW5Y+35LiN6IO95Li656m65LiU5LiN6LaF6L+HIDY0IOWtl+espuOAgiI7CiAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UocmVxdWVzdC5OYW1lKSkKICAgICAgICAgICAgcmV0dXJuICLllYblk4HlkI3np7DkuI3og73kuLrnqbrjgIIiOwogICAgICAgIGlmICghRW51bS5UcnlQYXJzZTxPZmZlcktpbmQ+KHJlcXVlc3QuS2luZCwgaWdub3JlQ2FzZTogdHJ1ZSwgb3V0IHZhciBraW5kKQogICAgICAgICAgICB8fCBraW5kIGlzIG5vdCAoT2ZmZXJLaW5kLlBhY2thZ2Ugb3IgT2ZmZXJLaW5kLkl0ZW0pKQogICAgICAgICAgICByZXR1cm4gIuWVhuWTgeexu+Wei+W/hemhu+aYryBQYWNrYWdlIOaIliBJdGVt44CCIjsKICAgICAgICBpZiAocmVxdWVzdC5QcmljZSA8IDApCiAgICAgICAgICAgIHJldHVybiAi5Lu35qC85LiN6IO95Li66LSf5pWw44CCIjsKICAgICAgICBpZiAocmVxdWVzdC5PcmlnaW5hbFByaWNlIDwgMCkKICAgICAgICAgICAgcmV0dXJuICLljp/ku7fkuI3og73kuLrotJ/mlbDjgIIiOwogICAgICAgIHJldHVybiBudWxsOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIHZvaWQgQXBwbHkoT2ZmZXIgb2ZmZXIsIFNhdmVQcm9kdWN0UmVxdWVzdCByZXF1ZXN0KQogICAgewogICAgICAgIG9mZmVyLk5hbWUgPSByZXF1ZXN0Lk5hbWUuVHJpbSgpOwogICAgICAgIG9mZmVyLktpbmQgPSBFbnVtLlBhcnNlPE9mZmVyS2luZD4ocmVxdWVzdC5LaW5kLCBpZ25vcmVDYXNlOiB0cnVlKTsKICAgICAgICBvZmZlci5DaGFubmVsID0gIXN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UocmVxdWVzdC5DaGFubmVsKQogICAgICAgICAgICAmJiBFbnVtLlRyeVBhcnNlPE9mZmVyQ2hhbm5lbD4ocmVxdWVzdC5DaGFubmVsLlRyaW0oKSwgaWdub3JlQ2FzZTogdHJ1ZSwgb3V0IHZhciBjaGFubmVsKQogICAgICAgICAgICA/IGNoYW5uZWwKICAgICAgICAgICAgOiBPZmZlckNoYW5uZWwuZG93bmxvYWQ7CiAgICAgICAgb2ZmZXIuQ2F0ZWdvcnkgPSAocmVxdWVzdC5DYXRlZ29yeSA/PyBzdHJpbmcuRW1wdHkpLlRyaW0oKTsKICAgICAgICBvZmZlci5EZXNjcmlwdGlvbiA9IHJlcXVlc3QuRGVzY3JpcHRpb24gPz8gc3RyaW5nLkVtcHR5OwogICAgICAgIG9mZmVyLkNvdmVyYWdlID0gcmVxdWVzdC5Db3ZlcmFnZSA/PyBzdHJpbmcuRW1wdHk7CiAgICAgICAgb2ZmZXIuUHJpY2UgPSByZXF1ZXN0LlByaWNlOwogICAgICAgIG9mZmVyLk9yaWdpbmFsUHJpY2UgPSByZXF1ZXN0Lk9yaWdpbmFsUHJpY2U7CiAgICAgICAgb2ZmZXIuQmlsbGluZyA9IHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UocmVxdWVzdC5CaWxsaW5nKSA/ICLkuIDmrKHku5jotLkiIDogcmVxdWVzdC5CaWxsaW5nLlRyaW0oKTsKICAgICAgICBvZmZlci5UYWcgPSByZXF1ZXN0LlRhZzsKICAgICAgICBvZmZlci5GZWF0dXJlZCA9IHJlcXVlc3QuRmVhdHVyZWQ7CiAgICAgICAgb2ZmZXIuRXhjbHVzaXZlID0gcmVxdWVzdC5FeGNsdXNpdmU7CiAgICAgICAgb2ZmZXIuQnVuZGxlID0gcmVxdWVzdC5CdW5kbGU7CiAgICAgICAgb2ZmZXIuTW9udGhseU5vdGUgPSByZXF1ZXN0Lk1vbnRobHlOb3RlOwogICAgICAgIG9mZmVyLkhpc3RvcnlOb3RlID0gcmVxdWVzdC5IaXN0b3J5Tm90ZTsKICAgICAgICBvZmZlci5Jc0FjdGl2ZSA9IHJlcXVlc3QuSXNBY3RpdmU7CiAgICAgICAgb2ZmZXIuU29ydE9yZGVyID0gcmVxdWVzdC5Tb3J0T3JkZXI7CiAgICAgICAgb2ZmZXIuU2V0RmVhdHVyZXMocmVxdWVzdC5GZWF0dXJlcyk7CiAgICAgICAgb2ZmZXIuU2V0RGV0YWlsKHJlcXVlc3QuRGV0YWlsKTsKICAgICAgICBvZmZlci5TZXRDcmVkaXRDYXRlZ29yaWVzKHJlcXVlc3QuQ3JlZGl0Q2F0ZWdvcmllcyk7CiAgICB9Cgp9CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBQcm9kdWN0RHRvKAogICAgc3RyaW5nIElkLAogICAgc3RyaW5nIE5hbWUsCiAgICBPZmZlcktpbmQgS2luZCwKICAgIE9mZmVyQ2hhbm5lbCBDaGFubmVsLAogICAgc3RyaW5nIENhdGVnb3J5LAogICAgc3RyaW5nIERlc2NyaXB0aW9uLAogICAgc3RyaW5nIENvdmVyYWdlLAogICAgZGVjaW1hbCBQcmljZSwKICAgIGRlY2ltYWw/IE9yaWdpbmFsUHJpY2UsCiAgICBzdHJpbmcgQmlsbGluZywKICAgIHN0cmluZz8gVGFnLAogICAgYm9vbCBGZWF0dXJlZCwKICAgIGJvb2wgRXhjbHVzaXZlLAogICAgYm9vbCBCdW5kbGUsCiAgICBzdHJpbmc/IE1vbnRobHlOb3RlLAogICAgc3RyaW5nPyBIaXN0b3J5Tm90ZSwKICAgIElSZWFkT25seUxpc3Q8c3RyaW5nPiBGZWF0dXJlcywKICAgIElSZWFkT25seUxpc3Q8c3RyaW5nPiBEZXRhaWwsCiAgICBJUmVhZE9ubHlMaXN0PHN0cmluZz4gQ3JlZGl0Q2F0ZWdvcmllcywKICAgIGJvb2wgSXNBY3RpdmUsCiAgICBpbnQgU29ydE9yZGVyLAogICAgRGF0ZVRpbWUgVXBkYXRlZEF0VXRjKTsKCnB1YmxpYyBzZWFsZWQgcmVjb3JkIFByb2R1Y3RQYWdlUmVzcG9uc2UoCiAgICBJUmVhZE9ubHlMaXN0PFByb2R1Y3REdG8+IEl0ZW1zLAogICAgaW50IFRvdGFsLAogICAgaW50IFBhZ2UsCiAgICBpbnQgUGFnZVNpemUsCiAgICBpbnQgUGFja2FnZUNvdW50LAogICAgaW50IEl0ZW1Db3VudCk7CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBTYXZlUHJvZHVjdFJlcXVlc3QKewogICAgcHVibGljIHN0cmluZz8gSWQgeyBnZXQ7IGluaXQ7IH0KICAgIHB1YmxpYyBzdHJpbmcgTmFtZSB7IGdldDsgaW5pdDsgfSA9IHN0cmluZy5FbXB0eTsKICAgIHB1YmxpYyBzdHJpbmcgS2luZCB7IGdldDsgaW5pdDsgfSA9ICJJdGVtIjsKICAgIHB1YmxpYyBzdHJpbmc/IENoYW5uZWwgeyBnZXQ7IGluaXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IENhdGVnb3J5IHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBEZXNjcmlwdGlvbiB7IGdldDsgaW5pdDsgfQogICAgcHVibGljIHN0cmluZz8gQ292ZXJhZ2UgeyBnZXQ7IGluaXQ7IH0KICAgIFtSYW5nZSgwLCBkb3VibGUuTWF4VmFsdWUpXSBwdWJsaWMgZGVjaW1hbCBQcmljZSB7IGdldDsgaW5pdDsgfQogICAgW1JhbmdlKDAsIGRvdWJsZS5NYXhWYWx1ZSldIHB1YmxpYyBkZWNpbWFsPyBPcmlnaW5hbFByaWNlIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBCaWxsaW5nIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBUYWcgeyBnZXQ7IGluaXQ7IH0KICAgIHB1YmxpYyBib29sIEZlYXR1cmVkIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgYm9vbCBFeGNsdXNpdmUgeyBnZXQ7IGluaXQ7IH0KICAgIHB1YmxpYyBib29sIEJ1bmRsZSB7IGdldDsgaW5pdDsgfQogICAgcHVibGljIHN0cmluZz8gTW9udGhseU5vdGUgeyBnZXQ7IGluaXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IEhpc3RvcnlOb3RlIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgSVJlYWRPbmx5TGlzdDxzdHJpbmc+PyBGZWF0dXJlcyB7IGdldDsgaW5pdDsgfQogICAgcHVibGljIElSZWFkT25seUxpc3Q8c3RyaW5nPj8gRGV0YWlsIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgSVJlYWRPbmx5TGlzdDxzdHJpbmc+PyBDcmVkaXRDYXRlZ29yaWVzIHsgZ2V0OyBpbml0OyB9CiAgICBwdWJsaWMgYm9vbCBJc0FjdGl2ZSB7IGdldDsgaW5pdDsgfSA9IHRydWU7CiAgICBwdWJsaWMgaW50IFNvcnRPcmRlciB7IGdldDsgaW5pdDsgfQp9CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBTZXRBY3RpdmVSZXF1ZXN0CnsKICAgIHB1YmxpYyBib29sIElzQWN0aXZlIHsgZ2V0OyBpbml0OyB9Cn0K
+using System.ComponentModel.DataAnnotations;
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Route("api/admin/products")]
+[RequirePermission("products.manage")]
+public sealed class AdminProductsController(AppDbContext db, IMapper mapper) : ControllerBase
+{
+    /// <summary>全部商品（含下架），供后台商品管理页展示。</summary>
+    [HttpGet]
+    public async Task<ActionResult<ProductPageResponse>> List(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var term = search.SearchTerm().ToLower();
+        var query = db.Offers.AsNoTracking().AsQueryable();
+        if (term.Length > 0)
+        {
+            query = query.Where(offer =>
+                offer.Id.ToLower().Contains(term)
+                || offer.Name.ToLower().Contains(term)
+                || offer.Category.ToLower().Contains(term)
+                || offer.Kind.ToString().ToLower().Contains(term)
+                || offer.Description.ToLower().Contains(term)
+                || offer.Coverage.ToLower().Contains(term)
+                || offer.Billing.ToLower().Contains(term)
+                || (offer.Tag != null && offer.Tag.ToLower().Contains(term)));
+        }
+
+        var total = await query.CountAsync(ct);
+        var packageCount = await query.CountAsync(offer => offer.Kind == OfferKind.Package, ct);
+        var itemCount = total - packageCount;
+        page = Paging.ClampPage(page, total, pageSize);
+        var offers = await query
+            .OrderBy(offer => offer.Kind == OfferKind.Package ? 0 : 1)
+            .ThenBy(offer => offer.SortOrder)
+            .ThenBy(offer => offer.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(ct);
+        return Ok(new ProductPageResponse(offers.Select(mapper.Map<ProductDto>).ToArray(), total, page, pageSize, packageCount, itemCount));
+    }
+
+    /// <summary>新增商品。Id 全局唯一，重复返回 409。</summary>
+    [HttpPost]
+    public async Task<ActionResult<ProductDto>> Create(
+        [FromBody] SaveProductRequest request, CancellationToken ct)
+    {
+        var validation = Validate(request, out var id);
+        if (validation is not null) return BadRequest(new { message = validation });
+        if (await db.Offers.AnyAsync(x => x.Id == id, ct))
+            return Conflict(new { message = "商品编号已存在。" });
+
+        var offer = new Offer { Id = id, Name = string.Empty, Kind = OfferKind.Item, UpdatedAtUtc = DateTime.UtcNow };
+        Apply(offer, request);
+        db.Offers.Add(offer);
+        await db.SaveChangesAsync(ct);
+        return Ok(mapper.Map<ProductDto>(offer));
+    }
+
+    /// <summary>更新商品全部字段（含价格、上下架）。不存在返回 404。</summary>
+    [HttpPut("{offerId}")]
+    public async Task<ActionResult<ProductDto>> Update(
+        [FromRoute] string offerId,
+        [FromBody] SaveProductRequest request,
+        CancellationToken ct)
+    {
+        var id = (offerId ?? string.Empty).Trim();
+        var offer = await db.Offers.FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (offer is null) return NotFound(new { message = "商品不存在。" });
+
+        var validation = Validate(request, out _);
+        if (validation is not null) return BadRequest(new { message = validation });
+
+        Apply(offer, request);
+        offer.UpdatedAtUtc = DateTime.UtcNow;
+        await db.SaveChangesAsync(ct);
+        return Ok(mapper.Map<ProductDto>(offer));
+    }
+
+    /// <summary>仅切换上架状态，便于列表页快速上下架。</summary>
+    [HttpPatch("{offerId}/active")]
+    public async Task<ActionResult<ProductDto>> SetActive(
+        [FromRoute] string offerId,
+        [FromBody] SetActiveRequest request,
+        CancellationToken ct)
+    {
+        var id = (offerId ?? string.Empty).Trim();
+        var offer = await db.Offers.FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (offer is null) return NotFound(new { message = "商品不存在。" });
+        offer.IsActive = request.IsActive;
+        offer.UpdatedAtUtc = DateTime.UtcNow;
+        await db.SaveChangesAsync(ct);
+        return Ok(mapper.Map<ProductDto>(offer));
+    }
+
+    /// <summary>删除商品。历史订单已保存商品快照，不受影响。</summary>
+    [HttpDelete("{offerId}")]
+    public async Task<IActionResult> Delete([FromRoute] string offerId, CancellationToken ct)
+    {
+        var id = (offerId ?? string.Empty).Trim();
+        var offer = await db.Offers.FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (offer is null) return NoContent();
+        db.Offers.Remove(offer);
+        await db.SaveChangesAsync(ct);
+        return NoContent();
+    }
+
+    private static string? Validate(SaveProductRequest request, out string id)
+    {
+        id = (request.Id ?? string.Empty).Trim();
+        if (id.Length == 0 || id.Length > 64)
+            return "商品编号不能为空且不超过 64 字符。";
+        if (string.IsNullOrWhiteSpace(request.Name))
+            return "商品名称不能为空。";
+        if (!Enum.TryParse<OfferKind>(request.Kind, ignoreCase: true, out var kind)
+            || kind is not (OfferKind.Package or OfferKind.Item))
+            return "商品类型必须是 Package 或 Item。";
+        if (request.Price < 0)
+            return "价格不能为负数。";
+        if (request.OriginalPrice < 0)
+            return "原价不能为负数。";
+        return null;
+    }
+
+    private static void Apply(Offer offer, SaveProductRequest request)
+    {
+        offer.Name = request.Name.Trim();
+        offer.Kind = Enum.Parse<OfferKind>(request.Kind, ignoreCase: true);
+        offer.Channel = !string.IsNullOrWhiteSpace(request.Channel)
+            && Enum.TryParse<OfferChannel>(request.Channel.Trim(), ignoreCase: true, out var channel)
+            ? channel
+            : OfferChannel.download;
+        offer.Category = (request.Category ?? string.Empty).Trim();
+        offer.Description = request.Description ?? string.Empty;
+        offer.Coverage = request.Coverage ?? string.Empty;
+        offer.Price = request.Price;
+        offer.OriginalPrice = request.OriginalPrice;
+        offer.Billing = string.IsNullOrWhiteSpace(request.Billing) ? "一次付费" : request.Billing.Trim();
+        offer.Tag = request.Tag;
+        offer.Featured = request.Featured;
+        offer.Exclusive = request.Exclusive;
+        offer.Bundle = request.Bundle;
+        offer.MonthlyNote = request.MonthlyNote;
+        offer.HistoryNote = request.HistoryNote;
+        offer.IsActive = request.IsActive;
+        offer.SortOrder = request.SortOrder;
+        offer.SetFeatures(request.Features);
+        offer.SetDetail(request.Detail);
+        offer.SetCreditCategories(request.CreditCategories);
+    }
+
+}
+
+public sealed record ProductDto(
+    string Id,
+    string Name,
+    OfferKind Kind,
+    OfferChannel Channel,
+    string Category,
+    string Description,
+    string Coverage,
+    decimal Price,
+    decimal? OriginalPrice,
+    string Billing,
+    string? Tag,
+    bool Featured,
+    bool Exclusive,
+    bool Bundle,
+    string? MonthlyNote,
+    string? HistoryNote,
+    IReadOnlyList<string> Features,
+    IReadOnlyList<string> Detail,
+    IReadOnlyList<string> CreditCategories,
+    bool IsActive,
+    int SortOrder,
+    DateTime UpdatedAtUtc);
+
+public sealed record ProductPageResponse(
+    IReadOnlyList<ProductDto> Items,
+    int Total,
+    int Page,
+    int PageSize,
+    int PackageCount,
+    int ItemCount);
+
+public sealed record SaveProductRequest
+{
+    public string? Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public string Kind { get; init; } = "Item";
+    public string? Channel { get; init; }
+    public string? Category { get; init; }
+    public string? Description { get; init; }
+    public string? Coverage { get; init; }
+    [Range(0, double.MaxValue)] public decimal Price { get; init; }
+    [Range(0, double.MaxValue)] public decimal? OriginalPrice { get; init; }
+    public string? Billing { get; init; }
+    public string? Tag { get; init; }
+    public bool Featured { get; init; }
+    public bool Exclusive { get; init; }
+    public bool Bundle { get; init; }
+    public string? MonthlyNote { get; init; }
+    public string? HistoryNote { get; init; }
+    public IReadOnlyList<string>? Features { get; init; }
+    public IReadOnlyList<string>? Detail { get; init; }
+    public IReadOnlyList<string>? CreditCategories { get; init; }
+    public bool IsActive { get; init; } = true;
+    public int SortOrder { get; init; }
+}
+
+public sealed record SetActiveRequest
+{
+    public bool IsActive { get; init; }
+}

@@ -1,1 +1,367 @@
-dXNpbmcgU3lzdGVtLkRhdGEuQ29tbW9uOwp1c2luZyBTeXN0ZW0uRGlhZ25vc3RpY3M7CnVzaW5nIFN5c3RlbS5HbG9iYWxpemF0aW9uOwp1c2luZyBTeXN0ZW0uU2VjdXJpdHkuQ3J5cHRvZ3JhcGh5Owp1c2luZyBTeXN0ZW0uVGV4dDsKdXNpbmcgU3lzdGVtLlRleHQuUmVndWxhckV4cHJlc3Npb25zOwp1c2luZyBRdWFudEh1Yi5BcGkuTW9kZWxzOwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5EYXRhOwoKcHVibGljIHN0YXRpYyBjbGFzcyBNaWdyYXRpb25SdW5uZXIKewogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgTG9nVGFibGUgPSAiX19NaWdyYXRpb25Mb2dzIjsKICAgIHByaXZhdGUgY29uc3Qgc3RyaW5nIExlZ2FjeUxvZ1RhYmxlID0gIlFkY0RhdGFTY3JpcHRMb2ciOwoKICAgIHB1YmxpYyBzdGF0aWMgYXN5bmMgVGFzayBBcHBseUFzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLAogICAgICAgIHN0cmluZyBtaWdyYXRpb25zUm9vdCwKICAgICAgICBzdHJpbmc/IHJlbGVhc2VSZWYgPSBudWxsLAogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuID0gZGVmYXVsdCkKICAgIHsKICAgICAgICB2YXIgdGFibGVzRGlyZWN0b3J5ID0gUGF0aC5Db21iaW5lKG1pZ3JhdGlvbnNSb290LCAiVGFibGVzIik7CiAgICAgICAgdmFyIG9uY2VEaXJlY3RvcnkgPSBQYXRoLkNvbWJpbmUobWlncmF0aW9uc1Jvb3QsICJvbmNlIik7CiAgICAgICAgdmFyIGxvZ1NjcmlwdCA9IFBhdGguQ29tYmluZSh0YWJsZXNEaXJlY3RvcnksICQie0xvZ1RhYmxlfS5zcWwiKTsKCiAgICAgICAgaWYgKCFEaXJlY3RvcnkuRXhpc3RzKHRhYmxlc0RpcmVjdG9yeSkgfHwgIURpcmVjdG9yeS5FeGlzdHMob25jZURpcmVjdG9yeSkgfHwgIUZpbGUuRXhpc3RzKGxvZ1NjcmlwdCkpCiAgICAgICAgICAgIHRocm93IG5ldyBEaXJlY3RvcnlOb3RGb3VuZEV4Y2VwdGlvbigkIkRhdGFiYXNlIG1pZ3JhdGlvbnMgYXJlIG1pc3NpbmcgZnJvbSAne21pZ3JhdGlvbnNSb290fScuIik7CgogICAgICAgIHZhciBjbG9zZUNvbm5lY3Rpb24gPSBjb25uZWN0aW9uLlN0YXRlICE9IFN5c3RlbS5EYXRhLkNvbm5lY3Rpb25TdGF0ZS5PcGVuOwogICAgICAgIGlmIChjbG9zZUNvbm5lY3Rpb24pCiAgICAgICAgICAgIGF3YWl0IGNvbm5lY3Rpb24uT3BlbkFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsKCiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICB2YXIgYmF0Y2hJZCA9IFJlc29sdmVCYXRjaElkKHJlbGVhc2VSZWYpOwogICAgICAgICAgICBhd2FpdCBFbnN1cmVMb2dUYWJsZUFzeW5jKGNvbm5lY3Rpb24sIGxvZ1NjcmlwdCwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICBhd2FpdCBJbXBvcnRMZWdhY3lMb2dBc3luYyhjb25uZWN0aW9uLCBiYXRjaElkLCBjYW5jZWxsYXRpb25Ub2tlbik7CgogICAgICAgICAgICB2YXIgdGFibGVGaWxlcyA9IE9yZGVyZWRTcWwodGFibGVzRGlyZWN0b3J5KTsKICAgICAgICAgICAgZm9yZWFjaCAodmFyIGZpbGUgaW4gdGFibGVGaWxlcykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdmFyIG5hbWUgPSAiVGFibGVzLyIgKyBQYXRoLkdldEZpbGVOYW1lKGZpbGUpOwogICAgICAgICAgICAgICAgYXdhaXQgRXhlY3V0ZUFzeW5jKGNvbm5lY3Rpb24sIE1pZ3JhdGlvblNjcmlwdFR5cGUuSW5pdC5Ub1N0cmluZygpLCBuYW1lLCBmaWxlLCBiYXRjaElkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIC8vIOS7peihqOiEmuacrOS4uuWUr+S4gCBzY2hlbWEg5p2l5rqQ77yM6Ieq5Yqo5a+56b2Q57q/5LiK5bqT77ya5paw5aKe5YiX44CB57Si5byV5aKe5YigL+mHjeW7uuOAggogICAgICAgICAgICAvLyDooajnmoQgcmVuYW1lL2RlbGV0ZSDml6Dms5Xlronlhajmjqjmlq3vvIzku4XlkYrorabmj5DnpLrmiYvlhpkgb25jZSDohJrmnKzjgIIKICAgICAgICAgICAgYXdhaXQgU2NoZW1hU3luY2hyb25pemVyLlN5bmNocm9uaXplQXN5bmMoCiAgICAgICAgICAgICAgICBjb25uZWN0aW9uLCB0YWJsZXNEaXJlY3RvcnksCiAgICAgICAgICAgICAgICAoY29ubiwgYmF0Y2gsIHR5cGUsIG5hbWUsIHJlYXNvbiwgY3QpID0+CiAgICAgICAgICAgICAgICAgICAgSW5zZXJ0TG9nQXN5bmMoY29ubiwgYmF0Y2gsIHR5cGUsIG5hbWUsIHN0cmluZy5FbXB0eSwgTWlncmF0aW9uU3RhdHVzLkFwcGxpZWQuVG9TdHJpbmcoKSwKICAgICAgICAgICAgICAgICAgICAgICAgMCwgcmVhc29uLCBudWxsLCBjdCksCiAgICAgICAgICAgICAgICBiYXRjaElkLCBjYW5jZWxsYXRpb25Ub2tlbik7CgogICAgICAgICAgICAvLyBTZWVkcyBydW4gb24gZXZlcnkgYm9vdCAobGlrZSBUYWJsZXMpIHdpdGggbm8gY2hlY2tzdW0gbG9jaywgc28gZWFjaCBzY3JpcHQKICAgICAgICAgICAgLy8gbXVzdCBiZSBpZGVtcG90ZW50IOKAlCB0eXBpY2FsbHkgIkRFTEVURSB0aGUgcm93cyBpdCBvd25zLCB0aGVuIElOU0VSVCIuCiAgICAgICAgICAgIHZhciBzZWVkc0RpcmVjdG9yeSA9IFBhdGguQ29tYmluZShtaWdyYXRpb25zUm9vdCwgIlNlZWRzIik7CiAgICAgICAgICAgIHZhciBhcHBsaWVkU2VlZHMgPSAwOwogICAgICAgICAgICBpZiAoRGlyZWN0b3J5LkV4aXN0cyhzZWVkc0RpcmVjdG9yeSkpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGZvcmVhY2ggKHZhciBmaWxlIGluIE9yZGVyZWRTcWwoc2VlZHNEaXJlY3RvcnkpKQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIHZhciBuYW1lID0gIlNlZWRzLyIgKyBQYXRoLkdldEZpbGVOYW1lKGZpbGUpOwogICAgICAgICAgICAgICAgICAgIGF3YWl0IEV4ZWN1dGVBc3luYyhjb25uZWN0aW9uLCBNaWdyYXRpb25TY3JpcHRUeXBlLlNlZWQuVG9TdHJpbmcoKSwgbmFtZSwgZmlsZSwgYmF0Y2hJZCwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICAgICAgICAgIGFwcGxpZWRTZWVkcysrOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CgogICAgICAgICAgICB2YXIgYXBwbGllZE9uY2UgPSBhd2FpdCBMb2FkQXBwbGllZE9uY2VBc3luYyhjb25uZWN0aW9uLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgIHZhciBuZXdseUFwcGxpZWQgPSAwOwogICAgICAgICAgICBmb3JlYWNoICh2YXIgZmlsZSBpbiBPcmRlcmVkU3FsKG9uY2VEaXJlY3RvcnkpKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICB2YXIgbmFtZSA9ICJvbmNlLyIgKyBQYXRoLkdldEZpbGVOYW1lKGZpbGUpOwogICAgICAgICAgICAgICAgdmFyIGNoZWNrc3VtID0gQ2hlY2tzdW0oZmlsZSk7CiAgICAgICAgICAgICAgICBpZiAoYXBwbGllZE9uY2UuVHJ5R2V0VmFsdWUobmFtZSwgb3V0IHZhciBwcmV2aW91c0NoZWNrc3VtKSkKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICBpZiAoIXN0cmluZy5FcXVhbHMocHJldmlvdXNDaGVja3N1bSwgY2hlY2tzdW0sIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpKQogICAgICAgICAgICAgICAgICAgICAgICB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigKICAgICAgICAgICAgICAgICAgICAgICAgICAgICQiT25lLXRpbWUgc2NyaXB0ICd7bmFtZX0nIGhhcyBjaGFuZ2VkIGFmdGVyIGV4ZWN1dGlvbi4gQWRkIGEgbmV3IHNjcmlwdCBpbnN0ZWFkIG9mIGVkaXRpbmcgaXQuIik7CiAgICAgICAgICAgICAgICAgICAgY29udGludWU7CiAgICAgICAgICAgICAgICB9CgogICAgICAgICAgICAgICAgYXdhaXQgRXhlY3V0ZUFzeW5jKGNvbm5lY3Rpb24sIE1pZ3JhdGlvblNjcmlwdFR5cGUuT25jZS5Ub1N0cmluZygpLCBuYW1lLCBmaWxlLCBiYXRjaElkLCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgICAgICBhcHBsaWVkT25jZVtuYW1lXSA9IGNoZWNrc3VtOwogICAgICAgICAgICAgICAgbmV3bHlBcHBsaWVkKys7CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIENvbnNvbGUuV3JpdGVMaW5lKAogICAgICAgICAgICAgICAgJCJbbWlncmF0ZV0gQXBwbGllZCB7dGFibGVGaWxlcy5Db3VudH0gdGFibGUgc2NyaXB0czsge2FwcGxpZWRTZWVkc30gc2VlZCBzY3JpcHRzOyB7bmV3bHlBcHBsaWVkfSBuZXcgb25jZSBzY3JpcHRzOyBiYXRjaCB7YmF0Y2hJZH0uIik7CiAgICAgICAgfQogICAgICAgIGZpbmFsbHkKICAgICAgICB7CiAgICAgICAgICAgIGlmIChjbG9zZUNvbm5lY3Rpb24pCiAgICAgICAgICAgICAgICBhd2FpdCBjb25uZWN0aW9uLkNsb3NlQXN5bmMoKTsKICAgICAgICB9CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PgogICAgLy8vIOaJueasoeWPt+S8mOWFiOS9v+eUqOmDqOe9suaXtuazqOWFpeeahCBnaXQgcmVm77yIY29tbWl0IHNoYSAvIHRhZyAvIOWIhuaUr+WQje+8ie+8jOWQjuWPsOWPkeW4g+mhteaNruatpOi3s+i9rCBHaXRIdWIg5p+l55yL5Luj56CB5Y+Y5pu044CCCiAgICAvLy8g5rKh5pyJ5rOo5YWl77yI5aaC5pys5Zyw55u05o6lIGRvdG5ldCBydW7vvInml7blm57pgIDkuLrpmo/mnLrkuLLvvIzlubbliqAgbm9naXQtIOWJjee8gO+8jOmBv+WFjeWJjeerr+aKiuWug+W9k+aIkOWPr+WumuS9jeeahCByZWbjgIIKICAgIC8vLyA8L3N1bW1hcnk+CiAgICBwcml2YXRlIHN0YXRpYyBzdHJpbmcgUmVzb2x2ZUJhdGNoSWQoc3RyaW5nPyByZWxlYXNlUmVmKQogICAgewogICAgICAgIHZhciB0cmltbWVkID0gKHJlbGVhc2VSZWYgPz8gc3RyaW5nLkVtcHR5KS5UcmltKCk7CiAgICAgICAgcmV0dXJuIEdpdFJlZlBhdHRlcm4uSXNNYXRjaCh0cmltbWVkKSA/IHRyaW1tZWQgOiAkIm5vZ2l0LXtHdWlkLk5ld0d1aWQoKS5Ub1N0cmluZygiTiIpWy4uMTJdfSI7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzayBFbnN1cmVMb2dUYWJsZUFzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLAogICAgICAgIHN0cmluZyBsb2dTY3JpcHQsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgaWYgKGF3YWl0IFRhYmxlRXhpc3RzQXN5bmMoY29ubmVjdGlvbiwgTG9nVGFibGUsIGNhbmNlbGxhdGlvblRva2VuKSkKICAgICAgICAgICAgcmV0dXJuOwoKICAgICAgICBhd2FpdCB1c2luZyB2YXIgY29tbWFuZCA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpOwogICAgICAgIGNvbW1hbmQuQ29tbWFuZFRleHQgPSBhd2FpdCBGaWxlLlJlYWRBbGxUZXh0QXN5bmMobG9nU2NyaXB0LCBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgYXdhaXQgY29tbWFuZC5FeGVjdXRlTm9uUXVlcnlBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzayBJbXBvcnRMZWdhY3lMb2dBc3luYygKICAgICAgICBEYkNvbm5lY3Rpb24gY29ubmVjdGlvbiwKICAgICAgICBzdHJpbmcgYmF0Y2hJZCwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikKICAgIHsKICAgICAgICBpZiAoIWF3YWl0IFRhYmxlRXhpc3RzQXN5bmMoY29ubmVjdGlvbiwgTGVnYWN5TG9nVGFibGUsIGNhbmNlbGxhdGlvblRva2VuKSkKICAgICAgICAgICAgcmV0dXJuOwoKICAgICAgICB2YXIgbGVnYWN5TmFtZXMgPSBuZXcgTGlzdDxzdHJpbmc+KCk7CiAgICAgICAgYXdhaXQgdXNpbmcgKHZhciBzZWxlY3QgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKSkKICAgICAgICB7CiAgICAgICAgICAgIHNlbGVjdC5Db21tYW5kVGV4dCA9ICQiU0VMRUNUIFtTY3JpcHROYW1lXSBGUk9NIFt7TGVnYWN5TG9nVGFibGV9XTsiOwogICAgICAgICAgICBhd2FpdCB1c2luZyB2YXIgcmVhZGVyID0gYXdhaXQgc2VsZWN0LkV4ZWN1dGVSZWFkZXJBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgIHdoaWxlIChhd2FpdCByZWFkZXIuUmVhZEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKSkKICAgICAgICAgICAgICAgIGxlZ2FjeU5hbWVzLkFkZChyZWFkZXIuR2V0U3RyaW5nKDApKTsKICAgICAgICB9CgogICAgICAgIGZvcmVhY2ggKHZhciBsZWdhY3lOYW1lIGluIGxlZ2FjeU5hbWVzKQogICAgICAgIHsKICAgICAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGV4aXN0cyA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpOwogICAgICAgICAgICBleGlzdHMuQ29tbWFuZFRleHQgPSAkIlNFTEVDVCBDT1VOVCgqKSBGUk9NIFt7TG9nVGFibGV9XSBXSEVSRSBbU2NyaXB0VHlwZV0gPSAnTGVnYWN5JyBBTkQgW05hbWVdID0gQE5hbWU7IjsKICAgICAgICAgICAgQWRkUGFyYW1ldGVyKGV4aXN0cywgIkBOYW1lIiwgJCJ7TGVnYWN5TG9nVGFibGV9L3tsZWdhY3lOYW1lfSIpOwogICAgICAgICAgICBpZiAoQ29udmVydC5Ub0ludDY0KGF3YWl0IGV4aXN0cy5FeGVjdXRlU2NhbGFyQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pLCBDdWx0dXJlSW5mby5JbnZhcmlhbnRDdWx0dXJlKSA+IDApCiAgICAgICAgICAgICAgICBjb250aW51ZTsKCiAgICAgICAgICAgIGF3YWl0IEluc2VydExvZ0FzeW5jKAogICAgICAgICAgICAgICAgY29ubmVjdGlvbiwKICAgICAgICAgICAgICAgIGJhdGNoSWQsCiAgICAgICAgICAgICAgICBNaWdyYXRpb25TY3JpcHRUeXBlLkxlZ2FjeS5Ub1N0cmluZygpLAogICAgICAgICAgICAgICAgJCJ7TGVnYWN5TG9nVGFibGV9L3tsZWdhY3lOYW1lfSIsCiAgICAgICAgICAgICAgICBzdHJpbmcuRW1wdHksCiAgICAgICAgICAgICAgICBNaWdyYXRpb25TdGF0dXMuTGVnYWN5LlRvU3RyaW5nKCksCiAgICAgICAgICAgICAgICAwLAogICAgICAgICAgICAgICAgIkltcG9ydGVkIGZyb20gdGhlIHByZXZpb3VzIHNjcmlwdCBsb2cuIiwKICAgICAgICAgICAgICAgIG51bGwsCiAgICAgICAgICAgICAgICBjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2sgRXhlY3V0ZUFzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLAogICAgICAgIHN0cmluZyBzY3JpcHRUeXBlLAogICAgICAgIHN0cmluZyBuYW1lLAogICAgICAgIHN0cmluZyBwYXRoLAogICAgICAgIHN0cmluZyBiYXRjaElkLAogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIHZhciBjaGVja3N1bSA9IENoZWNrc3VtKHBhdGgpOwogICAgICAgIHZhciByYXdTcWwgPSBhd2FpdCBGaWxlLlJlYWRBbGxUZXh0QXN5bmMocGF0aCwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgIHZhciBzdG9wd2F0Y2ggPSBTdG9wd2F0Y2guU3RhcnROZXcoKTsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgdHJhbnNhY3Rpb24gPSBhd2FpdCBjb25uZWN0aW9uLkJlZ2luVHJhbnNhY3Rpb25Bc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICAvLyDln7rooajohJrmnKzlt7LljIXlkKvlvZPliY3lhajpg6jliJfvvJtvbmNlIOiEmuacrOmHjOeahCBBREQgQ09MVU1OIOWcqOWFqOaWsOW6k+S4iuS8mumHjeWkjeOAggogICAgICAgICAgICAvLyDmjInliJflrZjlnKjmgKfot7Pov4fov5nkupvor63lj6XvvIjlhbbkvZkgVVBEQVRFIC8gQ1JFQVRFIElOREVYIOeFp+W4uOaJp+ihjO+8ieOAggogICAgICAgICAgICB2YXIgc3FsID0gc3RyaW5nLkVxdWFscyhzY3JpcHRUeXBlLCBNaWdyYXRpb25TY3JpcHRUeXBlLk9uY2UuVG9TdHJpbmcoKSwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKQogICAgICAgICAgICAgICAgPyBhd2FpdCBTa2lwRXhpc3RpbmdBZGRDb2x1bW5Bc3luYyhjb25uZWN0aW9uLCByYXdTcWwsIGNhbmNlbGxhdGlvblRva2VuKQogICAgICAgICAgICAgICAgOiByYXdTcWw7CiAgICAgICAgICAgIGF3YWl0IHVzaW5nICh2YXIgY29tbWFuZCA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBjb21tYW5kLlRyYW5zYWN0aW9uID0gdHJhbnNhY3Rpb247CiAgICAgICAgICAgICAgICBjb21tYW5kLkNvbW1hbmRUZXh0ID0gc3FsOwogICAgICAgICAgICAgICAgYXdhaXQgY29tbWFuZC5FeGVjdXRlTm9uUXVlcnlBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgIH0KCiAgICAgICAgICAgIHN0b3B3YXRjaC5TdG9wKCk7CiAgICAgICAgICAgIGF3YWl0IEluc2VydExvZ0FzeW5jKAogICAgICAgICAgICAgICAgY29ubmVjdGlvbiwgYmF0Y2hJZCwgc2NyaXB0VHlwZSwgbmFtZSwgY2hlY2tzdW0sIE1pZ3JhdGlvblN0YXR1cy5BcHBsaWVkLlRvU3RyaW5nKCksCiAgICAgICAgICAgICAgICBzdG9wd2F0Y2guRWxhcHNlZE1pbGxpc2Vjb25kcywgc3RyaW5nLkVtcHR5LCB0cmFuc2FjdGlvbiwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICBhd2FpdCB0cmFuc2FjdGlvbi5Db21taXRBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgIENvbnNvbGUuV3JpdGVMaW5lKCQiW21pZ3JhdGVdIHtzY3JpcHRUeXBlfSB7bmFtZX0gYXBwbGllZCAoe3N0b3B3YXRjaC5FbGFwc2VkTWlsbGlzZWNvbmRzfSBtcykuIik7CiAgICAgICAgfQogICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgc3RvcHdhdGNoLlN0b3AoKTsKICAgICAgICAgICAgYXdhaXQgdHJhbnNhY3Rpb24uUm9sbGJhY2tBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgICAgIGF3YWl0IEluc2VydExvZ0FzeW5jKAogICAgICAgICAgICAgICAgY29ubmVjdGlvbiwgYmF0Y2hJZCwgc2NyaXB0VHlwZSwgbmFtZSwgY2hlY2tzdW0sIE1pZ3JhdGlvblN0YXR1cy5GYWlsZWQuVG9TdHJpbmcoKSwKICAgICAgICAgICAgICAgIHN0b3B3YXRjaC5FbGFwc2VkTWlsbGlzZWNvbmRzLCBleGNlcHRpb24uTWVzc2FnZSwgbnVsbCwgY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICBDb25zb2xlLkVycm9yLldyaXRlTGluZSgkIlttaWdyYXRlXSB7c2NyaXB0VHlwZX0ge25hbWV9IGZhaWxlZDoge2V4Y2VwdGlvbi5NZXNzYWdlfSIpOwogICAgICAgICAgICB0aHJvdzsKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzayBJbnNlcnRMb2dBc3luYygKICAgICAgICBEYkNvbm5lY3Rpb24gY29ubmVjdGlvbiwKICAgICAgICBzdHJpbmcgYmF0Y2hJZCwKICAgICAgICBzdHJpbmcgc2NyaXB0VHlwZSwKICAgICAgICBzdHJpbmcgbmFtZSwKICAgICAgICBzdHJpbmcgY2hlY2tzdW0sCiAgICAgICAgc3RyaW5nIHN0YXR1cywKICAgICAgICBsb25nIGR1cmF0aW9uTXMsCiAgICAgICAgc3RyaW5nIG1lc3NhZ2UsCiAgICAgICAgRGJUcmFuc2FjdGlvbj8gdHJhbnNhY3Rpb24sCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbW1hbmQgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKTsKICAgICAgICBjb21tYW5kLlRyYW5zYWN0aW9uID0gdHJhbnNhY3Rpb247CiAgICAgICAgY29tbWFuZC5Db21tYW5kVGV4dCA9ICQiIiIKICAgICAgICAgICAgSU5TRVJUIElOVE8gW3tMb2dUYWJsZX1dCiAgICAgICAgICAgICAgICAoW0JhdGNoSWRdLCBbU2NyaXB0VHlwZV0sIFtOYW1lXSwgW0NoZWNrc3VtXSwgW1N0YXR1c10sIFtEdXJhdGlvbk1zXSwgW01lc3NhZ2VdLCBbQXBwbGllZEF0XSkKICAgICAgICAgICAgVkFMVUVTCiAgICAgICAgICAgICAgICAoQEJhdGNoSWQsIEBTY3JpcHRUeXBlLCBATmFtZSwgQENoZWNrc3VtLCBAU3RhdHVzLCBARHVyYXRpb25NcywgQE1lc3NhZ2UsIEBBcHBsaWVkQXQpOwogICAgICAgICAgICAiIiI7CiAgICAgICAgQWRkUGFyYW1ldGVyKGNvbW1hbmQsICJAQmF0Y2hJZCIsIGJhdGNoSWQpOwogICAgICAgIEFkZFBhcmFtZXRlcihjb21tYW5kLCAiQFNjcmlwdFR5cGUiLCBzY3JpcHRUeXBlKTsKICAgICAgICBBZGRQYXJhbWV0ZXIoY29tbWFuZCwgIkBOYW1lIiwgbmFtZSk7CiAgICAgICAgQWRkUGFyYW1ldGVyKGNvbW1hbmQsICJAQ2hlY2tzdW0iLCBjaGVja3N1bSk7CiAgICAgICAgQWRkUGFyYW1ldGVyKGNvbW1hbmQsICJAU3RhdHVzIiwgc3RhdHVzKTsKICAgICAgICBBZGRQYXJhbWV0ZXIoY29tbWFuZCwgIkBEdXJhdGlvbk1zIiwgZHVyYXRpb25Ncyk7CiAgICAgICAgQWRkUGFyYW1ldGVyKGNvbW1hbmQsICJATWVzc2FnZSIsIG1lc3NhZ2UpOwogICAgICAgIEFkZFBhcmFtZXRlcihjb21tYW5kLCAiQEFwcGxpZWRBdCIsIERhdGVUaW1lLlV0Y05vdyk7CiAgICAgICAgYXdhaXQgY29tbWFuZC5FeGVjdXRlTm9uUXVlcnlBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzazxEaWN0aW9uYXJ5PHN0cmluZywgc3RyaW5nPj4gTG9hZEFwcGxpZWRPbmNlQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgdmFyIGFwcGxpZWQgPSBuZXcgRGljdGlvbmFyeTxzdHJpbmcsIHN0cmluZz4oU3RyaW5nQ29tcGFyZXIuT3JkaW5hbCk7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbW1hbmQgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKTsKICAgICAgICBjb21tYW5kLkNvbW1hbmRUZXh0ID0gJCIiIgogICAgICAgICAgICBTRUxFQ1QgW05hbWVdLCBbQ2hlY2tzdW1dCiAgICAgICAgICAgIEZST00gW3tMb2dUYWJsZX1dCiAgICAgICAgICAgIFdIRVJFIFtTY3JpcHRUeXBlXSA9ICdPbmNlJyBBTkQgW1N0YXR1c10gPSAnQXBwbGllZCc7CiAgICAgICAgICAgICIiIjsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgcmVhZGVyID0gYXdhaXQgY29tbWFuZC5FeGVjdXRlUmVhZGVyQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgIHdoaWxlIChhd2FpdCByZWFkZXIuUmVhZEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKSkKICAgICAgICAgICAgYXBwbGllZFtyZWFkZXIuR2V0U3RyaW5nKDApXSA9IHJlYWRlci5HZXRTdHJpbmcoMSk7CiAgICAgICAgcmV0dXJuIGFwcGxpZWQ7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzazxib29sPiBUYWJsZUV4aXN0c0FzeW5jKAogICAgICAgIERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLAogICAgICAgIHN0cmluZyB0YWJsZU5hbWUsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbW1hbmQgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKTsKICAgICAgICBjb21tYW5kLkNvbW1hbmRUZXh0ID0gIlNFTEVDVCBDT1VOVCgqKSBGUk9NIHNxbGl0ZV9tYXN0ZXIgV0hFUkUgdHlwZSA9ICd0YWJsZScgQU5EIG5hbWUgPSBATmFtZTsiOwogICAgICAgIEFkZFBhcmFtZXRlcihjb21tYW5kLCAiQE5hbWUiLCB0YWJsZU5hbWUpOwoKICAgICAgICByZXR1cm4gQ29udmVydC5Ub0ludDMyKGF3YWl0IGNvbW1hbmQuRXhlY3V0ZVNjYWxhckFzeW5jKGNhbmNlbGxhdGlvblRva2VuKSwgQ3VsdHVyZUluZm8uSW52YXJpYW50Q3VsdHVyZSkgPiAwOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT5naXQgcmVmIOWFgeiuuOeahOWtl+espumbhu+8mmNvbW1pdCBzaGHjgIF0YWfjgIHliIbmlK/lkI3vvIjlkKsgZmVhdHVyZS94LTEuMiDov5nnsbvvvInjgII8L3N1bW1hcnk+CiAgICBwcml2YXRlIHN0YXRpYyByZWFkb25seSBSZWdleCBHaXRSZWZQYXR0ZXJuID0gbmV3KAogICAgICAgIEAiXltBLVphLXowLTldW0EtWmEtejAtOS5fLy1dezAsMTE5fSQiLAogICAgICAgIFJlZ2V4T3B0aW9ucy5Db21waWxlZCk7CgogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgUmVnZXggQWRkQ29sdW1uU3RhdGVtZW50ID0gbmV3KAogICAgICAgIEAiKD9pbSleWyBcdF0qQUxURVJccytUQUJMRVxzK1xbKFteXF1dKylcXVxzK0FERFxzK0NPTFVNTlxzK1xbKFteXF1dKylcXVteO10qOyIsCiAgICAgICAgUmVnZXhPcHRpb25zLkNvbXBpbGVkKTsKCiAgICAvLy8gPHN1bW1hcnk+CiAgICAvLy8g5LiA5qyh5oCn6KGl5YiX6ISa5pys55qE5YW85a655aSE55CG77ya5Z+66KGo6ISa5pys5bey57uP5piv5b2T5YmN57uT5p6E55qE5a6M5pW05b+r54Wn77yMCiAgICAvLy8g5YWo5paw5bqT5omn6KGMIG9uY2Ug6ISa5pys5pe26L+Z5Lqb5YiX5bey5a2Y5Zyo77yMU1FMaXRlIOeahCBBREQgQ09MVU1OIOS8muaKpemUmeOAggogICAgLy8vIOi/memHjOWPqui3s+i/h+W3suWtmOWcqOeahOWIl++8jOiEmuacrOS4reeahOWbnuWhqyBVUERBVEUg5LiOIENSRUFURSBJTkRFWCDku43nhLbmiafooYzjgIIKICAgIC8vLyA8L3N1bW1hcnk+CiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrPHN0cmluZz4gU2tpcEV4aXN0aW5nQWRkQ29sdW1uQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgc3RyaW5nIHNxbCwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbikKICAgIHsKICAgICAgICB2YXIgbWF0Y2hlcyA9IEFkZENvbHVtblN0YXRlbWVudC5NYXRjaGVzKHNxbCk7CiAgICAgICAgaWYgKG1hdGNoZXMuQ291bnQgPT0gMCkgcmV0dXJuIHNxbDsKCiAgICAgICAgdmFyIHJlc3VsdCA9IG5ldyBTdHJpbmdCdWlsZGVyKCk7CiAgICAgICAgdmFyIHBvc2l0aW9uID0gMDsKICAgICAgICBmb3JlYWNoIChNYXRjaCBtYXRjaCBpbiBtYXRjaGVzKQogICAgICAgIHsKICAgICAgICAgICAgcmVzdWx0LkFwcGVuZChzcWwsIHBvc2l0aW9uLCBtYXRjaC5JbmRleCAtIHBvc2l0aW9uKTsKICAgICAgICAgICAgdmFyIHRhYmxlID0gbWF0Y2guR3JvdXBzWzFdLlZhbHVlOwogICAgICAgICAgICB2YXIgY29sdW1uID0gbWF0Y2guR3JvdXBzWzJdLlZhbHVlOwogICAgICAgICAgICBpZiAoYXdhaXQgQ29sdW1uRXhpc3RzQXN5bmMoY29ubmVjdGlvbiwgdGFibGUsIGNvbHVtbiwgY2FuY2VsbGF0aW9uVG9rZW4pKQogICAgICAgICAgICAgICAgcmVzdWx0LkFwcGVuZCgiLS0gW21pZ3JhdGVdIHNraXBwZWQgZXhpc3RpbmcgY29sdW1uIFsiKS5BcHBlbmQoY29sdW1uKS5BcHBlbmQoIl07Iik7CiAgICAgICAgICAgIGVsc2UKICAgICAgICAgICAgICAgIHJlc3VsdC5BcHBlbmQobWF0Y2guVmFsdWUpOwogICAgICAgICAgICBwb3NpdGlvbiA9IG1hdGNoLkluZGV4ICsgbWF0Y2guTGVuZ3RoOwogICAgICAgIH0KICAgICAgICByZXN1bHQuQXBwZW5kKHNxbCwgcG9zaXRpb24sIHNxbC5MZW5ndGggLSBwb3NpdGlvbik7CiAgICAgICAgcmV0dXJuIHJlc3VsdC5Ub1N0cmluZygpOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8Ym9vbD4gQ29sdW1uRXhpc3RzQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgc3RyaW5nIHRhYmxlLAogICAgICAgIHN0cmluZyBjb2x1bW4sCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbW1hbmQgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKTsKICAgICAgICBjb21tYW5kLkNvbW1hbmRUZXh0ID0gIlNFTEVDVCBDT1VOVCgqKSBGUk9NIHByYWdtYV90YWJsZV9pbmZvKEBUYWJsZSkgV0hFUkUgW25hbWVdID0gQENvbHVtbjsiOwogICAgICAgIEFkZFBhcmFtZXRlcihjb21tYW5kLCAiQFRhYmxlIiwgdGFibGUpOwogICAgICAgIEFkZFBhcmFtZXRlcihjb21tYW5kLCAiQENvbHVtbiIsIGNvbHVtbik7CiAgICAgICAgcmV0dXJuIENvbnZlcnQuVG9JbnQ2NChhd2FpdCBjb21tYW5kLkV4ZWN1dGVTY2FsYXJBc3luYyhjYW5jZWxsYXRpb25Ub2tlbiksIEN1bHR1cmVJbmZvLkludmFyaWFudEN1bHR1cmUpID4gMDsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBMaXN0PHN0cmluZz4gT3JkZXJlZFNxbChzdHJpbmcgZGlyZWN0b3J5KQogICAgewogICAgICAgIHZhciBmaWxlcyA9IG5ldyBEaWN0aW9uYXJ5PHN0cmluZywgc3RyaW5nPihTdHJpbmdDb21wYXJlci5PcmRpbmFsSWdub3JlQ2FzZSk7CiAgICAgICAgZm9yZWFjaCAodmFyIHBhdGggaW4gRGlyZWN0b3J5LkdldEZpbGVzKGRpcmVjdG9yeSwgIiouc3FsIikpCiAgICAgICAgewogICAgICAgICAgICB2YXIgZmlsZU5hbWUgPSBQYXRoLkdldEZpbGVOYW1lKHBhdGgpCiAgICAgICAgICAgICAgICA/PyB0aHJvdyBuZXcgSW52YWxpZE9wZXJhdGlvbkV4Y2VwdGlvbigkIkNvdWxkIG5vdCBkZXRlcm1pbmUgU1FMIGZpbGUgbmFtZSBmb3IgJ3twYXRofScuIik7CiAgICAgICAgICAgIGZpbGVzLkFkZChmaWxlTmFtZSwgcGF0aCk7CiAgICAgICAgfQogICAgICAgIHZhciBvcmRlcmVkID0gbmV3IExpc3Q8c3RyaW5nPigpOwogICAgICAgIHZhciBsaXN0ZWQgPSBuZXcgSGFzaFNldDxzdHJpbmc+KFN0cmluZ0NvbXBhcmVyLk9yZGluYWxJZ25vcmVDYXNlKTsKICAgICAgICB2YXIgb3JkZXJGaWxlID0gUGF0aC5Db21iaW5lKGRpcmVjdG9yeSwgIl9PcmRlci50eHQiKTsKCiAgICAgICAgaWYgKEZpbGUuRXhpc3RzKG9yZGVyRmlsZSkpCiAgICAgICAgewogICAgICAgICAgICBmb3JlYWNoICh2YXIgcmF3TGluZSBpbiBGaWxlLlJlYWRBbGxMaW5lcyhvcmRlckZpbGUpKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICB2YXIgZmlsZU5hbWUgPSByYXdMaW5lLlRyaW0oKTsKICAgICAgICAgICAgICAgIGlmIChmaWxlTmFtZS5MZW5ndGggPT0gMCB8fCBmaWxlTmFtZS5TdGFydHNXaXRoKCcjJykpCiAgICAgICAgICAgICAgICAgICAgY29udGludWU7CiAgICAgICAgICAgICAgICBpZiAoZmlsZXMuVHJ5R2V0VmFsdWUoZmlsZU5hbWUsIG91dCB2YXIgcGF0aCkgJiYgbGlzdGVkLkFkZChmaWxlTmFtZSkpCiAgICAgICAgICAgICAgICAgICAgb3JkZXJlZC5BZGQocGF0aCk7CiAgICAgICAgICAgICAgICBlbHNlIGlmICghZmlsZXMuQ29udGFpbnNLZXkoZmlsZU5hbWUpKQogICAgICAgICAgICAgICAgICAgIENvbnNvbGUuRXJyb3IuV3JpdGVMaW5lKCQiW21pZ3JhdGVdIHtQYXRoLkdldEZpbGVOYW1lKGRpcmVjdG9yeSl9L19PcmRlci50eHQgcmVmZXJlbmNlcyBtaXNzaW5nIGZpbGUgJ3tmaWxlTmFtZX0nLiIpOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGVsc2UKICAgICAgICB7CiAgICAgICAgICAgIENvbnNvbGUuRXJyb3IuV3JpdGVMaW5lKCQiW21pZ3JhdGVdIHtQYXRoLkdldEZpbGVOYW1lKGRpcmVjdG9yeSl9L19PcmRlci50eHQgbWlzc2luZzsgdXNpbmcgZmlsZSBuYW1lIG9yZGVyLiIpOwogICAgICAgIH0KCiAgICAgICAgZm9yZWFjaCAodmFyIGZpbGVOYW1lIGluIGZpbGVzLktleXMuV2hlcmUobmFtZSA9PiAhbGlzdGVkLkNvbnRhaW5zKG5hbWUpKS5PcmRlckJ5KG5hbWUgPT4gbmFtZSwgU3RyaW5nQ29tcGFyZXIuT3JkaW5hbCkpCiAgICAgICAgewogICAgICAgICAgICBDb25zb2xlLkVycm9yLldyaXRlTGluZSgkIlttaWdyYXRlXSB7ZmlsZU5hbWV9IGlzIG5vdCBsaXN0ZWQgaW4ge1BhdGguR2V0RmlsZU5hbWUoZGlyZWN0b3J5KX0vX09yZGVyLnR4dDsgYXBwZW5kaW5nIGl0LiIpOwogICAgICAgICAgICBvcmRlcmVkLkFkZChmaWxlc1tmaWxlTmFtZV0pOwogICAgICAgIH0KCiAgICAgICAgcmV0dXJuIG9yZGVyZWQ7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIENoZWNrc3VtKHN0cmluZyBwYXRoKQogICAgICAgID0+IENvbnZlcnQuVG9IZXhTdHJpbmcoU0hBMjU2Lkhhc2hEYXRhKEZpbGUuUmVhZEFsbEJ5dGVzKHBhdGgpKSkuVG9Mb3dlckludmFyaWFudCgpOwoKICAgIHByaXZhdGUgc3RhdGljIHZvaWQgQWRkUGFyYW1ldGVyKERiQ29tbWFuZCBjb21tYW5kLCBzdHJpbmcgbmFtZSwgb2JqZWN0IHZhbHVlKQogICAgewogICAgICAgIHZhciBwYXJhbWV0ZXIgPSBjb21tYW5kLkNyZWF0ZVBhcmFtZXRlcigpOwogICAgICAgIHBhcmFtZXRlci5QYXJhbWV0ZXJOYW1lID0gbmFtZTsKICAgICAgICBwYXJhbWV0ZXIuVmFsdWUgPSB2YWx1ZTsKICAgICAgICBjb21tYW5kLlBhcmFtZXRlcnMuQWRkKHBhcmFtZXRlcik7CiAgICB9Cn0K
+using System.Data.Common;
+using System.Diagnostics;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Data;
+
+public static class MigrationRunner
+{
+    private const string LogTable = "__MigrationLogs";
+    private const string LegacyLogTable = "QdcDataScriptLog";
+
+    public static async Task ApplyAsync(
+        DbConnection connection,
+        string migrationsRoot,
+        string? releaseRef = null,
+        CancellationToken cancellationToken = default)
+    {
+        var tablesDirectory = Path.Combine(migrationsRoot, "Tables");
+        var onceDirectory = Path.Combine(migrationsRoot, "once");
+        var logScript = Path.Combine(tablesDirectory, $"{LogTable}.sql");
+
+        if (!Directory.Exists(tablesDirectory) || !Directory.Exists(onceDirectory) || !File.Exists(logScript))
+            throw new DirectoryNotFoundException($"Database migrations are missing from '{migrationsRoot}'.");
+
+        var closeConnection = connection.State != System.Data.ConnectionState.Open;
+        if (closeConnection)
+            await connection.OpenAsync(cancellationToken);
+
+        try
+        {
+            var batchId = ResolveBatchId(releaseRef);
+            await EnsureLogTableAsync(connection, logScript, cancellationToken);
+            await ImportLegacyLogAsync(connection, batchId, cancellationToken);
+
+            var tableFiles = OrderedSql(tablesDirectory);
+            foreach (var file in tableFiles)
+            {
+                var name = "Tables/" + Path.GetFileName(file);
+                await ExecuteAsync(connection, MigrationScriptType.Init.ToString(), name, file, batchId, cancellationToken);
+            }
+
+            // 以表脚本为唯一 schema 来源，自动对齐线上库：新增列、索引增删/重建。
+            // 表的 rename/delete 无法安全推断，仅告警提示手写 once 脚本。
+            await SchemaSynchronizer.SynchronizeAsync(
+                connection, tablesDirectory,
+                (conn, batch, type, name, reason, ct) =>
+                    InsertLogAsync(conn, batch, type, name, string.Empty, MigrationStatus.Applied.ToString(),
+                        0, reason, null, ct),
+                batchId, cancellationToken);
+
+            // Seeds run on every boot (like Tables) with no checksum lock, so each script
+            // must be idempotent — typically "DELETE the rows it owns, then INSERT".
+            var seedsDirectory = Path.Combine(migrationsRoot, "Seeds");
+            var appliedSeeds = 0;
+            if (Directory.Exists(seedsDirectory))
+            {
+                foreach (var file in OrderedSql(seedsDirectory))
+                {
+                    var name = "Seeds/" + Path.GetFileName(file);
+                    await ExecuteAsync(connection, MigrationScriptType.Seed.ToString(), name, file, batchId, cancellationToken);
+                    appliedSeeds++;
+                }
+            }
+
+            var appliedOnce = await LoadAppliedOnceAsync(connection, cancellationToken);
+            var newlyApplied = 0;
+            foreach (var file in OrderedSql(onceDirectory))
+            {
+                var name = "once/" + Path.GetFileName(file);
+                var checksum = Checksum(file);
+                if (appliedOnce.TryGetValue(name, out var previousChecksum))
+                {
+                    if (!string.Equals(previousChecksum, checksum, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException(
+                            $"One-time script '{name}' has changed after execution. Add a new script instead of editing it.");
+                    continue;
+                }
+
+                await ExecuteAsync(connection, MigrationScriptType.Once.ToString(), name, file, batchId, cancellationToken);
+                appliedOnce[name] = checksum;
+                newlyApplied++;
+            }
+
+            Console.WriteLine(
+                $"[migrate] Applied {tableFiles.Count} table scripts; {appliedSeeds} seed scripts; {newlyApplied} new once scripts; batch {batchId}.");
+        }
+        finally
+        {
+            if (closeConnection)
+                await connection.CloseAsync();
+        }
+    }
+
+    /// <summary>
+    /// 批次号优先使用部署时注入的 git ref（commit sha / tag / 分支名），后台发布页据此跳转 GitHub 查看代码变更。
+    /// 没有注入（如本地直接 dotnet run）时回退为随机串，并加 nogit- 前缀，避免前端把它当成可定位的 ref。
+    /// </summary>
+    private static string ResolveBatchId(string? releaseRef)
+    {
+        var trimmed = (releaseRef ?? string.Empty).Trim();
+        return GitRefPattern.IsMatch(trimmed) ? trimmed : $"nogit-{Guid.NewGuid().ToString("N")[..12]}";
+    }
+
+    private static async Task EnsureLogTableAsync(
+        DbConnection connection,
+        string logScript,
+        CancellationToken cancellationToken)
+    {
+        if (await TableExistsAsync(connection, LogTable, cancellationToken))
+            return;
+
+        await using var command = connection.CreateCommand();
+        command.CommandText = await File.ReadAllTextAsync(logScript, cancellationToken);
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task ImportLegacyLogAsync(
+        DbConnection connection,
+        string batchId,
+        CancellationToken cancellationToken)
+    {
+        if (!await TableExistsAsync(connection, LegacyLogTable, cancellationToken))
+            return;
+
+        var legacyNames = new List<string>();
+        await using (var select = connection.CreateCommand())
+        {
+            select.CommandText = $"SELECT [ScriptName] FROM [{LegacyLogTable}];";
+            await using var reader = await select.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                legacyNames.Add(reader.GetString(0));
+        }
+
+        foreach (var legacyName in legacyNames)
+        {
+            await using var exists = connection.CreateCommand();
+            exists.CommandText = $"SELECT COUNT(*) FROM [{LogTable}] WHERE [ScriptType] = 'Legacy' AND [Name] = @Name;";
+            AddParameter(exists, "@Name", $"{LegacyLogTable}/{legacyName}");
+            if (Convert.ToInt64(await exists.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0)
+                continue;
+
+            await InsertLogAsync(
+                connection,
+                batchId,
+                MigrationScriptType.Legacy.ToString(),
+                $"{LegacyLogTable}/{legacyName}",
+                string.Empty,
+                MigrationStatus.Legacy.ToString(),
+                0,
+                "Imported from the previous script log.",
+                null,
+                cancellationToken);
+        }
+    }
+
+    private static async Task ExecuteAsync(
+        DbConnection connection,
+        string scriptType,
+        string name,
+        string path,
+        string batchId,
+        CancellationToken cancellationToken)
+    {
+        var checksum = Checksum(path);
+        var rawSql = await File.ReadAllTextAsync(path, cancellationToken);
+        var stopwatch = Stopwatch.StartNew();
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            // 基表脚本已包含当前全部列；once 脚本里的 ADD COLUMN 在全新库上会重复。
+            // 按列存在性跳过这些语句（其余 UPDATE / CREATE INDEX 照常执行）。
+            var sql = string.Equals(scriptType, MigrationScriptType.Once.ToString(), StringComparison.Ordinal)
+                ? await SkipExistingAddColumnAsync(connection, rawSql, cancellationToken)
+                : rawSql;
+            await using (var command = connection.CreateCommand())
+            {
+                command.Transaction = transaction;
+                command.CommandText = sql;
+                await command.ExecuteNonQueryAsync(cancellationToken);
+            }
+
+            stopwatch.Stop();
+            await InsertLogAsync(
+                connection, batchId, scriptType, name, checksum, MigrationStatus.Applied.ToString(),
+                stopwatch.ElapsedMilliseconds, string.Empty, transaction, cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+            Console.WriteLine($"[migrate] {scriptType} {name} applied ({stopwatch.ElapsedMilliseconds} ms).");
+        }
+        catch (Exception exception)
+        {
+            stopwatch.Stop();
+            await transaction.RollbackAsync(cancellationToken);
+            await InsertLogAsync(
+                connection, batchId, scriptType, name, checksum, MigrationStatus.Failed.ToString(),
+                stopwatch.ElapsedMilliseconds, exception.Message, null, cancellationToken);
+            Console.Error.WriteLine($"[migrate] {scriptType} {name} failed: {exception.Message}");
+            throw;
+        }
+    }
+
+    private static async Task InsertLogAsync(
+        DbConnection connection,
+        string batchId,
+        string scriptType,
+        string name,
+        string checksum,
+        string status,
+        long durationMs,
+        string message,
+        DbTransaction? transaction,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = $"""
+            INSERT INTO [{LogTable}]
+                ([BatchId], [ScriptType], [Name], [Checksum], [Status], [DurationMs], [Message], [AppliedAt])
+            VALUES
+                (@BatchId, @ScriptType, @Name, @Checksum, @Status, @DurationMs, @Message, @AppliedAt);
+            """;
+        AddParameter(command, "@BatchId", batchId);
+        AddParameter(command, "@ScriptType", scriptType);
+        AddParameter(command, "@Name", name);
+        AddParameter(command, "@Checksum", checksum);
+        AddParameter(command, "@Status", status);
+        AddParameter(command, "@DurationMs", durationMs);
+        AddParameter(command, "@Message", message);
+        AddParameter(command, "@AppliedAt", DateTime.UtcNow);
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static async Task<Dictionary<string, string>> LoadAppliedOnceAsync(
+        DbConnection connection,
+        CancellationToken cancellationToken)
+    {
+        var applied = new Dictionary<string, string>(StringComparer.Ordinal);
+        await using var command = connection.CreateCommand();
+        command.CommandText = $"""
+            SELECT [Name], [Checksum]
+            FROM [{LogTable}]
+            WHERE [ScriptType] = 'Once' AND [Status] = 'Applied';
+            """;
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+            applied[reader.GetString(0)] = reader.GetString(1);
+        return applied;
+    }
+
+    private static async Task<bool> TableExistsAsync(
+        DbConnection connection,
+        string tableName,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @Name;";
+        AddParameter(command, "@Name", tableName);
+
+        return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
+    }
+
+    /// <summary>git ref 允许的字符集：commit sha、tag、分支名（含 feature/x-1.2 这类）。</summary>
+    private static readonly Regex GitRefPattern = new(
+        @"^[A-Za-z0-9][A-Za-z0-9._/-]{0,119}$",
+        RegexOptions.Compiled);
+
+    private static readonly Regex AddColumnStatement = new(
+        @"(?im)^[ \t]*ALTER\s+TABLE\s+\[([^\]]+)\]\s+ADD\s+COLUMN\s+\[([^\]]+)\][^;]*;",
+        RegexOptions.Compiled);
+
+    /// <summary>
+    /// 一次性补列脚本的兼容处理：基表脚本已经是当前结构的完整快照，
+    /// 全新库执行 once 脚本时这些列已存在，SQLite 的 ADD COLUMN 会报错。
+    /// 这里只跳过已存在的列，脚本中的回填 UPDATE 与 CREATE INDEX 仍然执行。
+    /// </summary>
+    private static async Task<string> SkipExistingAddColumnAsync(
+        DbConnection connection,
+        string sql,
+        CancellationToken cancellationToken)
+    {
+        var matches = AddColumnStatement.Matches(sql);
+        if (matches.Count == 0) return sql;
+
+        var result = new StringBuilder();
+        var position = 0;
+        foreach (Match match in matches)
+        {
+            result.Append(sql, position, match.Index - position);
+            var table = match.Groups[1].Value;
+            var column = match.Groups[2].Value;
+            if (await ColumnExistsAsync(connection, table, column, cancellationToken))
+                result.Append("-- [migrate] skipped existing column [").Append(column).Append("];");
+            else
+                result.Append(match.Value);
+            position = match.Index + match.Length;
+        }
+        result.Append(sql, position, sql.Length - position);
+        return result.ToString();
+    }
+
+    private static async Task<bool> ColumnExistsAsync(
+        DbConnection connection,
+        string table,
+        string column,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT COUNT(*) FROM pragma_table_info(@Table) WHERE [name] = @Column;";
+        AddParameter(command, "@Table", table);
+        AddParameter(command, "@Column", column);
+        return Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
+    }
+
+    private static List<string> OrderedSql(string directory)
+    {
+        var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in Directory.GetFiles(directory, "*.sql"))
+        {
+            var fileName = Path.GetFileName(path)
+                ?? throw new InvalidOperationException($"Could not determine SQL file name for '{path}'.");
+            files.Add(fileName, path);
+        }
+        var ordered = new List<string>();
+        var listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var orderFile = Path.Combine(directory, "_Order.txt");
+
+        if (File.Exists(orderFile))
+        {
+            foreach (var rawLine in File.ReadAllLines(orderFile))
+            {
+                var fileName = rawLine.Trim();
+                if (fileName.Length == 0 || fileName.StartsWith('#'))
+                    continue;
+                if (files.TryGetValue(fileName, out var path) && listed.Add(fileName))
+                    ordered.Add(path);
+                else if (!files.ContainsKey(fileName))
+                    Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/_Order.txt references missing file '{fileName}'.");
+            }
+        }
+        else
+        {
+            Console.Error.WriteLine($"[migrate] {Path.GetFileName(directory)}/_Order.txt missing; using file name order.");
+        }
+
+        foreach (var fileName in files.Keys.Where(name => !listed.Contains(name)).OrderBy(name => name, StringComparer.Ordinal))
+        {
+            Console.Error.WriteLine($"[migrate] {fileName} is not listed in {Path.GetFileName(directory)}/_Order.txt; appending it.");
+            ordered.Add(files[fileName]);
+        }
+
+        return ordered;
+    }
+
+    private static string Checksum(string path)
+        => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+
+    private static void AddParameter(DbCommand command, string name, object value)
+    {
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = name;
+        parameter.Value = value;
+        command.Parameters.Add(parameter);
+    }
+}

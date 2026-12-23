@@ -1,1 +1,67 @@
-dXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuU2VydmljZXMuU3luYzsKCi8vLyA8c3VtbWFyeT4KLy8vIFBlcnNpc3RzIG9uZSByb3cgcGVyIFR1c2hhcmUgSFRUUCByZXF1ZXN0IHNvIHRoZSBhZG1pbiBjb25zb2xlIGNhbiBzaG93IGhvdyBtdWNoIG9mCi8vLyB0aGUgcHJvdmlkZXIncyBjYWxsIHF1b3RhIGlzIGFscmVhZHkgdXNlZC4gUmVjb3JkaW5nIGlzIGJlc3QtZWZmb3J0OiBhIGZhaWx1cmUgaGVyZQovLy8gbXVzdCBuZXZlciBicmVhayB0aGUgc3luYyBqb2Igb3IgdGhlIG1hbnVhbCB0b2tlbiBjaGVjayB0aGF0IHRyaWdnZXJlZCBpdC4KLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBUdXNoYXJlQ2FsbFJlY29yZGVyCnsKICAgIHByaXZhdGUgc3RhdGljIHJlYWRvbmx5IEFzeW5jTG9jYWw8c3RyaW5nPz4gU291cmNlSG9sZGVyID0gbmV3KCk7CgogICAgcHJpdmF0ZSByZWFkb25seSBJU2VydmljZVNjb3BlRmFjdG9yeSBfc2NvcGVGYWN0b3J5OwogICAgcHJpdmF0ZSByZWFkb25seSBJTG9nZ2VyPFR1c2hhcmVDYWxsUmVjb3JkZXI+IF9sb2dnZXI7CgogICAgcHVibGljIFR1c2hhcmVDYWxsUmVjb3JkZXIoSVNlcnZpY2VTY29wZUZhY3Rvcnkgc2NvcGVGYWN0b3J5LCBJTG9nZ2VyPFR1c2hhcmVDYWxsUmVjb3JkZXI+IGxvZ2dlcikKICAgIHsKICAgICAgICBfc2NvcGVGYWN0b3J5ID0gc2NvcGVGYWN0b3J5OwogICAgICAgIF9sb2dnZXIgPSBsb2dnZXI7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PgogICAgLy8vIEFtYmllbnQgY2FsbGVyIGRlc2NyaXB0aW9uIHBpY2tlZCB1cCBieSA8c2VlIGNyZWY9IlR1c2hhcmVDbGllbnQiLz47IHNldCBmb3IgdGhlCiAgICAvLy8gZHVyYXRpb24gb2YgYSBzeW5jIHJ1biBzbyBldmVyeSBwYWdlIHJlcXVlc3QgaXMgYXR0cmlidXRlZCB0byBpdHMgam9iLgogICAgLy8vIDwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgc3RyaW5nPyBDdXJyZW50U291cmNlCiAgICB7CiAgICAgICAgZ2V0ID0+IFNvdXJjZUhvbGRlci5WYWx1ZTsKICAgICAgICBzZXQgPT4gU291cmNlSG9sZGVyLlZhbHVlID0gdmFsdWU7CiAgICB9CgogICAgcHVibGljIGFzeW5jIFRhc2sgUmVjb3JkQXN5bmMoCiAgICAgICAgc3RyaW5nIGFwaU5hbWUsCiAgICAgICAgYm9vbCBzdWNjZXNzLAogICAgICAgIGludCByb3dzLAogICAgICAgIGxvbmcgZHVyYXRpb25NcywKICAgICAgICBzdHJpbmc/IGVycm9yTWVzc2FnZSwKICAgICAgICBzdHJpbmc/IHNvdXJjZSA9IG51bGwsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4gPSBkZWZhdWx0KQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgYXdhaXQgdXNpbmcgdmFyIHNjb3BlID0gX3Njb3BlRmFjdG9yeS5DcmVhdGVBc3luY1Njb3BlKCk7CiAgICAgICAgICAgIHZhciBkYiA9IHNjb3BlLlNlcnZpY2VQcm92aWRlci5HZXRSZXF1aXJlZFNlcnZpY2U8QXBwRGJDb250ZXh0PigpOwogICAgICAgICAgICB2YXIgbm93ID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93OwogICAgICAgICAgICBkYi5UdXNoYXJlQXBpQ2FsbHMuQWRkKG5ldyBUdXNoYXJlQXBpQ2FsbAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBBcGlOYW1lID0gYXBpTmFtZS5UcnVuY2F0ZSgxMjApID8/IHN0cmluZy5FbXB0eSwKICAgICAgICAgICAgICAgIFNvdXJjZSA9IChzb3VyY2UgPz8gQ3VycmVudFNvdXJjZSkuVHJ1bmNhdGUoMTIwKSwKICAgICAgICAgICAgICAgIFN1Y2Nlc3MgPSBzdWNjZXNzLAogICAgICAgICAgICAgICAgUm93cyA9IHJvd3MsCiAgICAgICAgICAgICAgICBEdXJhdGlvbk1zID0gZHVyYXRpb25NcywKICAgICAgICAgICAgICAgIENhbGxlZEF0VXRjID0gbm93LAogICAgICAgICAgICAgICAgQ2FsbGVkQXRVbml4TXMgPSBub3cuVG9Vbml4VGltZU1pbGxpc2Vjb25kcygpLAogICAgICAgICAgICAgICAgRXJyb3JNZXNzYWdlID0gZXJyb3JNZXNzYWdlLlRydW5jYXRlKDIwMDApCiAgICAgICAgICAgIH0pOwogICAgICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pCiAgICAgICAgewogICAgICAgICAgICBfbG9nZ2VyLkxvZ1dhcm5pbmcoZXhjZXB0aW9uLCAi5peg5rOV6K6w5b2VIFR1c2hhcmUg6LCD55So77yIe0FwaX3vvInjgIIiLCBhcGlOYW1lKTsKICAgICAgICB9CiAgICB9Cn0K
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>
+/// Persists one row per Tushare HTTP request so the admin console can show how much of
+/// the provider's call quota is already used. Recording is best-effort: a failure here
+/// must never break the sync job or the manual token check that triggered it.
+/// </summary>
+public sealed class TushareCallRecorder
+{
+    private static readonly AsyncLocal<string?> SourceHolder = new();
+
+    private readonly IServiceScopeFactory _scopeFactory;
+    private readonly ILogger<TushareCallRecorder> _logger;
+
+    public TushareCallRecorder(IServiceScopeFactory scopeFactory, ILogger<TushareCallRecorder> logger)
+    {
+        _scopeFactory = scopeFactory;
+        _logger = logger;
+    }
+
+    /// <summary>
+    /// Ambient caller description picked up by <see cref="TushareClient"/>; set for the
+    /// duration of a sync run so every page request is attributed to its job.
+    /// </summary>
+    public static string? CurrentSource
+    {
+        get => SourceHolder.Value;
+        set => SourceHolder.Value = value;
+    }
+
+    public async Task RecordAsync(
+        string apiName,
+        bool success,
+        int rows,
+        long durationMs,
+        string? errorMessage,
+        string? source = null,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await using var scope = _scopeFactory.CreateAsyncScope();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var now = DateTimeOffset.UtcNow;
+            db.TushareApiCalls.Add(new TushareApiCall
+            {
+                ApiName = apiName.Truncate(120) ?? string.Empty,
+                Source = (source ?? CurrentSource).Truncate(120),
+                Success = success,
+                Rows = rows,
+                DurationMs = durationMs,
+                CalledAtUtc = now,
+                CalledAtUnixMs = now.ToUnixTimeMilliseconds(),
+                ErrorMessage = errorMessage.Truncate(2000)
+            });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception exception)
+        {
+            _logger.LogWarning(exception, "无法记录 Tushare 调用（{Api}）。", apiName);
+        }
+    }
+}

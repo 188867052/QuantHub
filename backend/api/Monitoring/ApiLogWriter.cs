@@ -1,1 +1,98 @@
-dXNpbmcgU3lzdGVtLlRocmVhZGluZy5DaGFubmVsczsKdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLk1vbml0b3Jpbmc7CgovLy8gPHN1bW1hcnk+Ci8vLyBCZXN0LWVmZm9ydCBiYWNrZ3JvdW5kIHdyaXRlciBmb3IgQVBJIHJlcXVlc3QgbG9ncy4gVGhlIG1pZGRsZXdhcmUgb25seSBlbnF1ZXVlcwovLy8gYW4gZW50cnkgc28gYSBTUUxpdGUgd3JpdGUgbmV2ZXIgYWRkcyBsYXRlbmN5IHRvIHRoZSByZXNwb25zZTsgdGhpcyBzZXJ2aWNlIGRyYWlucwovLy8gdGhlIHF1ZXVlIGluIGJhdGNoZXMgb24gYSBzaG9ydCBpbnRlcnZhbC4KLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBBcGlMb2dXcml0ZXIoCiAgICBJU2VydmljZVNjb3BlRmFjdG9yeSBzY29wZUZhY3RvcnksCiAgICBJTG9nZ2VyPEFwaUxvZ1dyaXRlcj4gbG9nZ2VyKSA6IEJhY2tncm91bmRTZXJ2aWNlCnsKICAgIHByaXZhdGUgY29uc3QgaW50IE1heFF1ZXVlU2l6ZSA9IDIwMDA7CiAgICBwcml2YXRlIGNvbnN0IGludCBNYXhCYXRjaFNpemUgPSAxMDA7CiAgICBwcml2YXRlIHN0YXRpYyByZWFkb25seSBUaW1lU3BhbiBGbHVzaEludGVydmFsID0gVGltZVNwYW4uRnJvbU1pbGxpc2Vjb25kcygyNTApOwoKICAgIHByaXZhdGUgcmVhZG9ubHkgQ2hhbm5lbDxBcGlMb2c+IF9xdWV1ZSA9IENoYW5uZWwuQ3JlYXRlQm91bmRlZDxBcGlMb2c+KAogICAgICAgIG5ldyBCb3VuZGVkQ2hhbm5lbE9wdGlvbnMoTWF4UXVldWVTaXplKQogICAgICAgIHsKICAgICAgICAgICAgU2luZ2xlUmVhZGVyID0gdHJ1ZSwKICAgICAgICAgICAgU2luZ2xlV3JpdGVyID0gZmFsc2UsCiAgICAgICAgICAgIEZ1bGxNb2RlID0gQm91bmRlZENoYW5uZWxGdWxsTW9kZS5Ecm9wT2xkZXN0CiAgICAgICAgfSk7CiAgICAvLyBTZXJpYWxpemVzIHRoZSBiYWNrZ3JvdW5kIGRyYWluIHdpdGggYW4gZXhwbGljaXQgY2xlYXIgc28gcXVldWVkIGxvZ3MgY2Fubm90IGJlCiAgICAvLyB3cml0dGVuIGJhY2sgYWZ0ZXIgdGhlIG9wZXJhdG9yIGhhcyBlbXB0aWVkIHRoZSBsb2cgdGFibGUuCiAgICBwcml2YXRlIHJlYWRvbmx5IFNlbWFwaG9yZVNsaW0gX2RyYWluR2F0ZSA9IG5ldygxLCAxKTsKCiAgICAvLy8gPHN1bW1hcnk+UmV0dXJucyBmYWxzZSBvbmx5IHdoZW4gdGhlIHF1ZXVlIGlzIHNodXR0aW5nIGRvd247IGxvZyBsb3NzIGlzIGJlc3QtZWZmb3J0Ljwvc3VtbWFyeT4KICAgIHB1YmxpYyBib29sIFRyeUVucXVldWUoQXBpTG9nIGxvZykgPT4gX3F1ZXVlLldyaXRlci5UcnlXcml0ZShsb2cpOwoKICAgIC8vLyA8c3VtbWFyeT5Ecm9wcyBsb2dzIHdhaXRpbmcgaW4gdGhlIHF1ZXVlLCBmb3IgYSBjbGVhbiByZXN0YXJ0IGFmdGVyIGNsZWFyaW5nIHRoZSB0YWJsZS48L3N1bW1hcnk+CiAgICBwdWJsaWMgYXN5bmMgVGFzazxpbnQ+IENsZWFyUGVuZGluZ0FzeW5jKENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuID0gZGVmYXVsdCkKICAgIHsKICAgICAgICBhd2FpdCBfZHJhaW5HYXRlLldhaXRBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICB2YXIgZHJvcHBlZCA9IDA7CiAgICAgICAgICAgIHdoaWxlIChfcXVldWUuUmVhZGVyLlRyeVJlYWQob3V0IF8pKSBkcm9wcGVkKys7CiAgICAgICAgICAgIHJldHVybiBkcm9wcGVkOwogICAgICAgIH0KICAgICAgICBmaW5hbGx5CiAgICAgICAgewogICAgICAgICAgICBfZHJhaW5HYXRlLlJlbGVhc2UoKTsKICAgICAgICB9CiAgICB9CgogICAgcHJvdGVjdGVkIG92ZXJyaWRlIGFzeW5jIFRhc2sgRXhlY3V0ZUFzeW5jKENhbmNlbGxhdGlvblRva2VuIHN0b3BwaW5nVG9rZW4pCiAgICB7CiAgICAgICAgdXNpbmcgdmFyIHRpbWVyID0gbmV3IFBlcmlvZGljVGltZXIoRmx1c2hJbnRlcnZhbCk7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICB3aGlsZSAoYXdhaXQgdGltZXIuV2FpdEZvck5leHRUaWNrQXN5bmMoc3RvcHBpbmdUb2tlbikpCiAgICAgICAgICAgICAgICBhd2FpdCBEcmFpbkFzeW5jKHN0b3BwaW5nVG9rZW4pOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoT3BlcmF0aW9uQ2FuY2VsZWRFeGNlcHRpb24pCiAgICAgICAgewogICAgICAgICAgICAvLyBOb3JtYWwgc2h1dGRvd247IGZsdXNoIGFueXRoaW5nIHN0aWxsIHF1ZXVlZCB3aXRoIGEgZGV0YWNoZWQgdG9rZW4uCiAgICAgICAgfQogICAgICAgIGZpbmFsbHkKICAgICAgICB7CiAgICAgICAgICAgIGF3YWl0IERyYWluQXN5bmMoQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgYXN5bmMgVGFzayBEcmFpbkFzeW5jKENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQogICAgewogICAgICAgIGF3YWl0IF9kcmFpbkdhdGUuV2FpdEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHdoaWxlICghY2FuY2VsbGF0aW9uVG9rZW4uSXNDYW5jZWxsYXRpb25SZXF1ZXN0ZWQpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHZhciBiYXRjaCA9IG5ldyBMaXN0PEFwaUxvZz4oTWF4QmF0Y2hTaXplKTsKICAgICAgICAgICAgICAgIHdoaWxlIChiYXRjaC5Db3VudCA8IE1heEJhdGNoU2l6ZSAmJiBfcXVldWUuUmVhZGVyLlRyeVJlYWQob3V0IHZhciBsb2cpKQogICAgICAgICAgICAgICAgICAgIGJhdGNoLkFkZChsb2cpOwogICAgICAgICAgICAgICAgaWYgKGJhdGNoLkNvdW50ID09IDApIHJldHVybjsKCiAgICAgICAgICAgICAgICB0cnkKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICBhd2FpdCB1c2luZyB2YXIgc2NvcGUgPSBzY29wZUZhY3RvcnkuQ3JlYXRlQXN5bmNTY29wZSgpOwogICAgICAgICAgICAgICAgICAgIHZhciBkYiA9IHNjb3BlLlNlcnZpY2VQcm92aWRlci5HZXRSZXF1aXJlZFNlcnZpY2U8QXBwRGJDb250ZXh0PigpOwogICAgICAgICAgICAgICAgICAgIGRiLkFwaUxvZ3MuQWRkUmFuZ2UoYmF0Y2gpOwogICAgICAgICAgICAgICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleGNlcHRpb24pCiAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgbG9nZ2VyLkxvZ1dhcm5pbmcoZXhjZXB0aW9uLCAiQ291bGQgbm90IGZsdXNoIHtDb3VudH0gQVBJIGxvZyBlbnRyaWVzLiIsIGJhdGNoLkNvdW50KTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBmaW5hbGx5CiAgICAgICAgewogICAgICAgICAgICBfZHJhaW5HYXRlLlJlbGVhc2UoKTsKICAgICAgICB9CiAgICB9Cn0K
+using System.Threading.Channels;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Monitoring;
+
+/// <summary>
+/// Best-effort background writer for API request logs. The middleware only enqueues
+/// an entry so a SQLite write never adds latency to the response; this service drains
+/// the queue in batches on a short interval.
+/// </summary>
+public sealed class ApiLogWriter(
+    IServiceScopeFactory scopeFactory,
+    ILogger<ApiLogWriter> logger) : BackgroundService
+{
+    private const int MaxQueueSize = 2000;
+    private const int MaxBatchSize = 100;
+    private static readonly TimeSpan FlushInterval = TimeSpan.FromMilliseconds(250);
+
+    private readonly Channel<ApiLog> _queue = Channel.CreateBounded<ApiLog>(
+        new BoundedChannelOptions(MaxQueueSize)
+        {
+            SingleReader = true,
+            SingleWriter = false,
+            FullMode = BoundedChannelFullMode.DropOldest
+        });
+    // Serializes the background drain with an explicit clear so queued logs cannot be
+    // written back after the operator has emptied the log table.
+    private readonly SemaphoreSlim _drainGate = new(1, 1);
+
+    /// <summary>Returns false only when the queue is shutting down; log loss is best-effort.</summary>
+    public bool TryEnqueue(ApiLog log) => _queue.Writer.TryWrite(log);
+
+    /// <summary>Drops logs waiting in the queue, for a clean restart after clearing the table.</summary>
+    public async Task<int> ClearPendingAsync(CancellationToken cancellationToken = default)
+    {
+        await _drainGate.WaitAsync(cancellationToken);
+        try
+        {
+            var dropped = 0;
+            while (_queue.Reader.TryRead(out _)) dropped++;
+            return dropped;
+        }
+        finally
+        {
+            _drainGate.Release();
+        }
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        using var timer = new PeriodicTimer(FlushInterval);
+        try
+        {
+            while (await timer.WaitForNextTickAsync(stoppingToken))
+                await DrainAsync(stoppingToken);
+        }
+        catch (OperationCanceledException)
+        {
+            // Normal shutdown; flush anything still queued with a detached token.
+        }
+        finally
+        {
+            await DrainAsync(CancellationToken.None);
+        }
+    }
+
+    private async Task DrainAsync(CancellationToken cancellationToken)
+    {
+        await _drainGate.WaitAsync(cancellationToken);
+        try
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                var batch = new List<ApiLog>(MaxBatchSize);
+                while (batch.Count < MaxBatchSize && _queue.Reader.TryRead(out var log))
+                    batch.Add(log);
+                if (batch.Count == 0) return;
+
+                try
+                {
+                    await using var scope = scopeFactory.CreateAsyncScope();
+                    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                    db.ApiLogs.AddRange(batch);
+                    await db.SaveChangesAsync(cancellationToken);
+                }
+                catch (Exception exception)
+                {
+                    logger.LogWarning(exception, "Could not flush {Count} API log entries.", batch.Count);
+                }
+            }
+        }
+        finally
+        {
+            _drainGate.Release();
+        }
+    }
+}

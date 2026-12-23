@@ -1,1 +1,11 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpwdWJsaWMgc2VhbGVkIGNsYXNzIFN5bmNSdW5Mb2cKewogICAgcHVibGljIGxvbmcgSWQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGxvbmcgUnVuSWQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIFN5bmNSdW4/IFJ1biB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgU3luY0xvZ0xldmVsIExldmVsIHsgZ2V0OyBzZXQ7IH0gPSBTeW5jTG9nTGV2ZWwuSU5GTzsKICAgIHB1YmxpYyBzdHJpbmcgTWVzc2FnZSB7IGdldDsgc2V0OyB9ID0gc3RyaW5nLkVtcHR5OwogICAgcHVibGljIERhdGVUaW1lIENyZWF0ZWRBdFV0YyB7IGdldDsgc2V0OyB9Cn0K
+namespace QuantHub.Api.Models;
+
+public sealed class SyncRunLog
+{
+    public long Id { get; set; }
+    public long RunId { get; set; }
+    public SyncRun? Run { get; set; }
+    public SyncLogLevel Level { get; set; } = SyncLogLevel.INFO;
+    public string Message { get; set; } = string.Empty;
+    public DateTime CreatedAtUtc { get; set; }
+}

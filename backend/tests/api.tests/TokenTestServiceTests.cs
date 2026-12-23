@@ -1,1 +1,204 @@
-dXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNsYWltczsKdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuSHR0cDsKdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBNaWNyb3NvZnQuRGF0YS5TcWxpdGU7CnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOwp1c2luZyBNaWNyb3NvZnQuRXh0ZW5zaW9ucy5Db25maWd1cmF0aW9uOwp1c2luZyBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7CnVzaW5nIFF1YW50SHViLkFwaS5EYXRhOwp1c2luZyBRdWFudEh1Yi5BcGkuSW5mcmFzdHJ1Y3R1cmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CnVzaW5nIFh1bml0OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsKCi8vLyA8c3VtbWFyeT4KLy8vIOmUgeWumiB0b2tlbiDoh6rmtYvvvJrmoLzlvI8v5a2Y5ZyoL+WQr+eUqC/ov4fmnJ8v6YWN6aKd5ZCE5YiG5pSv77yM5a6i5oi35Y+q6IO95rWL6Ieq5bex55qEIHRva2Vu77yMCi8vLyDnrqHnkIblkZjlj6/mtYvku7vmhI8gdG9rZW7vvIzkuJTmtYvor5XkuI3mtojogJfphY3pop3jgIHkuI3orrDlvZXosIPnlKjml6Xlv5fjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIGNsYXNzIFRva2VuVGVzdFNlcnZpY2VUZXN0cwp7CiAgICBwcml2YXRlIHN0YXRpYyByZWFkb25seSBzdHJpbmcgUGxhaW4gPSAicWZfIiArIG5ldyBzdHJpbmcoJ2EnLCA2NCk7CiAgICBwcml2YXRlIHN0YXRpYyBzdHJpbmcgTm9kZUhhc2ggPT4gQ2xpZW50VG9rZW5TZXJ2aWNlLkhhc2goUGxhaW4pOwoKICAgIHByaXZhdGUgc3RhdGljIElDb25maWd1cmF0aW9uIENyZWF0ZUNvbmZpZyhpbnQgZGFpbHlMaW1pdCA9IDUwMDApCiAgICAgICAgPT4gbmV3IENvbmZpZ3VyYXRpb25CdWlsZGVyKCkKICAgICAgICAgICAgLkFkZEluTWVtb3J5Q29sbGVjdGlvbihuZXcgRGljdGlvbmFyeTxzdHJpbmcsIHN0cmluZz8+CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIFsiSnd0OktleSJdID0gInRlc3Qtand0LWtleS1mb3ItdG9rZW4tdGVzdC0xMjM0NTY3ODkwIiwKICAgICAgICAgICAgICAgIFsiRGF0YUFwaTpDbGllbnREYWlseUxpbWl0Il0gPSBkYWlseUxpbWl0LlRvU3RyaW5nKCkKICAgICAgICAgICAgfSkKICAgICAgICAgICAgLkJ1aWxkKCk7CgogICAgcHJpdmF0ZSBzdGF0aWMgYXN5bmMgVGFzazxBcHBEYkNvbnRleHQ+IENyZWF0ZURiQXN5bmMoKQogICAgewogICAgICAgIHZhciBkaXJlY3RvcnkgPSBQYXRoLkNvbWJpbmUoUGF0aC5HZXRUZW1wUGF0aCgpLCAkInF1YW50LXRva2VudGVzdC17R3VpZC5OZXdHdWlkKCk6Tn0iKTsKICAgICAgICBEaXJlY3RvcnkuQ3JlYXRlRGlyZWN0b3J5KGRpcmVjdG9yeSk7CiAgICAgICAgdmFyIGNvbm5lY3Rpb25TdHJpbmcgPSAkIkRhdGEgU291cmNlPXtQYXRoLkNvbWJpbmUoZGlyZWN0b3J5LCAidC5kYiIpfTtQb29saW5nPUZhbHNlIjsKICAgICAgICB2YXIgY29ubmVjdGlvbiA9IG5ldyBTcWxpdGVDb25uZWN0aW9uKGNvbm5lY3Rpb25TdHJpbmcpOwogICAgICAgIGF3YWl0IGNvbm5lY3Rpb24uT3BlbkFzeW5jKCk7CiAgICAgICAgdmFyIG1pZ3JhdGlvbnMgPSBQYXRoLkNvbWJpbmUoQXBwQ29udGV4dC5CYXNlRGlyZWN0b3J5LCAiTWlncmF0aW9ucyIpOwogICAgICAgIGF3YWl0IE1pZ3JhdGlvblJ1bm5lci5BcHBseUFzeW5jKGNvbm5lY3Rpb24sIG1pZ3JhdGlvbnMpOwogICAgICAgIHZhciBvcHRpb25zID0gbmV3IERiQ29udGV4dE9wdGlvbnNCdWlsZGVyPEFwcERiQ29udGV4dD4oKS5Vc2VTcWxpdGUoY29ubmVjdGlvblN0cmluZykuT3B0aW9uczsKICAgICAgICByZXR1cm4gbmV3IEFwcERiQ29udGV4dChvcHRpb25zKTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrPENsaWVudFRva2VuPiBBZGRUb2tlbkFzeW5jKEFwcERiQ29udGV4dCBkYiwgc3RyaW5nIGVtYWlsLCBib29sIGVuYWJsZWQgPSB0cnVlLCBpbnQgZGF5cyA9IDMwKQogICAgewogICAgICAgIHZhciBub3cgPSBEYXRlVGltZU9mZnNldC5VdGNOb3c7CiAgICAgICAgdmFyIHRva2VuID0gbmV3IENsaWVudFRva2VuCiAgICAgICAgewogICAgICAgICAgICBFbWFpbCA9IGVtYWlsLCBUb2tlbkhhc2ggPSBOb2RlSGFzaCwgVG9rZW5QcmVmaXggPSAicWZfYWJjMTIzNDUiLAogICAgICAgICAgICBJc3N1ZWRBdFV0YyA9IG5vdywgRXhwaXJlc0F0VXRjID0gbm93LkFkZERheXMoZGF5cyksIElzRW5hYmxlZCA9IGVuYWJsZWQKICAgICAgICB9OwogICAgICAgIGRiLkNsaWVudFRva2Vucy5BZGQodG9rZW4pOwogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoKTsKICAgICAgICByZXR1cm4gdG9rZW47CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzayBUZXN0X1ZhbGlkVG9rZW5fUmV0dXJuc1ZhbGlkV2l0aFF1b3RhKCkKICAgIHsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7CiAgICAgICAgYXdhaXQgQWRkVG9rZW5Bc3luYyhkYiwgIm1lQGV4YW1wbGUuY29tIik7CiAgICAgICAgdmFyIHNlcnZpY2UgPSBuZXcgVG9rZW5UZXN0U2VydmljZShkYiwgQ3JlYXRlQ29uZmlnKCkpOwoKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgc2VydmljZS5UZXN0QXN5bmMoUGxhaW4sIG51bGwsIENhbmNlbGxhdGlvblRva2VuLk5vbmUpOwoKICAgICAgICBBc3NlcnQuVHJ1ZShyZXN1bHQuVmFsaWQpOwogICAgICAgIEFzc2VydC5FcXVhbCgibWVAZXhhbXBsZS5jb20iLCByZXN1bHQuRW1haWwpOwogICAgICAgIEFzc2VydC5FcXVhbCg1MDAwLCByZXN1bHQuRGFpbHlMaW1pdCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKDUwMDAsIHJlc3VsdC5SZW1haW5pbmdUb2RheSk7CiAgICB9CgogICAgW1RoZW9yeV0KICAgIFtJbmxpbmVEYXRhKG51bGwpXQogICAgW0lubGluZURhdGEoIiIpXQogICAgW0lubGluZURhdGEoInNob3J0IildCiAgICBbSW5saW5lRGF0YSgiZXlKaGJHY2lPaS5qd3QucGF5bG9hZCIpXQogICAgcHVibGljIGFzeW5jIFRhc2sgVGVzdF9CYWRGb3JtYXRfSW52YWxpZChzdHJpbmc/IHBsYWluKQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoKTsKICAgICAgICB2YXIgc2VydmljZSA9IG5ldyBUb2tlblRlc3RTZXJ2aWNlKGRiLCBDcmVhdGVDb25maWcoKSk7CiAgICAgICAgdmFyIHJlc3VsdCA9IGF3YWl0IHNlcnZpY2UuVGVzdEFzeW5jKHBsYWluLCBudWxsLCBDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsKICAgICAgICBBc3NlcnQuRmFsc2UocmVzdWx0LlZhbGlkKTsKICAgICAgICBBc3NlcnQuQ29udGFpbnMoIuagvOW8jyIsIHJlc3VsdC5NZXNzYWdlKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIFRlc3RfTm90Rm91bmRfSW52YWxpZCgpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOwogICAgICAgIHZhciBzZXJ2aWNlID0gbmV3IFRva2VuVGVzdFNlcnZpY2UoZGIsIENyZWF0ZUNvbmZpZygpKTsKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgc2VydmljZS5UZXN0QXN5bmMoUGxhaW4sIG51bGwsIENhbmNlbGxhdGlvblRva2VuLk5vbmUpOwogICAgICAgIEFzc2VydC5GYWxzZShyZXN1bHQuVmFsaWQpOwogICAgICAgIEFzc2VydC5Db250YWlucygi5LiN5a2Y5ZyoIiwgcmVzdWx0Lk1lc3NhZ2UpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgVGVzdF9EaXNhYmxlZF9JbnZhbGlkKCkKICAgIHsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7CiAgICAgICAgYXdhaXQgQWRkVG9rZW5Bc3luYyhkYiwgIm1lQGV4YW1wbGUuY29tIiwgZW5hYmxlZDogZmFsc2UpOwogICAgICAgIHZhciBzZXJ2aWNlID0gbmV3IFRva2VuVGVzdFNlcnZpY2UoZGIsIENyZWF0ZUNvbmZpZygpKTsKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgc2VydmljZS5UZXN0QXN5bmMoUGxhaW4sIG51bGwsIENhbmNlbGxhdGlvblRva2VuLk5vbmUpOwogICAgICAgIEFzc2VydC5GYWxzZShyZXN1bHQuVmFsaWQpOwogICAgICAgIEFzc2VydC5Db250YWlucygi5YGc55SoIiwgcmVzdWx0Lk1lc3NhZ2UpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgVGVzdF9FeHBpcmVkX0ludmFsaWQoKQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoKTsKICAgICAgICBhd2FpdCBBZGRUb2tlbkFzeW5jKGRiLCAibWVAZXhhbXBsZS5jb20iLCBkYXlzOiAtMSk7CiAgICAgICAgdmFyIHNlcnZpY2UgPSBuZXcgVG9rZW5UZXN0U2VydmljZShkYiwgQ3JlYXRlQ29uZmlnKCkpOwogICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBzZXJ2aWNlLlRlc3RBc3luYyhQbGFpbiwgbnVsbCwgQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7CiAgICAgICAgQXNzZXJ0LkZhbHNlKHJlc3VsdC5WYWxpZCk7CiAgICAgICAgQXNzZXJ0LkNvbnRhaW5zKCLov4fmnJ8iLCByZXN1bHQuTWVzc2FnZSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgYXN5bmMgVGFzayBUZXN0X093bmVyTWlzbWF0Y2hfUmVqZWN0ZWQoKQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBkYiA9IGF3YWl0IENyZWF0ZURiQXN5bmMoKTsKICAgICAgICBhd2FpdCBBZGRUb2tlbkFzeW5jKGRiLCAib3duZXJAZXhhbXBsZS5jb20iKTsKICAgICAgICB2YXIgc2VydmljZSA9IG5ldyBUb2tlblRlc3RTZXJ2aWNlKGRiLCBDcmVhdGVDb25maWcoKSk7CiAgICAgICAgdmFyIHJlc3VsdCA9IGF3YWl0IHNlcnZpY2UuVGVzdEFzeW5jKFBsYWluLCAib3RoZXJAZXhhbXBsZS5jb20iLCBDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsKICAgICAgICBBc3NlcnQuRmFsc2UocmVzdWx0LlZhbGlkKTsKICAgICAgICBBc3NlcnQuQ29udGFpbnMoIuS4jeWxnuS6jiIsIHJlc3VsdC5NZXNzYWdlKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIFRlc3RfUXVvdGFFeGhhdXN0ZWRfSW52YWxpZCgpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOwogICAgICAgIGF3YWl0IEFkZFRva2VuQXN5bmMoZGIsICJtZUBleGFtcGxlLmNvbSIpOwogICAgICAgIGRiLkRhdGFBcGlDYWxsTG9ncy5BZGQobmV3IERhdGFBcGlDYWxsTG9nCiAgICAgICAgewogICAgICAgICAgICBBcGlLZXkgPSAidGVzdCIsIENhbGxlZEF0VXRjID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93LAogICAgICAgICAgICBDYWxsZWRBdFVuaXhNcyA9IEJlaWppbmdUaW1lLlRvZGF5U3RhcnRNcyArIDEwMDAsIFN0YXR1c0NvZGUgPSAyMDAsIFVzZXJFbWFpbCA9ICJtZUBleGFtcGxlLmNvbSIKICAgICAgICB9KTsKICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKCk7CiAgICAgICAgLy8gZGFpbHkgbGltaXQgPSAx77yM5LuK5pel5bey55SoIDEg5qyhIOKGkiDpop3luqbogJflsL0KICAgICAgICB2YXIgc2VydmljZSA9IG5ldyBUb2tlblRlc3RTZXJ2aWNlKGRiLCBDcmVhdGVDb25maWcoZGFpbHlMaW1pdDogMSkpOwogICAgICAgIHZhciByZXN1bHQgPSBhd2FpdCBzZXJ2aWNlLlRlc3RBc3luYyhQbGFpbiwgbnVsbCwgQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7CiAgICAgICAgQXNzZXJ0LkZhbHNlKHJlc3VsdC5WYWxpZCk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKDEsIHJlc3VsdC5Ub2RheUNhbGxzKTsKICAgICAgICBBc3NlcnQuQ29udGFpbnMoIumineW6puW3sueUqOWujCIsIHJlc3VsdC5NZXNzYWdlKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIFRlc3RfRG9lc05vdENvbnN1bWVRdW90YU9yTG9nKCkKICAgIHsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7CiAgICAgICAgdmFyIHRva2VuID0gYXdhaXQgQWRkVG9rZW5Bc3luYyhkYiwgIm1lQGV4YW1wbGUuY29tIik7CiAgICAgICAgdmFyIHNlcnZpY2UgPSBuZXcgVG9rZW5UZXN0U2VydmljZShkYiwgQ3JlYXRlQ29uZmlnKCkpOwoKICAgICAgICBhd2FpdCBzZXJ2aWNlLlRlc3RBc3luYyhQbGFpbiwgbnVsbCwgQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7CgogICAgICAgIEFzc2VydC5FcXVhbCgwLCBhd2FpdCBkYi5EYXRhQXBpQ2FsbExvZ3MuQ291bnRBc3luYygpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoMCwgdG9rZW4uQ2FsbENvdW50KTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIFNldFVzZXIoQ29udHJvbGxlckJhc2UgY29udHJvbGxlciwgc3RyaW5nIGVtYWlsKQogICAgewogICAgICAgIHZhciBpZGVudGl0eSA9IG5ldyBDbGFpbXNJZGVudGl0eShbbmV3IENsYWltKENsYWltVHlwZXMuRW1haWwsIGVtYWlsKV0sICJ0ZXN0Iik7CiAgICAgICAgY29udHJvbGxlci5Db250cm9sbGVyQ29udGV4dCA9IG5ldyBDb250cm9sbGVyQ29udGV4dAogICAgICAgIHsKICAgICAgICAgICAgSHR0cENvbnRleHQgPSBuZXcgRGVmYXVsdEh0dHBDb250ZXh0IHsgVXNlciA9IG5ldyBDbGFpbXNQcmluY2lwYWwoaWRlbnRpdHkpIH0KICAgICAgICB9OwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgTXlUb2tlbnNUZXN0X1VzZXNMb2dpbkVtYWlsQXNPd25lcigpCiAgICB7CiAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGRiID0gYXdhaXQgQ3JlYXRlRGJBc3luYygpOwogICAgICAgIGF3YWl0IEFkZFRva2VuQXN5bmMoZGIsICJtZUBleGFtcGxlLmNvbSIpOwogICAgICAgIHZhciBjaXBoZXIgPSBuZXcgVG9rZW5DaXBoZXIoQ3JlYXRlQ29uZmlnKCkpOwogICAgICAgIHZhciBzZXJ2aWNlID0gbmV3IFRva2VuVGVzdFNlcnZpY2UoZGIsIENyZWF0ZUNvbmZpZygpKTsKICAgICAgICB2YXIgY29udHJvbGxlciA9IG5ldyBNeVRva2Vuc0NvbnRyb2xsZXIoZGIsIGNpcGhlciwgc2VydmljZSk7CiAgICAgICAgU2V0VXNlcihjb250cm9sbGVyLCAiTUVAZXhhbXBsZS5jb20iKTsKCiAgICAgICAgdmFyIHJlc3VsdCA9IGF3YWl0IGNvbnRyb2xsZXIuVGVzdE1pbmUobmV3IFRlc3RNeVRva2VuUmVxdWVzdChQbGFpbiksIENhbmNlbGxhdGlvblRva2VuLk5vbmUpOwogICAgICAgIHZhciB0ZXN0UmVzdWx0ID0gQXNzZXJ0LklzVHlwZTxPa09iamVjdFJlc3VsdD4ocmVzdWx0LlJlc3VsdCkuVmFsdWUgYXMgVG9rZW5UZXN0UmVzdWx0OwogICAgICAgIEFzc2VydC5Ob3ROdWxsKHRlc3RSZXN1bHQpOwogICAgICAgIEFzc2VydC5UcnVlKHRlc3RSZXN1bHQuVmFsaWQpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgQWRtaW5UZXN0X1dpdGhJZF9EZWNyeXB0c0FuZFRlc3RzKCkKICAgIHsKICAgICAgICBhd2FpdCB1c2luZyB2YXIgZGIgPSBhd2FpdCBDcmVhdGVEYkFzeW5jKCk7CiAgICAgICAgdmFyIGNpcGhlciA9IG5ldyBUb2tlbkNpcGhlcihDcmVhdGVDb25maWcoKSk7CiAgICAgICAgdmFyIHRva2VuID0gYXdhaXQgQWRkVG9rZW5Bc3luYyhkYiwgIm1lQGV4YW1wbGUuY29tIik7CiAgICAgICAgdG9rZW4uVG9rZW5DaXBoZXIgPSBjaXBoZXIuRW5jcnlwdChQbGFpbik7CiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYygpOwogICAgICAgIHZhciB0ZXN0ZXIgPSBuZXcgVG9rZW5UZXN0U2VydmljZShkYiwgQ3JlYXRlQ29uZmlnKCkpOwogICAgICAgIHZhciBjb250cm9sbGVyID0gbmV3IEFkbWluQ2xpZW50VG9rZW5zQ29udHJvbGxlcihkYiwgY2lwaGVyLCB0ZXN0ZXIpOwoKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgY29udHJvbGxlci5UZXN0VG9rZW4obmV3IFRlc3RUb2tlblJlcXVlc3QobnVsbCwgdG9rZW4uSWQpLCBDYW5jZWxsYXRpb25Ub2tlbi5Ob25lKTsKICAgICAgICB2YXIgdGVzdFJlc3VsdCA9IEFzc2VydC5Jc1R5cGU8T2tPYmplY3RSZXN1bHQ+KHJlc3VsdC5SZXN1bHQpLlZhbHVlIGFzIFRva2VuVGVzdFJlc3VsdDsKICAgICAgICBBc3NlcnQuTm90TnVsbCh0ZXN0UmVzdWx0KTsKICAgICAgICBBc3NlcnQuVHJ1ZSh0ZXN0UmVzdWx0LlZhbGlkKTsKICAgIH0KfQo=
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using QuantHub.Api.Controllers;
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// 锁定 token 自测：格式/存在/启用/过期/配额各分支，客户只能测自己的 token，
+/// 管理员可测任意 token，且测试不消耗配额、不记录调用日志。
+/// </summary>
+public class TokenTestServiceTests
+{
+    private static readonly string Plain = "qf_" + new string('a', 64);
+    private static string NodeHash => ClientTokenService.Hash(Plain);
+
+    private static IConfiguration CreateConfig(int dailyLimit = 5000)
+        => new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Jwt:Key"] = "test-jwt-key-for-token-test-1234567890",
+                ["DataApi:ClientDailyLimit"] = dailyLimit.ToString()
+            })
+            .Build();
+
+    private static async Task<AppDbContext> CreateDbAsync()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"quant-tokentest-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        var connectionString = $"Data Source={Path.Combine(directory, "t.db")};Pooling=False";
+        var connection = new SqliteConnection(connectionString);
+        await connection.OpenAsync();
+        var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
+        await MigrationRunner.ApplyAsync(connection, migrations);
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        return new AppDbContext(options);
+    }
+
+    private static async Task<ClientToken> AddTokenAsync(AppDbContext db, string email, bool enabled = true, int days = 30)
+    {
+        var now = DateTimeOffset.UtcNow;
+        var token = new ClientToken
+        {
+            Email = email, TokenHash = NodeHash, TokenPrefix = "qf_abc12345",
+            IssuedAtUtc = now, ExpiresAtUtc = now.AddDays(days), IsEnabled = enabled
+        };
+        db.ClientTokens.Add(token);
+        await db.SaveChangesAsync();
+        return token;
+    }
+
+    [Fact]
+    public async Task Test_ValidToken_ReturnsValidWithQuota()
+    {
+        await using var db = await CreateDbAsync();
+        await AddTokenAsync(db, "me@example.com");
+        var service = new TokenTestService(db, CreateConfig());
+
+        var result = await service.TestAsync(Plain, null, CancellationToken.None);
+
+        Assert.True(result.Valid);
+        Assert.Equal("me@example.com", result.Email);
+        Assert.Equal(5000, result.DailyLimit);
+        Assert.Equal(5000, result.RemainingToday);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("short")]
+    [InlineData("eyJhbGciOi.jwt.payload")]
+    public async Task Test_BadFormat_Invalid(string? plain)
+    {
+        await using var db = await CreateDbAsync();
+        var service = new TokenTestService(db, CreateConfig());
+        var result = await service.TestAsync(plain, null, CancellationToken.None);
+        Assert.False(result.Valid);
+        Assert.Contains("格式", result.Message);
+    }
+
+    [Fact]
+    public async Task Test_NotFound_Invalid()
+    {
+        await using var db = await CreateDbAsync();
+        var service = new TokenTestService(db, CreateConfig());
+        var result = await service.TestAsync(Plain, null, CancellationToken.None);
+        Assert.False(result.Valid);
+        Assert.Contains("不存在", result.Message);
+    }
+
+    [Fact]
+    public async Task Test_Disabled_Invalid()
+    {
+        await using var db = await CreateDbAsync();
+        await AddTokenAsync(db, "me@example.com", enabled: false);
+        var service = new TokenTestService(db, CreateConfig());
+        var result = await service.TestAsync(Plain, null, CancellationToken.None);
+        Assert.False(result.Valid);
+        Assert.Contains("停用", result.Message);
+    }
+
+    [Fact]
+    public async Task Test_Expired_Invalid()
+    {
+        await using var db = await CreateDbAsync();
+        await AddTokenAsync(db, "me@example.com", days: -1);
+        var service = new TokenTestService(db, CreateConfig());
+        var result = await service.TestAsync(Plain, null, CancellationToken.None);
+        Assert.False(result.Valid);
+        Assert.Contains("过期", result.Message);
+    }
+
+    [Fact]
+    public async Task Test_OwnerMismatch_Rejected()
+    {
+        await using var db = await CreateDbAsync();
+        await AddTokenAsync(db, "owner@example.com");
+        var service = new TokenTestService(db, CreateConfig());
+        var result = await service.TestAsync(Plain, "other@example.com", CancellationToken.None);
+        Assert.False(result.Valid);
+        Assert.Contains("不属于", result.Message);
+    }
+
+    [Fact]
+    public async Task Test_QuotaExhausted_Invalid()
+    {
+        await using var db = await CreateDbAsync();
+        await AddTokenAsync(db, "me@example.com");
+        db.DataApiCallLogs.Add(new DataApiCallLog
+        {
+            ApiKey = "test", CalledAtUtc = DateTimeOffset.UtcNow,
+            CalledAtUnixMs = BeijingTime.TodayStartMs + 1000, StatusCode = 200, UserEmail = "me@example.com"
+        });
+        await db.SaveChangesAsync();
+        // daily limit = 1，今日已用 1 次 → 额度耗尽
+        var service = new TokenTestService(db, CreateConfig(dailyLimit: 1));
+        var result = await service.TestAsync(Plain, null, CancellationToken.None);
+        Assert.False(result.Valid);
+        Assert.Equal(1, result.TodayCalls);
+        Assert.Contains("额度已用完", result.Message);
+    }
+
+    [Fact]
+    public async Task Test_DoesNotConsumeQuotaOrLog()
+    {
+        await using var db = await CreateDbAsync();
+        var token = await AddTokenAsync(db, "me@example.com");
+        var service = new TokenTestService(db, CreateConfig());
+
+        await service.TestAsync(Plain, null, CancellationToken.None);
+
+        Assert.Equal(0, await db.DataApiCallLogs.CountAsync());
+        Assert.Equal(0, token.CallCount);
+    }
+
+    private static void SetUser(ControllerBase controller, string email)
+    {
+        var identity = new ClaimsIdentity([new Claim(ClaimTypes.Email, email)], "test");
+        controller.ControllerContext = new ControllerContext
+        {
+            HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(identity) }
+        };
+    }
+
+    [Fact]
+    public async Task MyTokensTest_UsesLoginEmailAsOwner()
+    {
+        await using var db = await CreateDbAsync();
+        await AddTokenAsync(db, "me@example.com");
+        var cipher = new TokenCipher(CreateConfig());
+        var service = new TokenTestService(db, CreateConfig());
+        var controller = new MyTokensController(db, cipher, service);
+        SetUser(controller, "ME@example.com");
+
+        var result = await controller.TestMine(new TestMyTokenRequest(Plain), CancellationToken.None);
+        var testResult = Assert.IsType<OkObjectResult>(result.Result).Value as TokenTestResult;
+        Assert.NotNull(testResult);
+        Assert.True(testResult.Valid);
+    }
+
+    [Fact]
+    public async Task AdminTest_WithId_DecryptsAndTests()
+    {
+        await using var db = await CreateDbAsync();
+        var cipher = new TokenCipher(CreateConfig());
+        var token = await AddTokenAsync(db, "me@example.com");
+        token.TokenCipher = cipher.Encrypt(Plain);
+        await db.SaveChangesAsync();
+        var tester = new TokenTestService(db, CreateConfig());
+        var controller = new AdminClientTokensController(db, cipher, tester);
+
+        var result = await controller.TestToken(new TestTokenRequest(null, token.Id), CancellationToken.None);
+        var testResult = Assert.IsType<OkObjectResult>(result.Result).Value as TokenTestResult;
+        Assert.NotNull(testResult);
+        Assert.True(testResult.Valid);
+    }
+}

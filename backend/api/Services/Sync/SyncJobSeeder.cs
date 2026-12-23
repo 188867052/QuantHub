@@ -1,1 +1,80 @@
-dXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5EYXRhOwp1c2luZyBRdWFudEh1Yi5BcGkuTW9kZWxzOwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5TZXJ2aWNlcy5TeW5jOwoKLy8vIDxzdW1tYXJ5PgovLy8gRW5zdXJlcyBhIDxzZWUgY3JlZj0iU3luY0pvYiIvPiByb3cgZXhpc3RzIGZvciBldmVyeSByZWdpc3RlcmVkIDxzZWUgY3JlZj0iSVN5bmNKb2IiLz4uCi8vLyBJZGVtcG90ZW50IGFuZCBzYWZlIHRvIHJ1biBvbiBldmVyeSBib290OiBtaXNzaW5nIGpvYnMgYXJlIGluc2VydGVkLCBleGlzdGluZyByb3dzIGhhdmUKLy8vIHRoZWlyIGRpc3BsYXkvYXBpIG5hbWUgcmVmcmVzaGVkIGZyb20gY29kZSwgYW5kIGEgbWlzc2luZyBOZXh0UnVuQXRVdGMgaXMgcmVjb21wdXRlZC4KLy8vIDwvc3VtbWFyeT4KcHVibGljIHN0YXRpYyBjbGFzcyBTeW5jSm9iU2VlZGVyCnsKICAgIC8vIOaWsOS7u+WKoem7mOiupOS7jiAwMjowMCBVVEPvvIjljJfkuqwgMTA6MDDvvInlvIDlp4vvvIzmjInms6jlhozpobrluo/mr48gMTAg5YiG6ZKf6ZSZ5byA5LiA5Liq77yMCiAgICAvLyDpgb/lhY3miYDmnInku7vliqHlnKjlkIzkuIDliIbpkp/op6blj5HjgIHpm4bkuK3ljaDnlKjlpJbpg6jmjqXlj6PkuI4gQ1BV44CCCiAgICBwcml2YXRlIGNvbnN0IGludCBEZWZhdWx0U3RhcnRNaW51dGVVdGMgPSAyICogNjA7CiAgICBwcml2YXRlIGNvbnN0IGludCBEZWZhdWx0U3RlcE1pbnV0ZXMgPSAxMDsKCiAgICBwdWJsaWMgc3RhdGljIGFzeW5jIFRhc2sgU2VlZEFzeW5jKEFwcERiQ29udGV4dCBkYiwgU3luY0pvYlJlZ2lzdHJ5IHJlZ2lzdHJ5LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCA9IGRlZmF1bHQpCiAgICB7CiAgICAgICAgdmFyIG5vdyA9IERhdGVUaW1lLlV0Y05vdzsKICAgICAgICB2YXIgY2hhbmdlZCA9IGZhbHNlOwogICAgICAgIHZhciBvcmRpbmFsID0gMDsKICAgICAgICB2YXIgcmVnaXN0ZXJlZEtleXMgPSByZWdpc3RyeS5BbGwuU2VsZWN0KGogPT4gai5Kb2JLZXkpLlRvSGFzaFNldChTdHJpbmdDb21wYXJlci5PcmRpbmFsSWdub3JlQ2FzZSk7CgogICAgICAgIGZvcmVhY2ggKHZhciBpbXBsIGluIHJlZ2lzdHJ5LkFsbCkKICAgICAgICB7CiAgICAgICAgICAgIHZhciBkZWZhdWx0RGFpbHlSdW5BdCA9IFRpbWVTcGFuLkZyb21NaW51dGVzKERlZmF1bHRTdGFydE1pbnV0ZVV0YyArIG9yZGluYWwgKiBEZWZhdWx0U3RlcE1pbnV0ZXMpCiAgICAgICAgICAgICAgICAuVG9TdHJpbmcoQCJoaFw6bW0iKTsKICAgICAgICAgICAgb3JkaW5hbCsrOwoKICAgICAgICAgICAgdmFyIHJvdyA9IGF3YWl0IGRiLlN5bmNKb2JzLkZpcnN0T3JEZWZhdWx0QXN5bmMoaiA9PiBqLkpvYktleSA9PSBpbXBsLkpvYktleSwgY3QpOwogICAgICAgICAgICBpZiAocm93ID09IG51bGwpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIC8vIFR1c2hhcmUg56ev5YiG5o6l5Y+j5om56YeP5Lu75Yqh6buY6K6k56aB55So77ya5Y+q5bu657uT5p6E77yM5LiN6Ieq5Yqo6LeR77yM6YG/5YWN5aSn6YeP5raI6ICX56ev5YiGL+mineW6puOAggogICAgICAgICAgICAgICAgLy8g566h55CG5ZGY5Y+v5Zyo5ZCO5Y+w5oyJ6ZyA5ZCv55So5Y2V5Liq5Lu75Yqh44CCCiAgICAgICAgICAgICAgICB2YXIgZGVmYXVsdEVuYWJsZWQgPSAhaW1wbC5Kb2JLZXkuU3RhcnRzV2l0aCgidHVzaGFyZS5hcGlfIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsSWdub3JlQ2FzZSk7CiAgICAgICAgICAgICAgICBkYi5TeW5jSm9icy5BZGQobmV3IFN5bmNKb2IKICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICBKb2JLZXkgPSBpbXBsLkpvYktleSwKICAgICAgICAgICAgICAgICAgICBEaXNwbGF5TmFtZSA9IGltcGwuRGlzcGxheU5hbWUsCiAgICAgICAgICAgICAgICAgICAgQXBpTmFtZSA9IGltcGwuQXBpTmFtZSwKICAgICAgICAgICAgICAgICAgICBJc0VuYWJsZWQgPSBkZWZhdWx0RW5hYmxlZCwKICAgICAgICAgICAgICAgICAgICBEYWlseVJ1bkF0ID0gZGVmYXVsdERhaWx5UnVuQXQsCiAgICAgICAgICAgICAgICAgICAgTmV4dFJ1bkF0VXRjID0gU3luY1NjaGVkdWxlLkNvbXB1dGVOZXh0UnVuQXRVdGMoZGVmYXVsdERhaWx5UnVuQXQsIG5vdyksCiAgICAgICAgICAgICAgICAgICAgQ3JlYXRlZEF0VXRjID0gbm93LAogICAgICAgICAgICAgICAgICAgIFVwZGF0ZWRBdFV0YyA9IG5vdwogICAgICAgICAgICAgICAgfSk7CiAgICAgICAgICAgICAgICBjaGFuZ2VkID0gdHJ1ZTsKICAgICAgICAgICAgfQogICAgICAgICAgICBlbHNlCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGlmIChyb3cuRGlzcGxheU5hbWUgIT0gaW1wbC5EaXNwbGF5TmFtZSkgeyByb3cuRGlzcGxheU5hbWUgPSBpbXBsLkRpc3BsYXlOYW1lOyBjaGFuZ2VkID0gdHJ1ZTsgfQogICAgICAgICAgICAgICAgaWYgKHJvdy5BcGlOYW1lICE9IGltcGwuQXBpTmFtZSkgeyByb3cuQXBpTmFtZSA9IGltcGwuQXBpTmFtZTsgY2hhbmdlZCA9IHRydWU7IH0KICAgICAgICAgICAgICAgIGlmIChyb3cuTmV4dFJ1bkF0VXRjID09IG51bGwpCiAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgcm93Lk5leHRSdW5BdFV0YyA9IFN5bmNTY2hlZHVsZS5Db21wdXRlTmV4dFJ1bkF0VXRjKHJvdy5EYWlseVJ1bkF0LCBub3cpOwogICAgICAgICAgICAgICAgICAgIGNoYW5nZWQgPSB0cnVlOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICAvLyDmuIXnkIblt7Lms6jplIDnmoTnkIbmnY/ku4Hlhazlj7jmjqXlj6Pku7vliqHvvIjlpoLml6nmnJ/lhpnplJnot6/lvoTnmoQgZnMvYmFsYW5jZSDnrYnvvInvvIwKICAgICAgICAvLyDku4XpmZAgbGl4aW5nZXIuY29tcGFueV8g5YmN57yA77yM6YG/5YWN6K+v5Yig5YW25LuW5p2l5rqQ55qE5Lu75Yqh44CCCiAgICAgICAgdmFyIHN0YWxlID0gYXdhaXQgZGIuU3luY0pvYnMKICAgICAgICAgICAgLldoZXJlKGogPT4gai5Kb2JLZXkuU3RhcnRzV2l0aCgibGl4aW5nZXIuY29tcGFueV8iKSkKICAgICAgICAgICAgLlRvTGlzdEFzeW5jKGN0KTsKICAgICAgICBmb3JlYWNoICh2YXIgcm93IGluIHN0YWxlKQogICAgICAgIHsKICAgICAgICAgICAgaWYgKCFyZWdpc3RlcmVkS2V5cy5Db250YWlucyhyb3cuSm9iS2V5KSkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgZGIuU3luY0pvYnMuUmVtb3ZlKHJvdyk7CiAgICAgICAgICAgICAgICBjaGFuZ2VkID0gdHJ1ZTsKICAgICAgICAgICAgfQogICAgICAgIH0KCiAgICAgICAgaWYgKGNoYW5nZWQpCiAgICAgICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY3QpOwogICAgfQp9Cg==
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>
+/// Ensures a <see cref="SyncJob"/> row exists for every registered <see cref="ISyncJob"/>.
+/// Idempotent and safe to run on every boot: missing jobs are inserted, existing rows have
+/// their display/api name refreshed from code, and a missing NextRunAtUtc is recomputed.
+/// </summary>
+public static class SyncJobSeeder
+{
+    // 新任务默认从 02:00 UTC（北京 10:00）开始，按注册顺序每 10 分钟错开一个，
+    // 避免所有任务在同一分钟触发、集中占用外部接口与 CPU。
+    private const int DefaultStartMinuteUtc = 2 * 60;
+    private const int DefaultStepMinutes = 10;
+
+    public static async Task SeedAsync(AppDbContext db, SyncJobRegistry registry, CancellationToken ct = default)
+    {
+        var now = DateTime.UtcNow;
+        var changed = false;
+        var ordinal = 0;
+        var registeredKeys = registry.All.Select(j => j.JobKey).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var impl in registry.All)
+        {
+            var defaultDailyRunAt = TimeSpan.FromMinutes(DefaultStartMinuteUtc + ordinal * DefaultStepMinutes)
+                .ToString(@"hh\:mm");
+            ordinal++;
+
+            var row = await db.SyncJobs.FirstOrDefaultAsync(j => j.JobKey == impl.JobKey, ct);
+            if (row == null)
+            {
+                // Tushare 积分接口批量任务默认禁用：只建结构，不自动跑，避免大量消耗积分/额度。
+                // 管理员可在后台按需启用单个任务。
+                var defaultEnabled = !impl.JobKey.StartsWith("tushare.api_", StringComparison.OrdinalIgnoreCase);
+                db.SyncJobs.Add(new SyncJob
+                {
+                    JobKey = impl.JobKey,
+                    DisplayName = impl.DisplayName,
+                    ApiName = impl.ApiName,
+                    IsEnabled = defaultEnabled,
+                    DailyRunAt = defaultDailyRunAt,
+                    NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(defaultDailyRunAt, now),
+                    CreatedAtUtc = now,
+                    UpdatedAtUtc = now
+                });
+                changed = true;
+            }
+            else
+            {
+                if (row.DisplayName != impl.DisplayName) { row.DisplayName = impl.DisplayName; changed = true; }
+                if (row.ApiName != impl.ApiName) { row.ApiName = impl.ApiName; changed = true; }
+                if (row.NextRunAtUtc == null)
+                {
+                    row.NextRunAtUtc = SyncSchedule.ComputeNextRunAtUtc(row.DailyRunAt, now);
+                    changed = true;
+                }
+            }
+        }
+
+        // 清理已注销的理杏仁公司接口任务（如早期写错路径的 fs/balance 等），
+        // 仅限 lixinger.company_ 前缀，避免误删其他来源的任务。
+        var stale = await db.SyncJobs
+            .Where(j => j.JobKey.StartsWith("lixinger.company_"))
+            .ToListAsync(ct);
+        foreach (var row in stale)
+        {
+            if (!registeredKeys.Contains(row.JobKey))
+            {
+                db.SyncJobs.Remove(row);
+                changed = true;
+            }
+        }
+
+        if (changed)
+            await db.SaveChangesAsync(ct);
+    }
+}

@@ -1,1 +1,77 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7DQppbXBvcnQgeyBhcGlSZXF1ZXN0IH0gZnJvbSAiLi4vYXBpIjsNCmltcG9ydCB7IHVzZUF1dGggfSBmcm9tICIuLi9hcHAtY29udGV4dCI7DQppbXBvcnQgeyBmb3JtYXRDb3VudCwgZm9ybWF0VGltZSB9IGZyb20gIi4uL2xpYi9mb3JtYXQiOw0KaW1wb3J0IHsgQWRtaW5GZWVkYmFjaywgQWRtaW5QYWdpbmF0aW9uLCBBZG1pblBlcm1pc3Npb25Ob3RpY2UsIEFkbWluSGVhZGluZyB9IGZyb20gIi4uL2NvbXBvbmVudHMvYWRtaW4tdWkiOw0KaW1wb3J0IHsgdXNlQWRtaW5MaXN0IH0gZnJvbSAiLi4vaG9va3MvdXNlLWFkbWluLWxpc3QiOw0KaW1wb3J0IHsgVElDS0VUX1NUQVRVU0VTLCBUSUNLRVRfVFlQRV9MQUJFTFMgfSBmcm9tICIuLi9saWIvdGlja2V0cyI7DQoNCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFkbWluVGlja2V0c1BhZ2UoKSB7DQogIGNvbnN0IHsgaXNBdXRoZW50aWNhdGVkLCBoYXNQZXJtaXNzaW9uIH0gPSB1c2VBdXRoKCk7DQogIGNvbnN0IGNhbk1hbmFnZVRpY2tldHMgPSBpc0F1dGhlbnRpY2F0ZWQgJiYgaGFzUGVybWlzc2lvbigidGlja2V0cy5tYW5hZ2UiKTsNCiAgY29uc3QgW25vdGljZSwgc2V0Tm90aWNlXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgbGlzdCA9IHVzZUFkbWluTGlzdCh7IHBhdGg6ICIvYWRtaW4vdGlja2V0cyIsIGVuYWJsZWQ6IGNhbk1hbmFnZVRpY2tldHMgfSk7DQogIGNvbnN0IHsgaXRlbXM6IHRpY2tldHMsIHRvdGFsLCBwYWdlLCBwYWdlU2l6ZSwgdG90YWxQYWdlcywgc2V0UGFnZSwgc2V0UGFnZVNpemUsIGJ1c3ksIGVycm9yLCBzZXRFcnJvciwgbXV0YXRlIH0gPSBsaXN0Ow0KDQogIGNvbnN0IHVwZGF0ZVRpY2tldFN0YXR1cyA9IGFzeW5jICh0aWNrZXRJZCwgc3RhdHVzKSA9PiB7DQogICAgc2V0RXJyb3IoIiIpOw0KICAgIHNldE5vdGljZSgiIik7DQogICAgdHJ5IHsNCiAgICAgIGF3YWl0IGFwaVJlcXVlc3QoYC9hZG1pbi90aWNrZXRzLyR7dGlja2V0SWR9L3N0YXR1c2AsIHsNCiAgICAgICAgbWV0aG9kOiAiUEFUQ0giLA0KICAgICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IHN0YXR1cyB9KQ0KICAgICAgfSk7DQogICAgICBtdXRhdGUoKHByZXZpb3VzKSA9PiAoew0KICAgICAgICAuLi5wcmV2aW91cywNCiAgICAgICAgaXRlbXM6IHByZXZpb3VzLml0ZW1zLm1hcCgodGlja2V0KSA9PiB0aWNrZXQuaWQgPT09IHRpY2tldElkID8geyAuLi50aWNrZXQsIHN0YXR1cyB9IDogdGlja2V0KQ0KICAgICAgfSkpOw0KICAgICAgc2V0Tm90aWNlKCLlt6XljZXnirbmgIHlt7Lmm7TmlrDjgIIiKTsNCiAgICB9IGNhdGNoIChyZXF1ZXN0RXJyb3IpIHsNCiAgICAgIHNldEVycm9yKHJlcXVlc3RFcnJvci5tZXNzYWdlKTsNCiAgICB9DQogIH07DQoNCiAgcmV0dXJuICgNCiAgICA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tc2hlbGwiPg0KICAgICAgPEFkbWluSGVhZGluZyBleWVicm93PSJRVUFOVEhVQiBBRE1JTiDCtyBUSUNLRVRTIiB0aXRsZT17PD7lrqLmiLflt6XljZU8Lz59IGRlc2NyaXB0aW9uPXs8Puafpeeci+W5tuWkhOeQhuWuouaIt+W3peWNleOAgjwvPn0gYmFja1RvPXtudWxsfSAvPg0KICAgICAgPEFkbWluUGVybWlzc2lvbk5vdGljZSBzaWduZWRJbj17aXNBdXRoZW50aWNhdGVkfSBhbGxvd2VkPXtjYW5NYW5hZ2VUaWNrZXRzfSBkZW5pZWRUZXh0PSLlvZPliY3otKbmiLfmsqHmnInlt6XljZXnrqHnkIbmnYPpmZDjgIIiIC8+DQogICAgICB7Y2FuTWFuYWdlVGlja2V0cyAmJiA8Pg0KICAgICAgICA8QWRtaW5GZWVkYmFjayBlcnJvcj17ZXJyb3J9IG5vdGljZT17bm90aWNlfSAvPg0KDQogICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0iYWRtaW4tcGFuZWwiPg0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1wYW5lbC1oZWFkaW5nIj48ZGl2IC8+PHNwYW4gY2xhc3NOYW1lPSJhZG1pbi1jb3VudCI+5YWxIHtmb3JtYXRDb3VudCh0b3RhbCl9IOadoTwvc3Bhbj48L2Rpdj4NCiAgICAgICAgICB7YnVzeSAmJiB0aWNrZXRzLmxlbmd0aCA9PT0gMCAmJiA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tbG9hZGluZyI+5q2j5Zyo5Yqg6L295bel5Y2V4oCmPC9kaXY+fQ0KICAgICAgICAgIHshYnVzeSAmJiB0aWNrZXRzLmxlbmd0aCA9PT0gMCAmJiA8cCBjbGFzc05hbWU9ImFkbWluLWVtcHR5Ij7nm67liY3msqHmnInlrqLmiLflt6XljZXjgII8L3A+fQ0KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi10aWNrZXQtbGlzdCI+DQogICAgICAgICAgICB7dGlja2V0cy5tYXAoKHRpY2tldCkgPT4gPGFydGljbGUgY2xhc3NOYW1lPSJhZG1pbi10aWNrZXQtY2FyZCIga2V5PXt0aWNrZXQuaWR9Pg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tdGlja2V0LXRvcCI+PGRpdj48c3BhbiBjbGFzc05hbWU9ImFkbWluLXRpY2tldC10eXBlIj57VElDS0VUX1RZUEVfTEFCRUxTW3RpY2tldC50eXBlXSA/PyAi5a6i5pyN5ZKo6K+iIn08L3NwYW4+PGgzPnt0aWNrZXQuc3ViamVjdH08L2gzPjwvZGl2Pjx0aW1lPntmb3JtYXRUaW1lKHRpY2tldC5jcmVhdGVkQXRVdGMpfTwvdGltZT48L2Rpdj4NCiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJhZG1pbi10aWNrZXQtb3duZXIiPnt0aWNrZXQudXNlckVtYWlsfTwvcD4NCiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJhZG1pbi10aWNrZXQtbWVzc2FnZSI+e3RpY2tldC5tZXNzYWdlfTwvcD4NCiAgICAgICAgICAgICAgeyh0aWNrZXQubWFya2V0IHx8IHRpY2tldC5zeW1ib2xzIHx8IHRpY2tldC5mcmVxdWVuY3kpICYmIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi10aWNrZXQtbWV0YSI+DQogICAgICAgICAgICAgICAge3RpY2tldC5tYXJrZXQgJiYgPHNwYW4+5biC5Zy677yae3RpY2tldC5tYXJrZXR9PC9zcGFuPn0NCiAgICAgICAgICAgICAgICB7dGlja2V0LnN5bWJvbHMgJiYgPHNwYW4+5qCH55qE77yae3RpY2tldC5zeW1ib2xzfTwvc3Bhbj59DQogICAgICAgICAgICAgICAge3RpY2tldC5mcmVxdWVuY3kgJiYgPHNwYW4+6aKR546H77yae3RpY2tldC5mcmVxdWVuY3l9PC9zcGFuPn0NCiAgICAgICAgICAgICAgICB7dGlja2V0LmRhdGVGcm9tICYmIDxzcGFuPui1t+Wni++8mnt0aWNrZXQuZGF0ZUZyb219PC9zcGFuPn0NCiAgICAgICAgICAgICAgICB7dGlja2V0LmRhdGVUbyAmJiA8c3Bhbj7nu5PmnZ/vvJp7dGlja2V0LmRhdGVUb308L3NwYW4+fQ0KICAgICAgICAgICAgICA8L2Rpdj59DQogICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImFkbWluLXN0YXR1cyI+5bel5Y2V54q25oCBDQogICAgICAgICAgICAgICAgPHNlbGVjdCB2YWx1ZT17dGlja2V0LnN0YXR1c30gb25DaGFuZ2U9eyhldmVudCkgPT4gdXBkYXRlVGlja2V0U3RhdHVzKHRpY2tldC5pZCwgZXZlbnQudGFyZ2V0LnZhbHVlKX0+DQogICAgICAgICAgICAgICAgICB7VElDS0VUX1NUQVRVU0VTLm1hcCgoW3ZhbHVlLCBsYWJlbF0pID0+IDxvcHRpb24gdmFsdWU9e3ZhbHVlfSBrZXk9e3ZhbHVlfT57bGFiZWx9PC9vcHRpb24+KX0NCiAgICAgICAgICAgICAgICA8L3NlbGVjdD4NCiAgICAgICAgICAgICAgPC9sYWJlbD4NCiAgICAgICAgICAgIDwvYXJ0aWNsZT4pfQ0KICAgICAgICAgIDwvZGl2Pg0KICAgICAgICAgIHt0b3RhbCA+IDAgJiYgPEFkbWluUGFnaW5hdGlvbg0KICAgICAgICAgICAgaW5mbz17YOesrCAke3BhZ2V9IC8gJHt0b3RhbFBhZ2VzfSDpobUgwrcg5YWxICR7Zm9ybWF0Q291bnQodG90YWwpfSDmnaHlt6XljZVgfQ0KICAgICAgICAgICAgcGFnZT17cGFnZX0NCiAgICAgICAgICAgIHRvdGFsUGFnZXM9e3RvdGFsUGFnZXN9DQogICAgICAgICAgICBidXN5PXtidXN5fQ0KICAgICAgICAgICAgb25QYWdlQ2hhbmdlPXtzZXRQYWdlfQ0KICAgICAgICAgICAgcGFnZVNpemU9e3BhZ2VTaXplfQ0KICAgICAgICAgICAgb25QYWdlU2l6ZUNoYW5nZT17KHNpemUpID0+IHsgc2V0UGFnZVNpemUoc2l6ZSk7IHNldFBhZ2UoMSk7IH19DQogICAgICAgICAgLz59DQogICAgICAgIDwvc2VjdGlvbj4NCiAgICAgIDwvPn0NCiAgICA8L2Rpdj4NCiAgKTsNCn0NCg==
+import { useState } from "react";
+import { apiRequest } from "../api";
+import { useAuth } from "../app-context";
+import { formatCount, formatTime } from "../lib/format";
+import { AdminFeedback, AdminPagination, AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
+import { useAdminList } from "../hooks/use-admin-list";
+import { TICKET_STATUSES, TICKET_TYPE_LABELS } from "../lib/tickets";
+
+export default function AdminTicketsPage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const canManageTickets = isAuthenticated && hasPermission("tickets.manage");
+  const [notice, setNotice] = useState("");
+  const list = useAdminList({ path: "/admin/tickets", enabled: canManageTickets });
+  const { items: tickets, total, page, pageSize, totalPages, setPage, setPageSize, busy, error, setError, mutate } = list;
+
+  const updateTicketStatus = async (ticketId, status) => {
+    setError("");
+    setNotice("");
+    try {
+      await apiRequest(`/admin/tickets/${ticketId}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({ status })
+      });
+      mutate((previous) => ({
+        ...previous,
+        items: previous.items.map((ticket) => ticket.id === ticketId ? { ...ticket, status } : ticket)
+      }));
+      setNotice("工单状态已更新。");
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
+  return (
+    <div className="admin-shell">
+      <AdminHeading eyebrow="QUANTHUB ADMIN · TICKETS" title={<>客户工单</>} description={<>查看并处理客户工单。</>} backTo={null} />
+      <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManageTickets} deniedText="当前账户没有工单管理权限。" />
+      {canManageTickets && <>
+        <AdminFeedback error={error} notice={notice} />
+
+        <section className="admin-panel">
+          <div className="admin-panel-heading"><div /><span className="admin-count">共 {formatCount(total)} 条</span></div>
+          {busy && tickets.length === 0 && <div className="admin-loading">正在加载工单…</div>}
+          {!busy && tickets.length === 0 && <p className="admin-empty">目前没有客户工单。</p>}
+          <div className="admin-ticket-list">
+            {tickets.map((ticket) => <article className="admin-ticket-card" key={ticket.id}>
+              <div className="admin-ticket-top"><div><span className="admin-ticket-type">{TICKET_TYPE_LABELS[ticket.type] ?? "客服咨询"}</span><h3>{ticket.subject}</h3></div><time>{formatTime(ticket.createdAtUtc)}</time></div>
+              <p className="admin-ticket-owner">{ticket.userEmail}</p>
+              <p className="admin-ticket-message">{ticket.message}</p>
+              {(ticket.market || ticket.symbols || ticket.frequency) && <div className="admin-ticket-meta">
+                {ticket.market && <span>市场：{ticket.market}</span>}
+                {ticket.symbols && <span>标的：{ticket.symbols}</span>}
+                {ticket.frequency && <span>频率：{ticket.frequency}</span>}
+                {ticket.dateFrom && <span>起始：{ticket.dateFrom}</span>}
+                {ticket.dateTo && <span>结束：{ticket.dateTo}</span>}
+              </div>}
+              <label className="admin-status">工单状态
+                <select value={ticket.status} onChange={(event) => updateTicketStatus(ticket.id, event.target.value)}>
+                  {TICKET_STATUSES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+                </select>
+              </label>
+            </article>)}
+          </div>
+          {total > 0 && <AdminPagination
+            info={`第 ${page} / ${totalPages} 页 · 共 ${formatCount(total)} 条工单`}
+            page={page}
+            totalPages={totalPages}
+            busy={busy}
+            onPageChange={setPage}
+            pageSize={pageSize}
+            onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+          />}
+        </section>
+      </>}
+    </div>
+  );
+}

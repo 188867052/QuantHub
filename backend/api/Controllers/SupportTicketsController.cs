@@ -1,1 +1,180 @@
-dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsLkRhdGFBbm5vdGF0aW9uczsNCnVzaW5nIFN5c3RlbS5TZWN1cml0eS5DbGFpbXM7DQp1c2luZyBBdXRvTWFwcGVyOw0KdXNpbmcgQXV0b01hcHBlci5RdWVyeWFibGVFeHRlbnNpb25zOw0KdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuQXV0aG9yaXphdGlvbjsNCnVzaW5nIE1pY3Jvc29mdC5Bc3BOZXRDb3JlLk12YzsNCnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOw0KdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7DQp1c2luZyBRdWFudEh1Yi5BcGkuTW9kZWxzOw0KdXNpbmcgUXVhbnRIdWIuQXBpLlNlY3VyaXR5Ow0KDQpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLkNvbnRyb2xsZXJzOw0KDQpbQXBpQ29udHJvbGxlcl0NCltBdXRob3JpemVdDQpbUm91dGUoImFwaS9zdXBwb3J0LXRpY2tldHMiKV0NCnB1YmxpYyBzZWFsZWQgY2xhc3MgU3VwcG9ydFRpY2tldHNDb250cm9sbGVyKEFwcERiQ29udGV4dCBkYiwgSU1hcHBlciBtYXBwZXIpIDogQ29udHJvbGxlckJhc2UNCnsNCiAgICBbSHR0cFBvc3RdDQogICAgW1JlcXVpcmVQZXJtaXNzaW9uKCJ0aWNrZXRzLmNyZWF0ZSIpXQ0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZTxTdXBwb3J0VGlja2V0UmVzcG9uc2U+KFN0YXR1c0NvZGVzLlN0YXR1czIwMUNyZWF0ZWQpXQ0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZTxWYWxpZGF0aW9uUHJvYmxlbURldGFpbHM+KFN0YXR1c0NvZGVzLlN0YXR1czQwMEJhZFJlcXVlc3QpXQ0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZShTdGF0dXNDb2Rlcy5TdGF0dXM0MDFVbmF1dGhvcml6ZWQpXQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxTdXBwb3J0VGlja2V0UmVzcG9uc2U+PiBDcmVhdGUoDQogICAgICAgIENyZWF0ZVN1cHBvcnRUaWNrZXRSZXF1ZXN0IHJlcXVlc3QsDQogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQ0KICAgIHsNCiAgICAgICAgaWYgKCFUcnlHZXRVc2VySWQob3V0IHZhciB1c2VySWQpKQ0KICAgICAgICAgICAgcmV0dXJuIFVuYXV0aG9yaXplZCgpOw0KICAgICAgICBpZiAoIUVudW0uVHJ5UGFyc2U8VGlja2V0VHlwZT4ocmVxdWVzdC5UeXBlLlRyaW0oKSwgaWdub3JlQ2FzZTogZmFsc2UsIG91dCB2YXIgdGlja2V0VHlwZSkNCiAgICAgICAgICAgIHx8IHRpY2tldFR5cGUgaXMgbm90IChUaWNrZXRUeXBlLkN1c3RvbURhdGEgb3IgVGlja2V0VHlwZS5TdXBwb3J0KSkNCiAgICAgICAgICAgIHJldHVybiBCYWRSZXF1ZXN0KG5ldyB7IG1lc3NhZ2UgPSAi5bel5Y2V57G75Z6L5peg5pWI44CCIiB9KTsNCiAgICAgICAgaWYgKHJlcXVlc3QuRGF0ZUZyb20uSGFzVmFsdWUgJiYgcmVxdWVzdC5EYXRlVG8uSGFzVmFsdWUgJiYgcmVxdWVzdC5EYXRlRnJvbSA+IHJlcXVlc3QuRGF0ZVRvKQ0KICAgICAgICAgICAgcmV0dXJuIEJhZFJlcXVlc3QobmV3IHsgbWVzc2FnZSA9ICLlvIDlp4vml6XmnJ/kuI3og73mmZrkuo7nu5PmnZ/ml6XmnJ/jgIIiIH0pOw0KICAgICAgICBpZiAodGlja2V0VHlwZSA9PSBUaWNrZXRUeXBlLkN1c3RvbURhdGEgJiYNCiAgICAgICAgICAgIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHJlcXVlc3QuTWFya2V0KSB8fCBzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHJlcXVlc3QuRnJlcXVlbmN5KSkpDQogICAgICAgICAgICByZXR1cm4gQmFkUmVxdWVzdChuZXcgeyBtZXNzYWdlID0gIuWumuWItuaVsOaNruW3peWNlemcgOimgeWhq+WGmeW4guWcuuWSjOaVsOaNrumikeeOh+OAgiIgfSk7DQoNCiAgICAgICAgdmFyIHRpY2tldCA9IG5ldyBTdXBwb3J0VGlja2V0DQogICAgICAgIHsNCiAgICAgICAgICAgIFVzZXJJZCA9IHVzZXJJZCwNCiAgICAgICAgICAgIFR5cGUgPSB0aWNrZXRUeXBlLA0KICAgICAgICAgICAgU3ViamVjdCA9IHJlcXVlc3QuU3ViamVjdC5UcmltKCksDQogICAgICAgICAgICBNZXNzYWdlID0gcmVxdWVzdC5NZXNzYWdlLlRyaW0oKSwNCiAgICAgICAgICAgIE1hcmtldCA9IE51bGxJZldoaXRlU3BhY2UocmVxdWVzdC5NYXJrZXQpLA0KICAgICAgICAgICAgU3ltYm9scyA9IE51bGxJZldoaXRlU3BhY2UocmVxdWVzdC5TeW1ib2xzKSwNCiAgICAgICAgICAgIEZyZXF1ZW5jeSA9IE51bGxJZldoaXRlU3BhY2UocmVxdWVzdC5GcmVxdWVuY3kpLA0KICAgICAgICAgICAgRGF0ZUZyb20gPSByZXF1ZXN0LkRhdGVGcm9tLA0KICAgICAgICAgICAgRGF0ZVRvID0gcmVxdWVzdC5EYXRlVG8sDQogICAgICAgICAgICBSZXF1ZXN0ZWRGaWVsZHMgPSBOdWxsSWZXaGl0ZVNwYWNlKHJlcXVlc3QuUmVxdWVzdGVkRmllbGRzKSwNCiAgICAgICAgICAgIFN0YXR1cyA9IFRpY2tldFN0YXR1cy5TdWJtaXR0ZWQsDQogICAgICAgICAgICBDcmVhdGVkQXRVdGMgPSBEYXRlVGltZU9mZnNldC5VdGNOb3cNCiAgICAgICAgfTsNCg0KICAgICAgICBkYi5TdXBwb3J0VGlja2V0cy5BZGQodGlja2V0KTsNCiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYyhjYW5jZWxsYXRpb25Ub2tlbik7DQoNCiAgICAgICAgZGIuTm90aWZpY2F0aW9ucy5BZGQobmV3IE5vdGlmaWNhdGlvbg0KICAgICAgICB7DQogICAgICAgICAgICBVc2VySWQgPSB1c2VySWQsDQogICAgICAgICAgICBLaW5kID0gTm90aWZpY2F0aW9uS2luZC5TdXBwb3J0LA0KICAgICAgICAgICAgVGl0bGUgPSB0aWNrZXRUeXBlID09IFRpY2tldFR5cGUuQ3VzdG9tRGF0YSA/ICLlrprliLbmlbDmja7pnIDmsYLlt7Lmj5DkuqQiIDogIuWuouacjeW3peWNleW3suaPkOS6pCIsDQogICAgICAgICAgICBNZXNzYWdlID0gJCLlt6XljZUgI3t0aWNrZXQuSWR944CMe3RpY2tldC5TdWJqZWN0feOAjeW3suaPkOS6pO+8jOWkhOeQhui/m+WxleS8mumAmui/h+mAmuefpeWRiuefpeS9oOOAgiIsDQogICAgICAgICAgICBMaW5rVXJsID0gdGlja2V0VHlwZSA9PSBUaWNrZXRUeXBlLkN1c3RvbURhdGEgPyAiL2N1c3RvbS1kYXRhIiA6ICIvc3VwcG9ydCIsDQogICAgICAgICAgICBDcmVhdGVkQXRVdGMgPSBEYXRlVGltZU9mZnNldC5VdGNOb3cNCiAgICAgICAgfSk7DQogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KDQogICAgICAgIHZhciByZXNwb25zZSA9IFRvUmVzcG9uc2UodGlja2V0KTsNCiAgICAgICAgcmV0dXJuIENyZWF0ZWRBdEFjdGlvbihuYW1lb2YoR2V0QnlJZCksIG5ldyB7IGlkID0gdGlja2V0LklkIH0sIHJlc3BvbnNlKTsNCiAgICB9DQoNCiAgICBbSHR0cEdldCgibWluZSIpXQ0KICAgIFtSZXF1aXJlUGVybWlzc2lvbigidGlja2V0cy5yZWFkLm1pbmUiKV0NCiAgICBbUHJvZHVjZXNSZXNwb25zZVR5cGU8SVJlYWRPbmx5TGlzdDxTdXBwb3J0VGlja2V0UmVzcG9uc2U+PihTdGF0dXNDb2Rlcy5TdGF0dXMyMDBPSyldDQogICAgW1Byb2R1Y2VzUmVzcG9uc2VUeXBlKFN0YXR1c0NvZGVzLlN0YXR1czQwMVVuYXV0aG9yaXplZCldDQogICAgcHVibGljIGFzeW5jIFRhc2s8QWN0aW9uUmVzdWx0PElSZWFkT25seUxpc3Q8U3VwcG9ydFRpY2tldFJlc3BvbnNlPj4+IEdldE1pbmUoQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pDQogICAgew0KICAgICAgICBpZiAoIVRyeUdldFVzZXJJZChvdXQgdmFyIHVzZXJJZCkpDQogICAgICAgICAgICByZXR1cm4gVW5hdXRob3JpemVkKCk7DQoNCiAgICAgICAgdmFyIHRpY2tldHMgPSBhd2FpdCBkYi5TdXBwb3J0VGlja2V0cy5Bc05vVHJhY2tpbmcoKQ0KICAgICAgICAgICAgLldoZXJlKHRpY2tldCA9PiB0aWNrZXQuVXNlcklkID09IHVzZXJJZCkNCiAgICAgICAgICAgIC5PcmRlckJ5RGVzY2VuZGluZyh0aWNrZXQgPT4gdGlja2V0LklkKQ0KICAgICAgICAgICAgLlByb2plY3RUbzxTdXBwb3J0VGlja2V0UmVzcG9uc2U+KG1hcHBlci5Db25maWd1cmF0aW9uUHJvdmlkZXIpDQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICByZXR1cm4gT2sodGlja2V0cyk7DQogICAgfQ0KDQogICAgW0h0dHBHZXQoIntpZDppbnR9IildDQogICAgW1JlcXVpcmVQZXJtaXNzaW9uKCJ0aWNrZXRzLnJlYWQubWluZSIpXQ0KICAgIFtQcm9kdWNlc1Jlc3BvbnNlVHlwZTxTdXBwb3J0VGlja2V0UmVzcG9uc2U+KFN0YXR1c0NvZGVzLlN0YXR1czIwME9LKV0NCiAgICBbUHJvZHVjZXNSZXNwb25zZVR5cGUoU3RhdHVzQ29kZXMuU3RhdHVzNDAxVW5hdXRob3JpemVkKV0NCiAgICBbUHJvZHVjZXNSZXNwb25zZVR5cGUoU3RhdHVzQ29kZXMuU3RhdHVzNDA0Tm90Rm91bmQpXQ0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxTdXBwb3J0VGlja2V0UmVzcG9uc2U+PiBHZXRCeUlkKGludCBpZCwgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4pDQogICAgew0KICAgICAgICBpZiAoIVRyeUdldFVzZXJJZChvdXQgdmFyIHVzZXJJZCkpDQogICAgICAgICAgICByZXR1cm4gVW5hdXRob3JpemVkKCk7DQoNCiAgICAgICAgdmFyIHRpY2tldCA9IGF3YWl0IGRiLlN1cHBvcnRUaWNrZXRzLkFzTm9UcmFja2luZygpDQogICAgICAgICAgICAuV2hlcmUoaXRlbSA9PiBpdGVtLklkID09IGlkICYmIGl0ZW0uVXNlcklkID09IHVzZXJJZCkNCiAgICAgICAgICAgIC5Qcm9qZWN0VG88U3VwcG9ydFRpY2tldFJlc3BvbnNlPihtYXBwZXIuQ29uZmlndXJhdGlvblByb3ZpZGVyKQ0KICAgICAgICAgICAgLlNpbmdsZU9yRGVmYXVsdEFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgcmV0dXJuIHRpY2tldCBpcyBudWxsID8gTm90Rm91bmQoKSA6IE9rKHRpY2tldCk7DQogICAgfQ0KDQogICAgcHJpdmF0ZSBib29sIFRyeUdldFVzZXJJZChvdXQgaW50IHVzZXJJZCkNCiAgICAgICAgPT4gaW50LlRyeVBhcnNlKFVzZXIuRmluZEZpcnN0VmFsdWUoQ2xhaW1UeXBlcy5OYW1lSWRlbnRpZmllciksIG91dCB1c2VySWQpOw0KDQogICAgcHJpdmF0ZSBzdGF0aWMgc3RyaW5nPyBOdWxsSWZXaGl0ZVNwYWNlKHN0cmluZz8gdmFsdWUpDQogICAgICAgID0+IHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UodmFsdWUpID8gbnVsbCA6IHZhbHVlLlRyaW0oKTsNCg0KICAgIHByaXZhdGUgc3RhdGljIFN1cHBvcnRUaWNrZXRSZXNwb25zZSBUb1Jlc3BvbnNlKFN1cHBvcnRUaWNrZXQgdGlja2V0KQ0KICAgICAgICA9PiBuZXcoDQogICAgICAgICAgICB0aWNrZXQuSWQsDQogICAgICAgICAgICB0aWNrZXQuVHlwZSwNCiAgICAgICAgICAgIHRpY2tldC5TdWJqZWN0LA0KICAgICAgICAgICAgdGlja2V0Lk1lc3NhZ2UsDQogICAgICAgICAgICB0aWNrZXQuTWFya2V0LA0KICAgICAgICAgICAgdGlja2V0LlN5bWJvbHMsDQogICAgICAgICAgICB0aWNrZXQuRnJlcXVlbmN5LA0KICAgICAgICAgICAgdGlja2V0LkRhdGVGcm9tLA0KICAgICAgICAgICAgdGlja2V0LkRhdGVUbywNCiAgICAgICAgICAgIHRpY2tldC5SZXF1ZXN0ZWRGaWVsZHMsDQogICAgICAgICAgICB0aWNrZXQuU3RhdHVzLA0KICAgICAgICAgICAgdGlja2V0LkNyZWF0ZWRBdFV0Yyk7DQp9DQoNCi8vLyA8c3VtbWFyeT5QYXlsb2FkIGZvciBjcmVhdGluZyBhIGN1c3RvbSBkYXRhIHJlcXVlc3Qgb3Igc3VwcG9ydCB0aWNrZXQuPC9zdW1tYXJ5Pg0KcHVibGljIHNlYWxlZCByZWNvcmQgQ3JlYXRlU3VwcG9ydFRpY2tldFJlcXVlc3QNCnsNCiAgICAvLy8gPHN1bW1hcnk+VGlja2V0IHR5cGU6IEN1c3RvbURhdGEgb3IgU3VwcG9ydC48L3N1bW1hcnk+DQogICAgW1JlcXVpcmVkLCBNYXhMZW5ndGgoMzIpXQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgVHlwZSB7IGdldDsgaW5pdDsgfQ0KDQogICAgLy8vIDxzdW1tYXJ5PlNob3J0IHRpdGxlIGRlc2NyaWJpbmcgdGhlIHJlcXVlc3QuPC9zdW1tYXJ5Pg0KICAgIFtSZXF1aXJlZCwgTWluTGVuZ3RoKDMpLCBNYXhMZW5ndGgoMTIwKV0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIFN1YmplY3QgeyBnZXQ7IGluaXQ7IH0NCg0KICAgIC8vLyA8c3VtbWFyeT5EZXRhaWxlZCBkZXNjcmlwdGlvbiBmb3IgY3VzdG9tZXIgc3VwcG9ydC48L3N1bW1hcnk+DQogICAgW1JlcXVpcmVkLCBNaW5MZW5ndGgoNSksIE1heExlbmd0aCg0MDAwKV0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIE1lc3NhZ2UgeyBnZXQ7IGluaXQ7IH0NCg0KICAgIC8vLyA8c3VtbWFyeT5NYXJrZXQgb3IgYXNzZXQgY2xhc3MgcmVxdWVzdGVkIGZvciBjdXN0b20gZGF0YS48L3N1bW1hcnk+DQogICAgW01heExlbmd0aCg4MCldDQogICAgcHVibGljIHN0cmluZz8gTWFya2V0IHsgZ2V0OyBpbml0OyB9DQoNCiAgICAvLy8gPHN1bW1hcnk+UmVxdWVzdGVkIHRpY2tlciBzeW1ib2xzLCBzZXBhcmF0ZWQgYnkgY29tbWFzIG9yIG5ldyBsaW5lcy48L3N1bW1hcnk+DQogICAgW01heExlbmd0aCgxMDAwKV0NCiAgICBwdWJsaWMgc3RyaW5nPyBTeW1ib2xzIHsgZ2V0OyBpbml0OyB9DQoNCiAgICAvLy8gPHN1bW1hcnk+UmVxdWVzdGVkIGRhdGEgZnJlcXVlbmN5Ljwvc3VtbWFyeT4NCiAgICBbTWF4TGVuZ3RoKDgwKV0NCiAgICBwdWJsaWMgc3RyaW5nPyBGcmVxdWVuY3kgeyBnZXQ7IGluaXQ7IH0NCg0KICAgIC8vLyA8c3VtbWFyeT5SZXF1ZXN0ZWQgc3RhcnQgZGF0ZSwgaWYgYXBwbGljYWJsZS48L3N1bW1hcnk+DQogICAgcHVibGljIERhdGVPbmx5PyBEYXRlRnJvbSB7IGdldDsgaW5pdDsgfQ0KDQogICAgLy8vIDxzdW1tYXJ5PlJlcXVlc3RlZCBlbmQgZGF0ZSwgaWYgYXBwbGljYWJsZS48L3N1bW1hcnk+DQogICAgcHVibGljIERhdGVPbmx5PyBEYXRlVG8geyBnZXQ7IGluaXQ7IH0NCg0KICAgIC8vLyA8c3VtbWFyeT5SZXF1ZXN0ZWQgZGF0YSBmaWVsZHMuPC9zdW1tYXJ5Pg0KICAgIFtNYXhMZW5ndGgoMTAwMCldDQogICAgcHVibGljIHN0cmluZz8gUmVxdWVzdGVkRmllbGRzIHsgZ2V0OyBpbml0OyB9DQp9DQoNCi8vLyA8c3VtbWFyeT5TdXBwb3J0IHRpY2tldCBkZXRhaWxzIHZpc2libGUgdG8gaXRzIG93bmVyLjwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgcmVjb3JkIFN1cHBvcnRUaWNrZXRSZXNwb25zZSgNCiAgICBpbnQgSWQsDQogICAgVGlja2V0VHlwZSBUeXBlLA0KICAgIHN0cmluZyBTdWJqZWN0LA0KICAgIHN0cmluZyBNZXNzYWdlLA0KICAgIHN0cmluZz8gTWFya2V0LA0KICAgIHN0cmluZz8gU3ltYm9scywNCiAgICBzdHJpbmc/IEZyZXF1ZW5jeSwNCiAgICBEYXRlT25seT8gRGF0ZUZyb20sDQogICAgRGF0ZU9ubHk/IERhdGVUbywNCiAgICBzdHJpbmc/IFJlcXVlc3RlZEZpZWxkcywNCiAgICBUaWNrZXRTdGF0dXMgU3RhdHVzLA0KICAgIERhdGVUaW1lT2Zmc2V0IENyZWF0ZWRBdFV0Yyk7DQo=
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Authorize]
+[Route("api/support-tickets")]
+public sealed class SupportTicketsController(AppDbContext db, IMapper mapper) : ControllerBase
+{
+    [HttpPost]
+    [RequirePermission("tickets.create")]
+    [ProducesResponseType<SupportTicketResponse>(StatusCodes.Status201Created)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<SupportTicketResponse>> Create(
+        CreateSupportTicketRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+        if (!Enum.TryParse<TicketType>(request.Type.Trim(), ignoreCase: false, out var ticketType)
+            || ticketType is not (TicketType.CustomData or TicketType.Support))
+            return BadRequest(new { message = "工单类型无效。" });
+        if (request.DateFrom.HasValue && request.DateTo.HasValue && request.DateFrom > request.DateTo)
+            return BadRequest(new { message = "开始日期不能晚于结束日期。" });
+        if (ticketType == TicketType.CustomData &&
+            (string.IsNullOrWhiteSpace(request.Market) || string.IsNullOrWhiteSpace(request.Frequency)))
+            return BadRequest(new { message = "定制数据工单需要填写市场和数据频率。" });
+
+        var ticket = new SupportTicket
+        {
+            UserId = userId,
+            Type = ticketType,
+            Subject = request.Subject.Trim(),
+            Message = request.Message.Trim(),
+            Market = NullIfWhiteSpace(request.Market),
+            Symbols = NullIfWhiteSpace(request.Symbols),
+            Frequency = NullIfWhiteSpace(request.Frequency),
+            DateFrom = request.DateFrom,
+            DateTo = request.DateTo,
+            RequestedFields = NullIfWhiteSpace(request.RequestedFields),
+            Status = TicketStatus.Submitted,
+            CreatedAtUtc = DateTimeOffset.UtcNow
+        };
+
+        db.SupportTickets.Add(ticket);
+        await db.SaveChangesAsync(cancellationToken);
+
+        db.Notifications.Add(new Notification
+        {
+            UserId = userId,
+            Kind = NotificationKind.Support,
+            Title = ticketType == TicketType.CustomData ? "定制数据需求已提交" : "客服工单已提交",
+            Message = $"工单 #{ticket.Id}「{ticket.Subject}」已提交，处理进展会通过通知告知你。",
+            LinkUrl = ticketType == TicketType.CustomData ? "/custom-data" : "/support",
+            CreatedAtUtc = DateTimeOffset.UtcNow
+        });
+        await db.SaveChangesAsync(cancellationToken);
+
+        var response = ToResponse(ticket);
+        return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, response);
+    }
+
+    [HttpGet("mine")]
+    [RequirePermission("tickets.read.mine")]
+    [ProducesResponseType<IReadOnlyList<SupportTicketResponse>>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<IReadOnlyList<SupportTicketResponse>>> GetMine(CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        var tickets = await db.SupportTickets.AsNoTracking()
+            .Where(ticket => ticket.UserId == userId)
+            .OrderByDescending(ticket => ticket.Id)
+            .ProjectTo<SupportTicketResponse>(mapper.ConfigurationProvider)
+            .ToListAsync(cancellationToken);
+        return Ok(tickets);
+    }
+
+    [HttpGet("{id:int}")]
+    [RequirePermission("tickets.read.mine")]
+    [ProducesResponseType<SupportTicketResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<SupportTicketResponse>> GetById(int id, CancellationToken cancellationToken)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        var ticket = await db.SupportTickets.AsNoTracking()
+            .Where(item => item.Id == id && item.UserId == userId)
+            .ProjectTo<SupportTicketResponse>(mapper.ConfigurationProvider)
+            .SingleOrDefaultAsync(cancellationToken);
+        return ticket is null ? NotFound() : Ok(ticket);
+    }
+
+    private bool TryGetUserId(out int userId)
+        => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
+
+    private static string? NullIfWhiteSpace(string? value)
+        => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static SupportTicketResponse ToResponse(SupportTicket ticket)
+        => new(
+            ticket.Id,
+            ticket.Type,
+            ticket.Subject,
+            ticket.Message,
+            ticket.Market,
+            ticket.Symbols,
+            ticket.Frequency,
+            ticket.DateFrom,
+            ticket.DateTo,
+            ticket.RequestedFields,
+            ticket.Status,
+            ticket.CreatedAtUtc);
+}
+
+/// <summary>Payload for creating a custom data request or support ticket.</summary>
+public sealed record CreateSupportTicketRequest
+{
+    /// <summary>Ticket type: CustomData or Support.</summary>
+    [Required, MaxLength(32)]
+    public required string Type { get; init; }
+
+    /// <summary>Short title describing the request.</summary>
+    [Required, MinLength(3), MaxLength(120)]
+    public required string Subject { get; init; }
+
+    /// <summary>Detailed description for customer support.</summary>
+    [Required, MinLength(5), MaxLength(4000)]
+    public required string Message { get; init; }
+
+    /// <summary>Market or asset class requested for custom data.</summary>
+    [MaxLength(80)]
+    public string? Market { get; init; }
+
+    /// <summary>Requested ticker symbols, separated by commas or new lines.</summary>
+    [MaxLength(1000)]
+    public string? Symbols { get; init; }
+
+    /// <summary>Requested data frequency.</summary>
+    [MaxLength(80)]
+    public string? Frequency { get; init; }
+
+    /// <summary>Requested start date, if applicable.</summary>
+    public DateOnly? DateFrom { get; init; }
+
+    /// <summary>Requested end date, if applicable.</summary>
+    public DateOnly? DateTo { get; init; }
+
+    /// <summary>Requested data fields.</summary>
+    [MaxLength(1000)]
+    public string? RequestedFields { get; init; }
+}
+
+/// <summary>Support ticket details visible to its owner.</summary>
+public sealed record SupportTicketResponse(
+    int Id,
+    TicketType Type,
+    string Subject,
+    string Message,
+    string? Market,
+    string? Symbols,
+    string? Frequency,
+    DateOnly? DateFrom,
+    DateOnly? DateTo,
+    string? RequestedFields,
+    TicketStatus Status,
+    DateTimeOffset CreatedAtUtc);

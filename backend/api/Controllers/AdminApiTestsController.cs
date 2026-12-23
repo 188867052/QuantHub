@@ -1,1 +1,59 @@
-dXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOw0KdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjLkFwaUV4cGxvcmVyOw0KdXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjLk1vZGVsQmluZGluZzsNCnVzaW5nIFF1YW50SHViLkFwaS5TZWN1cml0eTsNCg0KbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Db250cm9sbGVyczsNCg0KW0FwaUNvbnRyb2xsZXJdDQpbUm91dGUoImFwaS9hZG1pbi9hcGktdGVzdHMiKV0NCltSZXF1aXJlUGVybWlzc2lvbigic3lzdGVtLm1vbml0b3IiKV0NCnB1YmxpYyBzZWFsZWQgY2xhc3MgQWRtaW5BcGlUZXN0c0NvbnRyb2xsZXIoSUFwaURlc2NyaXB0aW9uR3JvdXBDb2xsZWN0aW9uUHJvdmlkZXIgYXBpRGVzY3JpcHRpb25zKSA6IENvbnRyb2xsZXJCYXNlDQp7DQogICAgW0h0dHBHZXQoImVuZHBvaW50cyIpXQ0KICAgIHB1YmxpYyBBY3Rpb25SZXN1bHQ8SVJlYWRPbmx5TGlzdDxBcGlUZXN0RW5kcG9pbnREdG8+PiBMaXN0RW5kcG9pbnRzKCkNCiAgICB7DQogICAgICAgIHZhciBlbmRwb2ludHMgPSBhcGlEZXNjcmlwdGlvbnMuQXBpRGVzY3JpcHRpb25Hcm91cHMuSXRlbXMNCiAgICAgICAgICAgIC5TZWxlY3RNYW55KGdyb3VwID0+IGdyb3VwLkl0ZW1zKQ0KICAgICAgICAgICAgLldoZXJlKGRlc2NyaXB0aW9uID0+ICFzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKGRlc2NyaXB0aW9uLkh0dHBNZXRob2QpDQogICAgICAgICAgICAgICAgJiYgIXN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UoZGVzY3JpcHRpb24uUmVsYXRpdmVQYXRoKSkNCiAgICAgICAgICAgIC5TZWxlY3QoZGVzY3JpcHRpb24gPT4NCiAgICAgICAgICAgIHsNCiAgICAgICAgICAgICAgICB2YXIgcm91dGUgPSAiLyIgKyBkZXNjcmlwdGlvbi5SZWxhdGl2ZVBhdGghLlNwbGl0KCc/JylbMF0uVHJpbVN0YXJ0KCcvJyk7DQogICAgICAgICAgICAgICAgdmFyIG1ldGhvZCA9IGRlc2NyaXB0aW9uLkh0dHBNZXRob2QhLlRvVXBwZXJJbnZhcmlhbnQoKTsNCiAgICAgICAgICAgICAgICB2YXIgaGFzUGF0aFBhcmFtZXRlcnMgPSByb3V0ZS5Db250YWlucygneycpOw0KICAgICAgICAgICAgICAgIHZhciBoYXNSZXF1aXJlZFF1ZXJ5ID0gZGVzY3JpcHRpb24uUGFyYW1ldGVyRGVzY3JpcHRpb25zLkFueShwYXJhbWV0ZXIgPT4NCiAgICAgICAgICAgICAgICAgICAgcGFyYW1ldGVyLlNvdXJjZSA9PSBCaW5kaW5nU291cmNlLlF1ZXJ5ICYmIHBhcmFtZXRlci5Jc1JlcXVpcmVkKTsNCiAgICAgICAgICAgICAgICB2YXIgY2FuUHJvYmUgPSBtZXRob2QgPT0gIkdFVCIgJiYgIWhhc1BhdGhQYXJhbWV0ZXJzICYmICFoYXNSZXF1aXJlZFF1ZXJ5Ow0KICAgICAgICAgICAgICAgIHZhciBza2lwUmVhc29uID0gbWV0aG9kICE9ICJHRVQiDQogICAgICAgICAgICAgICAgICAgID8gIuWGmeaTjeS9nOS4jeiHquWKqOaJp+ihjCINCiAgICAgICAgICAgICAgICAgICAgOiBoYXNQYXRoUGFyYW1ldGVycw0KICAgICAgICAgICAgICAgICAgICAgICAgPyAi6ZyA6KaB6Lev5b6E5Y+C5pWwIg0KICAgICAgICAgICAgICAgICAgICAgICAgOiBoYXNSZXF1aXJlZFF1ZXJ5DQogICAgICAgICAgICAgICAgICAgICAgICAgICAgPyAi6ZyA6KaB5b+F5aGr5p+l6K+i5Y+C5pWwIg0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDogbnVsbDsNCiAgICAgICAgICAgICAgICB2YXIgcmVxdWVzdFBhdGggPSByb3V0ZS5TdGFydHNXaXRoKCIvYXBpLyIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpDQogICAgICAgICAgICAgICAgICAgID8gcm91dGVbNC4uXQ0KICAgICAgICAgICAgICAgICAgICA6IHJvdXRlOw0KICAgICAgICAgICAgICAgIHJldHVybiBuZXcgQXBpVGVzdEVuZHBvaW50RHRvKG1ldGhvZCwgcm91dGUsIHJlcXVlc3RQYXRoLCBjYW5Qcm9iZSwgc2tpcFJlYXNvbik7DQogICAgICAgICAgICB9KQ0KICAgICAgICAgICAgLldoZXJlKGVuZHBvaW50ID0+ICFlbmRwb2ludC5Sb3V0ZS5TdGFydHNXaXRoKCIvYXBpL2FkbWluL2FwaS10ZXN0cy8iLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSkNCiAgICAgICAgICAgIC5Hcm91cEJ5KGVuZHBvaW50ID0+IG5ldyB7IGVuZHBvaW50Lk1ldGhvZCwgZW5kcG9pbnQuUm91dGUgfSkNCiAgICAgICAgICAgIC5TZWxlY3QoZ3JvdXAgPT4gZ3JvdXAuRmlyc3QoKSkNCiAgICAgICAgICAgIC5PcmRlckJ5KGVuZHBvaW50ID0+IGVuZHBvaW50LlJvdXRlLCBTdHJpbmdDb21wYXJlci5PcmRpbmFsSWdub3JlQ2FzZSkNCiAgICAgICAgICAgIC5UaGVuQnkoZW5kcG9pbnQgPT4gZW5kcG9pbnQuTWV0aG9kLCBTdHJpbmdDb21wYXJlci5PcmRpbmFsKQ0KICAgICAgICAgICAgLlRvTGlzdCgpOw0KDQogICAgICAgIGlmICghZW5kcG9pbnRzLkFueShlbmRwb2ludCA9PiBlbmRwb2ludC5Sb3V0ZS5FcXVhbHMoIi9hcGkvaGVhbHRoIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsSWdub3JlQ2FzZSkpKQ0KICAgICAgICAgICAgZW5kcG9pbnRzLkFkZChuZXcgQXBpVGVzdEVuZHBvaW50RHRvKCJHRVQiLCAiL2FwaS9oZWFsdGgiLCAiL2hlYWx0aCIsIHRydWUsIG51bGwpKTsNCg0KICAgICAgICByZXR1cm4gT2soZW5kcG9pbnRzKTsNCiAgICB9DQp9DQoNCnB1YmxpYyBzZWFsZWQgcmVjb3JkIEFwaVRlc3RFbmRwb2ludER0bygNCiAgICBzdHJpbmcgTWV0aG9kLA0KICAgIHN0cmluZyBSb3V0ZSwNCiAgICBzdHJpbmcgUmVxdWVzdFBhdGgsDQogICAgYm9vbCBDYW5Qcm9iZSwNCiAgICBzdHJpbmc/IFNraXBSZWFzb24pOw0K
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Controllers;
+
+[ApiController]
+[Route("api/admin/api-tests")]
+[RequirePermission("system.monitor")]
+public sealed class AdminApiTestsController(IApiDescriptionGroupCollectionProvider apiDescriptions) : ControllerBase
+{
+    [HttpGet("endpoints")]
+    public ActionResult<IReadOnlyList<ApiTestEndpointDto>> ListEndpoints()
+    {
+        var endpoints = apiDescriptions.ApiDescriptionGroups.Items
+            .SelectMany(group => group.Items)
+            .Where(description => !string.IsNullOrWhiteSpace(description.HttpMethod)
+                && !string.IsNullOrWhiteSpace(description.RelativePath))
+            .Select(description =>
+            {
+                var route = "/" + description.RelativePath!.Split('?')[0].TrimStart('/');
+                var method = description.HttpMethod!.ToUpperInvariant();
+                var hasPathParameters = route.Contains('{');
+                var hasRequiredQuery = description.ParameterDescriptions.Any(parameter =>
+                    parameter.Source == BindingSource.Query && parameter.IsRequired);
+                var canProbe = method == "GET" && !hasPathParameters && !hasRequiredQuery;
+                var skipReason = method != "GET"
+                    ? "写操作不自动执行"
+                    : hasPathParameters
+                        ? "需要路径参数"
+                        : hasRequiredQuery
+                            ? "需要必填查询参数"
+                            : null;
+                var requestPath = route.StartsWith("/api/", StringComparison.OrdinalIgnoreCase)
+                    ? route[4..]
+                    : route;
+                return new ApiTestEndpointDto(method, route, requestPath, canProbe, skipReason);
+            })
+            .Where(endpoint => !endpoint.Route.StartsWith("/api/admin/api-tests/", StringComparison.OrdinalIgnoreCase))
+            .GroupBy(endpoint => new { endpoint.Method, endpoint.Route })
+            .Select(group => group.First())
+            .OrderBy(endpoint => endpoint.Route, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(endpoint => endpoint.Method, StringComparer.Ordinal)
+            .ToList();
+
+        if (!endpoints.Any(endpoint => endpoint.Route.Equals("/api/health", StringComparison.OrdinalIgnoreCase)))
+            endpoints.Add(new ApiTestEndpointDto("GET", "/api/health", "/health", true, null));
+
+        return Ok(endpoints);
+    }
+}
+
+public sealed record ApiTestEndpointDto(
+    string Method,
+    string Route,
+    string RequestPath,
+    bool CanProbe,
+    string? SkipReason);

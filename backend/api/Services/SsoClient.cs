@@ -1,1 +1,111 @@
-dXNpbmcgU3lzdGVtLk5ldC5IdHRwLkpzb247DQp1c2luZyBTeXN0ZW0uU2VjdXJpdHkuQ3J5cHRvZ3JhcGh5Ow0KdXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7DQp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsNCnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuU2VydmljZXM7DQoNCi8vLyA8c3VtbWFyeT4NCi8vLyDoh6rnoJQgU1NPIOWuouaIt+err++8muaKiua1j+iniOWZqOW4puadpeeahOS4gOasoeaAp+elqOaNruS6pOe7mSBTU08g5pyN5Yqh56uv5qCh6aqM77yMDQovLy8g5qCh6aqM6YCa6L+H5ZCO5oyJ6YKu566x5p+l5om+5oiW5Yib5bu65pys5Zyw5b2x5a2Q6LSm5Y+377yM5YaN562+5Y+R5pys56uZIEpXVOOAgg0KLy8vIOS4jeS+nei1luS7u+S9leesrOS4ieaWueiupOivgeahhuaetuOAgg0KLy8vIDwvc3VtbWFyeT4NCnB1YmxpYyBzZWFsZWQgY2xhc3MgU3NvQ2xpZW50KA0KICAgIEh0dHBDbGllbnQgaHR0cCwNCiAgICBJQ29uZmlndXJhdGlvbiBjb25maWd1cmF0aW9uLA0KICAgIEFwcERiQ29udGV4dCBkYiwNCiAgICBJUGFzc3dvcmRIYXNoZXI8U2l0ZVVzZXI+IHBhc3N3b3JkSGFzaGVyLA0KICAgIFRva2VuU2VydmljZSB0b2tlbnMsDQogICAgSUxvZ2dlcjxTc29DbGllbnQ+IGxvZ2dlcikNCnsNCiAgICBwcml2YXRlIHN0cmluZyBTZXJ2ZXJVcmwgPT4gY29uZmlndXJhdGlvblsiU3NvOlNlcnZlclVybCJdPy5UcmltRW5kKCcvJykgPz8gImh0dHA6Ly9sb2NhbGhvc3Q6NTA4MyI7DQogICAgcHJpdmF0ZSBzdHJpbmcgQ2xpZW50SWQgPT4gY29uZmlndXJhdGlvblsiU3NvOkNsaWVudElkIl0gPz8gInF1YW50IjsNCiAgICBwcml2YXRlIHN0cmluZyBDbGllbnRTZWNyZXQgPT4gY29uZmlndXJhdGlvblsiU3NvOkNsaWVudFNlY3JldCJdID8/ICIiOw0KICAgIHByaXZhdGUgc3RyaW5nIFJlZGlyZWN0VXJpID0+IGNvbmZpZ3VyYXRpb25bIlNzbzpSZWRpcmVjdFVyaSJdID8/ICJodHRwOi8vbG9jYWxob3N0OjUxNzMvYXBpL2F1dGgvc3NvL2NhbGxiYWNrIjsNCg0KICAgIHB1YmxpYyBzdHJpbmcgQnVpbGRMb2dpblVybChzdHJpbmcgc3RhdGUsIHN0cmluZyBuZXh0KQ0KICAgIHsNCiAgICAgICAgdmFyIHF1ZXJ5ID0gbmV3IERpY3Rpb25hcnk8c3RyaW5nLCBzdHJpbmc+DQogICAgICAgIHsNCiAgICAgICAgICAgIFsiY2xpZW50SWQiXSA9IENsaWVudElkLA0KICAgICAgICAgICAgWyJyZWRpcmVjdFVyaSJdID0gUmVkaXJlY3RVcmksDQogICAgICAgICAgICBbInN0YXRlIl0gPSBzdGF0ZSwNCiAgICAgICAgICAgIFsibmV4dCJdID0gbmV4dA0KICAgICAgICB9Ow0KICAgICAgICByZXR1cm4gJCJ7U2VydmVyVXJsfS9sb2dpbj97c3RyaW5nLkpvaW4oJyYnLCBxdWVyeS5TZWxlY3QoaXRlbSA9Pg0KICAgICAgICAgICAgJCJ7VXJpLkVzY2FwZURhdGFTdHJpbmcoaXRlbS5LZXkpfT17VXJpLkVzY2FwZURhdGFTdHJpbmcoaXRlbS5WYWx1ZSl9IikpfSI7DQogICAgfQ0KDQogICAgcHVibGljIHN0cmluZyBCdWlsZExvZ291dFVybCgpDQogICAgICAgID0+ICQie1NlcnZlclVybH0vbG9nb3V0IjsNCg0KICAgIHB1YmxpYyBhc3luYyBUYXNrPFNzb1Jlc3VsdD4gUmVkZWVtQXN5bmMoDQogICAgICAgIHN0cmluZyB0aWNrZXQsIHN0cmluZyBzdGF0ZSwgc3RyaW5nIG5leHQsIENhbmNlbGxhdGlvblRva2VuIGNhbmNlbGxhdGlvblRva2VuKQ0KICAgIHsNCiAgICAgICAgLy8gMS4g5pyN5Yqh5Zmo5Yiw5pyN5Yqh5Zmo5qCh6aqM56Wo5o2u77yIY2xpZW50U2VjcmV0IOS4jeS4i+WPkea1j+iniOWZqO+8ieOAgg0KICAgICAgICB2YXIgcmVzcG9uc2UgPSBhd2FpdCBodHRwLlBvc3RBc0pzb25Bc3luYygkIntTZXJ2ZXJVcmx9L2FwaS9zc28vdGlja2V0cy92YWxpZGF0ZSIsIG5ldw0KICAgICAgICB7DQogICAgICAgICAgICB0aWNrZXQsDQogICAgICAgICAgICBjbGllbnRJZCA9IENsaWVudElkLA0KICAgICAgICAgICAgY2xpZW50U2VjcmV0ID0gQ2xpZW50U2VjcmV0LA0KICAgICAgICAgICAgcmVkaXJlY3RVcmkgPSBSZWRpcmVjdFVyaQ0KICAgICAgICB9LCBjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIGlmICghcmVzcG9uc2UuSXNTdWNjZXNzU3RhdHVzQ29kZSkNCiAgICAgICAgew0KICAgICAgICAgICAgbG9nZ2VyLkxvZ1dhcm5pbmcoIlNTTyB0aWNrZXQgdmFsaWRhdGlvbiBmYWlsZWQgd2l0aCBzdGF0dXMge1N0YXR1c30iLCAoaW50KXJlc3BvbnNlLlN0YXR1c0NvZGUpOw0KICAgICAgICAgICAgcmV0dXJuIFNzb1Jlc3VsdC5GYWlsZWQoIuWNleeCueeZu+W9leelqOaNruaXoOaViOaIluW3sui/h+acn++8jOivt+mHjeaWsOeZu+W9leOAgiIpOw0KICAgICAgICB9DQoNCiAgICAgICAgdmFyIGlkZW50aXR5ID0gYXdhaXQgcmVzcG9uc2UuQ29udGVudC5SZWFkRnJvbUpzb25Bc3luYzxTc29JZGVudGl0eT4oY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICBpZiAoaWRlbnRpdHkgaXMgbnVsbCB8fCBzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKGlkZW50aXR5LkVtYWlsKSkNCiAgICAgICAgICAgIHJldHVybiBTc29SZXN1bHQuRmFpbGVkKCLljZXngrnnmbvlvZXmnKrov5Tlm57mnInmlYjouqvku73jgIIiKTsNCg0KICAgICAgICAvLyAyLiDmjInpgq7nrrHmn6Xmib7miJbliJvlu7rmnKzlnLDotKblj7fvvJtTU08g6LSm5Y+36aaW5qyh55m75b2V6Ieq5Yqo5byA6YCa5pys56uZ5p2D6ZmQ44CCDQogICAgICAgIHZhciBlbWFpbCA9IGlkZW50aXR5LkVtYWlsLlRyaW0oKS5Ub0xvd2VySW52YXJpYW50KCk7DQogICAgICAgIHZhciB1c2VyID0gYXdhaXQgZGIuVXNlcnMuU2luZ2xlT3JEZWZhdWx0QXN5bmMoeCA9PiB4LkVtYWlsID09IGVtYWlsLCBjYW5jZWxsYXRpb25Ub2tlbik7DQogICAgICAgIGlmICh1c2VyIGlzIG51bGwpDQogICAgICAgIHsNCiAgICAgICAgICAgIHVzZXIgPSBuZXcgU2l0ZVVzZXINCiAgICAgICAgICAgIHsNCiAgICAgICAgICAgICAgICBFbWFpbCA9IGVtYWlsLA0KICAgICAgICAgICAgICAgIFBhc3N3b3JkSGFzaCA9IHN0cmluZy5FbXB0eSwNCiAgICAgICAgICAgICAgICBDcmVhdGVkQXRVdGMgPSBEYXRlVGltZS5VdGNOb3cNCiAgICAgICAgICAgIH07DQogICAgICAgICAgICB1c2VyLlBhc3N3b3JkSGFzaCA9IHBhc3N3b3JkSGFzaGVyLkhhc2hQYXNzd29yZCh1c2VyLCBSYW5kb21QYXNzd29yZCgpKTsNCiAgICAgICAgICAgIGRiLlVzZXJzLkFkZCh1c2VyKTsNCiAgICAgICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOw0KICAgICAgICAgICAgZGIuVXNlclJvbGVzLkFkZChuZXcgVXNlclJvbGUgeyBVc2VySWQgPSB1c2VyLklkLCBSb2xlS2V5ID0gInVzZXIiIH0pOw0KICAgICAgICAgICAgdmFyIGJvb3RzdHJhcEVtYWlsID0gY29uZmlndXJhdGlvblsiQm9vdHN0cmFwOkFkbWluRW1haWwiXTsNCiAgICAgICAgICAgIGlmICghc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShib290c3RyYXBFbWFpbCkNCiAgICAgICAgICAgICAgICAmJiBzdHJpbmcuRXF1YWxzKGJvb3RzdHJhcEVtYWlsLlRyaW0oKSwgZW1haWwsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpKQ0KICAgICAgICAgICAgICAgIGRiLlVzZXJSb2xlcy5BZGQobmV3IFVzZXJSb2xlIHsgVXNlcklkID0gdXNlci5JZCwgUm9sZUtleSA9ICJhZG1pbiIgfSk7DQogICAgICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsNCiAgICAgICAgfQ0KDQogICAgICAgIC8vIDMuIOaehOmAoOS7heS+m+acrOermeS9v+eUqOeahCB0b2tlbu+8m+W4puS4iiBTU08g5Lya6K+d5ZOI5biM77yM6YCA5Ye655m75b2V5pe25YWo5bGA5aSx5pWI44CCDQogICAgICAgIHZhciB0b2tlbiA9IHRva2Vucy5DcmVhdGUodXNlciwgaWRlbnRpdHkuU2Vzc2lvbkhhc2gpOw0KICAgICAgICB2YXIgZnJhZ21lbnQgPSBzdHJpbmcuSm9pbignJicsIG5ld1tdDQogICAgICAgIHsNCiAgICAgICAgICAgICQiYWNjZXNzVG9rZW49e1VyaS5Fc2NhcGVEYXRhU3RyaW5nKHRva2VuKX0iLA0KICAgICAgICAgICAgJCJlbWFpbD17VXJpLkVzY2FwZURhdGFTdHJpbmcoZW1haWwpfSIsDQogICAgICAgICAgICAkInN0YXRlPXtVcmkuRXNjYXBlRGF0YVN0cmluZyhzdGF0ZSA/PyBzdHJpbmcuRW1wdHkpfSIsDQogICAgICAgICAgICAkIm5leHQ9e1VyaS5Fc2NhcGVEYXRhU3RyaW5nKFNhZmVOZXh0KG5leHQpKX0iDQogICAgICAgIH0pOw0KICAgICAgICByZXR1cm4gU3NvUmVzdWx0Lk9rKCQiL3Nzby9jYWxsYmFjayN7ZnJhZ21lbnR9Iik7DQogICAgfQ0KDQogICAgcHJpdmF0ZSBzdGF0aWMgc3RyaW5nIFNhZmVOZXh0KHN0cmluZz8gbmV4dCkNCiAgICAgICAgPT4gIXN0cmluZy5Jc051bGxPckVtcHR5KG5leHQpICYmIG5leHQuU3RhcnRzV2l0aCgnLycpICYmICFuZXh0LlN0YXJ0c1dpdGgoIi8vIikgPyBuZXh0IDogIi9hY2NvdW50IjsNCg0KICAgIHByaXZhdGUgc3RhdGljIHN0cmluZyBSYW5kb21QYXNzd29yZCgpDQogICAgICAgID0+IENvbnZlcnQuVG9CYXNlNjRTdHJpbmcoUmFuZG9tTnVtYmVyR2VuZXJhdG9yLkdldEJ5dGVzKDMyKSk7DQp9DQoNCnB1YmxpYyBzZWFsZWQgcmVjb3JkIFNzb0lkZW50aXR5KHN0cmluZyBFbWFpbCwgc3RyaW5nIERpc3BsYXlOYW1lLCBzdHJpbmc/IFNlc3Npb25IYXNoKTsNCg0KcHVibGljIHNlYWxlZCByZWNvcmQgU3NvUmVzdWx0KGJvb2wgU3VjY2Vzcywgc3RyaW5nIFZhbHVlT3JFcnJvcikNCnsNCiAgICBwdWJsaWMgc3RhdGljIFNzb1Jlc3VsdCBPayhzdHJpbmcgcmVkaXJlY3QpID0+IG5ldyh0cnVlLCByZWRpcmVjdCk7DQogICAgcHVibGljIHN0YXRpYyBTc29SZXN1bHQgRmFpbGVkKHN0cmluZyBlcnJvcikgPT4gbmV3KGZhbHNlLCBlcnJvcik7DQp9DQo=
+using System.Net.Http.Json;
+using System.Security.Cryptography;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services;
+
+/// <summary>
+/// 自研 SSO 客户端：把浏览器带来的一次性票据交给 SSO 服务端校验，
+/// 校验通过后按邮箱查找或创建本地影子账号，再签发本站 JWT。
+/// 不依赖任何第三方认证框架。
+/// </summary>
+public sealed class SsoClient(
+    HttpClient http,
+    IConfiguration configuration,
+    AppDbContext db,
+    IPasswordHasher<SiteUser> passwordHasher,
+    TokenService tokens,
+    ILogger<SsoClient> logger)
+{
+    private string ServerUrl => configuration["Sso:ServerUrl"]?.TrimEnd('/') ?? "http://localhost:5083";
+    private string ClientId => configuration["Sso:ClientId"] ?? "quant";
+    private string ClientSecret => configuration["Sso:ClientSecret"] ?? "";
+    private string RedirectUri => configuration["Sso:RedirectUri"] ?? "http://localhost:5173/api/auth/sso/callback";
+
+    public string BuildLoginUrl(string state, string next)
+    {
+        var query = new Dictionary<string, string>
+        {
+            ["clientId"] = ClientId,
+            ["redirectUri"] = RedirectUri,
+            ["state"] = state,
+            ["next"] = next
+        };
+        return $"{ServerUrl}/login?{string.Join('&', query.Select(item =>
+            $"{Uri.EscapeDataString(item.Key)}={Uri.EscapeDataString(item.Value)}"))}";
+    }
+
+    public string BuildLogoutUrl()
+        => $"{ServerUrl}/logout";
+
+    public async Task<SsoResult> RedeemAsync(
+        string ticket, string state, string next, CancellationToken cancellationToken)
+    {
+        // 1. 服务器到服务器校验票据（clientSecret 不下发浏览器）。
+        var response = await http.PostAsJsonAsync($"{ServerUrl}/api/sso/tickets/validate", new
+        {
+            ticket,
+            clientId = ClientId,
+            clientSecret = ClientSecret,
+            redirectUri = RedirectUri
+        }, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            logger.LogWarning("SSO ticket validation failed with status {Status}", (int)response.StatusCode);
+            return SsoResult.Failed("单点登录票据无效或已过期，请重新登录。");
+        }
+
+        var identity = await response.Content.ReadFromJsonAsync<SsoIdentity>(cancellationToken);
+        if (identity is null || string.IsNullOrWhiteSpace(identity.Email))
+            return SsoResult.Failed("单点登录未返回有效身份。");
+
+        // 2. 按邮箱查找或创建本地账号；SSO 账号首次登录自动开通本站权限。
+        var email = identity.Email.Trim().ToLowerInvariant();
+        var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email, cancellationToken);
+        if (user is null)
+        {
+            user = new SiteUser
+            {
+                Email = email,
+                PasswordHash = string.Empty,
+                CreatedAtUtc = DateTime.UtcNow
+            };
+            user.PasswordHash = passwordHasher.HashPassword(user, RandomPassword());
+            db.Users.Add(user);
+            await db.SaveChangesAsync(cancellationToken);
+            db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "user" });
+            var bootstrapEmail = configuration["Bootstrap:AdminEmail"];
+            if (!string.IsNullOrWhiteSpace(bootstrapEmail)
+                && string.Equals(bootstrapEmail.Trim(), email, StringComparison.OrdinalIgnoreCase))
+                db.UserRoles.Add(new UserRole { UserId = user.Id, RoleKey = "admin" });
+            await db.SaveChangesAsync(cancellationToken);
+        }
+
+        // 3. 构造仅供本站使用的 token；带上 SSO 会话哈希，退出登录时全局失效。
+        var token = tokens.Create(user, identity.SessionHash);
+        var fragment = string.Join('&', new[]
+        {
+            $"accessToken={Uri.EscapeDataString(token)}",
+            $"email={Uri.EscapeDataString(email)}",
+            $"state={Uri.EscapeDataString(state ?? string.Empty)}",
+            $"next={Uri.EscapeDataString(SafeNext(next))}"
+        });
+        return SsoResult.Ok($"/sso/callback#{fragment}");
+    }
+
+    private static string SafeNext(string? next)
+        => !string.IsNullOrEmpty(next) && next.StartsWith('/') && !next.StartsWith("//") ? next : "/account";
+
+    private static string RandomPassword()
+        => Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
+}
+
+public sealed record SsoIdentity(string Email, string DisplayName, string? SessionHash);
+
+public sealed record SsoResult(bool Success, string ValueOrError)
+{
+    public static SsoResult Ok(string redirect) => new(true, redirect);
+    public static SsoResult Failed(string error) => new(false, error);
+}

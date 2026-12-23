@@ -1,1 +1,58 @@
-dXNpbmcgU3lzdGVtLkdsb2JhbGl6YXRpb247CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLkluZnJhc3RydWN0dXJlOwoKLy8vIDxzdW1tYXJ5PgovLy8g5YiX6KGo5o6l5Y+j6YCa55So55qEIGZyb20vdG8g5pe26Ze06IyD5Zu06L+H5ruk44CCCi8vLyBmcm9tL3RvIOS7pSBVVEMg6Kej5p6Q77ybInRvIiDkvKDnuq/ml6XmnJ/vvIh5eXl5LU1NLWRk77yJ5pe26KGo56S65YyF5ZCr6K+l5pel5YWo5aSp77yMCi8vLyDlm6DmraTkuIrnlYzlj5bmrKHml6UgMDA6MDAg5bm255So5Lil5qC85bCP5LqO77yM6YG/5YWN6YGX5ryP5b2T5pel5pyA5ZCO5LiA5q+r56eS55qE6K6w5b2V44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzdGF0aWMgY2xhc3MgVGltZVJhbmdlRmlsdGVyCnsKICAgIHByaXZhdGUgY29uc3QgRGF0ZVRpbWVTdHlsZXMgUGFyc2VTdHlsZXMgPSBEYXRlVGltZVN0eWxlcy5Bc3N1bWVVbml2ZXJzYWwgfCBEYXRlVGltZVN0eWxlcy5BZGp1c3RUb1VuaXZlcnNhbDsKCiAgICAvLy8gPHN1bW1hcnk+CiAgICAvLy8g5oqKIHVuaXgg5q+r56eS5pe26Ze05oiz55qE6L6555WM5bqU55So5Yiw5p+l6K+i5LiK44CC6L+U5Zue5bqU55So6L+H5ruk5ZCO55qE5p+l6K+i44CCCiAgICAvLy8gPC9zdW1tYXJ5PgogICAgLy8vIDxwYXJhbSBuYW1lPSJxdWVyeSI+5b6F6L+H5ruk5p+l6K+i44CCPC9wYXJhbT4KICAgIC8vLyA8cGFyYW0gbmFtZT0iZnJvbSI+6LW35aeL5pe26Ze05a2X56ym5Liy77yM5Y+v5Li657qv5pel5pyf5oiW5a6M5pW05pe26Ze05oiz44CCPC9wYXJhbT4KICAgIC8vLyA8cGFyYW0gbmFtZT0idG8iPue7k+adn+aXtumXtOWtl+espuS4su+8jOWPr+S4uue6r+aXpeacn+aIluWujOaVtOaXtumXtOaIs+OAgjwvcGFyYW0+CiAgICAvLy8gPHBhcmFtIG5hbWU9InRpbWVzdGFtcFNlbGVjdG9yIj7ku47lrp7kvZPlj5blh7ogdW5peCDmr6vnp5Lml7bpl7TmiLPnmoTooajovr7lvI/jgII8L3BhcmFtPgogICAgcHVibGljIHN0YXRpYyBJUXVlcnlhYmxlPFQ+IEFwcGx5PFQ+KAogICAgICAgIElRdWVyeWFibGU8VD4gcXVlcnksCiAgICAgICAgc3RyaW5nPyBmcm9tLAogICAgICAgIHN0cmluZz8gdG8sCiAgICAgICAgU3lzdGVtLkxpbnEuRXhwcmVzc2lvbnMuRXhwcmVzc2lvbjxGdW5jPFQsIGxvbmc+PiB0aW1lc3RhbXBTZWxlY3RvcikKICAgIHsKICAgICAgICBpZiAoRGF0ZVRpbWVPZmZzZXQuVHJ5UGFyc2UoZnJvbSwgQ3VsdHVyZUluZm8uSW52YXJpYW50Q3VsdHVyZSwgUGFyc2VTdHlsZXMsIG91dCB2YXIgZnJvbVV0YykpCiAgICAgICAgewogICAgICAgICAgICB2YXIgZnJvbU1zID0gZnJvbVV0Yy5Ub1VuaXhUaW1lTWlsbGlzZWNvbmRzKCk7CiAgICAgICAgICAgIHF1ZXJ5ID0gcXVlcnkuV2hlcmUoQnVpbGRDb21wYXJpc29uKHRpbWVzdGFtcFNlbGVjdG9yLCBmcm9tTXMsIGdyZWF0ZXJPckVxdWFsOiB0cnVlKSk7CiAgICAgICAgfQoKICAgICAgICB2YXIgdG9GaWx0ZXIgPSAodG8gPz8gc3RyaW5nLkVtcHR5KS5UcmltKCk7CiAgICAgICAgaWYgKERhdGVUaW1lT2Zmc2V0LlRyeVBhcnNlKHRvRmlsdGVyLCBDdWx0dXJlSW5mby5JbnZhcmlhbnRDdWx0dXJlLCBQYXJzZVN0eWxlcywgb3V0IHZhciB0b1V0YykpCiAgICAgICAgewogICAgICAgICAgICB2YXIgZW5kT2ZEYXkgPSB0b0ZpbHRlci5MZW5ndGggPT0gMTA7CiAgICAgICAgICAgIHZhciB0b01zID0gKGVuZE9mRGF5ID8gdG9VdGMuQWRkRGF5cygxKSA6IHRvVXRjKS5Ub1VuaXhUaW1lTWlsbGlzZWNvbmRzKCk7CiAgICAgICAgICAgIHF1ZXJ5ID0gcXVlcnkuV2hlcmUoQnVpbGRDb21wYXJpc29uKHRpbWVzdGFtcFNlbGVjdG9yLCB0b01zLCBncmVhdGVyT3JFcXVhbDogZmFsc2UsIGV4Y2x1c2l2ZTogZW5kT2ZEYXkpKTsKICAgICAgICB9CgogICAgICAgIHJldHVybiBxdWVyeTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBTeXN0ZW0uTGlucS5FeHByZXNzaW9ucy5FeHByZXNzaW9uPEZ1bmM8VCwgYm9vbD4+IEJ1aWxkQ29tcGFyaXNvbjxUPigKICAgICAgICBTeXN0ZW0uTGlucS5FeHByZXNzaW9ucy5FeHByZXNzaW9uPEZ1bmM8VCwgbG9uZz4+IHNlbGVjdG9yLAogICAgICAgIGxvbmcgdmFsdWUsCiAgICAgICAgYm9vbCBncmVhdGVyT3JFcXVhbCwKICAgICAgICBib29sIGV4Y2x1c2l2ZSA9IGZhbHNlKQogICAgewogICAgICAgIHZhciBwYXJhbWV0ZXIgPSBzZWxlY3Rvci5QYXJhbWV0ZXJzWzBdOwogICAgICAgIHZhciBjb21wYXJpc29uID0gZ3JlYXRlck9yRXF1YWwKICAgICAgICAgICAgPyBTeXN0ZW0uTGlucS5FeHByZXNzaW9ucy5FeHByZXNzaW9uLkdyZWF0ZXJUaGFuT3JFcXVhbChzZWxlY3Rvci5Cb2R5LCBTeXN0ZW0uTGlucS5FeHByZXNzaW9ucy5FeHByZXNzaW9uLkNvbnN0YW50KHZhbHVlKSkKICAgICAgICAgICAgOiBleGNsdXNpdmUKICAgICAgICAgICAgICAgID8gU3lzdGVtLkxpbnEuRXhwcmVzc2lvbnMuRXhwcmVzc2lvbi5MZXNzVGhhbihzZWxlY3Rvci5Cb2R5LCBTeXN0ZW0uTGlucS5FeHByZXNzaW9ucy5FeHByZXNzaW9uLkNvbnN0YW50KHZhbHVlKSkKICAgICAgICAgICAgICAgIDogU3lzdGVtLkxpbnEuRXhwcmVzc2lvbnMuRXhwcmVzc2lvbi5MZXNzVGhhbk9yRXF1YWwoc2VsZWN0b3IuQm9keSwgU3lzdGVtLkxpbnEuRXhwcmVzc2lvbnMuRXhwcmVzc2lvbi5Db25zdGFudCh2YWx1ZSkpOwogICAgICAgIHJldHVybiBTeXN0ZW0uTGlucS5FeHByZXNzaW9ucy5FeHByZXNzaW9uLkxhbWJkYTxGdW5jPFQsIGJvb2w+Pihjb21wYXJpc29uLCBwYXJhbWV0ZXIpOwogICAgfQp9Cg==
+using System.Globalization;
+
+namespace QuantHub.Api.Infrastructure;
+
+/// <summary>
+/// 列表接口通用的 from/to 时间范围过滤。
+/// from/to 以 UTC 解析；"to" 传纯日期（yyyy-MM-dd）时表示包含该日全天，
+/// 因此上界取次日 00:00 并用严格小于，避免遗漏当日最后一毫秒的记录。
+/// </summary>
+public static class TimeRangeFilter
+{
+    private const DateTimeStyles ParseStyles = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal;
+
+    /// <summary>
+    /// 把 unix 毫秒时间戳的边界应用到查询上。返回应用过滤后的查询。
+    /// </summary>
+    /// <param name="query">待过滤查询。</param>
+    /// <param name="from">起始时间字符串，可为纯日期或完整时间戳。</param>
+    /// <param name="to">结束时间字符串，可为纯日期或完整时间戳。</param>
+    /// <param name="timestampSelector">从实体取出 unix 毫秒时间戳的表达式。</param>
+    public static IQueryable<T> Apply<T>(
+        IQueryable<T> query,
+        string? from,
+        string? to,
+        System.Linq.Expressions.Expression<Func<T, long>> timestampSelector)
+    {
+        if (DateTimeOffset.TryParse(from, CultureInfo.InvariantCulture, ParseStyles, out var fromUtc))
+        {
+            var fromMs = fromUtc.ToUnixTimeMilliseconds();
+            query = query.Where(BuildComparison(timestampSelector, fromMs, greaterOrEqual: true));
+        }
+
+        var toFilter = (to ?? string.Empty).Trim();
+        if (DateTimeOffset.TryParse(toFilter, CultureInfo.InvariantCulture, ParseStyles, out var toUtc))
+        {
+            var endOfDay = toFilter.Length == 10;
+            var toMs = (endOfDay ? toUtc.AddDays(1) : toUtc).ToUnixTimeMilliseconds();
+            query = query.Where(BuildComparison(timestampSelector, toMs, greaterOrEqual: false, exclusive: endOfDay));
+        }
+
+        return query;
+    }
+
+    private static System.Linq.Expressions.Expression<Func<T, bool>> BuildComparison<T>(
+        System.Linq.Expressions.Expression<Func<T, long>> selector,
+        long value,
+        bool greaterOrEqual,
+        bool exclusive = false)
+    {
+        var parameter = selector.Parameters[0];
+        var comparison = greaterOrEqual
+            ? System.Linq.Expressions.Expression.GreaterThanOrEqual(selector.Body, System.Linq.Expressions.Expression.Constant(value))
+            : exclusive
+                ? System.Linq.Expressions.Expression.LessThan(selector.Body, System.Linq.Expressions.Expression.Constant(value))
+                : System.Linq.Expressions.Expression.LessThanOrEqual(selector.Body, System.Linq.Expressions.Expression.Constant(value));
+        return System.Linq.Expressions.Expression.Lambda<Func<T, bool>>(comparison, parameter);
+    }
+}

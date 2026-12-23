@@ -1,1 +1,39 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7CgovLy8gPHN1bW1hcnk+QSBCYWlkdSBOZXRkaXNrIHNoYXJlIGxpbmsgbWFuYWdlZCBmcm9tIHRoZSBhZG1pbiBjb25zb2xlLjwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBCYWlkdVBhbkxpbmsKewogICAgcHVibGljIGludCBJZCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIFRpdGxlIHsgZ2V0OyBzZXQ7IH0KICAgIC8vLyA8c3VtbWFyeT7lhbPogZTllYblk4HvvIhPZmZlcnMuSWTvvInvvJvkuIDkuKrllYblk4Hlj6/lr7nlupTlpJrmnaHpk77mjqXjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RyaW5nPyBPZmZlcklkIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgQ2F0ZWdvcnkgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBTaGFyZVVybCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBFeHRyYWN0Q29kZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBEZXNjcmlwdGlvbiB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBGaWxlU2l6ZSB7IGdldDsgc2V0OyB9CiAgICAvLy8gPHN1bW1hcnk+6ZO+5o6l5YaF5pWw5o2u55qE6LW35aeL5bm05Lu977yI5b+F5aGr77yJ5LiO5pyI5Lu977yI5Y+v56m677yM55WZ56m66KGo56S66K+l5bm05bm05Yid77yJ44CCPC9zdW1tYXJ5PgogICAgcHVibGljIGludD8gQ292ZXJhZ2VTdGFydFllYXIgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludD8gQ292ZXJhZ2VTdGFydE1vbnRoIHsgZ2V0OyBzZXQ7IH0KICAgIC8vLyA8c3VtbWFyeT7pk77mjqXlhoXmlbDmja7nmoTnu5PmnZ/lubTku73vvIjlv4XloavvvInkuI7mnIjku73vvIjlj6/nqbrvvIznlZnnqbrooajnpLror6XlubTlubTmnKvvvInjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgaW50PyBDb3ZlcmFnZUVuZFllYXIgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludD8gQ292ZXJhZ2VFbmRNb250aCB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgYm9vbCBJc0VuYWJsZWQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludCBTb3J0T3JkZXIgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0PyBFeHBpcmVBdFV0YyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBSZW1hcmsgeyBnZXQ7IHNldDsgfQogICAgLy8vIDxzdW1tYXJ5Pk1heGltdW0gbnVtYmVyIG9mIHZpc2l0cyBhbGxvd2VkOyAwIG1lYW5zIHVubGltaXRlZC48L3N1bW1hcnk+CiAgICBwdWJsaWMgaW50IFZpc2l0TGltaXQgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIGludCBWaXNpdENvdW50IHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZU9mZnNldD8gTGFzdFZpc2l0ZWRBdFV0YyB7IGdldDsgc2V0OyB9CiAgICAvLy8gPHN1bW1hcnk+V2hldGhlciB0aGUgbW9zdCByZWNlbnQgbWFudWFsIGNoZWNrIGZvdW5kIHRoZSBzaGFyZSBsaW5rIGludmFsaWQgKHVub3BlbmFibGUpLjwvc3VtbWFyeT4KICAgIHB1YmxpYyBib29sIElzSW52YWxpZCB7IGdldDsgc2V0OyB9CiAgICAvLy8gPHN1bW1hcnk+bnVsbCBtZWFucyBuZXZlciBjaGVja2VkLjwvc3VtbWFyeT4KICAgIHB1YmxpYyBMaW5rQ2hlY2tTdGF0dXM/IENoZWNrU3RhdHVzIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBzdHJpbmc/IENoZWNrTWVzc2FnZSB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgaW50PyBDaGVja0h0dHBTdGF0dXMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0PyBMYXN0Q2hlY2tlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBEYXRlVGltZU9mZnNldCBDcmVhdGVkQXRVdGMgeyBnZXQ7IHNldDsgfQogICAgcHVibGljIERhdGVUaW1lT2Zmc2V0IFVwZGF0ZWRBdFV0YyB7IGdldDsgc2V0OyB9CiAgICBwdWJsaWMgc3RyaW5nPyBDcmVhdGVkQnlFbWFpbCB7IGdldDsgc2V0OyB9Cn0K
+namespace QuantHub.Api.Models;
+
+/// <summary>A Baidu Netdisk share link managed from the admin console.</summary>
+public sealed class BaiduPanLink
+{
+    public int Id { get; set; }
+    public required string Title { get; set; }
+    /// <summary>关联商品（Offers.Id）；一个商品可对应多条链接。</summary>
+    public string? OfferId { get; set; }
+    public required string Category { get; set; }
+    public required string ShareUrl { get; set; }
+    public string? ExtractCode { get; set; }
+    public string? Description { get; set; }
+    public string? FileSize { get; set; }
+    /// <summary>链接内数据的起始年份（必填）与月份（可空，留空表示该年年初）。</summary>
+    public int? CoverageStartYear { get; set; }
+    public int? CoverageStartMonth { get; set; }
+    /// <summary>链接内数据的结束年份（必填）与月份（可空，留空表示该年年末）。</summary>
+    public int? CoverageEndYear { get; set; }
+    public int? CoverageEndMonth { get; set; }
+    public bool IsEnabled { get; set; }
+    public int SortOrder { get; set; }
+    public DateTimeOffset? ExpireAtUtc { get; set; }
+    public string? Remark { get; set; }
+    /// <summary>Maximum number of visits allowed; 0 means unlimited.</summary>
+    public int VisitLimit { get; set; }
+    public int VisitCount { get; set; }
+    public DateTimeOffset? LastVisitedAtUtc { get; set; }
+    /// <summary>Whether the most recent manual check found the share link invalid (unopenable).</summary>
+    public bool IsInvalid { get; set; }
+    /// <summary>null means never checked.</summary>
+    public LinkCheckStatus? CheckStatus { get; set; }
+    public string? CheckMessage { get; set; }
+    public int? CheckHttpStatus { get; set; }
+    public DateTimeOffset? LastCheckedAtUtc { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+    public DateTimeOffset UpdatedAtUtc { get; set; }
+    public string? CreatedByEmail { get; set; }
+}

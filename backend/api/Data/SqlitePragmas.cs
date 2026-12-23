@@ -1,1 +1,31 @@
-dXNpbmcgU3lzdGVtLkRhdGE7CnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5EYXRhOwoKcHVibGljIHN0YXRpYyBjbGFzcyBTcWxpdGVQcmFnbWFzCnsKICAgIC8vLyA8c3VtbWFyeT4KICAgIC8vLyDlkK/liqjml7bmiormlbDmja7lupPliIfliLAgV0FM77yI5YaZ6L+b5bqT5paH5Lu25aS077yM5LmL5ZCO5omA5pyJ6L+e5o6l6YO955Sf5pWI77yJ77yM5bm25omT5Y2w5a6e6ZmF5qih5byP5L6/5LqO6YOo572y5pe256Gu6K6k44CCCiAgICAvLy8gYnVzeV90aW1lb3V0IC8gc3luY2hyb25vdXMg55SxIFNxbGl0ZUNvbm5lY3Rpb25QcmFnbWFJbnRlcmNlcHRvciDlnKjov57mjqXnuqforr7nva7jgIIKICAgIC8vLyA8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIGFzeW5jIFRhc2s8c3RyaW5nPz4gRW5hYmxlV2FsQXN5bmMoQXBwRGJDb250ZXh0IGRiLCBDYW5jZWxsYXRpb25Ub2tlbiBjYW5jZWxsYXRpb25Ub2tlbiA9IGRlZmF1bHQpCiAgICB7CiAgICAgICAgdmFyIGNvbm5lY3Rpb24gPSBkYi5EYXRhYmFzZS5HZXREYkNvbm5lY3Rpb24oKTsKICAgICAgICB2YXIgY2xvc2VBZnRlciA9IGNvbm5lY3Rpb24uU3RhdGUgIT0gQ29ubmVjdGlvblN0YXRlLk9wZW47CiAgICAgICAgaWYgKGNsb3NlQWZ0ZXIpCiAgICAgICAgICAgIGF3YWl0IGRiLkRhdGFiYXNlLk9wZW5Db25uZWN0aW9uQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pOwoKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIGF3YWl0IHVzaW5nIHZhciBjb21tYW5kID0gY29ubmVjdGlvbi5DcmVhdGVDb21tYW5kKCk7CiAgICAgICAgICAgIGNvbW1hbmQuQ29tbWFuZFRleHQgPSAiUFJBR01BIGpvdXJuYWxfbW9kZT1XQUw7IjsKICAgICAgICAgICAgcmV0dXJuIENvbnZlcnQuVG9TdHJpbmcoYXdhaXQgY29tbWFuZC5FeGVjdXRlU2NhbGFyQXN5bmMoY2FuY2VsbGF0aW9uVG9rZW4pKTsKICAgICAgICB9CiAgICAgICAgZmluYWxseQogICAgICAgIHsKICAgICAgICAgICAgaWYgKGNsb3NlQWZ0ZXIpCiAgICAgICAgICAgICAgICBhd2FpdCBkYi5EYXRhYmFzZS5DbG9zZUNvbm5lY3Rpb25Bc3luYygpOwogICAgICAgIH0KICAgIH0KfQo=
+using System.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace QuantHub.Api.Data;
+
+public static class SqlitePragmas
+{
+    /// <summary>
+    /// 启动时把数据库切到 WAL（写进库文件头，之后所有连接都生效），并打印实际模式便于部署时确认。
+    /// busy_timeout / synchronous 由 SqliteConnectionPragmaInterceptor 在连接级设置。
+    /// </summary>
+    public static async Task<string?> EnableWalAsync(AppDbContext db, CancellationToken cancellationToken = default)
+    {
+        var connection = db.Database.GetDbConnection();
+        var closeAfter = connection.State != ConnectionState.Open;
+        if (closeAfter)
+            await db.Database.OpenConnectionAsync(cancellationToken);
+
+        try
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA journal_mode=WAL;";
+            return Convert.ToString(await command.ExecuteScalarAsync(cancellationToken));
+        }
+        finally
+        {
+            if (closeAfter)
+                await db.Database.CloseConnectionAsync();
+        }
+    }
+}

@@ -1,1 +1,89 @@
-dXNpbmcgQ2xvc2VkWE1MLkV4Y2VsOwp1c2luZyBRdWFudEh1Yi5BcGkuQ29udHJvbGxlcnM7CnVzaW5nIFh1bml0OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5UZXN0czsKCi8vLyA8c3VtbWFyeT4KLy8vIExvY2tzIHRoZSBFeGNlbCBleHBvcnQgb2YgdGhlIGRvY3MgInRyeSBpdCIgcmVzdWx0OiBBUEkgZmllbGQgbmFtZXMgYmVjb21lIHRoZSBoZWFkZXIsCi8vLyBldmVyeSByZXR1cm5lZCByb3cgaXMgd3JpdHRlbiwgYW5kIGNlbGwgdmFsdWVzIHN0YXkgdGV4dCBzbyBzdG9jay1jb2RlIGxlYWRpbmcgemVyb3Mgc3Vydml2ZS4KLy8vIDwvc3VtbWFyeT4KcHVibGljIGNsYXNzIERhdGFBcGlFeHBvcnRUZXN0cwp7CiAgICBwcml2YXRlIHN0YXRpYyBEYXRhQXBpUmVzdWx0RGF0YSBEYXRhKHN0cmluZ1tdIGZpZWxkcywgb2JqZWN0P1tdW10gaXRlbXMpID0+CiAgICAgICAgbmV3KGZpZWxkcywgaXRlbXMsIGl0ZW1zLkxlbmd0aCwgaXRlbXMuTGVuZ3RoLCBmYWxzZSk7CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBCdWlsZEV4Y2VsU3RyZWFtX1dyaXRlc0hlYWRlckFuZEFsbFJvd3MoKQogICAgewogICAgICAgIHZhciBkYXRhID0gRGF0YSgKICAgICAgICAgICAgWyJ0c19jb2RlIiwgIm5hbWUiXSwKICAgICAgICAgICAgW1siMDAwMDAxIiwgIuW5s+WuiemTtuihjCJdLCBbIjYwMDAwMCIsICLmtablj5Hpk7booYwiXV0pOwoKICAgICAgICB1c2luZyB2YXIgc3RyZWFtID0gRGF0YUFwaUNvbnRyb2xsZXJCYXNlLkJ1aWxkRXhjZWxTdHJlYW0oInN0b2NrX2Jhc2ljIiwgZGF0YSk7CiAgICAgICAgdXNpbmcgdmFyIHdvcmtib29rID0gbmV3IFhMV29ya2Jvb2soc3RyZWFtKTsKICAgICAgICB2YXIgc2hlZXQgPSB3b3JrYm9vay5Xb3Jrc2hlZXQoMSk7CgogICAgICAgIEFzc2VydC5FcXVhbCgic3RvY2tfYmFzaWMiLCBzaGVldC5OYW1lKTsKICAgICAgICBBc3NlcnQuRXF1YWwoInRzX2NvZGUiLCBzaGVldC5DZWxsKDEsIDEpLkdldFN0cmluZygpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoIm5hbWUiLCBzaGVldC5DZWxsKDEsIDIpLkdldFN0cmluZygpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoIjAwMDAwMSIsIHNoZWV0LkNlbGwoMiwgMSkuR2V0U3RyaW5nKCkpOwogICAgICAgIEFzc2VydC5FcXVhbCgi5rWm5Y+R6ZO26KGMIiwgc2hlZXQuQ2VsbCgzLCAyKS5HZXRTdHJpbmcoKSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBCdWlsZEV4Y2VsU3RyZWFtX1ByZXNlcnZlc0xlYWRpbmdaZXJvc0FzVGV4dCgpCiAgICB7CiAgICAgICAgdmFyIGRhdGEgPSBEYXRhKFsidHNfY29kZSJdLCBbWyIwMDAwMDEiXV0pOwoKICAgICAgICB1c2luZyB2YXIgc3RyZWFtID0gRGF0YUFwaUNvbnRyb2xsZXJCYXNlLkJ1aWxkRXhjZWxTdHJlYW0oImJzZV9tYXBwaW5nIiwgZGF0YSk7CiAgICAgICAgdXNpbmcgdmFyIHdvcmtib29rID0gbmV3IFhMV29ya2Jvb2soc3RyZWFtKTsKICAgICAgICB2YXIgc2hlZXQgPSB3b3JrYm9vay5Xb3Jrc2hlZXQoMSk7CiAgICAgICAgdmFyIGNlbGwgPSBzaGVldC5DZWxsKDIsIDEpOwoKICAgICAgICAvLyDoi6XmjInmlbDlrZflhpnlhaXvvIxHZXRTdHJpbmcoKSDkvJrlj5jmiJAgIjEi77yb5L+d5oyB5paH5pys5omN6IO96K+75Yiw5a6M5pW05YmN5a+86Zu244CCCiAgICAgICAgQXNzZXJ0LkVxdWFsKCIwMDAwMDEiLCBjZWxsLkdldFN0cmluZygpKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIEJ1aWxkRXhjZWxTdHJlYW1fTnVsbENlbGxzQmVjb21lRW1wdHlTdHJpbmcoKQogICAgewogICAgICAgIHZhciBkYXRhID0gRGF0YShbImEiLCAiYiJdLCBbW251bGwsICJ4Il1dKTsKCiAgICAgICAgdXNpbmcgdmFyIHN0cmVhbSA9IERhdGFBcGlDb250cm9sbGVyQmFzZS5CdWlsZEV4Y2VsU3RyZWFtKCJ0IiwgZGF0YSk7CiAgICAgICAgdXNpbmcgdmFyIHdvcmtib29rID0gbmV3IFhMV29ya2Jvb2soc3RyZWFtKTsKICAgICAgICB2YXIgc2hlZXQgPSB3b3JrYm9vay5Xb3Jrc2hlZXQoMSk7CgogICAgICAgIEFzc2VydC5FcXVhbChzdHJpbmcuRW1wdHksIHNoZWV0LkNlbGwoMiwgMSkuR2V0U3RyaW5nKCkpOwogICAgICAgIEFzc2VydC5FcXVhbCgieCIsIHNoZWV0LkNlbGwoMiwgMikuR2V0U3RyaW5nKCkpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQgQnVpbGRFeGNlbFN0cmVhbV9FbXB0eURhdGFfU3RpbGxXcml0ZXNIZWFkZXIoKQogICAgewogICAgICAgIHZhciBkYXRhID0gRGF0YShbImEiLCAiYiJdLCBbXSk7CgogICAgICAgIHVzaW5nIHZhciBzdHJlYW0gPSBEYXRhQXBpQ29udHJvbGxlckJhc2UuQnVpbGRFeGNlbFN0cmVhbSgiZW1wdHkiLCBkYXRhKTsKICAgICAgICB1c2luZyB2YXIgd29ya2Jvb2sgPSBuZXcgWExXb3JrYm9vayhzdHJlYW0pOwogICAgICAgIHZhciBzaGVldCA9IHdvcmtib29rLldvcmtzaGVldCgxKTsKCiAgICAgICAgQXNzZXJ0LkVxdWFsKCJhIiwgc2hlZXQuQ2VsbCgxLCAxKS5HZXRTdHJpbmcoKSk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKCJiIiwgc2hlZXQuQ2VsbCgxLCAyKS5HZXRTdHJpbmcoKSk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKHN0cmluZy5FbXB0eSwgc2hlZXQuQ2VsbCgyLCAxKS5HZXRTdHJpbmcoKSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBTYWZlU2hlZXROYW1lX1Nhbml0aXplc0FuZFRydW5jYXRlcygpCiAgICB7CiAgICAgICAgdmFyIGRhdGEgPSBEYXRhKFsiYSJdLCBbWyJ2Il1dKTsKCiAgICAgICAgdXNpbmcgdmFyIHN0cmVhbSA9IERhdGFBcGlDb250cm9sbGVyQmFzZS5CdWlsZEV4Y2VsU3RyZWFtKCJiYWQvbmFtZTp3aXRoP2NoYXJzIiwgZGF0YSk7CiAgICAgICAgdXNpbmcgdmFyIHdvcmtib29rID0gbmV3IFhMV29ya2Jvb2soc3RyZWFtKTsKICAgICAgICB2YXIgbmFtZSA9IHdvcmtib29rLldvcmtzaGVldCgxKS5OYW1lOwoKICAgICAgICBBc3NlcnQuRG9lc05vdENvbnRhaW4oJy8nLCBuYW1lKTsKICAgICAgICBBc3NlcnQuRG9lc05vdENvbnRhaW4oJzonLCBuYW1lKTsKICAgICAgICBBc3NlcnQuRG9lc05vdENvbnRhaW4oJz8nLCBuYW1lKTsKICAgICAgICBBc3NlcnQuVHJ1ZShuYW1lLkxlbmd0aCA8PSAzMSk7CiAgICB9Cn0K
+using ClosedXML.Excel;
+using QuantHub.Api.Controllers;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// Locks the Excel export of the docs "try it" result: API field names become the header,
+/// every returned row is written, and cell values stay text so stock-code leading zeros survive.
+/// </summary>
+public class DataApiExportTests
+{
+    private static DataApiResultData Data(string[] fields, object?[][] items) =>
+        new(fields, items, items.Length, items.Length, false);
+
+    [Fact]
+    public void BuildExcelStream_WritesHeaderAndAllRows()
+    {
+        var data = Data(
+            ["ts_code", "name"],
+            [["000001", "平安银行"], ["600000", "浦发银行"]]);
+
+        using var stream = DataApiControllerBase.BuildExcelStream("stock_basic", data);
+        using var workbook = new XLWorkbook(stream);
+        var sheet = workbook.Worksheet(1);
+
+        Assert.Equal("stock_basic", sheet.Name);
+        Assert.Equal("ts_code", sheet.Cell(1, 1).GetString());
+        Assert.Equal("name", sheet.Cell(1, 2).GetString());
+        Assert.Equal("000001", sheet.Cell(2, 1).GetString());
+        Assert.Equal("浦发银行", sheet.Cell(3, 2).GetString());
+    }
+
+    [Fact]
+    public void BuildExcelStream_PreservesLeadingZerosAsText()
+    {
+        var data = Data(["ts_code"], [["000001"]]);
+
+        using var stream = DataApiControllerBase.BuildExcelStream("bse_mapping", data);
+        using var workbook = new XLWorkbook(stream);
+        var sheet = workbook.Worksheet(1);
+        var cell = sheet.Cell(2, 1);
+
+        // 若按数字写入，GetString() 会变成 "1"；保持文本才能读到完整前导零。
+        Assert.Equal("000001", cell.GetString());
+    }
+
+    [Fact]
+    public void BuildExcelStream_NullCellsBecomeEmptyString()
+    {
+        var data = Data(["a", "b"], [[null, "x"]]);
+
+        using var stream = DataApiControllerBase.BuildExcelStream("t", data);
+        using var workbook = new XLWorkbook(stream);
+        var sheet = workbook.Worksheet(1);
+
+        Assert.Equal(string.Empty, sheet.Cell(2, 1).GetString());
+        Assert.Equal("x", sheet.Cell(2, 2).GetString());
+    }
+
+    [Fact]
+    public void BuildExcelStream_EmptyData_StillWritesHeader()
+    {
+        var data = Data(["a", "b"], []);
+
+        using var stream = DataApiControllerBase.BuildExcelStream("empty", data);
+        using var workbook = new XLWorkbook(stream);
+        var sheet = workbook.Worksheet(1);
+
+        Assert.Equal("a", sheet.Cell(1, 1).GetString());
+        Assert.Equal("b", sheet.Cell(1, 2).GetString());
+        Assert.Equal(string.Empty, sheet.Cell(2, 1).GetString());
+    }
+
+    [Fact]
+    public void SafeSheetName_SanitizesAndTruncates()
+    {
+        var data = Data(["a"], [["v"]]);
+
+        using var stream = DataApiControllerBase.BuildExcelStream("bad/name:with?chars", data);
+        using var workbook = new XLWorkbook(stream);
+        var name = workbook.Worksheet(1).Name;
+
+        Assert.DoesNotContain('/', name);
+        Assert.DoesNotContain(':', name);
+        Assert.DoesNotContain('?', name);
+        Assert.True(name.Length <= 31);
+    }
+}

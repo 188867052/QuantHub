@@ -1,1 +1,130 @@
-dXNpbmcgTWljcm9zb2Z0LkRhdGEuU3FsaXRlOwp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsKdXNpbmcgWHVuaXQ7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlRlc3RzOwoKLy8vIDxzdW1tYXJ5PuWFqOaWsOW6k+aJp+ihjOWFqOmDqOi/geenu+WQju+8jOWfuuihqOe7k+aehOW/hemhu+aYr+W9k+WJjeWujOaVtOW/q+eFp++8jOS4lCBvbmNlIOiEmuacrOS4jeS8mumHjeWkjeWKoOWIl+OAgjwvc3VtbWFyeT4KcHVibGljIGNsYXNzIE1pZ3JhdGlvblJ1bm5lclRlc3RzCnsKICAgIFtGYWN0XQogICAgcHVibGljIGFzeW5jIFRhc2sgQXBwbHlBc3luY19GcmVzaERhdGFiYXNlX01hdGNoZXNDdXJyZW50U2NoZW1hQW5kSXNJZGVtcG90ZW50KCkKICAgIHsKICAgICAgICB2YXIgZGlyZWN0b3J5ID0gUGF0aC5Db21iaW5lKFBhdGguR2V0VGVtcFBhdGgoKSwgJCJxdWFudC1taWdyYXRlLXtHdWlkLk5ld0d1aWQoKTpOfSIpOwogICAgICAgIERpcmVjdG9yeS5DcmVhdGVEaXJlY3RvcnkoZGlyZWN0b3J5KTsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHZhciBjb25uZWN0aW9uU3RyaW5nID0gJCJEYXRhIFNvdXJjZT17UGF0aC5Db21iaW5lKGRpcmVjdG9yeSwgImZyZXNoLmRiIil9IjsKICAgICAgICAgICAgdmFyIG1pZ3JhdGlvbnMgPSBQYXRoLkNvbWJpbmUoQXBwQ29udGV4dC5CYXNlRGlyZWN0b3J5LCAiTWlncmF0aW9ucyIpOwogICAgICAgICAgICBBc3NlcnQuVHJ1ZShEaXJlY3RvcnkuRXhpc3RzKG1pZ3JhdGlvbnMpLCAkIui/geenu+iEmuacrOacquWkjeWItuWIsOa1i+ivlei+k+WHuuebruW9le+8mnttaWdyYXRpb25zfSIpOwoKICAgICAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbm5lY3Rpb24gPSBuZXcgU3FsaXRlQ29ubmVjdGlvbihjb25uZWN0aW9uU3RyaW5nKTsKICAgICAgICAgICAgYXdhaXQgTWlncmF0aW9uUnVubmVyLkFwcGx5QXN5bmMoY29ubmVjdGlvbiwgbWlncmF0aW9ucyk7CiAgICAgICAgICAgIC8vIOWGjeasoeaJp+ihjO+8mlRhYmxlcyDluYLnrYnvvIxvbmNlIOeUsSBjaGVja3N1bSDot7Pov4fvvIzkuI3lupTmipvlvILluLjjgIIKICAgICAgICAgICAgYXdhaXQgTWlncmF0aW9uUnVubmVyLkFwcGx5QXN5bmMoY29ubmVjdGlvbiwgbWlncmF0aW9ucyk7CgogICAgICAgICAgICB2YXIgZXhwZWN0ZWQgPSBuZXcgRGljdGlvbmFyeTxzdHJpbmcsIHN0cmluZ1tdPgogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBbIlN5bmNKb2JzIl0gPQogICAgICAgICAgICAgICAgWwogICAgICAgICAgICAgICAgICAgICJJZCIsICJKb2JLZXkiLCAiRGlzcGxheU5hbWUiLCAiQXBpTmFtZSIsICJJc0VuYWJsZWQiLCAiRGFpbHlSdW5BdCIsCiAgICAgICAgICAgICAgICAgICAgIk5leHRSdW5BdFV0YyIsICJMYXN0U3RhdHVzIiwgIkxhc3RTdGFydGVkQXRVdGMiLCAiTGFzdEZpbmlzaGVkQXRVdGMiLAogICAgICAgICAgICAgICAgICAgICJMYXN0Um93c0FmZmVjdGVkIiwgIkxhc3RFcnJvck1lc3NhZ2UiLCAiQ3JlYXRlZEF0VXRjIiwgIlVwZGF0ZWRBdFV0YyIsCiAgICAgICAgICAgICAgICAgICAgIlJvd0NvdW50IiwgIkNvbHVtbkNvdW50IiwgIkxhdGVzdERhdGUiLCAiRGF0YVN5bmNlZEF0VXRjIiwgIkVhcmxpZXN0RGF0ZSIKICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICBbIkFwaUxvZ3MiXSA9CiAgICAgICAgICAgICAgICBbCiAgICAgICAgICAgICAgICAgICAgIklkIiwgIlJlcXVlc3RlZEF0VXRjIiwgIk1ldGhvZCIsICJQYXRoIiwgIlF1ZXJ5U3RyaW5nIiwgIlJvdXRlVGVtcGxhdGUiLAogICAgICAgICAgICAgICAgICAgICJTdGF0dXNDb2RlIiwgIkR1cmF0aW9uTXMiLCAiU3VjY2VlZGVkIiwgIlVzZXJJZCIsICJVc2VyRW1haWwiLCAiQ2xpZW50SXAiLAogICAgICAgICAgICAgICAgICAgICJVc2VyQWdlbnQiLCAiUmVxdWVzdEJvZHkiLCAiRXJyb3JNZXNzYWdlIiwgIlJlcXVlc3RlZEF0VW5peE1zIgogICAgICAgICAgICAgICAgXSwKICAgICAgICAgICAgICAgIFsiQmFpZHVQYW5MaW5rcyJdID0KICAgICAgICAgICAgICAgIFsKICAgICAgICAgICAgICAgICAgICAiSWQiLCAiVGl0bGUiLCAiQ2F0ZWdvcnkiLCAiU2hhcmVVcmwiLCAiRXh0cmFjdENvZGUiLCAiRGVzY3JpcHRpb24iLAogICAgICAgICAgICAgICAgICAgICJGaWxlU2l6ZSIsICJJc0VuYWJsZWQiLCAiU29ydE9yZGVyIiwgIkV4cGlyZUF0VXRjIiwgIlJlbWFyayIsICJDb3B5Q291bnQiLAogICAgICAgICAgICAgICAgICAgICJMYXN0Q29waWVkQXRVdGMiLCAiQ3JlYXRlZEF0VXRjIiwgIlVwZGF0ZWRBdFV0YyIsICJDcmVhdGVkQnlFbWFpbCIsCiAgICAgICAgICAgICAgICAgICAgIlZpc2l0TGltaXQiLCAiVmlzaXRDb3VudCIsICJMYXN0VmlzaXRlZEF0VXRjIiwgIklzSW52YWxpZCIsICJDaGVja1N0YXR1cyIsCiAgICAgICAgICAgICAgICAgICAgIkNoZWNrTWVzc2FnZSIsICJDaGVja0h0dHBTdGF0dXMiLCAiTGFzdENoZWNrZWRBdFV0YyIsICJPZmZlcklkIiwKICAgICAgICAgICAgICAgICAgICAiQ292ZXJhZ2VTdGFydFllYXIiLCAiQ292ZXJhZ2VTdGFydE1vbnRoIiwgIkNvdmVyYWdlRW5kWWVhciIsICJDb3ZlcmFnZUVuZE1vbnRoIgogICAgICAgICAgICAgICAgXSwKICAgICAgICAgICAgICAgIFsiVHJpYWxSZXF1ZXN0cyJdID0KICAgICAgICAgICAgICAgIFsKICAgICAgICAgICAgICAgICAgICAiSWQiLCAiRW1haWwiLCAiQ29tcGFueSIsICJQdXJwb3NlIiwgIlN0YXR1cyIsICJSZXZpZXdlZEF0VXRjIiwKICAgICAgICAgICAgICAgICAgICAiUmV2aWV3Tm90ZSIsICJUb2tlbklkIiwgIkNyZWF0ZWRBdFV0YyIKICAgICAgICAgICAgICAgIF0sCiAgICAgICAgICAgICAgICBbIkNsaWVudFRva2VucyJdID0KICAgICAgICAgICAgICAgIFsKICAgICAgICAgICAgICAgICAgICAiSWQiLCAiRW1haWwiLCAiVG9rZW5IYXNoIiwgIlRva2VuUHJlZml4IiwgIlRva2VuQ2lwaGVyIiwgIlRyaWFsUmVxdWVzdElkIiwgIklzc3VlZEF0VXRjIiwKICAgICAgICAgICAgICAgICAgICAiRXhwaXJlc0F0VXRjIiwgIklzRW5hYmxlZCIsICJDYWxsQ291bnQiLCAiTGFzdENhbGxlZEF0VXRjIiwgIlJldm9rZWRBdFV0YyIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgfTsKCiAgICAgICAgICAgIGF3YWl0IGNvbm5lY3Rpb24uT3BlbkFzeW5jKCk7CiAgICAgICAgICAgIGZvcmVhY2ggKHZhciAodGFibGUsIGNvbHVtbnMpIGluIGV4cGVjdGVkKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBhd2FpdCB1c2luZyB2YXIgY29tbWFuZCA9IGNvbm5lY3Rpb24uQ3JlYXRlQ29tbWFuZCgpOwogICAgICAgICAgICAgICAgY29tbWFuZC5Db21tYW5kVGV4dCA9ICJTRUxFQ1QgW25hbWVdIEZST00gcHJhZ21hX3RhYmxlX2luZm8oQFRhYmxlKSBPUkRFUiBCWSBbY2lkXTsiOwogICAgICAgICAgICAgICAgY29tbWFuZC5QYXJhbWV0ZXJzLkFkZFdpdGhWYWx1ZSgiQFRhYmxlIiwgdGFibGUpOwogICAgICAgICAgICAgICAgdmFyIGFjdHVhbCA9IG5ldyBMaXN0PHN0cmluZz4oKTsKICAgICAgICAgICAgICAgIGF3YWl0IHVzaW5nIHZhciByZWFkZXIgPSBhd2FpdCBjb21tYW5kLkV4ZWN1dGVSZWFkZXJBc3luYygpOwogICAgICAgICAgICAgICAgd2hpbGUgKGF3YWl0IHJlYWRlci5SZWFkQXN5bmMoKSkgYWN0dWFsLkFkZChyZWFkZXIuR2V0U3RyaW5nKDApKTsKICAgICAgICAgICAgICAgIEFzc2VydC5FcXVhbChjb2x1bW5zLCBhY3R1YWwpOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGZpbmFsbHkKICAgICAgICB7CiAgICAgICAgICAgIC8vIE1pY3Jvc29mdC5EYXRhLlNxbGl0ZSDpu5jorqTlkK/nlKjov57mjqXmsaDvvIxEaXNwb3NlIOWQjuaWh+S7tuWPpeafhOWPr+iDveS7jeiiq+axoOaMgeacieOAggogICAgICAgICAgICBTcWxpdGVDb25uZWN0aW9uLkNsZWFyQWxsUG9vbHMoKTsKICAgICAgICAgICAgaWYgKERpcmVjdG9yeS5FeGlzdHMoZGlyZWN0b3J5KSkKICAgICAgICAgICAgICAgIERpcmVjdG9yeS5EZWxldGUoZGlyZWN0b3J5LCByZWN1cnNpdmU6IHRydWUpOwogICAgICAgIH0KICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIEFwcGx5QXN5bmNfSW5qZWN0ZWRSZWxlYXNlUmVmX0lzVXNlZEFzQmF0Y2hJZCgpCiAgICB7CiAgICAgICAgY29uc3Qgc3RyaW5nIHJlbGVhc2VSZWYgPSAiOWYyYzFhNzdiM2Q0ZTVmNjA3MTgyOTNhNGI1YzZkN2U4ZjkwMTIzNCI7CiAgICAgICAgdmFyIGJhdGNoSWRzID0gYXdhaXQgQXBwbHlBbmRSZWFkQmF0Y2hJZHNBc3luYyhyZWxlYXNlUmVmKTsKICAgICAgICBBc3NlcnQuRXF1YWwobmV3W10geyByZWxlYXNlUmVmIH0sIGJhdGNoSWRzKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyBhc3luYyBUYXNrIEFwcGx5QXN5bmNfV2l0aG91dFJlbGVhc2VSZWZfRmFsbHNCYWNrVG9SYW5kb21CYXRjaElkKCkKICAgIHsKICAgICAgICAvLyDmnKzlnLDnm7TmjqXlkK/liqjvvIjmsqHmnInpg6jnvbLms6jlhaXnmoQgZ2l0IHJlZu+8ieaXtu+8jOaJueasoeWPt+W4piBub2dpdC0g5YmN57yA77yM5YmN56uv5LiN5Lya5ou85Ye65peg5pWI55qEIEdpdEh1YiDpk77mjqXjgIIKICAgICAgICB2YXIgZmlyc3QgPSBhd2FpdCBBcHBseUFuZFJlYWRCYXRjaElkc0FzeW5jKG51bGwpOwogICAgICAgIHZhciBzZWNvbmQgPSBhd2FpdCBBcHBseUFuZFJlYWRCYXRjaElkc0FzeW5jKCIiKTsKICAgICAgICBBc3NlcnQuU2luZ2xlKGZpcnN0KTsKICAgICAgICBBc3NlcnQuU3RhcnRzV2l0aCgibm9naXQtIiwgZmlyc3RbMF0pOwogICAgICAgIEFzc2VydC5Ob3RFcXVhbChmaXJzdFswXSwgc2Vjb25kWzBdKTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBhc3luYyBUYXNrPExpc3Q8c3RyaW5nPj4gQXBwbHlBbmRSZWFkQmF0Y2hJZHNBc3luYyhzdHJpbmc/IHJlbGVhc2VSZWYpCiAgICB7CiAgICAgICAgdmFyIGRpcmVjdG9yeSA9IFBhdGguQ29tYmluZShQYXRoLkdldFRlbXBQYXRoKCksICQicXVhbnQtYmF0Y2gte0d1aWQuTmV3R3VpZCgpOk59Iik7CiAgICAgICAgRGlyZWN0b3J5LkNyZWF0ZURpcmVjdG9yeShkaXJlY3RvcnkpOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgdmFyIGNvbm5lY3Rpb25TdHJpbmcgPSAkIkRhdGEgU291cmNlPXtQYXRoLkNvbWJpbmUoZGlyZWN0b3J5LCAiYmF0Y2guZGIiKX0iOwogICAgICAgICAgICB2YXIgbWlncmF0aW9ucyA9IFBhdGguQ29tYmluZShBcHBDb250ZXh0LkJhc2VEaXJlY3RvcnksICJNaWdyYXRpb25zIik7CgogICAgICAgICAgICBhd2FpdCB1c2luZyAodmFyIGNvbm5lY3Rpb24gPSBuZXcgU3FsaXRlQ29ubmVjdGlvbihjb25uZWN0aW9uU3RyaW5nKSkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgYXdhaXQgTWlncmF0aW9uUnVubmVyLkFwcGx5QXN5bmMoY29ubmVjdGlvbiwgbWlncmF0aW9ucywgcmVsZWFzZVJlZik7CiAgICAgICAgICAgICAgICBhd2FpdCBjb25uZWN0aW9uLk9wZW5Bc3luYygpOwogICAgICAgICAgICAgICAgYXdhaXQgdXNpbmcgdmFyIGNvbW1hbmQgPSBjb25uZWN0aW9uLkNyZWF0ZUNvbW1hbmQoKTsKICAgICAgICAgICAgICAgIGNvbW1hbmQuQ29tbWFuZFRleHQgPSAiU0VMRUNUIERJU1RJTkNUIFtCYXRjaElkXSBGUk9NIFtfX01pZ3JhdGlvbkxvZ3NdOyI7CiAgICAgICAgICAgICAgICB2YXIgYmF0Y2hJZHMgPSBuZXcgTGlzdDxzdHJpbmc+KCk7CiAgICAgICAgICAgICAgICBhd2FpdCB1c2luZyB2YXIgcmVhZGVyID0gYXdhaXQgY29tbWFuZC5FeGVjdXRlUmVhZGVyQXN5bmMoKTsKICAgICAgICAgICAgICAgIHdoaWxlIChhd2FpdCByZWFkZXIuUmVhZEFzeW5jKCkpIGJhdGNoSWRzLkFkZChyZWFkZXIuR2V0U3RyaW5nKDApKTsKICAgICAgICAgICAgICAgIHJldHVybiBiYXRjaElkczsKICAgICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBmaW5hbGx5CiAgICAgICAgewogICAgICAgICAgICBTcWxpdGVDb25uZWN0aW9uLkNsZWFyQWxsUG9vbHMoKTsKICAgICAgICAgICAgaWYgKERpcmVjdG9yeS5FeGlzdHMoZGlyZWN0b3J5KSkKICAgICAgICAgICAgICAgIERpcmVjdG9yeS5EZWxldGUoZGlyZWN0b3J5LCByZWN1cnNpdmU6IHRydWUpOwogICAgICAgIH0KICAgIH0KfQo=
+using Microsoft.Data.Sqlite;
+using QuantHub.Api.Data;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>全新库执行全部迁移后，基表结构必须是当前完整快照，且 once 脚本不会重复加列。</summary>
+public class MigrationRunnerTests
+{
+    [Fact]
+    public async Task ApplyAsync_FreshDatabase_MatchesCurrentSchemaAndIsIdempotent()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"quant-migrate-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var connectionString = $"Data Source={Path.Combine(directory, "fresh.db")}";
+            var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
+            Assert.True(Directory.Exists(migrations), $"迁移脚本未复制到测试输出目录：{migrations}");
+
+            await using var connection = new SqliteConnection(connectionString);
+            await MigrationRunner.ApplyAsync(connection, migrations);
+            // 再次执行：Tables 幂等，once 由 checksum 跳过，不应抛异常。
+            await MigrationRunner.ApplyAsync(connection, migrations);
+
+            var expected = new Dictionary<string, string[]>
+            {
+                ["SyncJobs"] =
+                [
+                    "Id", "JobKey", "DisplayName", "ApiName", "IsEnabled", "DailyRunAt",
+                    "NextRunAtUtc", "LastStatus", "LastStartedAtUtc", "LastFinishedAtUtc",
+                    "LastRowsAffected", "LastErrorMessage", "CreatedAtUtc", "UpdatedAtUtc",
+                    "RowCount", "ColumnCount", "LatestDate", "DataSyncedAtUtc", "EarliestDate"
+                ],
+                ["ApiLogs"] =
+                [
+                    "Id", "RequestedAtUtc", "Method", "Path", "QueryString", "RouteTemplate",
+                    "StatusCode", "DurationMs", "Succeeded", "UserId", "UserEmail", "ClientIp",
+                    "UserAgent", "RequestBody", "ErrorMessage", "RequestedAtUnixMs"
+                ],
+                ["BaiduPanLinks"] =
+                [
+                    "Id", "Title", "Category", "ShareUrl", "ExtractCode", "Description",
+                    "FileSize", "IsEnabled", "SortOrder", "ExpireAtUtc", "Remark", "CopyCount",
+                    "LastCopiedAtUtc", "CreatedAtUtc", "UpdatedAtUtc", "CreatedByEmail",
+                    "VisitLimit", "VisitCount", "LastVisitedAtUtc", "IsInvalid", "CheckStatus",
+                    "CheckMessage", "CheckHttpStatus", "LastCheckedAtUtc", "OfferId",
+                    "CoverageStartYear", "CoverageStartMonth", "CoverageEndYear", "CoverageEndMonth"
+                ],
+                ["TrialRequests"] =
+                [
+                    "Id", "Email", "Company", "Purpose", "Status", "ReviewedAtUtc",
+                    "ReviewNote", "TokenId", "CreatedAtUtc"
+                ],
+                ["ClientTokens"] =
+                [
+                    "Id", "Email", "TokenHash", "TokenPrefix", "TokenCipher", "TrialRequestId", "IssuedAtUtc",
+                    "ExpiresAtUtc", "IsEnabled", "CallCount", "LastCalledAtUtc", "RevokedAtUtc"
+                ]
+            };
+
+            await connection.OpenAsync();
+            foreach (var (table, columns) in expected)
+            {
+                await using var command = connection.CreateCommand();
+                command.CommandText = "SELECT [name] FROM pragma_table_info(@Table) ORDER BY [cid];";
+                command.Parameters.AddWithValue("@Table", table);
+                var actual = new List<string>();
+                await using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync()) actual.Add(reader.GetString(0));
+                Assert.Equal(columns, actual);
+            }
+        }
+        finally
+        {
+            // Microsoft.Data.Sqlite 默认启用连接池，Dispose 后文件句柄可能仍被池持有。
+            SqliteConnection.ClearAllPools();
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ApplyAsync_InjectedReleaseRef_IsUsedAsBatchId()
+    {
+        const string releaseRef = "9f2c1a77b3d4e5f60718293a4b5c6d7e8f901234";
+        var batchIds = await ApplyAndReadBatchIdsAsync(releaseRef);
+        Assert.Equal(new[] { releaseRef }, batchIds);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_WithoutReleaseRef_FallsBackToRandomBatchId()
+    {
+        // 本地直接启动（没有部署注入的 git ref）时，批次号带 nogit- 前缀，前端不会拼出无效的 GitHub 链接。
+        var first = await ApplyAndReadBatchIdsAsync(null);
+        var second = await ApplyAndReadBatchIdsAsync("");
+        Assert.Single(first);
+        Assert.StartsWith("nogit-", first[0]);
+        Assert.NotEqual(first[0], second[0]);
+    }
+
+    private static async Task<List<string>> ApplyAndReadBatchIdsAsync(string? releaseRef)
+    {
+        var directory = Path.Combine(Path.GetTempPath(), $"quant-batch-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var connectionString = $"Data Source={Path.Combine(directory, "batch.db")}";
+            var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
+
+            await using (var connection = new SqliteConnection(connectionString))
+            {
+                await MigrationRunner.ApplyAsync(connection, migrations, releaseRef);
+                await connection.OpenAsync();
+                await using var command = connection.CreateCommand();
+                command.CommandText = "SELECT DISTINCT [BatchId] FROM [__MigrationLogs];";
+                var batchIds = new List<string>();
+                await using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync()) batchIds.Add(reader.GetString(0));
+                return batchIds;
+            }
+        }
+        finally
+        {
+            SqliteConnection.ClearAllPools();
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+}

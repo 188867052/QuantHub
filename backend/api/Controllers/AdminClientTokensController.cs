@@ -1,1 +1,230 @@
-dXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuTXZjOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZTsKdXNpbmcgUXVhbnRIdWIuQXBpLkRhdGE7CnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKdXNpbmcgUXVhbnRIdWIuQXBpLlNlY3VyaXR5OwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5Db250cm9sbGVyczsKCi8vLyA8c3VtbWFyeT7lrqLmiLcgdG9rZW4g5ZCO5Y+w77ya5a6h5om56K+V55So55Sz6K+344CB566h55CGIHRva2VuIOWQr+WBnOOAgeafpeeci+iwg+eUqOe7n+iuoeS4juWIsOacn+aXtumXtOOAgjwvc3VtbWFyeT4KW0FwaUNvbnRyb2xsZXJdCltSb3V0ZSgiYXBpL2FkbWluL2NsaWVudC10b2tlbnMiKV0KW1JlcXVpcmVQZXJtaXNzaW9uKCJjbGllbnQtdG9rZW5zLm1hbmFnZSIpXQpwdWJsaWMgc2VhbGVkIGNsYXNzIEFkbWluQ2xpZW50VG9rZW5zQ29udHJvbGxlcihBcHBEYkNvbnRleHQgZGIsIFRva2VuQ2lwaGVyIGNpcGhlciwgVG9rZW5UZXN0U2VydmljZSB0ZXN0ZXIpIDogQ29udHJvbGxlckJhc2UKewogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgVGltZVNwYW4gVHJpYWxEdXJhdGlvbiA9IFRpbWVTcGFuLkZyb21EYXlzKDMwKTsKCiAgICAvLy8gPHN1bW1hcnk+6K+V55So55Sz6K+35YiX6KGo77yM5Y+v5oyJ54q25oCB562b6YCJ44CCPC9zdW1tYXJ5PgogICAgW0h0dHBHZXQoInJlcXVlc3RzIildCiAgICBwdWJsaWMgYXN5bmMgVGFzazxBY3Rpb25SZXN1bHQ8VHJpYWxSZXF1ZXN0UGFnZUR0bz4+IEdldFJlcXVlc3RzKAogICAgICAgIFtGcm9tUXVlcnldIHN0cmluZz8gc3RhdHVzID0gbnVsbCwKICAgICAgICBbRnJvbVF1ZXJ5XSBpbnQgcGFnZSA9IDEsCiAgICAgICAgW0Zyb21RdWVyeV0gaW50IHBhZ2VTaXplID0gMjAsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY3QgPSBkZWZhdWx0KQogICAgewogICAgICAgIChwYWdlLCBwYWdlU2l6ZSkgPSBQYWdpbmcuTm9ybWFsaXplKHBhZ2UsIHBhZ2VTaXplKTsKICAgICAgICB2YXIgcXVlcnkgPSBkYi5UcmlhbFJlcXVlc3RzLkFzTm9UcmFja2luZygpLkFzUXVlcnlhYmxlKCk7CiAgICAgICAgaWYgKCFzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHN0YXR1cykpCiAgICAgICAgewogICAgICAgICAgICB2YXIgZmlsdGVyID0gc3RhdHVzLlRyaW0oKTsKICAgICAgICAgICAgcXVlcnkgPSBxdWVyeS5XaGVyZShpdGVtID0+IGl0ZW0uU3RhdHVzID09IGZpbHRlcik7CiAgICAgICAgfQoKICAgICAgICB2YXIgdG90YWwgPSBhd2FpdCBxdWVyeS5Mb25nQ291bnRBc3luYyhjdCk7CiAgICAgICAgcGFnZSA9IFBhZ2luZy5DbGFtcFBhZ2UocGFnZSwgKGludCl0b3RhbCwgcGFnZVNpemUpOwogICAgICAgIHZhciBpdGVtcyA9IGF3YWl0IHF1ZXJ5CiAgICAgICAgICAgIC5PcmRlckJ5RGVzY2VuZGluZyhpdGVtID0+IGl0ZW0uSWQpCiAgICAgICAgICAgIC5Ta2lwKChwYWdlIC0gMSkgKiBwYWdlU2l6ZSkKICAgICAgICAgICAgLlRha2UocGFnZVNpemUpCiAgICAgICAgICAgIC5TZWxlY3QoaXRlbSA9PiBuZXcgVHJpYWxSZXF1ZXN0RHRvKAogICAgICAgICAgICAgICAgaXRlbS5JZCwgaXRlbS5FbWFpbCwgaXRlbS5Db21wYW55LCBpdGVtLlB1cnBvc2UsIGl0ZW0uU3RhdHVzLAogICAgICAgICAgICAgICAgaXRlbS5SZXZpZXdlZEF0VXRjLCBpdGVtLlJldmlld05vdGUsIGl0ZW0uVG9rZW5JZCwgaXRlbS5DcmVhdGVkQXRVdGMpKQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY3QpOwogICAgICAgIHJldHVybiBPayhuZXcgVHJpYWxSZXF1ZXN0UGFnZUR0byhpdGVtcywgdG90YWwsIHBhZ2UsIHBhZ2VTaXplKSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWuoeaJuemAmui/h++8muetvuWPkeS4gOS4qiAzMCDlpKkgdG9rZW7vvIzmmI7mlofku4XmnKzmrKHov5Tlm57jgII8L3N1bW1hcnk+CiAgICBbSHR0cFBvc3QoInJlcXVlc3RzL3tpZDppbnR9L2FwcHJvdmUiKV0KICAgIHB1YmxpYyBhc3luYyBUYXNrPElBY3Rpb25SZXN1bHQ+IEFwcHJvdmUoaW50IGlkLCBBcHByb3ZlVHJpYWxSZXF1ZXN0IHJlcXVlc3QsIENhbmNlbGxhdGlvblRva2VuIGN0KQogICAgewogICAgICAgIHZhciB0cmlhbCA9IGF3YWl0IGRiLlRyaWFsUmVxdWVzdHMuRmluZEFzeW5jKFtpZF0sIGN0KTsKICAgICAgICBpZiAodHJpYWwgaXMgbnVsbCkgcmV0dXJuIE5vdEZvdW5kKG5ldyB7IG1lc3NhZ2UgPSAi55Sz6K+35LiN5a2Y5Zyo44CCIiB9KTsKICAgICAgICBpZiAoIXN0cmluZy5FcXVhbHModHJpYWwuU3RhdHVzLCAiUGVuZGluZyIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkpCiAgICAgICAgICAgIHJldHVybiBDb25mbGljdChuZXcgeyBtZXNzYWdlID0gIuivpeeUs+ivt+W3suWkhOeQhuOAgiIgfSk7CgogICAgICAgIHZhciAocGxhaW4sIGhhc2gsIHByZWZpeCkgPSBDbGllbnRUb2tlblNlcnZpY2UuR2VuZXJhdGUoKTsKICAgICAgICB2YXIgbm93ID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93OwogICAgICAgIHZhciB0b2tlbiA9IG5ldyBDbGllbnRUb2tlbgogICAgICAgIHsKICAgICAgICAgICAgRW1haWwgPSB0cmlhbC5FbWFpbCwKICAgICAgICAgICAgVG9rZW5IYXNoID0gaGFzaCwKICAgICAgICAgICAgVG9rZW5QcmVmaXggPSBwcmVmaXgsCiAgICAgICAgICAgIFRva2VuQ2lwaGVyID0gY2lwaGVyLkVuY3J5cHQocGxhaW4pLAogICAgICAgICAgICBUcmlhbFJlcXVlc3RJZCA9IHRyaWFsLklkLAogICAgICAgICAgICBJc3N1ZWRBdFV0YyA9IG5vdywKICAgICAgICAgICAgRXhwaXJlc0F0VXRjID0gbm93LkFkZChUcmlhbER1cmF0aW9uKSwKICAgICAgICAgICAgSXNFbmFibGVkID0gdHJ1ZQogICAgICAgIH07CiAgICAgICAgZGIuQ2xpZW50VG9rZW5zLkFkZCh0b2tlbik7CiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYyhjdCk7CgogICAgICAgIHRyaWFsLlN0YXR1cyA9ICJBcHByb3ZlZCI7CiAgICAgICAgdHJpYWwuUmV2aWV3ZWRBdFV0YyA9IG5vdzsKICAgICAgICB0cmlhbC5SZXZpZXdOb3RlID0gcmVxdWVzdC5Ob3RlPy5UcmltKCkuVHJ1bmNhdGUoNTAwKTsKICAgICAgICB0cmlhbC5Ub2tlbklkID0gdG9rZW4uSWQ7CiAgICAgICAgYXdhaXQgZGIuU2F2ZUNoYW5nZXNBc3luYyhjdCk7CgogICAgICAgIHJldHVybiBPayhuZXcgSXNzdWVkVG9rZW5EdG8odG9rZW4uSWQsIHRyaWFsLkVtYWlsLCBwbGFpbiwgdG9rZW4uRXhwaXJlc0F0VXRjKSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWuoeaJueaLkue7neOAgjwvc3VtbWFyeT4KICAgIFtIdHRwUG9zdCgicmVxdWVzdHMve2lkOmludH0vcmVqZWN0IildCiAgICBwdWJsaWMgYXN5bmMgVGFzazxJQWN0aW9uUmVzdWx0PiBSZWplY3QoaW50IGlkLCBSZWplY3RUcmlhbFJlcXVlc3QgcmVxdWVzdCwgQ2FuY2VsbGF0aW9uVG9rZW4gY3QpCiAgICB7CiAgICAgICAgdmFyIHRyaWFsID0gYXdhaXQgZGIuVHJpYWxSZXF1ZXN0cy5GaW5kQXN5bmMoW2lkXSwgY3QpOwogICAgICAgIGlmICh0cmlhbCBpcyBudWxsKSByZXR1cm4gTm90Rm91bmQobmV3IHsgbWVzc2FnZSA9ICLnlLPor7fkuI3lrZjlnKjjgIIiIH0pOwogICAgICAgIGlmICghc3RyaW5nLkVxdWFscyh0cmlhbC5TdGF0dXMsICJQZW5kaW5nIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKSkKICAgICAgICAgICAgcmV0dXJuIENvbmZsaWN0KG5ldyB7IG1lc3NhZ2UgPSAi6K+l55Sz6K+35bey5aSE55CG44CCIiB9KTsKCiAgICAgICAgdHJpYWwuU3RhdHVzID0gIlJlamVjdGVkIjsKICAgICAgICB0cmlhbC5SZXZpZXdlZEF0VXRjID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93OwogICAgICAgIHRyaWFsLlJldmlld05vdGUgPSByZXF1ZXN0Lk5vdGU/LlRyaW0oKS5UcnVuY2F0ZSg1MDApOwogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY3QpOwogICAgICAgIHJldHVybiBPayhuZXcgeyBtZXNzYWdlID0gIuW3suaLkue7neeUs+ivt+OAgiIgfSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWuouaItyB0b2tlbiDliJfooajvvJrlkKvosIPnlKjmrKHmlbDjgIHmnIDov5HosIPnlKjkuI7liLDmnJ/ml7bpl7TjgII8L3N1bW1hcnk+CiAgICBbSHR0cEdldF0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxDbGllbnRUb2tlblBhZ2VEdG8+PiBHZXRUb2tlbnMoCiAgICAgICAgW0Zyb21RdWVyeV0gc3RyaW5nPyBzZWFyY2ggPSBudWxsLAogICAgICAgIFtGcm9tUXVlcnldIGludCBwYWdlID0gMSwKICAgICAgICBbRnJvbVF1ZXJ5XSBpbnQgcGFnZVNpemUgPSAyMCwKICAgICAgICBDYW5jZWxsYXRpb25Ub2tlbiBjdCA9IGRlZmF1bHQpCiAgICB7CiAgICAgICAgKHBhZ2UsIHBhZ2VTaXplKSA9IFBhZ2luZy5Ob3JtYWxpemUocGFnZSwgcGFnZVNpemUpOwogICAgICAgIHZhciBxdWVyeSA9IGRiLkNsaWVudFRva2Vucy5Bc05vVHJhY2tpbmcoKS5Bc1F1ZXJ5YWJsZSgpOwogICAgICAgIHZhciBmaWx0ZXIgPSBzZWFyY2guU2VhcmNoVGVybSgpOwogICAgICAgIGlmIChmaWx0ZXIuTGVuZ3RoID4gMCkKICAgICAgICAgICAgcXVlcnkgPSBxdWVyeS5XaGVyZShpdGVtID0+IGl0ZW0uRW1haWwuQ29udGFpbnMoZmlsdGVyKSk7CgogICAgICAgIHZhciB0b3RhbCA9IGF3YWl0IHF1ZXJ5LkxvbmdDb3VudEFzeW5jKGN0KTsKICAgICAgICBwYWdlID0gUGFnaW5nLkNsYW1wUGFnZShwYWdlLCAoaW50KXRvdGFsLCBwYWdlU2l6ZSk7CiAgICAgICAgdmFyIG5vdyA9IERhdGVUaW1lT2Zmc2V0LlV0Y05vdzsKICAgICAgICB2YXIgcm93cyA9IGF3YWl0IHF1ZXJ5CiAgICAgICAgICAgIC5PcmRlckJ5RGVzY2VuZGluZyhpdGVtID0+IGl0ZW0uSWQpCiAgICAgICAgICAgIC5Ta2lwKChwYWdlIC0gMSkgKiBwYWdlU2l6ZSkKICAgICAgICAgICAgLlRha2UocGFnZVNpemUpCiAgICAgICAgICAgIC5TZWxlY3QoaXRlbSA9PiBuZXcKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgaXRlbS5JZCwgaXRlbS5FbWFpbCwgaXRlbS5Ub2tlblByZWZpeCwgaXRlbS5Ub2tlbkNpcGhlciwgaXRlbS5Jc3N1ZWRBdFV0YywKICAgICAgICAgICAgICAgIGl0ZW0uRXhwaXJlc0F0VXRjLCBpdGVtLklzRW5hYmxlZCwgaXRlbS5DYWxsQ291bnQsIGl0ZW0uTGFzdENhbGxlZEF0VXRjLCBpdGVtLlJldm9rZWRBdFV0YwogICAgICAgICAgICB9KQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY3QpOwogICAgICAgIC8vIOeuoeeQhuWRmOWPr+ingeWujOaVtOaYjuaWh++8muino+WvhuWvhuaWh++8iOWOhuWPsuaXoOWvhuaWh+aXtuS4uiBudWxs77yM5YmN56uv5Zue6YCA5Yiw5YmN57yA5bGV56S677yJ44CCCiAgICAgICAgdmFyIGl0ZW1zID0gcm93cy5TZWxlY3QoaXRlbSA9PiBuZXcgQ2xpZW50VG9rZW5EdG8oCiAgICAgICAgICAgIGl0ZW0uSWQsIGl0ZW0uRW1haWwsIGl0ZW0uVG9rZW5QcmVmaXgsIGNpcGhlci5EZWNyeXB0KGl0ZW0uVG9rZW5DaXBoZXIpLAogICAgICAgICAgICBpdGVtLklzc3VlZEF0VXRjLCBpdGVtLkV4cGlyZXNBdFV0YywgaXRlbS5Jc0VuYWJsZWQsIGl0ZW0uQ2FsbENvdW50LAogICAgICAgICAgICBpdGVtLkxhc3RDYWxsZWRBdFV0YywgaXRlbS5SZXZva2VkQXRVdGMsCiAgICAgICAgICAgIGl0ZW0uSXNFbmFibGVkICYmIGl0ZW0uRXhwaXJlc0F0VXRjID4gbm93KSkuVG9MaXN0KCk7CiAgICAgICAgcmV0dXJuIE9rKG5ldyBDbGllbnRUb2tlblBhZ2VEdG8oaXRlbXMsIHRvdGFsLCBwYWdlLCBwYWdlU2l6ZSkpOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7nrqHnkIblkZjmtYvor5Xku7vmhI8gdG9rZW7vvJrlj6/nm7TmjqXnu5nmmI7mlofvvIzmiJbnu5kgdG9rZW4gaWTvvIjmnI3liqHnq6/op6Plr4blkI7mtYvor5XvvInjgII8L3N1bW1hcnk+CiAgICBbSHR0cFBvc3QoInRlc3QiKV0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxUb2tlblRlc3RSZXN1bHQ+PiBUZXN0VG9rZW4oVGVzdFRva2VuUmVxdWVzdCByZXF1ZXN0LCBDYW5jZWxsYXRpb25Ub2tlbiBjdCkKICAgIHsKICAgICAgICB2YXIgcGxhaW4gPSByZXF1ZXN0LlRva2VuOwogICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHBsYWluKSAmJiByZXF1ZXN0LklkIGlzIGludCBpZCkKICAgICAgICB7CiAgICAgICAgICAgIHZhciByb3cgPSBhd2FpdCBkYi5DbGllbnRUb2tlbnMuQXNOb1RyYWNraW5nKCkKICAgICAgICAgICAgICAgIC5XaGVyZShpdGVtID0+IGl0ZW0uSWQgPT0gaWQpCiAgICAgICAgICAgICAgICAuU2VsZWN0KGl0ZW0gPT4gaXRlbS5Ub2tlbkNpcGhlcikKICAgICAgICAgICAgICAgIC5GaXJzdE9yRGVmYXVsdEFzeW5jKGN0KTsKICAgICAgICAgICAgcGxhaW4gPSBjaXBoZXIuRGVjcnlwdChyb3cpOwogICAgICAgIH0KICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShwbGFpbikpCiAgICAgICAgICAgIHJldHVybiBPayhuZXcgVG9rZW5UZXN0UmVzdWx0KGZhbHNlLCAi5peg5rOV5Y+W5b6XIHRva2VuIOaYjuaWh++8iOWOhuWPsiB0b2tlbiDmnKrkv53lrZjmmI7mlofvvIzor7fnm7TmjqXovpPlhaXlrozmlbQgdG9rZW4g5rWL6K+V77yJ44CCIiwgbnVsbCkpOwogICAgICAgIHJldHVybiBPayhhd2FpdCB0ZXN0ZXIuVGVzdEFzeW5jKHBsYWluLCBudWxsLCBjdCkpOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7lkK/nlKgv5YGc55SoIHRva2Vu44CC5YGc55So5ZCO6Ym05p2D56uL5Y2z5aSx5pWI44CCPC9zdW1tYXJ5PgogICAgW0h0dHBQdXQoIntpZDppbnR9L2VuYWJsZWQiKV0KICAgIHB1YmxpYyBhc3luYyBUYXNrPElBY3Rpb25SZXN1bHQ+IFNldEVuYWJsZWQoaW50IGlkLCBTZXRUb2tlbkVuYWJsZWRSZXF1ZXN0IHJlcXVlc3QsIENhbmNlbGxhdGlvblRva2VuIGN0KQogICAgewogICAgICAgIHZhciB0b2tlbiA9IGF3YWl0IGRiLkNsaWVudFRva2Vucy5GaW5kQXN5bmMoW2lkXSwgY3QpOwogICAgICAgIGlmICh0b2tlbiBpcyBudWxsKSByZXR1cm4gTm90Rm91bmQobmV3IHsgbWVzc2FnZSA9ICJUb2tlbiDkuI3lrZjlnKjjgIIiIH0pOwogICAgICAgIHRva2VuLklzRW5hYmxlZCA9IHJlcXVlc3QuRW5hYmxlZDsKICAgICAgICBpZiAoIXJlcXVlc3QuRW5hYmxlZCkgdG9rZW4uUmV2b2tlZEF0VXRjID0gRGF0ZVRpbWVPZmZzZXQuVXRjTm93OwogICAgICAgIGVsc2UgdG9rZW4uUmV2b2tlZEF0VXRjID0gbnVsbDsKICAgICAgICBhd2FpdCBkYi5TYXZlQ2hhbmdlc0FzeW5jKGN0KTsKICAgICAgICByZXR1cm4gT2sobmV3IHsgbWVzc2FnZSA9IHJlcXVlc3QuRW5hYmxlZCA/ICLlt7LlkK/nlKggdG9rZW7jgIIiIDogIuW3suWBnOeUqCB0b2tlbuOAgiIgfSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuaMieWuouaIt+axh+aAu+iwg+eUqOe7n+iuoe+8iOS7iuaXpS/ntK/orqEv5aSx6LSlL+acgOi/keiwg+eUqO+8ie+8jOaVsOaNruadpeiHqiBEYXRhQXBpQ2FsbExvZ3PjgII8L3N1bW1hcnk+CiAgICBbSHR0cEdldCgidXNhZ2UiKV0KICAgIHB1YmxpYyBhc3luYyBUYXNrPEFjdGlvblJlc3VsdDxDbGllbnRVc2FnZVBhZ2VEdG8+PiBHZXRVc2FnZSgKICAgICAgICBbRnJvbVF1ZXJ5XSBzdHJpbmc/IHNlYXJjaCA9IG51bGwsCiAgICAgICAgW0Zyb21RdWVyeV0gaW50IHBhZ2UgPSAxLAogICAgICAgIFtGcm9tUXVlcnldIGludCBwYWdlU2l6ZSA9IDIwLAogICAgICAgIENhbmNlbGxhdGlvblRva2VuIGN0ID0gZGVmYXVsdCkKICAgIHsKICAgICAgICAocGFnZSwgcGFnZVNpemUpID0gUGFnaW5nLk5vcm1hbGl6ZShwYWdlLCBwYWdlU2l6ZSk7CiAgICAgICAgdmFyIHRvZGF5U3RhcnRNcyA9IEJlaWppbmdUaW1lLlRvZGF5U3RhcnRNczsKICAgICAgICB2YXIgZ3JvdXBlZCA9IGF3YWl0IGRiLkRhdGFBcGlDYWxsTG9ncy5Bc05vVHJhY2tpbmcoKQogICAgICAgICAgICAuV2hlcmUoaXRlbSA9PiBpdGVtLlVzZXJFbWFpbCAhPSBudWxsKQogICAgICAgICAgICAuR3JvdXBCeShpdGVtID0+IGl0ZW0uVXNlckVtYWlsISkKICAgICAgICAgICAgLlNlbGVjdChncm91cCA9PiBuZXcKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgRW1haWwgPSBncm91cC5LZXksCiAgICAgICAgICAgICAgICBUb2RheUNhbGxzID0gZ3JvdXAuTG9uZ0NvdW50KGl0ZW0gPT4gaXRlbS5DYWxsZWRBdFVuaXhNcyA+PSB0b2RheVN0YXJ0TXMpLAogICAgICAgICAgICAgICAgVG90YWxDYWxscyA9IGdyb3VwLkxvbmdDb3VudCgpLAogICAgICAgICAgICAgICAgUmVqZWN0ZWRUb2RheSA9IGdyb3VwLkxvbmdDb3VudChpdGVtID0+IGl0ZW0uQ2FsbGVkQXRVbml4TXMgPj0gdG9kYXlTdGFydE1zICYmIGl0ZW0uU3RhdHVzQ29kZSA9PSA0MjkpLAogICAgICAgICAgICAgICAgTGFzdENhbGxlZEF0TXMgPSBncm91cC5NYXgoaXRlbSA9PiBpdGVtLkNhbGxlZEF0VW5peE1zKQogICAgICAgICAgICB9KQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY3QpOwoKICAgICAgICB2YXIgZmlsdGVyID0gc2VhcmNoLlNlYXJjaFRlcm0oKTsKICAgICAgICB2YXIgcm93cyA9IGdyb3VwZWQKICAgICAgICAgICAgLldoZXJlKGl0ZW0gPT4gZmlsdGVyLkxlbmd0aCA9PSAwIHx8IGl0ZW0uRW1haWwuQ29udGFpbnMoZmlsdGVyLCBTdHJpbmdDb21wYXJpc29uLk9yZGluYWxJZ25vcmVDYXNlKSkKICAgICAgICAgICAgLk9yZGVyQnlEZXNjZW5kaW5nKGl0ZW0gPT4gaXRlbS5Ub2RheUNhbGxzKQogICAgICAgICAgICAuVG9MaXN0KCk7CiAgICAgICAgdmFyIHRvdGFsID0gcm93cy5Db3VudDsKICAgICAgICBwYWdlID0gUGFnaW5nLkNsYW1wUGFnZShwYWdlLCB0b3RhbCwgcGFnZVNpemUpOwogICAgICAgIHZhciBpdGVtcyA9IHJvd3MuU2tpcCgocGFnZSAtIDEpICogcGFnZVNpemUpLlRha2UocGFnZVNpemUpCiAgICAgICAgICAgIC5TZWxlY3QoaXRlbSA9PiBuZXcgQ2xpZW50VXNhZ2VEdG8oCiAgICAgICAgICAgICAgICBpdGVtLkVtYWlsLCBpdGVtLlRvZGF5Q2FsbHMsIGl0ZW0uVG90YWxDYWxscywgaXRlbS5SZWplY3RlZFRvZGF5LAogICAgICAgICAgICAgICAgRGF0ZVRpbWVPZmZzZXQuRnJvbVVuaXhUaW1lTWlsbGlzZWNvbmRzKGl0ZW0uTGFzdENhbGxlZEF0TXMpKSkKICAgICAgICAgICAgLlRvTGlzdCgpOwogICAgICAgIHJldHVybiBPayhuZXcgQ2xpZW50VXNhZ2VQYWdlRHRvKGl0ZW1zLCB0b3RhbCwgcGFnZSwgcGFnZVNpemUpKTsKICAgIH0KfQoKcHVibGljIHNlYWxlZCByZWNvcmQgQXBwcm92ZVRyaWFsUmVxdWVzdChzdHJpbmc/IE5vdGUgPSBudWxsKTsKcHVibGljIHNlYWxlZCByZWNvcmQgUmVqZWN0VHJpYWxSZXF1ZXN0KHN0cmluZz8gTm90ZSA9IG51bGwpOwpwdWJsaWMgc2VhbGVkIHJlY29yZCBTZXRUb2tlbkVuYWJsZWRSZXF1ZXN0KGJvb2wgRW5hYmxlZCk7CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBUcmlhbFJlcXVlc3REdG8oCiAgICBpbnQgSWQsIHN0cmluZyBFbWFpbCwgc3RyaW5nPyBDb21wYW55LCBzdHJpbmc/IFB1cnBvc2UsIHN0cmluZyBTdGF0dXMsCiAgICBEYXRlVGltZU9mZnNldD8gUmV2aWV3ZWRBdFV0Yywgc3RyaW5nPyBSZXZpZXdOb3RlLCBpbnQ/IFRva2VuSWQsIERhdGVUaW1lT2Zmc2V0IENyZWF0ZWRBdFV0Yyk7CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBUZXN0VG9rZW5SZXF1ZXN0KHN0cmluZz8gVG9rZW4gPSBudWxsLCBpbnQ/IElkID0gbnVsbCk7CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBUcmlhbFJlcXVlc3RQYWdlRHRvKAogICAgSVJlYWRPbmx5TGlzdDxUcmlhbFJlcXVlc3REdG8+IEl0ZW1zLCBsb25nIFRvdGFsLCBpbnQgUGFnZSwgaW50IFBhZ2VTaXplKTsKCnB1YmxpYyBzZWFsZWQgcmVjb3JkIElzc3VlZFRva2VuRHRvKAogICAgaW50IElkLCBzdHJpbmcgRW1haWwsIHN0cmluZyBUb2tlbiwgRGF0ZVRpbWVPZmZzZXQgRXhwaXJlc0F0VXRjKTsKCnB1YmxpYyBzZWFsZWQgcmVjb3JkIENsaWVudFRva2VuRHRvKAogICAgaW50IElkLCBzdHJpbmcgRW1haWwsIHN0cmluZyBUb2tlblByZWZpeCwgc3RyaW5nPyBUb2tlbiwgRGF0ZVRpbWVPZmZzZXQgSXNzdWVkQXRVdGMsIERhdGVUaW1lT2Zmc2V0IEV4cGlyZXNBdFV0YywKICAgIGJvb2wgSXNFbmFibGVkLCBsb25nIENhbGxDb3VudCwgRGF0ZVRpbWVPZmZzZXQ/IExhc3RDYWxsZWRBdFV0YywgRGF0ZVRpbWVPZmZzZXQ/IFJldm9rZWRBdFV0YywgYm9vbCBJc0FjdGl2ZSk7CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBDbGllbnRUb2tlblBhZ2VEdG8oCiAgICBJUmVhZE9ubHlMaXN0PENsaWVudFRva2VuRHRvPiBJdGVtcywgbG9uZyBUb3RhbCwgaW50IFBhZ2UsIGludCBQYWdlU2l6ZSk7CgpwdWJsaWMgc2VhbGVkIHJlY29yZCBDbGllbnRVc2FnZUR0bygKICAgIHN0cmluZyBFbWFpbCwgbG9uZyBUb2RheUNhbGxzLCBsb25nIFRvdGFsQ2FsbHMsIGxvbmcgUmVqZWN0ZWRUb2RheSwgRGF0ZVRpbWVPZmZzZXQgTGFzdENhbGxlZEF0VXRjKTsKCnB1YmxpYyBzZWFsZWQgcmVjb3JkIENsaWVudFVzYWdlUGFnZUR0bygKICAgIElSZWFkT25seUxpc3Q8Q2xpZW50VXNhZ2VEdG8+IEl0ZW1zLCBsb25nIFRvdGFsLCBpbnQgUGFnZSwgaW50IFBhZ2VTaXplKTsK
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Controllers;
+
+/// <summary>客户 token 后台：审批试用申请、管理 token 启停、查看调用统计与到期时间。</summary>
+[ApiController]
+[Route("api/admin/client-tokens")]
+[RequirePermission("client-tokens.manage")]
+public sealed class AdminClientTokensController(AppDbContext db, TokenCipher cipher, TokenTestService tester) : ControllerBase
+{
+    private static readonly TimeSpan TrialDuration = TimeSpan.FromDays(30);
+
+    /// <summary>试用申请列表，可按状态筛选。</summary>
+    [HttpGet("requests")]
+    public async Task<ActionResult<TrialRequestPageDto>> GetRequests(
+        [FromQuery] string? status = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var query = db.TrialRequests.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            var filter = status.Trim();
+            query = query.Where(item => item.Status == filter);
+        }
+
+        var total = await query.LongCountAsync(ct);
+        page = Paging.ClampPage(page, (int)total, pageSize);
+        var items = await query
+            .OrderByDescending(item => item.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(item => new TrialRequestDto(
+                item.Id, item.Email, item.Company, item.Purpose, item.Status,
+                item.ReviewedAtUtc, item.ReviewNote, item.TokenId, item.CreatedAtUtc))
+            .ToListAsync(ct);
+        return Ok(new TrialRequestPageDto(items, total, page, pageSize));
+    }
+
+    /// <summary>审批通过：签发一个 30 天 token，明文仅本次返回。</summary>
+    [HttpPost("requests/{id:int}/approve")]
+    public async Task<IActionResult> Approve(int id, ApproveTrialRequest request, CancellationToken ct)
+    {
+        var trial = await db.TrialRequests.FindAsync([id], ct);
+        if (trial is null) return NotFound(new { message = "申请不存在。" });
+        if (!string.Equals(trial.Status, "Pending", StringComparison.Ordinal))
+            return Conflict(new { message = "该申请已处理。" });
+
+        var (plain, hash, prefix) = ClientTokenService.Generate();
+        var now = DateTimeOffset.UtcNow;
+        var token = new ClientToken
+        {
+            Email = trial.Email,
+            TokenHash = hash,
+            TokenPrefix = prefix,
+            TokenCipher = cipher.Encrypt(plain),
+            TrialRequestId = trial.Id,
+            IssuedAtUtc = now,
+            ExpiresAtUtc = now.Add(TrialDuration),
+            IsEnabled = true
+        };
+        db.ClientTokens.Add(token);
+        await db.SaveChangesAsync(ct);
+
+        trial.Status = "Approved";
+        trial.ReviewedAtUtc = now;
+        trial.ReviewNote = request.Note?.Trim().Truncate(500);
+        trial.TokenId = token.Id;
+        await db.SaveChangesAsync(ct);
+
+        return Ok(new IssuedTokenDto(token.Id, trial.Email, plain, token.ExpiresAtUtc));
+    }
+
+    /// <summary>审批拒绝。</summary>
+    [HttpPost("requests/{id:int}/reject")]
+    public async Task<IActionResult> Reject(int id, RejectTrialRequest request, CancellationToken ct)
+    {
+        var trial = await db.TrialRequests.FindAsync([id], ct);
+        if (trial is null) return NotFound(new { message = "申请不存在。" });
+        if (!string.Equals(trial.Status, "Pending", StringComparison.Ordinal))
+            return Conflict(new { message = "该申请已处理。" });
+
+        trial.Status = "Rejected";
+        trial.ReviewedAtUtc = DateTimeOffset.UtcNow;
+        trial.ReviewNote = request.Note?.Trim().Truncate(500);
+        await db.SaveChangesAsync(ct);
+        return Ok(new { message = "已拒绝申请。" });
+    }
+
+    /// <summary>客户 token 列表：含调用次数、最近调用与到期时间。</summary>
+    [HttpGet]
+    public async Task<ActionResult<ClientTokenPageDto>> GetTokens(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var query = db.ClientTokens.AsNoTracking().AsQueryable();
+        var filter = search.SearchTerm();
+        if (filter.Length > 0)
+            query = query.Where(item => item.Email.Contains(filter));
+
+        var total = await query.LongCountAsync(ct);
+        page = Paging.ClampPage(page, (int)total, pageSize);
+        var now = DateTimeOffset.UtcNow;
+        var rows = await query
+            .OrderByDescending(item => item.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(item => new
+            {
+                item.Id, item.Email, item.TokenPrefix, item.TokenCipher, item.IssuedAtUtc,
+                item.ExpiresAtUtc, item.IsEnabled, item.CallCount, item.LastCalledAtUtc, item.RevokedAtUtc
+            })
+            .ToListAsync(ct);
+        // 管理员可见完整明文：解密密文（历史无密文时为 null，前端回退到前缀展示）。
+        var items = rows.Select(item => new ClientTokenDto(
+            item.Id, item.Email, item.TokenPrefix, cipher.Decrypt(item.TokenCipher),
+            item.IssuedAtUtc, item.ExpiresAtUtc, item.IsEnabled, item.CallCount,
+            item.LastCalledAtUtc, item.RevokedAtUtc,
+            item.IsEnabled && item.ExpiresAtUtc > now)).ToList();
+        return Ok(new ClientTokenPageDto(items, total, page, pageSize));
+    }
+
+    /// <summary>管理员测试任意 token：可直接给明文，或给 token id（服务端解密后测试）。</summary>
+    [HttpPost("test")]
+    public async Task<ActionResult<TokenTestResult>> TestToken(TestTokenRequest request, CancellationToken ct)
+    {
+        var plain = request.Token;
+        if (string.IsNullOrWhiteSpace(plain) && request.Id is int id)
+        {
+            var row = await db.ClientTokens.AsNoTracking()
+                .Where(item => item.Id == id)
+                .Select(item => item.TokenCipher)
+                .FirstOrDefaultAsync(ct);
+            plain = cipher.Decrypt(row);
+        }
+        if (string.IsNullOrWhiteSpace(plain))
+            return Ok(new TokenTestResult(false, "无法取得 token 明文（历史 token 未保存明文，请直接输入完整 token 测试）。", null));
+        return Ok(await tester.TestAsync(plain, null, ct));
+    }
+
+    /// <summary>启用/停用 token。停用后鉴权立即失效。</summary>
+    [HttpPut("{id:int}/enabled")]
+    public async Task<IActionResult> SetEnabled(int id, SetTokenEnabledRequest request, CancellationToken ct)
+    {
+        var token = await db.ClientTokens.FindAsync([id], ct);
+        if (token is null) return NotFound(new { message = "Token 不存在。" });
+        token.IsEnabled = request.Enabled;
+        if (!request.Enabled) token.RevokedAtUtc = DateTimeOffset.UtcNow;
+        else token.RevokedAtUtc = null;
+        await db.SaveChangesAsync(ct);
+        return Ok(new { message = request.Enabled ? "已启用 token。" : "已停用 token。" });
+    }
+
+    /// <summary>按客户汇总调用统计（今日/累计/失败/最近调用），数据来自 DataApiCallLogs。</summary>
+    [HttpGet("usage")]
+    public async Task<ActionResult<ClientUsagePageDto>> GetUsage(
+        [FromQuery] string? search = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken ct = default)
+    {
+        (page, pageSize) = Paging.Normalize(page, pageSize);
+        var todayStartMs = BeijingTime.TodayStartMs;
+        var grouped = await db.DataApiCallLogs.AsNoTracking()
+            .Where(item => item.UserEmail != null)
+            .GroupBy(item => item.UserEmail!)
+            .Select(group => new
+            {
+                Email = group.Key,
+                TodayCalls = group.LongCount(item => item.CalledAtUnixMs >= todayStartMs),
+                TotalCalls = group.LongCount(),
+                RejectedToday = group.LongCount(item => item.CalledAtUnixMs >= todayStartMs && item.StatusCode == 429),
+                LastCalledAtMs = group.Max(item => item.CalledAtUnixMs)
+            })
+            .ToListAsync(ct);
+
+        var filter = search.SearchTerm();
+        var rows = grouped
+            .Where(item => filter.Length == 0 || item.Email.Contains(filter, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(item => item.TodayCalls)
+            .ToList();
+        var total = rows.Count;
+        page = Paging.ClampPage(page, total, pageSize);
+        var items = rows.Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(item => new ClientUsageDto(
+                item.Email, item.TodayCalls, item.TotalCalls, item.RejectedToday,
+                DateTimeOffset.FromUnixTimeMilliseconds(item.LastCalledAtMs)))
+            .ToList();
+        return Ok(new ClientUsagePageDto(items, total, page, pageSize));
+    }
+}
+
+public sealed record ApproveTrialRequest(string? Note = null);
+public sealed record RejectTrialRequest(string? Note = null);
+public sealed record SetTokenEnabledRequest(bool Enabled);
+
+public sealed record TrialRequestDto(
+    int Id, string Email, string? Company, string? Purpose, string Status,
+    DateTimeOffset? ReviewedAtUtc, string? ReviewNote, int? TokenId, DateTimeOffset CreatedAtUtc);
+
+public sealed record TestTokenRequest(string? Token = null, int? Id = null);
+
+public sealed record TrialRequestPageDto(
+    IReadOnlyList<TrialRequestDto> Items, long Total, int Page, int PageSize);
+
+public sealed record IssuedTokenDto(
+    int Id, string Email, string Token, DateTimeOffset ExpiresAtUtc);
+
+public sealed record ClientTokenDto(
+    int Id, string Email, string TokenPrefix, string? Token, DateTimeOffset IssuedAtUtc, DateTimeOffset ExpiresAtUtc,
+    bool IsEnabled, long CallCount, DateTimeOffset? LastCalledAtUtc, DateTimeOffset? RevokedAtUtc, bool IsActive);
+
+public sealed record ClientTokenPageDto(
+    IReadOnlyList<ClientTokenDto> Items, long Total, int Page, int PageSize);
+
+public sealed record ClientUsageDto(
+    string Email, long TodayCalls, long TotalCalls, long RejectedToday, DateTimeOffset LastCalledAtUtc);
+
+public sealed record ClientUsagePageDto(
+    IReadOnlyList<ClientUsageDto> Items, long Total, int Page, int PageSize);

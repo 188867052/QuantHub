@@ -1,1 +1,226 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7DQppbXBvcnQgeyBhcGlSZXF1ZXN0IH0gZnJvbSAiLi4vYXBpIjsNCmltcG9ydCB7IHVzZUF1dGggfSBmcm9tICIuLi9hcHAtY29udGV4dCI7DQppbXBvcnQgeyBmb3JtYXRDb3VudCwgZm9ybWF0TWlsbGlzZWNvbmRzLCBmb3JtYXRUaW1lIH0gZnJvbSAiLi4vbGliL2Zvcm1hdCI7DQppbXBvcnQgeyBzdGF0dXNUb25lQ2xhc3MgfSBmcm9tICIuLi9saWIvc3RhdHVzIjsNCmltcG9ydCB7IEFkbWluQ29uZmlybURpYWxvZywgQWRtaW5GZWVkYmFjaywgQWRtaW5IZWFkaW5nLCBBZG1pbk1vZGFsLCBBZG1pblBhZ2luYXRpb24sIEFkbWluUGVybWlzc2lvbk5vdGljZSwgQWRtaW5TZWFyY2hGb3JtLCBQYWdlU2l6ZVNlbGVjdCwgU3RhdENhcmRzIH0gZnJvbSAiLi4vY29tcG9uZW50cy9hZG1pbi11aSI7DQppbXBvcnQgeyBBZG1pblNvcnRTZWxlY3RzLCB1c2VBZG1pblNvcnQgfSBmcm9tICIuLi9jb21wb25lbnRzL2FkbWluLXNvcnQiOw0KaW1wb3J0IHsgdXNlQWRtaW5MaXN0IH0gZnJvbSAiLi4vaG9va3MvdXNlLWFkbWluLWxpc3QiOw0KaW1wb3J0IHsgdXNlRXNjYXBlS2V5IH0gZnJvbSAiLi4vaG9va3MvdXNlLWVzY2FwZS1rZXkiOw0KDQpjb25zdCBNRVRIT0RfT1BUSU9OUyA9IFtbIiIsICLlhajpg6jmlrnms5UiXSwgWyJHRVQiLCAiR0VUIl0sIFsiUE9TVCIsICJQT1NUIl0sIFsiUFVUIiwgIlBVVCJdLCBbIkRFTEVURSIsICJERUxFVEUiXSwgWyJQQVRDSCIsICJQQVRDSCJdXTsNCmNvbnN0IFJFU1VMVF9PUFRJT05TID0gW1siIiwgIuWFqOmDqOe7k+aenCJdLCBbInN1Y2Nlc3MiLCAi5oiQ5YqfIl0sIFsiZmFpbGVkIiwgIuWksei0pSJdXTsNCmNvbnN0IENMRUFSX09QVElPTlMgPSBbWzMwLCAi5riF55CGIDMwIOWkqeWJjSJdLCBbNywgIua4heeQhiA3IOWkqeWJjSJdLCBbOTAsICLmuIXnkIYgOTAg5aSp5YmNIl0sIFswLCAi5riF56m65YWo6YOoIl1dOw0KY29uc3QgU09SVF9GSUVMRFMgPSBbWyJ0aW1lIiwgIuivt+axguaXtumXtCJdLCBbImR1cmF0aW9uIiwgIuiAl+aXtiJdLCBbInN0YXR1cyIsICLnirbmgIHnoIEiXSwgWyJtZXRob2QiLCAi5pa55rOVIl0sIFsicGF0aCIsICLot6/lvoQiXSwgWyJ1c2VyIiwgIueUqOaItyJdLCBbImlwIiwgIuadpea6kCBJUCJdXTsNCmNvbnN0IERFRkFVTFRfU09SVF9ESVIgPSB7IHRpbWU6ICJkZXNjIiwgZHVyYXRpb246ICJkZXNjIiwgc3RhdHVzOiAiZGVzYyIsIG1ldGhvZDogImFzYyIsIHBhdGg6ICJhc2MiLCB1c2VyOiAiYXNjIiwgaXA6ICJhc2MiIH07DQpjb25zdCBTT1JUX0NPTFVNTlMgPSBbWyJ0aW1lIiwgIuaXtumXtCJdLCBbIm1ldGhvZCIsICLmlrnms5UiXSwgWyJwYXRoIiwgIui3r+W+hCJdLCBbInN0YXR1cyIsICLnirbmgIEiXSwgWyJkdXJhdGlvbiIsICLogJfml7YiXSwgWyJ1c2VyIiwgIueUqOaItyJdLCBbImlwIiwgIuadpea6kCBJUCJdXTsNCmNvbnN0IFNXQUdHRVJfVVJMID0gImh0dHA6Ly8xMjIuNTEuMzIuODE6ODA4MC9zd2FnZ2VyL2luZGV4Lmh0bWwiOw0KDQpjb25zdCBzdGF0dXNDbGFzcyA9IChzdGF0dXNDb2RlKSA9PiBzdGF0dXNDb2RlID49IDUwMA0KICA/IHN0YXR1c1RvbmVDbGFzcygiZXJyb3IiKQ0KICA6IHN0YXR1c0NvZGUgPj0gNDAwID8gc3RhdHVzVG9uZUNsYXNzKCJ3YXJuIikgOiBzdGF0dXNUb25lQ2xhc3MoIm9rIik7DQoNCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFkbWluTG9nc1BhZ2UoKSB7DQogIGNvbnN0IHsgaXNBdXRoZW50aWNhdGVkLCBoYXNQZXJtaXNzaW9uLCBzaWduT3V0IH0gPSB1c2VBdXRoKCk7DQogIGNvbnN0IGNhbk1hbmFnZSA9IGlzQXV0aGVudGljYXRlZCAmJiBoYXNQZXJtaXNzaW9uKCJsb2dzLm1hbmFnZSIpOw0KICBjb25zdCBbbWV0aG9kLCBzZXRNZXRob2RdID0gdXNlU3RhdGUoIiIpOw0KICBjb25zdCBbcmVzdWx0LCBzZXRSZXN1bHRdID0gdXNlU3RhdGUoIiIpOw0KICBjb25zdCBbZnJvbSwgc2V0RnJvbV0gPSB1c2VTdGF0ZSgiIik7DQogIGNvbnN0IFt0bywgc2V0VG9dID0gdXNlU3RhdGUoIiIpOw0KICBjb25zdCBbY2xlYXJEYXlzLCBzZXRDbGVhckRheXNdID0gdXNlU3RhdGUoMzApOw0KICBjb25zdCBbY2xlYXJDb25maXJtT3Blbiwgc2V0Q2xlYXJDb25maXJtT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7DQogIGNvbnN0IFtjbGVhckVycm9yLCBzZXRDbGVhckVycm9yXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgW2RldGFpbCwgc2V0RGV0YWlsXSA9IHVzZVN0YXRlKG51bGwpOw0KICBjb25zdCBbY2xlYXJpbmcsIHNldENsZWFyaW5nXSA9IHVzZVN0YXRlKGZhbHNlKTsNCiAgY29uc3QgW25vdGljZSwgc2V0Tm90aWNlXSA9IHVzZVN0YXRlKCIiKTsNCiAgY29uc3QgeyBzb3J0QnksIHNvcnREaXIsIHNvcnRMYWJlbCwgc29ydEhlYWRlciwgY2hhbmdlRmllbGQsIGNoYW5nZURpcmVjdGlvbiwgYmluZFBhZ2VSZXNldCB9ID0gdXNlQWRtaW5Tb3J0KHsNCiAgICBmaWVsZHM6IFNPUlRfRklFTERTLA0KICAgIGRlZmF1bHREaXJlY3Rpb25zOiBERUZBVUxUX1NPUlRfRElSDQogIH0pOw0KICBjb25zdCBsaXN0ID0gdXNlQWRtaW5MaXN0KHsNCiAgICBwYXRoOiAiL2FkbWluL2xvZ3MiLA0KICAgIGVuYWJsZWQ6IGNhbk1hbmFnZSwNCiAgICBmaWx0ZXJzOiB7IG1ldGhvZCwgcmVzdWx0LCBmcm9tLCB0bywgc29ydEJ5LCBzb3J0RGlyIH0sDQogICAgb25VbmF1dGhvcml6ZWQ6IHNpZ25PdXQNCiAgfSk7DQogIGNvbnN0IHsgaXRlbXMsIHRvdGFsLCBwYWdlLCBwYWdlU2l6ZSwgdG90YWxQYWdlcywgc2VhcmNoLCBzZXRTZWFyY2gsIHN1Ym1pdFNlYXJjaCwgc2V0UGFnZSwgc2V0UGFnZVNpemUsIGJ1c3ksIGVycm9yLCBzZXRFcnJvciwgcmVsb2FkIH0gPSBsaXN0Ow0KICBiaW5kUGFnZVJlc2V0KCgpID0+IHNldFBhZ2UoMSkpOw0KDQogIHVzZUVzY2FwZUtleShCb29sZWFuKGRldGFpbCB8fCBjbGVhckNvbmZpcm1PcGVuKSwgKCkgPT4gew0KICAgIGlmIChjbGVhckNvbmZpcm1PcGVuKSBzZXRDbGVhckNvbmZpcm1PcGVuKGZhbHNlKTsNCiAgICBlbHNlIHNldERldGFpbChudWxsKTsNCiAgfSk7DQoNCiAgY29uc3Qgc3RhdHMgPSBsaXN0LmRhdGE/LnN0YXRzID8/IHsgdG90YWxDYWxsczogMCwgZmFpbGVkQ2FsbHM6IDAsIGF2ZXJhZ2VEdXJhdGlvbk1zOiAwLCBjYWxsc1RvZGF5OiAwLCB0b3BFbmRwb2ludHM6IFtdIH07DQoNCiAgY29uc3QgcmVzZXRGaWx0ZXJzID0gKCkgPT4gew0KICAgIHNldE1ldGhvZCgiIik7IHNldFJlc3VsdCgiIik7IHNldFNlYXJjaCgiIik7IHN1Ym1pdFNlYXJjaCgiIik7IHNldEZyb20oIiIpOyBzZXRUbygiIik7DQogICAgc2V0UGFnZSgxKTsNCiAgfTsNCg0KICBjb25zdCBvcGVuRGV0YWlsID0gYXN5bmMgKGlkKSA9PiB7DQogICAgdHJ5IHsNCiAgICAgIGNvbnN0IGxvZyA9IGF3YWl0IGFwaVJlcXVlc3QoYC9hZG1pbi9sb2dzLyR7aWR9YCk7DQogICAgICBzZXREZXRhaWwobG9nKTsNCiAgICB9IGNhdGNoIChyZXF1ZXN0RXJyb3IpIHsNCiAgICAgIHNldEVycm9yKHJlcXVlc3RFcnJvci5tZXNzYWdlKTsNCiAgICB9DQogIH07DQoNCiAgY29uc3QgY2xlYXJMb2dzID0gYXN5bmMgKCkgPT4gew0KICAgIHNldENsZWFyaW5nKHRydWUpOw0KICAgIHNldE5vdGljZSgiIik7DQogICAgc2V0Q2xlYXJFcnJvcigiIik7DQogICAgdHJ5IHsNCiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgYXBpUmVxdWVzdChgL2FkbWluL2xvZ3MvY2xlYXI/b2xkZXJUaGFuRGF5cz0ke2NsZWFyRGF5c31gLCB7IG1ldGhvZDogIkRFTEVURSIgfSk7DQogICAgICBzZXROb3RpY2UoYOW3sua4heeQhiAke3Jlc3BvbnNlLmRlbGV0ZWR9IOadoeaXpeW/l+OAgmApOw0KICAgICAgc2V0Q2xlYXJDb25maXJtT3BlbihmYWxzZSk7DQogICAgICBzZXREZXRhaWwobnVsbCk7DQogICAgICBzZXRQYWdlKDEpOw0KICAgICAgcmVsb2FkKCk7DQogICAgfSBjYXRjaCAocmVxdWVzdEVycm9yKSB7DQogICAgICBzZXRDbGVhckVycm9yKHJlcXVlc3RFcnJvci5tZXNzYWdlKTsNCiAgICB9IGZpbmFsbHkgew0KICAgICAgc2V0Q2xlYXJpbmcoZmFsc2UpOw0KICAgIH0NCiAgfTsNCg0KICByZXR1cm4gPGRpdiBjbGFzc05hbWU9ImFkbWluLXNoZWxsIGxvZ3MtYWRtaW4tc2hlbGwiPg0KICAgIDxBZG1pbkhlYWRpbmcgZXllYnJvdz0iUVVBTlRIVUIgQURNSU4gwrcgQVBJIExPR1MiIHRpdGxlPXs8PkFQSSDml6Xlv5fnrqHnkIY8Lz59IGRlc2NyaXB0aW9uPXs8PuaJgOaciSAvYXBpIOivt+axgumDveS8muiHquWKqOWGmeWFpeaXpeW/l+ihqO+8jOWPr+aMieaWueazleOAgee7k+aenOOAgei3r+W+hOOAgeeUqOaIt+S4juaXtumXtOajgOe0ouOAgjwvPn0gYmFja1RvPSIvYWRtaW4iIC8+DQoNCiAgICA8QWRtaW5QZXJtaXNzaW9uTm90aWNlIHNpZ25lZEluPXtpc0F1dGhlbnRpY2F0ZWR9IGFsbG93ZWQ9e2Nhbk1hbmFnZX0gZmVhdHVyZT0iQVBJIOaXpeW/l+euoeeQhiIgLz4NCg0KICAgIHtjYW5NYW5hZ2UgJiYgPD4NCiAgICAgIDxBZG1pbkZlZWRiYWNrIGVycm9yPXtlcnJvcn0gbm90aWNlPXtub3RpY2V9IC8+DQoNCiAgICAgIDxTdGF0Q2FyZHMgaXRlbXM9e1sNCiAgICAgICAgeyBsYWJlbDogIuiwg+eUqOaAu+aVsCIsIHZhbHVlOiBmb3JtYXRDb3VudChzdGF0cy50b3RhbENhbGxzKSB9LA0KICAgICAgICB7IGxhYmVsOiAi5aSx6LSl6K+35rGCIiwgdmFsdWU6IGZvcm1hdENvdW50KHN0YXRzLmZhaWxlZENhbGxzKSB9LA0KICAgICAgICB7IGxhYmVsOiAi5bmz5Z2H6ICX5pe2IiwgdmFsdWU6IGZvcm1hdE1pbGxpc2Vjb25kcyhzdGF0cy5hdmVyYWdlRHVyYXRpb25NcykgfSwNCiAgICAgICAgeyBsYWJlbDogIuS7iuaXpeiwg+eUqCIsIHZhbHVlOiBmb3JtYXRDb3VudChzdGF0cy5jYWxsc1RvZGF5KSB9DQogICAgICBdfSAvPg0KDQogICAgICB7c3RhdHMudG9wRW5kcG9pbnRzLmxlbmd0aCA+IDAgJiYgPGRpdiBjbGFzc05hbWU9ImxvZ3MtdG9wLWVuZHBvaW50cyI+DQogICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ibG9ncy10b3AtdGl0bGUiPueDremXqOaOpeWPozwvc3Bhbj4NCiAgICAgICAge3N0YXRzLnRvcEVuZHBvaW50cy5tYXAoKGl0ZW0pID0+IDxzcGFuIGNsYXNzTmFtZT0ibG9ncy10b3AtaXRlbSIga2V5PXtpdGVtLnBhdGh9Pg0KICAgICAgICAgIDxjb2RlPntpdGVtLnBhdGh9PC9jb2RlPjxiPntpdGVtLmNvdW50fTwvYj4NCiAgICAgICAgPC9zcGFuPil9DQogICAgICA8L2Rpdj59DQoNCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJsb2dzLWFkbWluLXRvb2xiYXIiPg0KICAgICAgICA8QWRtaW5TZWFyY2hGb3JtIHZhbHVlPXtzZWFyY2h9IG9uQ2hhbmdlPXtzZXRTZWFyY2h9IG9uU3VibWl0PXtzdWJtaXRTZWFyY2h9DQogICAgICAgICAgcGxhY2Vob2xkZXI9IuaQnOe0oui3r+W+hOOAgemCrueuseaIliBJUOKApiIgaW5wdXRMYWJlbD0i5pCc57SiIEFQSSDml6Xlv5ciIGJ1c3k9e2J1c3l9IC8+DQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJsb2dzLWFkbWluLWZpbHRlcnMiPg0KICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImxvZ3MtZmlsdGVyIj7mlrnms5UNCiAgICAgICAgICAgIDxzZWxlY3QgdmFsdWU9e21ldGhvZH0gb25DaGFuZ2U9eyhldmVudCkgPT4geyBzZXRNZXRob2QoZXZlbnQudGFyZ2V0LnZhbHVlKTsgc2V0UGFnZSgxKTsgfX0+DQogICAgICAgICAgICAgIHtNRVRIT0RfT1BUSU9OUy5tYXAoKFt2YWx1ZSwgbGFiZWxdKSA9PiA8b3B0aW9uIHZhbHVlPXt2YWx1ZX0ga2V5PXt2YWx1ZSB8fCAiYWxsLW1ldGhvZCJ9PntsYWJlbH08L29wdGlvbj4pfQ0KICAgICAgICAgICAgPC9zZWxlY3Q+DQogICAgICAgICAgPC9sYWJlbD4NCiAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsb2dzLWZpbHRlciI+57uT5p6cDQogICAgICAgICAgICA8c2VsZWN0IHZhbHVlPXtyZXN1bHR9IG9uQ2hhbmdlPXsoZXZlbnQpID0+IHsgc2V0UmVzdWx0KGV2ZW50LnRhcmdldC52YWx1ZSk7IHNldFBhZ2UoMSk7IH19Pg0KICAgICAgICAgICAgICB7UkVTVUxUX09QVElPTlMubWFwKChbdmFsdWUsIGxhYmVsXSkgPT4gPG9wdGlvbiB2YWx1ZT17dmFsdWV9IGtleT17dmFsdWUgfHwgImFsbC1yZXN1bHQifT57bGFiZWx9PC9vcHRpb24+KX0NCiAgICAgICAgICAgIDwvc2VsZWN0Pg0KICAgICAgICAgIDwvbGFiZWw+DQogICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibG9ncy1maWx0ZXIiPui1t+Wniw0KICAgICAgICAgICAgPGlucHV0IHR5cGU9ImRhdGUiIHZhbHVlPXtmcm9tfSBvbkNoYW5nZT17KGV2ZW50KSA9PiB7IHNldEZyb20oZXZlbnQudGFyZ2V0LnZhbHVlKTsgc2V0UGFnZSgxKTsgfX0gLz4NCiAgICAgICAgICA8L2xhYmVsPg0KICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImxvZ3MtZmlsdGVyIj7miKrmraINCiAgICAgICAgICAgIDxpbnB1dCB0eXBlPSJkYXRlIiB2YWx1ZT17dG99IG9uQ2hhbmdlPXsoZXZlbnQpID0+IHsgc2V0VG8oZXZlbnQudGFyZ2V0LnZhbHVlKTsgc2V0UGFnZSgxKTsgfX0gLz4NCiAgICAgICAgICA8L2xhYmVsPg0KICAgICAgICAgIDxBZG1pblNvcnRTZWxlY3RzIGZpZWxkcz17U09SVF9GSUVMRFN9IHNvcnRCeT17c29ydEJ5fSBzb3J0RGlyPXtzb3J0RGlyfQ0KICAgICAgICAgICAgb25GaWVsZENoYW5nZT17Y2hhbmdlRmllbGR9IG9uRGlyZWN0aW9uQ2hhbmdlPXtjaGFuZ2VEaXJlY3Rpb259IC8+DQogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIiBvbkNsaWNrPXtyZXNldEZpbHRlcnN9PumHjee9rjwvYnV0dG9uPg0KICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ1dHRvbiBidXR0b24tb3V0bGluZSIgZGlzYWJsZWQ9e2J1c3l9IG9uQ2xpY2s9e3JlbG9hZH0+5Yi35pawPC9idXR0b24+DQogICAgICAgIDwvZGl2Pg0KICAgICAgPC9kaXY+DQoNCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJsb2dzLWFkbWluLWFjdGlvbnMiPg0KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibG9ncy1hZG1pbi1hY3Rpb24tbGVmdCI+DQogICAgICAgICAgPFBhZ2VTaXplU2VsZWN0IHZhbHVlPXtwYWdlU2l6ZX0gb25DaGFuZ2U9e3NldFBhZ2VTaXplfSAvPg0KICAgICAgICAgIDxhIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIGxvZ3Mtc3dhZ2dlci1saW5rIiBocmVmPXtTV0FHR0VSX1VSTH0gdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9yZWZlcnJlciI+U3dhZ2dlciBBUEkg5paH5qGjIOKGlzwvYT4NCiAgICAgICAgPC9kaXY+DQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJsb2dzLWNsZWFyIj4NCiAgICAgICAgICA8c2VsZWN0IHZhbHVlPXtjbGVhckRheXN9IG9uQ2hhbmdlPXsoZXZlbnQpID0+IHNldENsZWFyRGF5cyhOdW1iZXIoZXZlbnQudGFyZ2V0LnZhbHVlKSl9IGFyaWEtbGFiZWw9Iua4heeQhuiMg+WbtCI+DQogICAgICAgICAgICB7Q0xFQVJfT1BUSU9OUy5tYXAoKFtkYXlzLCBsYWJlbF0pID0+IDxvcHRpb24gdmFsdWU9e2RheXN9IGtleT17ZGF5c30+e2xhYmVsfTwvb3B0aW9uPil9DQogICAgICAgICAgPC9zZWxlY3Q+DQogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIiBkaXNhYmxlZD17Y2xlYXJpbmd9DQogICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiB7IHNldERldGFpbChudWxsKTsgc2V0Q2xlYXJFcnJvcigiIik7IHNldENsZWFyQ29uZmlybU9wZW4odHJ1ZSk7IH19PuaJp+ihjOa4heeQhjwvYnV0dG9uPg0KICAgICAgICA8L2Rpdj4NCiAgICAgIDwvZGl2Pg0KDQogICAgICB7YnVzeSAmJiA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tbG9hZGluZyI+5q2j5Zyo5Yqg6L295pel5b+X4oCmPC9kaXY+fQ0KICAgICAgeyFidXN5ICYmIGl0ZW1zLmxlbmd0aCA9PT0gMCAmJiAhZXJyb3IgJiYgPGRpdiBjbGFzc05hbWU9ImVtcHR5LXN0YXRlIj7msqHmnInnrKblkIjmnaHku7bnmoQgQVBJIOaXpeW/l+OAgjwvZGl2Pn0NCg0KICAgICAge2l0ZW1zLmxlbmd0aCA+IDAgJiYgPD4NCiAgICAgICAgPGRpdiBjbGFzc05hbWU9InRhYmxlLXNjcm9sbCBsb2dzLWFkbWluLXRhYmxlIj4NCiAgICAgICAgICA8dGFibGUgY2xhc3NOYW1lPSJkYXRhLXRhYmxlIj4NCiAgICAgICAgICAgIDx0aGVhZD4NCiAgICAgICAgICAgICAgPHRyPg0KICAgICAgICAgICAgICAgIHtTT1JUX0NPTFVNTlMubWFwKChbZmllbGQsIGxhYmVsXSkgPT4gc29ydEhlYWRlcihmaWVsZCwgbGFiZWwpKX0NCiAgICAgICAgICAgICAgICA8dGg+5pON5L2cPC90aD4NCiAgICAgICAgICAgICAgPC90cj4NCiAgICAgICAgICAgIDwvdGhlYWQ+DQogICAgICAgICAgICA8dGJvZHk+DQogICAgICAgICAgICAgIHtpdGVtcy5tYXAoKGxvZykgPT4gPHRyIGtleT17bG9nLmlkfT4NCiAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPSJvcmRlci10aW1lLWNlbGwiPntmb3JtYXRUaW1lKGxvZy5yZXF1ZXN0ZWRBdFV0Yyl9PC90ZD4NCiAgICAgICAgICAgICAgICA8dGQ+PHNwYW4gY2xhc3NOYW1lPXtgbG9nLW1ldGhvZCBsb2ctbWV0aG9kLSR7bG9nLm1ldGhvZC50b0xvd2VyQ2FzZSgpfWB9Pntsb2cubWV0aG9kfTwvc3Bhbj48L3RkPg0KICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9ImxvZ3MtcGF0aC1jZWxsIiB0aXRsZT17bG9nLnBhdGh9Pntsb2cucGF0aH08L3RkPg0KICAgICAgICAgICAgICAgIDx0ZD48c3BhbiBjbGFzc05hbWU9e3N0YXR1c0NsYXNzKGxvZy5zdGF0dXNDb2RlKX0+e2xvZy5zdGF0dXNDb2RlfTwvc3Bhbj48L3RkPg0KICAgICAgICAgICAgICAgIDx0ZCBjbGFzc05hbWU9Im9yZGVyLXRpbWUtY2VsbCI+e2Zvcm1hdE1pbGxpc2Vjb25kcyhsb2cuZHVyYXRpb25Ncyl9PC90ZD4NCiAgICAgICAgICAgICAgICA8dGQ+e2xvZy51c2VyRW1haWwgPz8gIuKAlCJ9PC90ZD4NCiAgICAgICAgICAgICAgICA8dGQgY2xhc3NOYW1lPSJvcmRlci10aW1lLWNlbGwiPntsb2cuY2xpZW50SXAgPz8gIuKAlCJ9PC90ZD4NCiAgICAgICAgICAgICAgICA8dGQ+PGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iZGV0YWlsLWxpbmsiIG9uQ2xpY2s9eygpID0+IG9wZW5EZXRhaWwobG9nLmlkKX0+6K+m5oOFPC9idXR0b24+PC90ZD4NCiAgICAgICAgICAgICAgPC90cj4pfQ0KICAgICAgICAgICAgPC90Ym9keT4NCiAgICAgICAgICA8L3RhYmxlPg0KICAgICAgICA8L2Rpdj4NCg0KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibG9ncy1hZG1pbi1jYXJkcyI+DQogICAgICAgICAge2l0ZW1zLm1hcCgobG9nKSA9PiA8YXJ0aWNsZSBjbGFzc05hbWU9ImxvZy1jYXJkIiBrZXk9e2xvZy5pZH0+DQogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibG9nLWNhcmQtdG9wIj4NCiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPXtgbG9nLW1ldGhvZCBsb2ctbWV0aG9kLSR7bG9nLm1ldGhvZC50b0xvd2VyQ2FzZSgpfWB9Pntsb2cubWV0aG9kfTwvc3Bhbj4NCiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPXtzdGF0dXNDbGFzcyhsb2cuc3RhdHVzQ29kZSl9Pntsb2cuc3RhdHVzQ29kZX08L3NwYW4+DQogICAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImRldGFpbC1saW5rIiBvbkNsaWNrPXsoKSA9PiBvcGVuRGV0YWlsKGxvZy5pZCl9PuivpuaDhTwvYnV0dG9uPg0KICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgICA8cCBjbGFzc05hbWU9ImxvZ3MtcGF0aC1jZWxsIj57bG9nLnBhdGh9PC9wPg0KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImxvZy1jYXJkLWZvb3QiPg0KICAgICAgICAgICAgICA8c3Bhbj57Zm9ybWF0VGltZShsb2cucmVxdWVzdGVkQXRVdGMpfTwvc3Bhbj4NCiAgICAgICAgICAgICAgPHNwYW4+e2Zvcm1hdE1pbGxpc2Vjb25kcyhsb2cuZHVyYXRpb25Ncyl9PC9zcGFuPg0KICAgICAgICAgICAgPC9kaXY+DQogICAgICAgICAgICA8cCBjbGFzc05hbWU9ImxvZy1jYXJkLW1ldGEiPntsb2cudXNlckVtYWlsID8/ICLljL/lkI0ifSDCtyB7bG9nLmNsaWVudElwID8/ICLmnKrnn6UgSVAifTwvcD4NCiAgICAgICAgICA8L2FydGljbGU+KX0NCiAgICAgICAgPC9kaXY+DQoNCiAgICAgICAgPEFkbWluUGFnaW5hdGlvbiBpbmZvPXtg56ysICR7cGFnZX0gLyAke3RvdGFsUGFnZXN9IOmhtSDCtyDlhbEgJHt0b3RhbH0g5p2h5pel5b+XIMK3IOaMiSR7c29ydExhYmVsfWB9DQogICAgICAgICAgcGFnZT17cGFnZX0gdG90YWxQYWdlcz17dG90YWxQYWdlc30gYnVzeT17YnVzeX0gb25QYWdlQ2hhbmdlPXtzZXRQYWdlfSAvPg0KICAgICAgPC8+fQ0KICAgIDwvPn0NCg0KICAgIDxBZG1pbkNvbmZpcm1EaWFsb2cgb3Blbj17Y2xlYXJDb25maXJtT3Blbn0NCiAgICAgIHRpdGxlPSLnoa7orqTmuIXnkIYgQVBJIOaXpeW/l++8nyINCiAgICAgIGRlc2NyaXB0aW9uPSLmuIXnkIblkI7lsIbml6Dms5XmgaLlpI3vvIzor7fnoa7orqTmnKzmrKHmk43kvZzojIPlm7TjgIIiDQogICAgICBzdW1tYXJ5PXt7IGxhYmVsOiAi5riF55CG6IyD5Zu0IiwgdmFsdWU6IGNsZWFyRGF5cyA9PT0gMCA/ICLlhajpg6ggQVBJIOaXpeW/lyIgOiBgJHtjbGVhckRheXN9IOWkqeWJjeeahCBBUEkg5pel5b+XYCB9fQ0KICAgICAgd2FybmluZz0i5q2k5pON5L2c5LiN5Y+v5pKk6ZSA44CCIg0KICAgICAgZXJyb3I9e2NsZWFyRXJyb3J9IGJ1c3k9e2NsZWFyaW5nfSBidXN5TGFiZWw9Iua4heeQhuS4reKApiIgY29uZmlybUxhYmVsPSLnoa7orqTmuIXnkIYiDQogICAgICB0aXRsZUlkPSJsb2ctY2xlYXItdGl0bGUiDQogICAgICBvbkNvbmZpcm09e2NsZWFyTG9nc30gb25DYW5jZWw9eygpID0+IHNldENsZWFyQ29uZmlybU9wZW4oZmFsc2UpfSAvPg0KDQogICAge2RldGFpbCAmJiA8QWRtaW5Nb2RhbCBjbGFzc05hbWU9ImxvZy1kZXRhaWwtbW9kYWwiIHRpdGxlPXtg5pel5b+X6K+m5oOFICMke2RldGFpbC5pZH1gfSBvbkNsb3NlPXsoKSA9PiBzZXREZXRhaWwobnVsbCl9Pg0KICAgICAgPHVsIGNsYXNzTmFtZT0ibG9nLWRldGFpbC1saXN0Ij4NCiAgICAgICAge1sNCiAgICAgICAgICBbIuivt+axguaXtumXtCIsIGZvcm1hdFRpbWUoZGV0YWlsLnJlcXVlc3RlZEF0VXRjKV0sDQogICAgICAgICAgWyLmlrnms5XkuI7ot6/lvoQiLCBgJHtkZXRhaWwubWV0aG9kfSAke2RldGFpbC5wYXRofWBdLA0KICAgICAgICAgIFsi6Lev55Sx5qih5p2/IiwgZGV0YWlsLnJvdXRlVGVtcGxhdGUgPz8gIuKAlCJdLA0KICAgICAgICAgIFsi5p+l6K+i5LiyIiwgZGV0YWlsLnF1ZXJ5U3RyaW5nIHx8ICLigJQiXSwNCiAgICAgICAgICBbIueKtuaAgeeggSIsIGAke2RldGFpbC5zdGF0dXNDb2RlfSDCtyAke2RldGFpbC5zdWNjZWVkZWQgPyAi5oiQ5YqfIiA6ICLlpLHotKUifWBdLA0KICAgICAgICAgIFsi6ICX5pe2IiwgZm9ybWF0TWlsbGlzZWNvbmRzKGRldGFpbC5kdXJhdGlvbk1zKV0sDQogICAgICAgICAgWyLnlKjmiLciLCBkZXRhaWwudXNlckVtYWlsID8/IChkZXRhaWwudXNlcklkID8gYOeUqOaItyAjJHtkZXRhaWwudXNlcklkfWAgOiAi5Yy/5ZCNIildLA0KICAgICAgICAgIFsi5p2l5rqQIElQIiwgZGV0YWlsLmNsaWVudElwID8/ICLigJQiXSwNCiAgICAgICAgICBbIlVzZXItQWdlbnQiLCBkZXRhaWwudXNlckFnZW50ID8/ICLigJQiXSwNCiAgICAgICAgICBbIuivt+axguS9kyIsIGRldGFpbC5yZXF1ZXN0Qm9keSB8fCAi4oCUIl0sDQogICAgICAgICAgWyLplJnor6/kv6Hmga8iLCBkZXRhaWwuZXJyb3JNZXNzYWdlIHx8ICLigJQiXQ0KICAgICAgICBdLm1hcCgoW2xhYmVsLCB2YWx1ZV0pID0+IDxsaSBrZXk9e2xhYmVsfT48c3Bhbj57bGFiZWx9PC9zcGFuPjxlbT57dmFsdWV9PC9lbT48L2xpPil9DQogICAgICA8L3VsPg0KICAgIDwvQWRtaW5Nb2RhbD59DQogIDwvZGl2PjsNCn0NCg==
+import { useState } from "react";
+import { apiRequest } from "../api";
+import { useAuth } from "../app-context";
+import { formatCount, formatMilliseconds, formatTime } from "../lib/format";
+import { statusToneClass } from "../lib/status";
+import { AdminConfirmDialog, AdminFeedback, AdminHeading, AdminModal, AdminPagination, AdminPermissionNotice, AdminSearchForm, PageSizeSelect, StatCards } from "../components/admin-ui";
+import { AdminSortSelects, useAdminSort } from "../components/admin-sort";
+import { useAdminList } from "../hooks/use-admin-list";
+import { useEscapeKey } from "../hooks/use-escape-key";
+
+const METHOD_OPTIONS = [["", "全部方法"], ["GET", "GET"], ["POST", "POST"], ["PUT", "PUT"], ["DELETE", "DELETE"], ["PATCH", "PATCH"]];
+const RESULT_OPTIONS = [["", "全部结果"], ["success", "成功"], ["failed", "失败"]];
+const CLEAR_OPTIONS = [[30, "清理 30 天前"], [7, "清理 7 天前"], [90, "清理 90 天前"], [0, "清空全部"]];
+const SORT_FIELDS = [["time", "请求时间"], ["duration", "耗时"], ["status", "状态码"], ["method", "方法"], ["path", "路径"], ["user", "用户"], ["ip", "来源 IP"]];
+const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "desc", method: "asc", path: "asc", user: "asc", ip: "asc" };
+const SORT_COLUMNS = [["time", "时间"], ["method", "方法"], ["path", "路径"], ["status", "状态"], ["duration", "耗时"], ["user", "用户"], ["ip", "来源 IP"]];
+const SWAGGER_URL = "http://122.51.32.81:8080/swagger/index.html";
+
+const statusClass = (statusCode) => statusCode >= 500
+  ? statusToneClass("error")
+  : statusCode >= 400 ? statusToneClass("warn") : statusToneClass("ok");
+
+export default function AdminLogsPage() {
+  const { isAuthenticated, hasPermission, signOut } = useAuth();
+  const canManage = isAuthenticated && hasPermission("logs.manage");
+  const [method, setMethod] = useState("");
+  const [result, setResult] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [clearDays, setClearDays] = useState(30);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [clearError, setClearError] = useState("");
+  const [detail, setDetail] = useState(null);
+  const [clearing, setClearing] = useState(false);
+  const [notice, setNotice] = useState("");
+  const { sortBy, sortDir, sortLabel, sortHeader, changeField, changeDirection, bindPageReset } = useAdminSort({
+    fields: SORT_FIELDS,
+    defaultDirections: DEFAULT_SORT_DIR
+  });
+  const list = useAdminList({
+    path: "/admin/logs",
+    enabled: canManage,
+    filters: { method, result, from, to, sortBy, sortDir },
+    onUnauthorized: signOut
+  });
+  const { items, total, page, pageSize, totalPages, search, setSearch, submitSearch, setPage, setPageSize, busy, error, setError, reload } = list;
+  bindPageReset(() => setPage(1));
+
+  useEscapeKey(Boolean(detail || clearConfirmOpen), () => {
+    if (clearConfirmOpen) setClearConfirmOpen(false);
+    else setDetail(null);
+  });
+
+  const stats = list.data?.stats ?? { totalCalls: 0, failedCalls: 0, averageDurationMs: 0, callsToday: 0, topEndpoints: [] };
+
+  const resetFilters = () => {
+    setMethod(""); setResult(""); setSearch(""); submitSearch(""); setFrom(""); setTo("");
+    setPage(1);
+  };
+
+  const openDetail = async (id) => {
+    try {
+      const log = await apiRequest(`/admin/logs/${id}`);
+      setDetail(log);
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
+
+  const clearLogs = async () => {
+    setClearing(true);
+    setNotice("");
+    setClearError("");
+    try {
+      const response = await apiRequest(`/admin/logs/clear?olderThanDays=${clearDays}`, { method: "DELETE" });
+      setNotice(`已清理 ${response.deleted} 条日志。`);
+      setClearConfirmOpen(false);
+      setDetail(null);
+      setPage(1);
+      reload();
+    } catch (requestError) {
+      setClearError(requestError.message);
+    } finally {
+      setClearing(false);
+    }
+  };
+
+  return <div className="admin-shell logs-admin-shell">
+    <AdminHeading eyebrow="QUANTHUB ADMIN · API LOGS" title={<>API 日志管理</>} description={<>所有 /api 请求都会自动写入日志表，可按方法、结果、路径、用户与时间检索。</>} backTo="/admin" />
+
+    <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="API 日志管理" />
+
+    {canManage && <>
+      <AdminFeedback error={error} notice={notice} />
+
+      <StatCards items={[
+        { label: "调用总数", value: formatCount(stats.totalCalls) },
+        { label: "失败请求", value: formatCount(stats.failedCalls) },
+        { label: "平均耗时", value: formatMilliseconds(stats.averageDurationMs) },
+        { label: "今日调用", value: formatCount(stats.callsToday) }
+      ]} />
+
+      {stats.topEndpoints.length > 0 && <div className="logs-top-endpoints">
+        <span className="logs-top-title">热门接口</span>
+        {stats.topEndpoints.map((item) => <span className="logs-top-item" key={item.path}>
+          <code>{item.path}</code><b>{item.count}</b>
+        </span>)}
+      </div>}
+
+      <div className="logs-admin-toolbar">
+        <AdminSearchForm value={search} onChange={setSearch} onSubmit={submitSearch}
+          placeholder="搜索路径、邮箱或 IP…" inputLabel="搜索 API 日志" busy={busy} />
+        <div className="logs-admin-filters">
+          <label className="logs-filter">方法
+            <select value={method} onChange={(event) => { setMethod(event.target.value); setPage(1); }}>
+              {METHOD_OPTIONS.map(([value, label]) => <option value={value} key={value || "all-method"}>{label}</option>)}
+            </select>
+          </label>
+          <label className="logs-filter">结果
+            <select value={result} onChange={(event) => { setResult(event.target.value); setPage(1); }}>
+              {RESULT_OPTIONS.map(([value, label]) => <option value={value} key={value || "all-result"}>{label}</option>)}
+            </select>
+          </label>
+          <label className="logs-filter">起始
+            <input type="date" value={from} onChange={(event) => { setFrom(event.target.value); setPage(1); }} />
+          </label>
+          <label className="logs-filter">截止
+            <input type="date" value={to} onChange={(event) => { setTo(event.target.value); setPage(1); }} />
+          </label>
+          <AdminSortSelects fields={SORT_FIELDS} sortBy={sortBy} sortDir={sortDir}
+            onFieldChange={changeField} onDirectionChange={changeDirection} />
+          <button type="button" className="button button-outline" onClick={resetFilters}>重置</button>
+          <button type="button" className="button button-outline" disabled={busy} onClick={reload}>刷新</button>
+        </div>
+      </div>
+
+      <div className="logs-admin-actions">
+        <div className="logs-admin-action-left">
+          <PageSizeSelect value={pageSize} onChange={setPageSize} />
+          <a className="button button-outline logs-swagger-link" href={SWAGGER_URL} target="_blank" rel="noreferrer">Swagger API 文档 ↗</a>
+        </div>
+        <div className="logs-clear">
+          <select value={clearDays} onChange={(event) => setClearDays(Number(event.target.value))} aria-label="清理范围">
+            {CLEAR_OPTIONS.map(([days, label]) => <option value={days} key={days}>{label}</option>)}
+          </select>
+          <button type="button" className="button button-outline" disabled={clearing}
+            onClick={() => { setDetail(null); setClearError(""); setClearConfirmOpen(true); }}>执行清理</button>
+        </div>
+      </div>
+
+      {busy && <div className="admin-loading">正在加载日志…</div>}
+      {!busy && items.length === 0 && !error && <div className="empty-state">没有符合条件的 API 日志。</div>}
+
+      {items.length > 0 && <>
+        <div className="table-scroll logs-admin-table">
+          <table className="data-table">
+            <thead>
+              <tr>
+                {SORT_COLUMNS.map(([field, label]) => sortHeader(field, label))}
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((log) => <tr key={log.id}>
+                <td className="order-time-cell">{formatTime(log.requestedAtUtc)}</td>
+                <td><span className={`log-method log-method-${log.method.toLowerCase()}`}>{log.method}</span></td>
+                <td className="logs-path-cell" title={log.path}>{log.path}</td>
+                <td><span className={statusClass(log.statusCode)}>{log.statusCode}</span></td>
+                <td className="order-time-cell">{formatMilliseconds(log.durationMs)}</td>
+                <td>{log.userEmail ?? "—"}</td>
+                <td className="order-time-cell">{log.clientIp ?? "—"}</td>
+                <td><button type="button" className="detail-link" onClick={() => openDetail(log.id)}>详情</button></td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="logs-admin-cards">
+          {items.map((log) => <article className="log-card" key={log.id}>
+            <div className="log-card-top">
+              <span className={`log-method log-method-${log.method.toLowerCase()}`}>{log.method}</span>
+              <span className={statusClass(log.statusCode)}>{log.statusCode}</span>
+              <button type="button" className="detail-link" onClick={() => openDetail(log.id)}>详情</button>
+            </div>
+            <p className="logs-path-cell">{log.path}</p>
+            <div className="log-card-foot">
+              <span>{formatTime(log.requestedAtUtc)}</span>
+              <span>{formatMilliseconds(log.durationMs)}</span>
+            </div>
+            <p className="log-card-meta">{log.userEmail ?? "匿名"} · {log.clientIp ?? "未知 IP"}</p>
+          </article>)}
+        </div>
+
+        <AdminPagination info={`第 ${page} / ${totalPages} 页 · 共 ${total} 条日志 · 按${sortLabel}`}
+          page={page} totalPages={totalPages} busy={busy} onPageChange={setPage} />
+      </>}
+    </>}
+
+    <AdminConfirmDialog open={clearConfirmOpen}
+      title="确认清理 API 日志？"
+      description="清理后将无法恢复，请确认本次操作范围。"
+      summary={{ label: "清理范围", value: clearDays === 0 ? "全部 API 日志" : `${clearDays} 天前的 API 日志` }}
+      warning="此操作不可撤销。"
+      error={clearError} busy={clearing} busyLabel="清理中…" confirmLabel="确认清理"
+      titleId="log-clear-title"
+      onConfirm={clearLogs} onCancel={() => setClearConfirmOpen(false)} />
+
+    {detail && <AdminModal className="log-detail-modal" title={`日志详情 #${detail.id}`} onClose={() => setDetail(null)}>
+      <ul className="log-detail-list">
+        {[
+          ["请求时间", formatTime(detail.requestedAtUtc)],
+          ["方法与路径", `${detail.method} ${detail.path}`],
+          ["路由模板", detail.routeTemplate ?? "—"],
+          ["查询串", detail.queryString || "—"],
+          ["状态码", `${detail.statusCode} · ${detail.succeeded ? "成功" : "失败"}`],
+          ["耗时", formatMilliseconds(detail.durationMs)],
+          ["用户", detail.userEmail ?? (detail.userId ? `用户 #${detail.userId}` : "匿名")],
+          ["来源 IP", detail.clientIp ?? "—"],
+          ["User-Agent", detail.userAgent ?? "—"],
+          ["请求体", detail.requestBody || "—"],
+          ["错误信息", detail.errorMessage || "—"]
+        ].map(([label, value]) => <li key={label}><span>{label}</span><em>{value}</em></li>)}
+      </ul>
+    </AdminModal>}
+  </div>;
+}

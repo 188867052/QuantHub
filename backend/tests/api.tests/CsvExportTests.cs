@@ -1,1 +1,31 @@
-dXNpbmcgU3lzdGVtLlRleHQ7CnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKdXNpbmcgWHVuaXQ7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlRlc3RzOwoKLy8vIDxzdW1tYXJ5PkxvY2tzIHRoZSBzaGFyZWQgQ1NWIHdyaXRlcjogVVRGLTggQk9NLCBDUkxGIHJvd3MgYW5kIFJGQy1zdHlsZSBlc2NhcGluZy48L3N1bW1hcnk+CnB1YmxpYyBjbGFzcyBDc3ZFeHBvcnRUZXN0cwp7CiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIEJ1aWxkU3RyZWFtX1dyaXRlc0JvbUhlYWRlckFuZFJvd3MoKQogICAgewogICAgICAgIHVzaW5nIHZhciBzdHJlYW0gPSBDc3ZFeHBvcnQuQnVpbGRTdHJlYW0oWyJhIiwgImIiXSwgW1siMSIsICJ4Il0sIFsiMiIsICJ5Il1dKTsKICAgICAgICB2YXIgYnl0ZXMgPSBzdHJlYW0uVG9BcnJheSgpOwoKICAgICAgICBBc3NlcnQuRXF1YWwoMHhFRiwgYnl0ZXNbMF0pOwogICAgICAgIEFzc2VydC5FcXVhbCgweEJCLCBieXRlc1sxXSk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKDB4QkYsIGJ5dGVzWzJdKTsKICAgICAgICBBc3NlcnQuRXF1YWwoImEsYlxyXG4xLHhcclxuMix5XHJcbiIsIEVuY29kaW5nLlVURjguR2V0U3RyaW5nKGJ5dGVzLCAzLCBieXRlcy5MZW5ndGggLSAzKSk7CiAgICB9CgogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCBFc2NhcGVfUXVvdGVzQ29tbWFRdW90ZUFuZE5ld2xpbmUoKQogICAgewogICAgICAgIEFzc2VydC5FcXVhbCgicGxhaW4iLCBDc3ZFeHBvcnQuRXNjYXBlKCJwbGFpbiIpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoIiIsIENzdkV4cG9ydC5Fc2NhcGUoIiIpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoIlwiYSxiXCIiLCBDc3ZFeHBvcnQuRXNjYXBlKCJhLGIiKSk7CiAgICAgICAgQXNzZXJ0LkVxdWFsKCJcImFcIlwiYlwiIiwgQ3N2RXhwb3J0LkVzY2FwZSgiYVwiYiIpKTsKICAgICAgICBBc3NlcnQuRXF1YWwoIlwiYVxuYlwiIiwgQ3N2RXhwb3J0LkVzY2FwZSgiYVxuYiIpKTsKICAgIH0KfQo=
+using System.Text;
+using QuantHub.Api.Infrastructure;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>Locks the shared CSV writer: UTF-8 BOM, CRLF rows and RFC-style escaping.</summary>
+public class CsvExportTests
+{
+    [Fact]
+    public void BuildStream_WritesBomHeaderAndRows()
+    {
+        using var stream = CsvExport.BuildStream(["a", "b"], [["1", "x"], ["2", "y"]]);
+        var bytes = stream.ToArray();
+
+        Assert.Equal(0xEF, bytes[0]);
+        Assert.Equal(0xBB, bytes[1]);
+        Assert.Equal(0xBF, bytes[2]);
+        Assert.Equal("a,b\r\n1,x\r\n2,y\r\n", Encoding.UTF8.GetString(bytes, 3, bytes.Length - 3));
+    }
+
+    [Fact]
+    public void Escape_QuotesCommaQuoteAndNewline()
+    {
+        Assert.Equal("plain", CsvExport.Escape("plain"));
+        Assert.Equal("", CsvExport.Escape(""));
+        Assert.Equal("\"a,b\"", CsvExport.Escape("a,b"));
+        Assert.Equal("\"a\"\"b\"", CsvExport.Escape("a\"b"));
+        Assert.Equal("\"a\nb\"", CsvExport.Escape("a\nb"));
+    }
+}

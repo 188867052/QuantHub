@@ -1,1 +1,39 @@
-dXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5EYXRhOwp1c2luZyBRdWFudEh1Yi5BcGkuTW9kZWxzOwoKbmFtZXNwYWNlIFF1YW50SHViLkFwaS5TZXJ2aWNlczsKCi8vLyA8c3VtbWFyeT4KLy8vIOWVhuWTgeebruW9leacjeWKoe+8muaVsOaNruWujOWFqOadpeiHquaVsOaNruW6kyBPZmZlcnMg6KGo77yI55Sx5Yid5aeL5YyW6ISa5pys5a+85YWl44CB5ZCO5Y+w5ZWG5ZOB566h55CG57u05oqk77yJ44CCCi8vLyDmj5DkvpvkuIrmnrbov4fmu6TkuI7liIbnsbvmuIXljZXvvIzkvpvliY3lj7DlsZXnpLrkuI7orqLljZXorqHku7flpI3nlKjjgIIKLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBPZmZlclByaWNpbmdTZXJ2aWNlKEFwcERiQ29udGV4dCBkYikKewogICAgLy8vIDxzdW1tYXJ5PuWFqOmDqOWVhuWTge+8iOWQq+S4i+aetu+8ie+8jOaMieWxleekuumhuuW6j++8jOS+m+WQjuWPsOWVhuWTgeeuoeeQhumhteS9v+eUqOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBhc3luYyBUYXNrPExpc3Q8T2ZmZXI+PiBHZXRBbGxPZmZlcnNBc3luYyhDYW5jZWxsYXRpb25Ub2tlbiBjdCA9IGRlZmF1bHQpCiAgICAgICAgPT4gYXdhaXQgZGIuT2ZmZXJzLkFzTm9UcmFja2luZygpCiAgICAgICAgICAgIC5PcmRlckJ5KHggPT4geC5Tb3J0T3JkZXIpLlRoZW5CeSh4ID0+IHguSWQpCiAgICAgICAgICAgIC5Ub0xpc3RBc3luYyhjdCk7CgogICAgLy8vIDxzdW1tYXJ5PuS7heS4iuaetuWVhuWTge+8iOaMieWxleekuumhuuW6j++8ie+8jOS+m+WJjeWPsOebruW9leS4juiuouWNleiuoeS7t+S9v+eUqOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBhc3luYyBUYXNrPExpc3Q8T2ZmZXJEZWZpbml0aW9uPj4gR2V0QWN0aXZlT2ZmZXJzQXN5bmMoQ2FuY2VsbGF0aW9uVG9rZW4gY3QgPSBkZWZhdWx0KQogICAgewogICAgICAgIHZhciBvZmZlcnMgPSBhd2FpdCBkYi5PZmZlcnMuQXNOb1RyYWNraW5nKCkKICAgICAgICAgICAgLldoZXJlKHggPT4geC5Jc0FjdGl2ZSkKICAgICAgICAgICAgLk9yZGVyQnkoeCA9PiB4LlNvcnRPcmRlcikuVGhlbkJ5KHggPT4geC5JZCkKICAgICAgICAgICAgLlRvTGlzdEFzeW5jKGN0KTsKICAgICAgICByZXR1cm4gb2ZmZXJzLlNlbGVjdCh4ID0+IHguVG9EZWZpbml0aW9uKCkpLlRvTGlzdCgpOwogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7lhajpg6jllYblk4HmjIkgSWQg57Si5byV77yI5ZCr5LiL5p6277yJ77yM55So5LqO5Yy65YiG44CM5bey5LiL5p6244CN5LiO44CM57yW5Y+35peg5pWI44CN44CCPC9zdW1tYXJ5PgogICAgcHVibGljIGFzeW5jIFRhc2s8SVJlYWRPbmx5RGljdGlvbmFyeTxzdHJpbmcsIE9mZmVyRGVmaW5pdGlvbj4+IEdldEFsbEJ5SWRBc3luYyhDYW5jZWxsYXRpb25Ub2tlbiBjdCA9IGRlZmF1bHQpCiAgICAgICAgPT4gKGF3YWl0IEdldEFsbE9mZmVyc0FzeW5jKGN0KSkuVG9EaWN0aW9uYXJ5KHggPT4geC5JZCwgeCA9PiB4LlRvRGVmaW5pdGlvbigpLCBTdHJpbmdDb21wYXJlci5PcmRpbmFsSWdub3JlQ2FzZSk7CgogICAgLy8vIDxzdW1tYXJ5PuWIhuexu+a4heWNle+8jOaMieWxleekuumhuuW6j+OAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBhc3luYyBUYXNrPElSZWFkT25seUxpc3Q8c3RyaW5nPj4gR2V0Q2F0ZWdvcmllc0FzeW5jKENhbmNlbGxhdGlvblRva2VuIGN0ID0gZGVmYXVsdCkKICAgICAgICA9PiBhd2FpdCBkYi5PZmZlckNhdGVnb3JpZXMuQXNOb1RyYWNraW5nKCkKICAgICAgICAgICAgLk9yZGVyQnkoeCA9PiB4LlNvcnRPcmRlcikuVGhlbkJ5KHggPT4geC5OYW1lKQogICAgICAgICAgICAuU2VsZWN0KHggPT4geC5OYW1lKQogICAgICAgICAgICAuVG9MaXN0QXN5bmMoY3QpOwp9Cg==
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services;
+
+/// <summary>
+/// 商品目录服务：数据完全来自数据库 Offers 表（由初始化脚本导入、后台商品管理维护）。
+/// 提供上架过滤与分类清单，供前台展示与订单计价复用。
+/// </summary>
+public sealed class OfferPricingService(AppDbContext db)
+{
+    /// <summary>全部商品（含下架），按展示顺序，供后台商品管理页使用。</summary>
+    public async Task<List<Offer>> GetAllOffersAsync(CancellationToken ct = default)
+        => await db.Offers.AsNoTracking()
+            .OrderBy(x => x.SortOrder).ThenBy(x => x.Id)
+            .ToListAsync(ct);
+
+    /// <summary>仅上架商品（按展示顺序），供前台目录与订单计价使用。</summary>
+    public async Task<List<OfferDefinition>> GetActiveOffersAsync(CancellationToken ct = default)
+    {
+        var offers = await db.Offers.AsNoTracking()
+            .Where(x => x.IsActive)
+            .OrderBy(x => x.SortOrder).ThenBy(x => x.Id)
+            .ToListAsync(ct);
+        return offers.Select(x => x.ToDefinition()).ToList();
+    }
+
+    /// <summary>全部商品按 Id 索引（含下架），用于区分「已下架」与「编号无效」。</summary>
+    public async Task<IReadOnlyDictionary<string, OfferDefinition>> GetAllByIdAsync(CancellationToken ct = default)
+        => (await GetAllOffersAsync(ct)).ToDictionary(x => x.Id, x => x.ToDefinition(), StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>分类清单，按展示顺序。</summary>
+    public async Task<IReadOnlyList<string>> GetCategoriesAsync(CancellationToken ct = default)
+        => await db.OfferCategories.AsNoTracking()
+            .OrderBy(x => x.SortOrder).ThenBy(x => x.Name)
+            .Select(x => x.Name)
+            .ToListAsync(ct);
+}

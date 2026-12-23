@@ -1,1 +1,39 @@
-aW1wb3J0IHsgTGluayB9IGZyb20gInJlYWN0LXJvdXRlci1kb20iOw0KaW1wb3J0IHsgdXNlQXV0aCB9IGZyb20gIi4uL2FwcC1jb250ZXh0IjsNCmltcG9ydCB7IHVzZVB1cmNoYXNlIH0gZnJvbSAiLi4vcHVyY2hhc2UtY29udGV4dCI7DQppbXBvcnQgeyBBZG1pblBlcm1pc3Npb25Ob3RpY2UsIEFkbWluSGVhZGluZyB9IGZyb20gIi4uL2NvbXBvbmVudHMvYWRtaW4tdWkiOw0KaW1wb3J0IHsgQWRtaW5OYXZJY29uIH0gZnJvbSAiLi4vY29tcG9uZW50cy9hZG1pbi1uYXYtaWNvbiI7DQppbXBvcnQgeyBjYW5PcGVuQWRtaW5Db25zb2xlLCBmaWx0ZXJOYXZHcm91cHMgfSBmcm9tICIuLi9hZG1pbi1uYXYtY29uZmlnIjsNCg0KZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQWRtaW5PdmVydmlld1BhZ2UoKSB7DQogIGNvbnN0IHsgaXNBdXRoZW50aWNhdGVkLCBoYXNQZXJtaXNzaW9uIH0gPSB1c2VBdXRoKCk7DQogIGNvbnN0IHsgcHVyY2hhc2VFbmFibGVkIH0gPSB1c2VQdXJjaGFzZSgpOw0KICBjb25zdCBjYW5PcGVuQWRtaW4gPSBjYW5PcGVuQWRtaW5Db25zb2xlKGhhc1Blcm1pc3Npb24pOw0KICBjb25zdCBncm91cHMgPSBmaWx0ZXJOYXZHcm91cHMoaGFzUGVybWlzc2lvbiwgcHVyY2hhc2VFbmFibGVkKS5maWx0ZXIoKGdyb3VwKSA9PiBncm91cC5pdGVtcz8ubGVuZ3RoKTsNCg0KICByZXR1cm4gKA0KICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1zaGVsbCI+DQogICAgICA8QWRtaW5IZWFkaW5nIGV5ZWJyb3c9IlFVQU5USFVCIEFETUlOIiB0aXRsZT17PD7nrqHnkIblkI7lj7A8Lz59IGRlc2NyaXB0aW9uPXs8PuaMieaooeWdl+mAieaLqeimgeeuoeeQhueahOWKn+iDveOAgjwvPn0gYmFja1RvPXtudWxsfSAvPg0KICAgICAgPEFkbWluUGVybWlzc2lvbk5vdGljZSBzaWduZWRJbj17aXNBdXRoZW50aWNhdGVkfSBhbGxvd2VkPXtjYW5PcGVuQWRtaW59IGZlYXR1cmU9IueuoeeQhuWQjuWPsCIgZGVuaWVkVGV4dD0i5b2T5YmN6LSm5oi35rKh5pyJ566h55CG5p2D6ZmQ44CC5aaC6ZyA5byA6YCa77yM6K+36IGU57O7566h55CG5ZGY44CCIiAvPg0KICAgICAge2Nhbk9wZW5BZG1pbiAmJiAoDQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJhZG1pbi1vdmVydmlldy1zZWN0aW9ucyI+DQogICAgICAgICAge2dyb3Vwcy5tYXAoKGdyb3VwKSA9PiAoDQogICAgICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9ImFkbWluLW92ZXJ2aWV3LXNlY3Rpb24iIGtleT17Z3JvdXAua2V5fT4NCiAgICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT0iYWRtaW4tb3ZlcnZpZXctc2VjdGlvbi10aXRsZSI+PEFkbWluTmF2SWNvbiBuYW1lPXtncm91cC5pY29ufSAvPntncm91cC5sYWJlbH08L2gyPg0KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYWRtaW4tb3ZlcnZpZXctZ3JpZCI+DQogICAgICAgICAgICAgICAge2dyb3VwLml0ZW1zLm1hcCgoaXRlbSkgPT4gKA0KICAgICAgICAgICAgICAgICAgPExpbmsgY2xhc3NOYW1lPSJhZG1pbi1vdmVydmlldy1jYXJkIiBrZXk9e2l0ZW0udG99IHRvPXtpdGVtLnRvfT4NCiAgICAgICAgICAgICAgICAgICAgPEFkbWluTmF2SWNvbiBuYW1lPXtpdGVtLmljb259IGNsYXNzTmFtZT0iYWRtaW4tb3ZlcnZpZXctY2FyZC1pY29uIiAvPg0KICAgICAgICAgICAgICAgICAgICA8c3Ryb25nPntpdGVtLmxhYmVsfTwvc3Ryb25nPg0KICAgICAgICAgICAgICAgICAgICA8c3Bhbj57aXRlbS5kZXNjfTwvc3Bhbj4NCiAgICAgICAgICAgICAgICAgICAgPGVtPui/m+WFpSDihpc8L2VtPg0KICAgICAgICAgICAgICAgICAgPC9MaW5rPg0KICAgICAgICAgICAgICAgICkpfQ0KICAgICAgICAgICAgICA8L2Rpdj4NCiAgICAgICAgICAgIDwvc2VjdGlvbj4NCiAgICAgICAgICApKX0NCiAgICAgICAgPC9kaXY+DQogICAgICApfQ0KICAgIDwvZGl2Pg0KICApOw0KfQ0K
+import { Link } from "react-router-dom";
+import { useAuth } from "../app-context";
+import { usePurchase } from "../purchase-context";
+import { AdminPermissionNotice, AdminHeading } from "../components/admin-ui";
+import { AdminNavIcon } from "../components/admin-nav-icon";
+import { canOpenAdminConsole, filterNavGroups } from "../admin-nav-config";
+
+export default function AdminOverviewPage() {
+  const { isAuthenticated, hasPermission } = useAuth();
+  const { purchaseEnabled } = usePurchase();
+  const canOpenAdmin = canOpenAdminConsole(hasPermission);
+  const groups = filterNavGroups(hasPermission, purchaseEnabled).filter((group) => group.items?.length);
+
+  return (
+    <div className="admin-shell">
+      <AdminHeading eyebrow="QUANTHUB ADMIN" title={<>管理后台</>} description={<>按模块选择要管理的功能。</>} backTo={null} />
+      <AdminPermissionNotice signedIn={isAuthenticated} allowed={canOpenAdmin} feature="管理后台" deniedText="当前账户没有管理权限。如需开通，请联系管理员。" />
+      {canOpenAdmin && (
+        <div className="admin-overview-sections">
+          {groups.map((group) => (
+            <section className="admin-overview-section" key={group.key}>
+              <h2 className="admin-overview-section-title"><AdminNavIcon name={group.icon} />{group.label}</h2>
+              <div className="admin-overview-grid">
+                {group.items.map((item) => (
+                  <Link className="admin-overview-card" key={item.to} to={item.to}>
+                    <AdminNavIcon name={item.icon} className="admin-overview-card-icon" />
+                    <strong>{item.label}</strong>
+                    <span>{item.desc}</span>
+                    <em>进入 ↗</em>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

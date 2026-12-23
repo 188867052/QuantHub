@@ -1,1 +1,21 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5TZXJ2aWNlcy5TeW5jOwoKLy8vIDxzdW1tYXJ5PgovLy8gUmVzb2x2ZXMgcmVnaXN0ZXJlZCA8c2VlIGNyZWY9IklTeW5jSm9iIi8+IGltcGxlbWVudGF0aW9ucyBieSB0aGVpciA8c2VlIGNyZWY9IklTeW5jSm9iLkpvYktleSIvPi4KLy8vIDwvc3VtbWFyeT4KcHVibGljIHNlYWxlZCBjbGFzcyBTeW5jSm9iUmVnaXN0cnkKewogICAgcHJpdmF0ZSByZWFkb25seSBEaWN0aW9uYXJ5PHN0cmluZywgSVN5bmNKb2I+IF9qb2JzOwoKICAgIHB1YmxpYyBTeW5jSm9iUmVnaXN0cnkoSUVudW1lcmFibGU8SVN5bmNKb2I+IGpvYnMpCiAgICB7CiAgICAgICAgX2pvYnMgPSBuZXcgRGljdGlvbmFyeTxzdHJpbmcsIElTeW5jSm9iPihTdHJpbmdDb21wYXJlci5PcmRpbmFsKTsKICAgICAgICBmb3JlYWNoICh2YXIgam9iIGluIGpvYnMpCiAgICAgICAgICAgIF9qb2JzW2pvYi5Kb2JLZXldID0gam9iOwogICAgfQoKICAgIHB1YmxpYyBJU3luY0pvYj8gR2V0KHN0cmluZyBqb2JLZXkpCiAgICAgICAgPT4gX2pvYnMuVHJ5R2V0VmFsdWUoam9iS2V5LCBvdXQgdmFyIGpvYikgPyBqb2IgOiBudWxsOwoKICAgIHB1YmxpYyBJUmVhZE9ubHlDb2xsZWN0aW9uPElTeW5jSm9iPiBBbGwgPT4gX2pvYnMuVmFsdWVzOwp9Cg==
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>
+/// Resolves registered <see cref="ISyncJob"/> implementations by their <see cref="ISyncJob.JobKey"/>.
+/// </summary>
+public sealed class SyncJobRegistry
+{
+    private readonly Dictionary<string, ISyncJob> _jobs;
+
+    public SyncJobRegistry(IEnumerable<ISyncJob> jobs)
+    {
+        _jobs = new Dictionary<string, ISyncJob>(StringComparer.Ordinal);
+        foreach (var job in jobs)
+            _jobs[job.JobKey] = job;
+    }
+
+    public ISyncJob? Get(string jobKey)
+        => _jobs.TryGetValue(jobKey, out var job) ? job : null;
+
+    public IReadOnlyCollection<ISyncJob> All => _jobs.Values;
+}

@@ -1,1 +1,18 @@
-bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCnB1YmxpYyBzZWFsZWQgY2xhc3MgU3VwcG9ydFRpY2tldA0Kew0KICAgIHB1YmxpYyBpbnQgSWQgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBpbnQgVXNlcklkIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgVGlja2V0VHlwZSBUeXBlIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIFN1YmplY3QgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgTWVzc2FnZSB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIHN0cmluZz8gTWFya2V0IHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgc3RyaW5nPyBTeW1ib2xzIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgc3RyaW5nPyBGcmVxdWVuY3kgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBEYXRlT25seT8gRGF0ZUZyb20geyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBEYXRlT25seT8gRGF0ZVRvIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgc3RyaW5nPyBSZXF1ZXN0ZWRGaWVsZHMgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBUaWNrZXRTdGF0dXMgU3RhdHVzIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgRGF0ZVRpbWVPZmZzZXQgQ3JlYXRlZEF0VXRjIHsgZ2V0OyBzZXQ7IH0NCn0NCg==
+namespace QuantHub.Api.Models;
+
+public sealed class SupportTicket
+{
+    public int Id { get; set; }
+    public int UserId { get; set; }
+    public TicketType Type { get; set; }
+    public required string Subject { get; set; }
+    public required string Message { get; set; }
+    public string? Market { get; set; }
+    public string? Symbols { get; set; }
+    public string? Frequency { get; set; }
+    public DateOnly? DateFrom { get; set; }
+    public DateOnly? DateTo { get; set; }
+    public string? RequestedFields { get; set; }
+    public TicketStatus Status { get; set; }
+    public DateTimeOffset CreatedAtUtc { get; set; }
+}

@@ -1,1 +1,177 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgTGluaywgdXNlTmF2aWdhdGUgfSBmcm9tICJyZWFjdC1yb3V0ZXItZG9tIjsKaW1wb3J0IHsgdXNlQXV0aCB9IGZyb20gIi4uL2FwcC1jb250ZXh0IjsKaW1wb3J0IHsgdXNlUHVyY2hhc2UgfSBmcm9tICIuLi9wdXJjaGFzZS1jb250ZXh0IjsKaW1wb3J0IHsgU2VjdGlvbkxhYmVsIH0gZnJvbSAiLi4vc2l0ZS1sYXlvdXQiOwppbXBvcnQgeyB1c2VNeVRva2VucyB9IGZyb20gIi4uL2hvb2tzL3VzZS1teS10b2tlbnMiOwppbXBvcnQgeyB1c2VNeVRyaWFsUmVxdWVzdHMgfSBmcm9tICIuLi9ob29rcy91c2UtbXktdHJpYWwtcmVxdWVzdHMiOwppbXBvcnQgeyBjb3B5VGV4dCB9IGZyb20gIi4uL2xpYi9jbGlwYm9hcmQiOwppbXBvcnQgeyByZWRpcmVjdFRvU3NvTG9naW4gfSBmcm9tICIuLi9saWIvc3NvLWxvZ2luIjsKaW1wb3J0IHsgZm9ybWF0QmVpamluZ1RpbWUsIGZvcm1hdENvdW50LCBtYXNrVG9rZW4gfSBmcm9tICIuLi9saWIvZm9ybWF0IjsKaW1wb3J0IHsgVG9rZW5UZXN0UmVzdWx0VmlldywgdXNlVG9rZW5UZXN0IH0gZnJvbSAiLi4vY29tcG9uZW50cy90b2tlbi10ZXN0IjsKCmNvbnN0IFJPTEVfTEFCRUxTID0geyBhZG1pbjogIueuoeeQhuWRmCIsIHVzZXI6ICLmma7pgJrnlKjmiLciIH07CmNvbnN0IFRSSUFMX1NUQVRVU19MQUJFTFM6IFJlY29yZDxzdHJpbmcsIHN0cmluZz4gPSB7CiAgUGVuZGluZzogIuW+heWuoeaJuSIsCiAgQXBwcm92ZWQ6ICLlt7LpgJrov4ciLAogIFJlamVjdGVkOiAi5bey5ouS57udIgp9OwoKLyoqIOS8muWRmOS4reW/g+OAjOaIkeeahOi0puaIt+OAje+8muWxleekuuW9k+WJjei0puWPt+S/oeaBr+OAgeaIkeeahOivleeUqOeUs+ivt+S4jiBBUEkgVG9rZW7jgIIgKi8KZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQWNjb3VudFBhZ2UoKSB7CiAgY29uc3QgeyBhY2NvdW50RW1haWwsIGlzQXV0aGVudGljYXRlZCwgcm9sZXMsIHByb2ZpbGVMb2FkZWQgfSA9IHVzZUF1dGgoKTsKICBjb25zdCB7IHB1cmNoYXNlRW5hYmxlZCB9ID0gdXNlUHVyY2hhc2UoKTsKICBjb25zdCBuYXZpZ2F0ZSA9IHVzZU5hdmlnYXRlKCk7CiAgY29uc3QgW2NvcGllZElkLCBzZXRDb3BpZWRJZF0gPSB1c2VTdGF0ZTxudW1iZXIgfCBudWxsPihudWxsKTsKICBjb25zdCBbdGVzdGluZ1Rva2VuSWQsIHNldFRlc3RpbmdUb2tlbklkXSA9IHVzZVN0YXRlPG51bWJlciB8IG51bGw+KG51bGwpOwogIGNvbnN0IHRva2VuVGVzdCA9IHVzZVRva2VuVGVzdCgpOwoKICB1c2VFZmZlY3QoKCkgPT4gewogICAgaWYgKCFpc0F1dGhlbnRpY2F0ZWQpIHZvaWQgcmVkaXJlY3RUb1Nzb0xvZ2luKCIvYWNjb3VudCIpOwogIH0sIFtpc0F1dGhlbnRpY2F0ZWQsIG5hdmlnYXRlXSk7CgogIGNvbnN0IHRva2Vuc1F1ZXJ5ID0gdXNlTXlUb2tlbnMoYWNjb3VudEVtYWlsID8/IG51bGwsIGlzQXV0aGVudGljYXRlZCk7CiAgY29uc3QgdG9rZW5zID0gdG9rZW5zUXVlcnkuZGF0YT8uaXRlbXMgPz8gW107CiAgY29uc3QgdHJpYWxzUXVlcnkgPSB1c2VNeVRyaWFsUmVxdWVzdHMoYWNjb3VudEVtYWlsID8/IG51bGwsIGlzQXV0aGVudGljYXRlZCk7CiAgY29uc3QgdHJpYWxzID0gdHJpYWxzUXVlcnkuZGF0YT8uaXRlbXMgPz8gW107CiAgY29uc3QgaGFzVHJpYWxSZXF1ZXN0ID0gdHJpYWxzLmxlbmd0aCA+IDA7CgogIGlmICghaXNBdXRoZW50aWNhdGVkKSByZXR1cm4gbnVsbDsKCiAgY29uc3Qgcm9sZUxpc3QgPSBBcnJheS5pc0FycmF5KHJvbGVzKSA/IHJvbGVzIDogW107CiAgY29uc3Qgcm9sZUxhYmVscyA9IHJvbGVMaXN0Lmxlbmd0aCA/IHJvbGVMaXN0Lm1hcCgocm9sZSkgPT4gUk9MRV9MQUJFTFNbcm9sZV0gPz8gcm9sZSkuam9pbigi44CBIikgOiAi5pmu6YCa55So5oi3IjsKCiAgY29uc3QgY29weVRva2VuID0gYXN5bmMgKGlkOiBudW1iZXIsIHRva2VuOiBzdHJpbmcpID0+IHsKICAgIGlmIChhd2FpdCBjb3B5VGV4dCh0b2tlbikpIHsKICAgICAgc2V0Q29waWVkSWQoaWQpOwogICAgICB3aW5kb3cuc2V0VGltZW91dCgoKSA9PiBzZXRDb3BpZWRJZCgoY3VycmVudCkgPT4gKGN1cnJlbnQgPT09IGlkID8gbnVsbCA6IGN1cnJlbnQpKSwgMjAwMCk7CiAgICB9CiAgfTsKCiAgY29uc3QgdGVzdFRva2VuID0gKGlkOiBudW1iZXIsIHRva2VuOiBzdHJpbmcpID0+IHsKICAgIHNldFRlc3RpbmdUb2tlbklkKGlkKTsKICAgIHRva2VuVGVzdC5yZXNldCgpOwogICAgdG9rZW5UZXN0LnRlc3QoIi9teS10b2tlbnMvdGVzdCIsIHsgdG9rZW4gfSk7CiAgfTsKCiAgcmV0dXJuIDxtYWluIGNsYXNzTmFtZT0ibWVtYmVyLXBhZ2UgYWNjb3VudC1wYWdlIj4KICAgIDxTZWN0aW9uTGFiZWw+TUVNQkVSIENFTlRFUiDCtyBBQ0NPVU5UPC9TZWN0aW9uTGFiZWw+CiAgICA8aDE+5oiR55qE6LSm5oi3PC9oMT4KICAgIDxwIGNsYXNzTmFtZT0iYWNjb3VudC1wYWdlLWxlYWQiPuafpeeci+W9k+WJjeeZu+W9leeahOi0puWPt+S/oeaBr+OAgeivleeUqOeUs+ivt+S4jiBBUEkgVG9rZW7jgII8L3A+CgogICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJhY2NvdW50LWluZm8tY2FyZCI+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJhY2NvdW50LWluZm8taWNvbiI+cTwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0iYWNjb3VudC1pbmZvLW1haW4iPgogICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iYWNjb3VudC1pbmZvLWxhYmVsIj7lvZPliY3otKbmiLc8L3NwYW4+CiAgICAgICAgPHN0cm9uZyBjbGFzc05hbWU9ImFjY291bnQtaW5mby1lbWFpbCI+e2FjY291bnRFbWFpbCB8fCAi4oCUIn08L3N0cm9uZz4KICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImFjY291bnQtaW5mby1zdGF0dXMiPjxpIC8+e2lzQXV0aGVudGljYXRlZCA/ICLlt7LnmbvlvZUiIDogIuacqueZu+W9lSJ9eyFwcm9maWxlTG9hZGVkICYmIDxlbT7CtyDkv6Hmga/liqDovb3kuK3igKY8L2VtPn08L3NwYW4+CiAgICAgIDwvZGl2PgogICAgPC9zZWN0aW9uPgoKICAgIDxkaXYgY2xhc3NOYW1lPSJhY2NvdW50LWRldGFpbC1ncmlkIj4KICAgICAgPGRpdiBjbGFzc05hbWU9ImFjY291bnQtZGV0YWlsLWl0ZW0iPgogICAgICAgIDxzcGFuPueZu+W9lemCrueusTwvc3Bhbj4KICAgICAgICA8c3Ryb25nPnthY2NvdW50RW1haWwgfHwgIuKAlCJ9PC9zdHJvbmc+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0iYWNjb3VudC1kZXRhaWwtaXRlbSI+CiAgICAgICAgPHNwYW4+6LSm5oi36KeS6ImyPC9zcGFuPgogICAgICAgIDxzdHJvbmc+e3JvbGVMYWJlbHN9PC9zdHJvbmc+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0iYWNjb3VudC1kZXRhaWwtaXRlbSI+CiAgICAgICAgPHNwYW4+6LSm5oi357G75Z6LPC9zcGFuPgogICAgICAgIDxzdHJvbmc+UXVhbnRIdWIg5Lya5ZGYPC9zdHJvbmc+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzTmFtZT0iYWNjb3VudC1kZXRhaWwtaXRlbSI+CiAgICAgICAgPHNwYW4+5pWw5o2u6K6/6ZeuPC9zcGFuPgogICAgICAgIDxzdHJvbmc+5bey5byA6YCaPC9zdHJvbmc+CiAgICAgIDwvZGl2PgogICAgPC9kaXY+CgogICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJteS10cmlhbHMtc2VjdGlvbiI+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJteS10cmlhbHMtaGVhZCI+CiAgICAgICAgPGgyPuaIkeeahOivleeUqOeUs+ivtzwvaDI+CiAgICAgICAgeyFoYXNUcmlhbFJlcXVlc3QgJiYgPExpbmsgdG89Ii90cmlhbCIgY2xhc3NOYW1lPSJteS10b2tlbnMtYXBwbHkiPueUs+ivt+ivleeUqCA8c3BhbiBhcmlhLWhpZGRlbj0idHJ1ZSI+4oaXPC9zcGFuPjwvTGluaz59CiAgICAgIDwvZGl2PgogICAgICA8cCBjbGFzc05hbWU9Im15LXRva2Vucy1oaW50Ij7ov5nph4zlsZXnpLrlvZPliY3pgq7nrrHmj5DkuqTnmoTor5XnlKjnlLPor7fkuI7lrqHmibnov5vluqbvvIzlrqHmibnpgJrov4flkI7nrb7lj5HnmoQgQVBJIHRva2VuIOS8muaYvuekuuWcqOS4i+aWueOAgjwvcD4KCiAgICAgIHt0cmlhbHNRdWVyeS5pc0xvYWRpbmcgJiYgPHAgY2xhc3NOYW1lPSJteS10b2tlbnMtZW1wdHkiPuWKoOi9veS4reKApjwvcD59CiAgICAgIHt0cmlhbHNRdWVyeS5pc0Vycm9yICYmIDxwIGNsYXNzTmFtZT0ibXktdG9rZW5zLWVtcHR5IG15LXRva2Vucy1lcnJvciI+e3RyaWFsc1F1ZXJ5LmVycm9yPy5tZXNzYWdlID8/ICLliqDovb3lpLHotKUifTwvcD59CiAgICAgIHt0cmlhbHNRdWVyeS5pc1N1Y2Nlc3MgJiYgdHJpYWxzLmxlbmd0aCA9PT0gMCAmJiAoCiAgICAgICAgPHAgY2xhc3NOYW1lPSJteS10b2tlbnMtZW1wdHkiPuW9k+WJjemCrueusei/mOayoeacieivleeUqOeUs+ivt+OAgjwvcD4KICAgICAgKX0KICAgICAge3RyaWFscy5sZW5ndGggPiAwICYmIDxkaXYgY2xhc3NOYW1lPSJteS10cmlhbHMtbGlzdCI+CiAgICAgICAge3RyaWFscy5tYXAoKHRyaWFsKSA9PiAoCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXktdHJpYWwtY2FyZCIga2V5PXt0cmlhbC5pZH0+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJteS10cmlhbC1jYXJkLWhlYWQiPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17Im15LXRyaWFsLXN0YXR1cyAiICsgdHJpYWwuc3RhdHVzLnRvTG93ZXJDYXNlKCl9PgogICAgICAgICAgICAgICAge1RSSUFMX1NUQVRVU19MQUJFTFNbdHJpYWwuc3RhdHVzXSA/PyB0cmlhbC5zdGF0dXN9CiAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ibXktdHJpYWwtdGltZSI+5o+Q5Lqk77yae2Zvcm1hdEJlaWppbmdUaW1lKHRyaWFsLmNyZWF0ZWRBdFV0Yyl9PC9zcGFuPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im15LXRyaWFsLW1ldGEiPgogICAgICAgICAgICAgIHt0cmlhbC5jb21wYW55ICYmIDxzcGFuPuWFrOWPuO+8mnt0cmlhbC5jb21wYW55fTwvc3Bhbj59CiAgICAgICAgICAgICAge3RyaWFsLnB1cnBvc2UgJiYgPHNwYW4+55So6YCU77yae3RyaWFsLnB1cnBvc2V9PC9zcGFuPn0KICAgICAgICAgICAgICB7dHJpYWwucmV2aWV3ZWRBdFV0YyAmJiA8c3Bhbj7lrqHmibnvvJp7Zm9ybWF0QmVpamluZ1RpbWUodHJpYWwucmV2aWV3ZWRBdFV0Yyl9PC9zcGFuPn0KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIHt0cmlhbC5yZXZpZXdOb3RlICYmIDxwIGNsYXNzTmFtZT0ibXktdHJpYWwtbm90ZSI+5a6h5om55aSH5rOo77yae3RyaWFsLnJldmlld05vdGV9PC9wPn0KICAgICAgICAgIDwvZGl2PgogICAgICAgICkpfQogICAgICA8L2Rpdj59CiAgICA8L3NlY3Rpb24+CgogICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJteS10b2tlbnMtc2VjdGlvbiI+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJteS10b2tlbnMtaGVhZCI+CiAgICAgICAgPGgyPuaIkeeahCBBUEkgVG9rZW48L2gyPgogICAgICA8L2Rpdj4KICAgICAgPHAgY2xhc3NOYW1lPSJteS10b2tlbnMtaGludCI+6L+Z6YeM5bGV56S65a6h5om56YCa6L+H5ZCO562+5Y+R57uZ5b2T5YmN6YKu566x55qEIHRva2Vu77yM5Y+v6ZqP5pe25aSN5Yi25L2/55So44CC6K+35aal5ZaE5L+d566h77yM5Yu/5rOE6Zyy57uZ5LuW5Lq644CCPC9wPgoKICAgICAge3Rva2Vuc1F1ZXJ5LmlzTG9hZGluZyAmJiA8cCBjbGFzc05hbWU9Im15LXRva2Vucy1lbXB0eSI+5Yqg6L295Lit4oCmPC9wPn0KICAgICAge3Rva2Vuc1F1ZXJ5LmlzRXJyb3IgJiYgPHAgY2xhc3NOYW1lPSJteS10b2tlbnMtZW1wdHkgbXktdG9rZW5zLWVycm9yIj57dG9rZW5zUXVlcnkuZXJyb3I/Lm1lc3NhZ2UgPz8gIuWKoOi9veWksei0pSJ9PC9wPn0KICAgICAge3Rva2Vuc1F1ZXJ5LmlzU3VjY2VzcyAmJiB0b2tlbnMubGVuZ3RoID09PSAwICYmICgKICAgICAgICA8cCBjbGFzc05hbWU9Im15LXRva2Vucy1lbXB0eSI+e2hhc1RyaWFsUmVxdWVzdAogICAgICAgICAgPyAi6K+V55So55Sz6K+35bey5o+Q5Lqk77yM5a6h5om56YCa6L+H5ZCOIEFQSSB0b2tlbiDkvJrlsZXnpLrlnKjov5nph4zjgIIiCiAgICAgICAgICA6IDw+5b2T5YmN6YKu566x6L+Y5rKh5pyJIEFQSSB0b2tlbuOAgjxMaW5rIHRvPSIvdHJpYWwiPuWOu+eUs+ivt+ivleeUqDwvTGluaz48Lz59PC9wPgogICAgICApfQoKICAgICAge3Rva2Vucy5sZW5ndGggPiAwICYmIDxkaXYgY2xhc3NOYW1lPSJteS10b2tlbnMtZ3JpZCI+CiAgICAgICAge3Rva2Vucy5tYXAoKHRva2VuKSA9PiAoCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXktdG9rZW4tY2FyZCIga2V5PXt0b2tlbi5pZH0+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJteS10b2tlbi1jYXJkLWhlYWQiPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17Im15LXRva2VuLXN0YXR1cyAiICsgKHRva2VuLmlzQWN0aXZlID8gImFjdGl2ZSIgOiAiaW5hY3RpdmUiKX0+CiAgICAgICAgICAgICAgICB7dG9rZW4uaXNBY3RpdmUgPyAi55Sf5pWI5LitIiA6ICh0b2tlbi5pc0VuYWJsZWQgPyAi5bey6L+H5pyfIiA6ICLlt7LlgZznlKgiKX0KICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJteS10b2tlbi1wcmVmaXgiPnt0b2tlbi50b2tlblByZWZpeH08L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICB7dG9rZW4udG9rZW4gPyAoCiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im15LXRva2VuLXZhbHVlIj4KICAgICAgICAgICAgICAgIDxjb2RlIHRpdGxlPXt0b2tlbi50b2tlbn0+e21hc2tUb2tlbih0b2tlbi50b2tlbil9PC9jb2RlPgogICAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uQ2xpY2s9eygpID0+IGNvcHlUb2tlbih0b2tlbi5pZCwgdG9rZW4udG9rZW4pfT4KICAgICAgICAgICAgICAgICAge2NvcGllZElkID09PSB0b2tlbi5pZCA/ICLlt7LlpI3liLYiIDogIuWkjeWItiJ9CiAgICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgKSA6ICgKICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im15LXRva2VuLWxlZ2FjeSI+5Y6G5Y+yIHRva2VuIOaXoOazleafpeeci+aYjuaWh++8jOivt+mHjeaWsOeUs+ivt+ivleeUqOOAgjwvcD4KICAgICAgICAgICAgKX0KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im15LXRva2VuLW1ldGEiPgogICAgICAgICAgICAgIDxzcGFuPuetvuWPke+8mntmb3JtYXRCZWlqaW5nVGltZSh0b2tlbi5pc3N1ZWRBdFV0Yyl9PC9zcGFuPgogICAgICAgICAgICAgIDxzcGFuPuWIsOacn++8mntmb3JtYXRCZWlqaW5nVGltZSh0b2tlbi5leHBpcmVzQXRVdGMpfTwvc3Bhbj4KICAgICAgICAgICAgICA8c3Bhbj7osIPnlKjvvJp7Zm9ybWF0Q291bnQodG9rZW4uY2FsbENvdW50KX0g5qyhPC9zcGFuPgogICAgICAgICAgICAgIDxzcGFuPuacgOi/keiwg+eUqO+8mntmb3JtYXRCZWlqaW5nVGltZSh0b2tlbi5sYXN0Q2FsbGVkQXRVdGMpfTwvc3Bhbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIHt0b2tlbi50b2tlbiAmJiA8ZGl2IGNsYXNzTmFtZT0ibXktdG9rZW4tdGVzdCI+CiAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uQ2xpY2s9eygpID0+IHRlc3RUb2tlbih0b2tlbi5pZCwgdG9rZW4udG9rZW4pfQogICAgICAgICAgICAgICAgZGlzYWJsZWQ9e3Rva2VuVGVzdC50ZXN0aW5nICYmIHRlc3RpbmdUb2tlbklkID09PSB0b2tlbi5pZH0+CiAgICAgICAgICAgICAgICB7dG9rZW5UZXN0LnRlc3RpbmcgJiYgdGVzdGluZ1Rva2VuSWQgPT09IHRva2VuLmlkID8gIua1i+ivleS4reKApiIgOiAi5rWL6K+VIFRva2VuIn0KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICB7dGVzdGluZ1Rva2VuSWQgPT09IHRva2VuLmlkICYmIDxUb2tlblRlc3RSZXN1bHRWaWV3IHJlc3VsdD17dG9rZW5UZXN0LnJlc3VsdH0gZXJyb3I9e3Rva2VuVGVzdC5lcnJvcn0gdGVzdGluZz17dG9rZW5UZXN0LnRlc3Rpbmd9IC8+fQogICAgICAgICAgICA8L2Rpdj59CiAgICAgICAgICA8L2Rpdj4KICAgICAgICApKX0KICAgICAgPC9kaXY+fQogICAgPC9zZWN0aW9uPgoKICAgIHtwdXJjaGFzZUVuYWJsZWQgJiYgPGRpdiBjbGFzc05hbWU9ImFjY291bnQtYWN0aW9ucyI+CiAgICAgIDxMaW5rIGNsYXNzTmFtZT0iYnV0dG9uIGJ1dHRvbi1vdXRsaW5lIiB0bz0iL29yZGVycyI+5oiR55qE6K6i5Y2VIDxzcGFuIGFyaWEtaGlkZGVuPSJ0cnVlIj7ihpc8L3NwYW4+PC9MaW5rPgogICAgPC9kaXY+fQogIDwvbWFpbj47Cn0K
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../app-context";
+import { usePurchase } from "../purchase-context";
+import { SectionLabel } from "../site-layout";
+import { useMyTokens } from "../hooks/use-my-tokens";
+import { useMyTrialRequests } from "../hooks/use-my-trial-requests";
+import { copyText } from "../lib/clipboard";
+import { redirectToSsoLogin } from "../lib/sso-login";
+import { formatBeijingTime, formatCount, maskToken } from "../lib/format";
+import { TokenTestResultView, useTokenTest } from "../components/token-test";
+
+const ROLE_LABELS = { admin: "管理员", user: "普通用户" };
+const TRIAL_STATUS_LABELS: Record<string, string> = {
+  Pending: "待审批",
+  Approved: "已通过",
+  Rejected: "已拒绝"
+};
+
+/** 会员中心「我的账户」：展示当前账号信息、我的试用申请与 API Token。 */
+export default function AccountPage() {
+  const { accountEmail, isAuthenticated, roles, profileLoaded } = useAuth();
+  const { purchaseEnabled } = usePurchase();
+  const navigate = useNavigate();
+  const [copiedId, setCopiedId] = useState<number | null>(null);
+  const [testingTokenId, setTestingTokenId] = useState<number | null>(null);
+  const tokenTest = useTokenTest();
+
+  useEffect(() => {
+    if (!isAuthenticated) void redirectToSsoLogin("/account");
+  }, [isAuthenticated, navigate]);
+
+  const tokensQuery = useMyTokens(accountEmail ?? null, isAuthenticated);
+  const tokens = tokensQuery.data?.items ?? [];
+  const trialsQuery = useMyTrialRequests(accountEmail ?? null, isAuthenticated);
+  const trials = trialsQuery.data?.items ?? [];
+  const hasTrialRequest = trials.length > 0;
+
+  if (!isAuthenticated) return null;
+
+  const roleList = Array.isArray(roles) ? roles : [];
+  const roleLabels = roleList.length ? roleList.map((role) => ROLE_LABELS[role] ?? role).join("、") : "普通用户";
+
+  const copyToken = async (id: number, token: string) => {
+    if (await copyText(token)) {
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((current) => (current === id ? null : current)), 2000);
+    }
+  };
+
+  const testToken = (id: number, token: string) => {
+    setTestingTokenId(id);
+    tokenTest.reset();
+    tokenTest.test("/my-tokens/test", { token });
+  };
+
+  return <main className="member-page account-page">
+    <SectionLabel>MEMBER CENTER · ACCOUNT</SectionLabel>
+    <h1>我的账户</h1>
+    <p className="account-page-lead">查看当前登录的账号信息、试用申请与 API Token。</p>
+
+    <section className="account-info-card">
+      <div className="account-info-icon">q</div>
+      <div className="account-info-main">
+        <span className="account-info-label">当前账户</span>
+        <strong className="account-info-email">{accountEmail || "—"}</strong>
+        <span className="account-info-status"><i />{isAuthenticated ? "已登录" : "未登录"}{!profileLoaded && <em>· 信息加载中…</em>}</span>
+      </div>
+    </section>
+
+    <div className="account-detail-grid">
+      <div className="account-detail-item">
+        <span>登录邮箱</span>
+        <strong>{accountEmail || "—"}</strong>
+      </div>
+      <div className="account-detail-item">
+        <span>账户角色</span>
+        <strong>{roleLabels}</strong>
+      </div>
+      <div className="account-detail-item">
+        <span>账户类型</span>
+        <strong>QuantHub 会员</strong>
+      </div>
+      <div className="account-detail-item">
+        <span>数据访问</span>
+        <strong>已开通</strong>
+      </div>
+    </div>
+
+    <section className="my-trials-section">
+      <div className="my-trials-head">
+        <h2>我的试用申请</h2>
+        {!hasTrialRequest && <Link to="/trial" className="my-tokens-apply">申请试用 <span aria-hidden="true">↗</span></Link>}
+      </div>
+      <p className="my-tokens-hint">这里展示当前邮箱提交的试用申请与审批进度，审批通过后签发的 API token 会显示在下方。</p>
+
+      {trialsQuery.isLoading && <p className="my-tokens-empty">加载中…</p>}
+      {trialsQuery.isError && <p className="my-tokens-empty my-tokens-error">{trialsQuery.error?.message ?? "加载失败"}</p>}
+      {trialsQuery.isSuccess && trials.length === 0 && (
+        <p className="my-tokens-empty">当前邮箱还没有试用申请。</p>
+      )}
+      {trials.length > 0 && <div className="my-trials-list">
+        {trials.map((trial) => (
+          <div className="my-trial-card" key={trial.id}>
+            <div className="my-trial-card-head">
+              <span className={"my-trial-status " + trial.status.toLowerCase()}>
+                {TRIAL_STATUS_LABELS[trial.status] ?? trial.status}
+              </span>
+              <span className="my-trial-time">提交：{formatBeijingTime(trial.createdAtUtc)}</span>
+            </div>
+            <div className="my-trial-meta">
+              {trial.company && <span>公司：{trial.company}</span>}
+              {trial.purpose && <span>用途：{trial.purpose}</span>}
+              {trial.reviewedAtUtc && <span>审批：{formatBeijingTime(trial.reviewedAtUtc)}</span>}
+            </div>
+            {trial.reviewNote && <p className="my-trial-note">审批备注：{trial.reviewNote}</p>}
+          </div>
+        ))}
+      </div>}
+    </section>
+
+    <section className="my-tokens-section">
+      <div className="my-tokens-head">
+        <h2>我的 API Token</h2>
+      </div>
+      <p className="my-tokens-hint">这里展示审批通过后签发给当前邮箱的 token，可随时复制使用。请妥善保管，勿泄露给他人。</p>
+
+      {tokensQuery.isLoading && <p className="my-tokens-empty">加载中…</p>}
+      {tokensQuery.isError && <p className="my-tokens-empty my-tokens-error">{tokensQuery.error?.message ?? "加载失败"}</p>}
+      {tokensQuery.isSuccess && tokens.length === 0 && (
+        <p className="my-tokens-empty">{hasTrialRequest
+          ? "试用申请已提交，审批通过后 API token 会展示在这里。"
+          : <>当前邮箱还没有 API token。<Link to="/trial">去申请试用</Link></>}</p>
+      )}
+
+      {tokens.length > 0 && <div className="my-tokens-grid">
+        {tokens.map((token) => (
+          <div className="my-token-card" key={token.id}>
+            <div className="my-token-card-head">
+              <span className={"my-token-status " + (token.isActive ? "active" : "inactive")}>
+                {token.isActive ? "生效中" : (token.isEnabled ? "已过期" : "已停用")}
+              </span>
+              <span className="my-token-prefix">{token.tokenPrefix}</span>
+            </div>
+            {token.token ? (
+              <div className="my-token-value">
+                <code title={token.token}>{maskToken(token.token)}</code>
+                <button type="button" onClick={() => copyToken(token.id, token.token)}>
+                  {copiedId === token.id ? "已复制" : "复制"}
+                </button>
+              </div>
+            ) : (
+              <p className="my-token-legacy">历史 token 无法查看明文，请重新申请试用。</p>
+            )}
+            <div className="my-token-meta">
+              <span>签发：{formatBeijingTime(token.issuedAtUtc)}</span>
+              <span>到期：{formatBeijingTime(token.expiresAtUtc)}</span>
+              <span>调用：{formatCount(token.callCount)} 次</span>
+              <span>最近调用：{formatBeijingTime(token.lastCalledAtUtc)}</span>
+            </div>
+            {token.token && <div className="my-token-test">
+              <button type="button" onClick={() => testToken(token.id, token.token)}
+                disabled={tokenTest.testing && testingTokenId === token.id}>
+                {tokenTest.testing && testingTokenId === token.id ? "测试中…" : "测试 Token"}
+              </button>
+              {testingTokenId === token.id && <TokenTestResultView result={tokenTest.result} error={tokenTest.error} testing={tokenTest.testing} />}
+            </div>}
+          </div>
+        ))}
+      </div>}
+    </section>
+
+    {purchaseEnabled && <div className="account-actions">
+      <Link className="button button-outline" to="/orders">我的订单 <span aria-hidden="true">↗</span></Link>
+    </div>}
+  </main>;
+}

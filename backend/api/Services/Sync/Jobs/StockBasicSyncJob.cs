@@ -1,1 +1,112 @@
-dXNpbmcgTWljcm9zb2Z0LkVudGl0eUZyYW1ld29ya0NvcmU7CnVzaW5nIFF1YW50SHViLkFwaS5Nb2RlbHM7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmMuSm9iczsKCi8vLyA8c3VtbWFyeT4KLy8vIFN5bmNzIFR1c2hhcmUgPGM+c3RvY2tfYmFzaWM8L2M+IChkb2NfaWQ9MjUpIOKAlCBiYXNpYyBpbmZvIGZvciBldmVyeSBBLXNoYXJlIGluc3RydW1lbnQuCi8vLyBTdHJhdGVneTogaWRlbXBvdGVudCB1cHNlcnQgKGluc2VydCBuZXcgdHNfY29kZSwgdXBkYXRlIGV4aXN0aW5nKS4gRXhpc3Rpbmcgcm93cyBhcmUgbmV2ZXIKLy8vIGRlbGV0ZWQsIHNvIHVwc3RyZWFtIHJlbW92YWxzIGFyZSByZXRhaW5lZCBsb2NhbGx5OyB0aGlzIGtlZXBzIHRoZSB3cml0ZSBub24tZGVzdHJ1Y3RpdmUuCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgU3RvY2tCYXNpY1N5bmNKb2IgOiBJU3luY0pvYgp7CiAgICBwdWJsaWMgc3RyaW5nIEpvYktleSA9PiAidHVzaGFyZS5zdG9ja19iYXNpYyI7CiAgICBwdWJsaWMgc3RyaW5nIEFwaU5hbWUgPT4gInN0b2NrX2Jhc2ljIjsKICAgIHB1YmxpYyBzdHJpbmcgRGlzcGxheU5hbWUgPT4gIuiCoeelqOWfuuehgOS/oeaBr++8iFR1c2hhcmUgc3RvY2tfYmFzaWPvvIkiOwoKICAgIHByaXZhdGUgcmVhZG9ubHkgVHVzaGFyZUNsaWVudCBfY2xpZW50OwogICAgcHVibGljIFN0b2NrQmFzaWNTeW5jSm9iKFR1c2hhcmVDbGllbnQgY2xpZW50KSA9PiBfY2xpZW50ID0gY2xpZW50OwoKICAgIHB1YmxpYyBhc3luYyBUYXNrPGludD4gRXhlY3V0ZUFzeW5jKFN5bmNSdW5Db250ZXh0IGN0eCwgQ2FuY2VsbGF0aW9uVG9rZW4gY3QpCiAgICB7CiAgICAgICAgYXdhaXQgY3R4LkluZm9Bc3luYygi5byA5aeL6LCD55SoIFR1c2hhcmUgc3RvY2tfYmFzaWMg5o6l5Y+jLi4uIik7CgogICAgICAgIHZhciBjb25uZWN0aW9uID0gYXdhaXQgY3R4LlZhcmlhYmxlcy5HZXRUdXNoYXJlQ29ubmVjdGlvbkFzeW5jKGN0KTsKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5o6l5Y+j5Zyw5Z2A77yae2Nvbm5lY3Rpb24uQmFzZVVybH3vvIzljZXpobXkuIrpmZDvvJp7Y29ubmVjdGlvbi5QYWdlTGltaXR977yM6LaF5pe277yae2Nvbm5lY3Rpb24uVGltZW91dFNlY29uZHN9c+OAgiIpOwoKICAgICAgICB2YXIgcmVzdWx0ID0gYXdhaXQgX2NsaWVudC5RdWVyeUFsbEFzeW5jKEFwaU5hbWUsIG5ldyBEaWN0aW9uYXJ5PHN0cmluZywgb2JqZWN0Pz4oKSwgY29ubmVjdGlvbiwgY3QpOwogICAgICAgIGF3YWl0IGN0eC5JbmZvQXN5bmMoJCLmi4nlj5blrozmiJDvvJrlhbEge3Jlc3VsdC5JdGVtcy5Db3VudH0g6KGM77yMe3Jlc3VsdC5GaWVsZHMuTGVuZ3RofSDkuKrlrZfmrrXvvIjmjqXlj6PkuIrmiqUgdG90YWw9e3Jlc3VsdC5Ub3RhbENvdW50fe+8ieOAgiIpOwoKICAgICAgICBpZiAocmVzdWx0Lkl0ZW1zLkNvdW50ID09IDApCiAgICAgICAgewogICAgICAgICAgICBhd2FpdCBjdHguV2FybkFzeW5jKCLmjqXlj6Pov5Tlm54gMCDooYzvvIzmnKzmrKHkuI3lhpnlhaXmlbDmja7lupPjgIIiKTsKICAgICAgICAgICAgcmV0dXJuIDA7CiAgICAgICAgfQoKICAgICAgICB2YXIgaWR4ID0gVHVzaGFyZUNsaWVudC5JbmRleEZpZWxkcyhyZXN1bHQuRmllbGRzKTsKICAgICAgICB2YXIgc3luY2VkQXQgPSBEYXRlVGltZS5VdGNOb3c7CiAgICAgICAgdmFyIHJvd3MgPSBuZXcgTGlzdDxTdG9ja0Jhc2ljPihyZXN1bHQuSXRlbXMuQ291bnQpOwogICAgICAgIHZhciBza2lwcGVkID0gMDsKCiAgICAgICAgZm9yZWFjaCAodmFyIGl0ZW0gaW4gcmVzdWx0Lkl0ZW1zKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIHRzQ29kZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJ0c19jb2RlIik7CiAgICAgICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHRzQ29kZSkpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHNraXBwZWQrKzsKICAgICAgICAgICAgICAgIGNvbnRpbnVlOwogICAgICAgICAgICB9CgogICAgICAgICAgICByb3dzLkFkZChuZXcgU3RvY2tCYXNpYwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBUc0NvZGUgPSB0c0NvZGUsCiAgICAgICAgICAgICAgICBTeW1ib2wgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAic3ltYm9sIiksCiAgICAgICAgICAgICAgICBOYW1lID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgIm5hbWUiKSwKICAgICAgICAgICAgICAgIEFyZWEgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAiYXJlYSIpLAogICAgICAgICAgICAgICAgSW5kdXN0cnkgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAiaW5kdXN0cnkiKSwKICAgICAgICAgICAgICAgIEZ1bGxuYW1lID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgImZ1bGxuYW1lIiksCiAgICAgICAgICAgICAgICBFbm5hbWUgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAiZW5uYW1lIiksCiAgICAgICAgICAgICAgICBDbnNwZWxsID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgImNuc3BlbGwiKSwKICAgICAgICAgICAgICAgIE1hcmtldCA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJtYXJrZXQiKSwKICAgICAgICAgICAgICAgIEV4Y2hhbmdlID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgImV4Y2hhbmdlIiksCiAgICAgICAgICAgICAgICBDdXJyVHlwZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJjdXJyX3R5cGUiKSwKICAgICAgICAgICAgICAgIExpc3RTdGF0dXMgPSBUdXNoYXJlQ2xpZW50LkdldENlbGwoaXRlbSwgaWR4LCAibGlzdF9zdGF0dXMiKSwKICAgICAgICAgICAgICAgIExpc3REYXRlID0gVHVzaGFyZUNsaWVudC5HZXRDZWxsKGl0ZW0sIGlkeCwgImxpc3RfZGF0ZSIpLAogICAgICAgICAgICAgICAgRGVsaXN0RGF0ZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJkZWxpc3RfZGF0ZSIpLAogICAgICAgICAgICAgICAgSXNIcyA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJpc19ocyIpLAogICAgICAgICAgICAgICAgQWN0TmFtZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJhY3RfbmFtZSIpLAogICAgICAgICAgICAgICAgQWN0RW50VHlwZSA9IFR1c2hhcmVDbGllbnQuR2V0Q2VsbChpdGVtLCBpZHgsICJhY3RfZW50X3R5cGUiKSwKICAgICAgICAgICAgICAgIFN5bmNlZEF0VXRjID0gc3luY2VkQXQKICAgICAgICAgICAgfSk7CiAgICAgICAgfQoKICAgICAgICBpZiAoc2tpcHBlZCA+IDApCiAgICAgICAgICAgIGF3YWl0IGN0eC5XYXJuQXN5bmMoJCLot7Pov4cge3NraXBwZWR9IOihjOaXoCB0c19jb2RlIOeahOiusOW9leOAgiIpOwoKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5byA5aeL5YaZ5YWl77ya5pys5Zyw546w5a2YIHthd2FpdCBjdHguRGIuU3RvY2tCYXNpY3MuQ291bnRBc3luYyhjdCl9IOihjO+8jOacrOasoeWkhOeQhiB7cm93cy5Db3VudH0g6KGM77yIdXBzZXJ077yJLi4uIik7CgogICAgICAgIHZhciAoaW5zZXJ0ZWQsIHVwZGF0ZWQpID0gYXdhaXQgVHVzaGFyZVN5bmNIZWxwZXJzLlVwc2VydEFzeW5jKAogICAgICAgICAgICBjdHguRGIsCiAgICAgICAgICAgIGN0eC5EYi5TdG9ja0Jhc2ljcywKICAgICAgICAgICAgcm93cywKICAgICAgICAgICAgcm93ID0+IFR1c2hhcmVTeW5jSGVscGVycy5LZXkocm93LlRzQ29kZSksCiAgICAgICAgICAgIGVudGl0eSA9PiBUdXNoYXJlU3luY0hlbHBlcnMuS2V5KGVudGl0eS5Uc0NvZGUpLAogICAgICAgICAgICByb3cgPT4gcm93LAogICAgICAgICAgICBBcHBseSwKICAgICAgICAgICAgY3QpOwoKICAgICAgICBhd2FpdCBjdHguSW5mb0FzeW5jKCQi5ZCM5q2l5a6M5oiQ77ya5paw5aKeIHtpbnNlcnRlZH0g6KGM77yM5pu05pawIHt1cGRhdGVkfSDooYzjgIIiKTsKICAgICAgICByZXR1cm4gaW5zZXJ0ZWQgKyB1cGRhdGVkOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIHZvaWQgQXBwbHkoU3RvY2tCYXNpYyB0YXJnZXQsIFN0b2NrQmFzaWMgc3JjKQogICAgewogICAgICAgIHRhcmdldC5TeW1ib2wgPSBzcmMuU3ltYm9sOwogICAgICAgIHRhcmdldC5OYW1lID0gc3JjLk5hbWU7CiAgICAgICAgdGFyZ2V0LkFyZWEgPSBzcmMuQXJlYTsKICAgICAgICB0YXJnZXQuSW5kdXN0cnkgPSBzcmMuSW5kdXN0cnk7CiAgICAgICAgdGFyZ2V0LkZ1bGxuYW1lID0gc3JjLkZ1bGxuYW1lOwogICAgICAgIHRhcmdldC5Fbm5hbWUgPSBzcmMuRW5uYW1lOwogICAgICAgIHRhcmdldC5DbnNwZWxsID0gc3JjLkNuc3BlbGw7CiAgICAgICAgdGFyZ2V0Lk1hcmtldCA9IHNyYy5NYXJrZXQ7CiAgICAgICAgdGFyZ2V0LkV4Y2hhbmdlID0gc3JjLkV4Y2hhbmdlOwogICAgICAgIHRhcmdldC5DdXJyVHlwZSA9IHNyYy5DdXJyVHlwZTsKICAgICAgICB0YXJnZXQuTGlzdFN0YXR1cyA9IHNyYy5MaXN0U3RhdHVzOwogICAgICAgIHRhcmdldC5MaXN0RGF0ZSA9IHNyYy5MaXN0RGF0ZTsKICAgICAgICB0YXJnZXQuRGVsaXN0RGF0ZSA9IHNyYy5EZWxpc3REYXRlOwogICAgICAgIHRhcmdldC5Jc0hzID0gc3JjLklzSHM7CiAgICAgICAgdGFyZ2V0LkFjdE5hbWUgPSBzcmMuQWN0TmFtZTsKICAgICAgICB0YXJnZXQuQWN0RW50VHlwZSA9IHNyYy5BY3RFbnRUeXBlOwogICAgICAgIHRhcmdldC5TeW5jZWRBdFV0YyA9IHNyYy5TeW5jZWRBdFV0YzsKICAgIH0KfQo=
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Models;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// Syncs Tushare <c>stock_basic</c> (doc_id=25) — basic info for every A-share instrument.
+/// Strategy: idempotent upsert (insert new ts_code, update existing). Existing rows are never
+/// deleted, so upstream removals are retained locally; this keeps the write non-destructive.
+/// </summary>
+public sealed class StockBasicSyncJob : ISyncJob
+{
+    public string JobKey => "tushare.stock_basic";
+    public string ApiName => "stock_basic";
+    public string DisplayName => "股票基础信息（Tushare stock_basic）";
+
+    private readonly TushareClient _client;
+    public StockBasicSyncJob(TushareClient client) => _client = client;
+
+    public async Task<int> ExecuteAsync(SyncRunContext ctx, CancellationToken ct)
+    {
+        await ctx.InfoAsync("开始调用 Tushare stock_basic 接口...");
+
+        var connection = await ctx.Variables.GetTushareConnectionAsync(ct);
+        await ctx.InfoAsync($"接口地址：{connection.BaseUrl}，单页上限：{connection.PageLimit}，超时：{connection.TimeoutSeconds}s。");
+
+        var result = await _client.QueryAllAsync(ApiName, new Dictionary<string, object?>(), connection, ct);
+        await ctx.InfoAsync($"拉取完成：共 {result.Items.Count} 行，{result.Fields.Length} 个字段（接口上报 total={result.TotalCount}）。");
+
+        if (result.Items.Count == 0)
+        {
+            await ctx.WarnAsync("接口返回 0 行，本次不写入数据库。");
+            return 0;
+        }
+
+        var idx = TushareClient.IndexFields(result.Fields);
+        var syncedAt = DateTime.UtcNow;
+        var rows = new List<StockBasic>(result.Items.Count);
+        var skipped = 0;
+
+        foreach (var item in result.Items)
+        {
+            var tsCode = TushareClient.GetCell(item, idx, "ts_code");
+            if (string.IsNullOrWhiteSpace(tsCode))
+            {
+                skipped++;
+                continue;
+            }
+
+            rows.Add(new StockBasic
+            {
+                TsCode = tsCode,
+                Symbol = TushareClient.GetCell(item, idx, "symbol"),
+                Name = TushareClient.GetCell(item, idx, "name"),
+                Area = TushareClient.GetCell(item, idx, "area"),
+                Industry = TushareClient.GetCell(item, idx, "industry"),
+                Fullname = TushareClient.GetCell(item, idx, "fullname"),
+                Enname = TushareClient.GetCell(item, idx, "enname"),
+                Cnspell = TushareClient.GetCell(item, idx, "cnspell"),
+                Market = TushareClient.GetCell(item, idx, "market"),
+                Exchange = TushareClient.GetCell(item, idx, "exchange"),
+                CurrType = TushareClient.GetCell(item, idx, "curr_type"),
+                ListStatus = TushareClient.GetCell(item, idx, "list_status"),
+                ListDate = TushareClient.GetCell(item, idx, "list_date"),
+                DelistDate = TushareClient.GetCell(item, idx, "delist_date"),
+                IsHs = TushareClient.GetCell(item, idx, "is_hs"),
+                ActName = TushareClient.GetCell(item, idx, "act_name"),
+                ActEntType = TushareClient.GetCell(item, idx, "act_ent_type"),
+                SyncedAtUtc = syncedAt
+            });
+        }
+
+        if (skipped > 0)
+            await ctx.WarnAsync($"跳过 {skipped} 行无 ts_code 的记录。");
+
+        await ctx.InfoAsync($"开始写入：本地现存 {await ctx.Db.StockBasics.CountAsync(ct)} 行，本次处理 {rows.Count} 行（upsert）...");
+
+        var (inserted, updated) = await TushareSyncHelpers.UpsertAsync(
+            ctx.Db,
+            ctx.Db.StockBasics,
+            rows,
+            row => TushareSyncHelpers.Key(row.TsCode),
+            entity => TushareSyncHelpers.Key(entity.TsCode),
+            row => row,
+            Apply,
+            ct);
+
+        await ctx.InfoAsync($"同步完成：新增 {inserted} 行，更新 {updated} 行。");
+        return inserted + updated;
+    }
+
+    private static void Apply(StockBasic target, StockBasic src)
+    {
+        target.Symbol = src.Symbol;
+        target.Name = src.Name;
+        target.Area = src.Area;
+        target.Industry = src.Industry;
+        target.Fullname = src.Fullname;
+        target.Enname = src.Enname;
+        target.Cnspell = src.Cnspell;
+        target.Market = src.Market;
+        target.Exchange = src.Exchange;
+        target.CurrType = src.CurrType;
+        target.ListStatus = src.ListStatus;
+        target.ListDate = src.ListDate;
+        target.DelistDate = src.DelistDate;
+        target.IsHs = src.IsHs;
+        target.ActName = src.ActName;
+        target.ActEntType = src.ActEntType;
+        target.SyncedAtUtc = src.SyncedAtUtc;
+    }
+}

@@ -1,1 +1,146 @@
-dXNpbmcgU3lzdGVtLkRpYWdub3N0aWNzOwp1c2luZyBTeXN0ZW0uU2VjdXJpdHkuQ2xhaW1zOwp1c2luZyBTeXN0ZW0uVGV4dDsKdXNpbmcgU3lzdGVtLlRleHQuUmVndWxhckV4cHJlc3Npb25zOwp1c2luZyBNaWNyb3NvZnQuQXNwTmV0Q29yZS5NdmMuQ29udHJvbGxlcnM7CnVzaW5nIFF1YW50SHViLkFwaS5JbmZyYXN0cnVjdHVyZTsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vZGVsczsKdXNpbmcgUXVhbnRIdWIuQXBpLk1vbml0b3Jpbmc7CnVzaW5nIFF1YW50SHViLkFwaS5TZWN1cml0eTsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuTWlkZGxld2FyZTsKCi8vLyA8c3VtbWFyeT4KLy8vIFJlY29yZHMgZXZlcnkgL2FwaSByZXF1ZXN0IGludG8gW0FwaUxvZ3NdLiBMb2dnaW5nIGlzIGJlc3QtZWZmb3J0OiBhIGZhaWx1cmUgdG8KLy8vIHBlcnNpc3QgYSBsb2cgZW50cnkgbXVzdCBuZXZlciBjaGFuZ2UgdGhlIG91dGNvbWUgb2YgdGhlIG9yaWdpbmF0aW5nIHJlcXVlc3QuCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgQXBpTG9nZ2luZ01pZGRsZXdhcmUoCiAgICBSZXF1ZXN0RGVsZWdhdGUgbmV4dCwKICAgIEFwaUxvZ1dyaXRlciBsb2dXcml0ZXIpCnsKICAgIHByaXZhdGUgY29uc3QgaW50IE1heEJvZHlMZW5ndGggPSAyMDAwOwogICAgcHJpdmF0ZSBjb25zdCBsb25nIE1heEJvZHlCeXRlcyA9IDY0ICogMTAyNDsKCiAgICAvLyBQYXNzd29yZHMsIHRva2VucyBhbmQgc2VjcmV0cyBhcmUgcmVwbGFjZWQgYmVmb3JlIHRoZSByZXF1ZXN0IGJvZHkgaXMgc3RvcmVkLgogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgUmVnZXggU2Vuc2l0aXZlVmFsdWVQYXR0ZXJuID0gbmV3KAogICAgICAgICJcIig/OnBhc3N3b3JkfGN1cnJlbnRwYXNzd29yZHxuZXdwYXNzd29yZHxjb25maXJtcGFzc3dvcmR8dG9rZW58YWNjZXNzdG9rZW58cmVmcmVzaHRva2VufHNlY3JldHxhcGlrZXl8and0KVwiXFxzKjpcXHMqXCIoPzpcXFxcLnxbXlwiXFxcXF0pKlwiIiwKICAgICAgICBSZWdleE9wdGlvbnMuSWdub3JlQ2FzZSB8IFJlZ2V4T3B0aW9ucy5Db21waWxlZCB8IFJlZ2V4T3B0aW9ucy5DdWx0dXJlSW52YXJpYW50KTsKCiAgICBwdWJsaWMgYXN5bmMgVGFzayBJbnZva2VBc3luYyhIdHRwQ29udGV4dCBjb250ZXh0KQogICAgewogICAgICAgIGlmICghY29udGV4dC5SZXF1ZXN0LlBhdGguU3RhcnRzV2l0aFNlZ21lbnRzKCIvYXBpIikpCiAgICAgICAgewogICAgICAgICAgICBhd2FpdCBuZXh0KGNvbnRleHQpOwogICAgICAgICAgICByZXR1cm47CiAgICAgICAgfQoKICAgICAgICAvLyDkuIDplK7mtYvor5XpobXnmoTmjqLmtYvor7fmsYLvvJrkuI3lhpkgQXBpTG9n77yM6YG/5YWN5Yeg55m+5Liq5bm25Y+R5o6i5rWL5rGh5p+T5oCn6IO957uf6K6h5bm25Lqn55SfIFNRTGl0ZSDlhpnplIHnq57kuonjgIIKICAgICAgICAvLyDliKTlrprlv4XpobvmmK/mnI3liqHnq6/lj6/pqozor4HnmoTvvIjlhoXpg6ggdG9rZW4gLyDmnKzmnLrmnaXmupAgLyDnrqHnkIblkZjkvJror53vvInvvIzop4EgUHJvYmVSZXF1ZXN044CCCiAgICAgICAgaWYgKFByb2JlUmVxdWVzdC5Jc1Byb2JlKGNvbnRleHQpKQogICAgICAgIHsKICAgICAgICAgICAgYXdhaXQgbmV4dChjb250ZXh0KTsKICAgICAgICAgICAgcmV0dXJuOwogICAgICAgIH0KCiAgICAgICAgdmFyIHN0YXJ0ZWRBdCA9IERhdGVUaW1lT2Zmc2V0LlV0Y05vdzsKICAgICAgICB2YXIgc3RvcHdhdGNoID0gU3RvcHdhdGNoLlN0YXJ0TmV3KCk7CiAgICAgICAgdmFyIHJlcXVlc3RCb2R5ID0gYXdhaXQgUmVhZEJvZHlBc3luYyhjb250ZXh0KTsKICAgICAgICB2YXIgc3RhdHVzQ29kZSA9IDUwMDsKICAgICAgICBzdHJpbmc/IGVycm9yTWVzc2FnZSA9IG51bGw7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICBhd2FpdCBuZXh0KGNvbnRleHQpOwogICAgICAgICAgICBzdGF0dXNDb2RlID0gY29udGV4dC5SZXNwb25zZS5TdGF0dXNDb2RlOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIGVycm9yTWVzc2FnZSA9IGV4Y2VwdGlvbi5NZXNzYWdlOwogICAgICAgICAgICB0aHJvdzsKICAgICAgICB9CiAgICAgICAgZmluYWxseQogICAgICAgIHsKICAgICAgICAgICAgc3RvcHdhdGNoLlN0b3AoKTsKICAgICAgICAgICAgLy8g5pel5b+X5pivIGJlc3QtZWZmb3J077ya5YWl6Zif5Y2z6L+U5Zue77yMU1FMaXRlIOWGmeWFpeeUseWQjuWPsOaJuemHj+WujOaIkO+8jOS4jeWinuWKoOaOpeWPo+W7tui/n+OAggogICAgICAgICAgICBsb2dXcml0ZXIuVHJ5RW5xdWV1ZShCdWlsZExvZygKICAgICAgICAgICAgICAgIGNvbnRleHQsIHN0YXJ0ZWRBdCwgc3RhdHVzQ29kZSwgc3RvcHdhdGNoLkVsYXBzZWRNaWxsaXNlY29uZHMsIHJlcXVlc3RCb2R5LCBlcnJvck1lc3NhZ2UpKTsKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgQXBpTG9nIEJ1aWxkTG9nKAogICAgICAgIEh0dHBDb250ZXh0IGNvbnRleHQsCiAgICAgICAgRGF0ZVRpbWVPZmZzZXQgc3RhcnRlZEF0LAogICAgICAgIGludCBzdGF0dXNDb2RlLAogICAgICAgIGxvbmcgZHVyYXRpb25NcywKICAgICAgICBzdHJpbmc/IHJlcXVlc3RCb2R5LAogICAgICAgIHN0cmluZz8gZXJyb3JNZXNzYWdlKQogICAgewogICAgICAgIHZhciByZXF1ZXN0ID0gY29udGV4dC5SZXF1ZXN0OwogICAgICAgIHZhciB1c2VyID0gY29udGV4dC5Vc2VyOwogICAgICAgIC8vIEFsaWduIHRoZSBkaXNwbGF5IHRpbWVzdGFtcCB3aXRoIHRoZSBpbmRleGVkIG1pbGxpc2Vjb25kIGNvbHVtbiBzbyB0aGF0CiAgICAgICAgLy8gInNvcnQgYnkgdGltZSIgaXMgZXhhY3QgZXZlbiBmb3IgY2FsbHMgbGFuZGluZyBpbiB0aGUgc2FtZSBtaWxsaXNlY29uZC4KICAgICAgICB2YXIgcmVxdWVzdGVkQXRNcyA9IHN0YXJ0ZWRBdC5Ub1VuaXhUaW1lTWlsbGlzZWNvbmRzKCk7CiAgICAgICAgdmFyIHVzZXJJZFZhbHVlID0gdXNlci5GaW5kRmlyc3RWYWx1ZShDbGFpbVR5cGVzLk5hbWVJZGVudGlmaWVyKTsKICAgICAgICB2YXIgZGVzY3JpcHRvciA9IGNvbnRleHQuR2V0RW5kcG9pbnQoKT8uTWV0YWRhdGEuR2V0TWV0YWRhdGE8Q29udHJvbGxlckFjdGlvbkRlc2NyaXB0b3I+KCk7CiAgICAgICAgdmFyIGZvcndhcmRlZCA9IHJlcXVlc3QuSGVhZGVyc1siWC1Gb3J3YXJkZWQtRm9yIl0uVG9TdHJpbmcoKTsKICAgICAgICB2YXIgY2xpZW50SXAgPSBmb3J3YXJkZWQuU3BsaXQoJywnLCBTdHJpbmdTcGxpdE9wdGlvbnMuVHJpbUVudHJpZXMgfCBTdHJpbmdTcGxpdE9wdGlvbnMuUmVtb3ZlRW1wdHlFbnRyaWVzKQogICAgICAgICAgICAuRmlyc3RPckRlZmF1bHQoKSA/PyBjb250ZXh0LkNvbm5lY3Rpb24uUmVtb3RlSXBBZGRyZXNzPy5Ub1N0cmluZygpOwoKICAgICAgICByZXR1cm4gbmV3IEFwaUxvZwogICAgICAgIHsKICAgICAgICAgICAgUmVxdWVzdGVkQXRVdGMgPSBEYXRlVGltZU9mZnNldC5Gcm9tVW5peFRpbWVNaWxsaXNlY29uZHMocmVxdWVzdGVkQXRNcyksCiAgICAgICAgICAgIFJlcXVlc3RlZEF0VW5peE1zID0gcmVxdWVzdGVkQXRNcywKICAgICAgICAgICAgTWV0aG9kID0gcmVxdWVzdC5NZXRob2QuVHJ1bmNhdGUoMTIpID8/IHN0cmluZy5FbXB0eSwKICAgICAgICAgICAgUGF0aCA9IHJlcXVlc3QuUGF0aC5WYWx1ZS5UcnVuY2F0ZSg1MDApID8/IHN0cmluZy5FbXB0eSwKICAgICAgICAgICAgUXVlcnlTdHJpbmcgPSByZXF1ZXN0LlF1ZXJ5U3RyaW5nLlZhbHVlLlRydW5jYXRlKDEwMDApLAogICAgICAgICAgICBSb3V0ZVRlbXBsYXRlID0gZGVzY3JpcHRvcj8uQXR0cmlidXRlUm91dGVJbmZvPy5UZW1wbGF0ZSBpcyB7IH0gdGVtcGxhdGUKICAgICAgICAgICAgICAgID8gKHRlbXBsYXRlLlN0YXJ0c1dpdGgoJy8nKSA/IHRlbXBsYXRlIDogIi8iICsgdGVtcGxhdGUpLlRydW5jYXRlKDUwMCkKICAgICAgICAgICAgICAgIDogbnVsbCwKICAgICAgICAgICAgU3RhdHVzQ29kZSA9IHN0YXR1c0NvZGUsCiAgICAgICAgICAgIER1cmF0aW9uTXMgPSBkdXJhdGlvbk1zLAogICAgICAgICAgICBTdWNjZWVkZWQgPSBzdGF0dXNDb2RlIGlzID49IDIwMCBhbmQgPCA0MDAsCiAgICAgICAgICAgIFVzZXJJZCA9IGludC5UcnlQYXJzZSh1c2VySWRWYWx1ZSwgb3V0IHZhciB1c2VySWQpID8gdXNlcklkIDogbnVsbCwKICAgICAgICAgICAgVXNlckVtYWlsID0gdXNlci5GaW5kRmlyc3RWYWx1ZShDbGFpbVR5cGVzLkVtYWlsKSBpcyB7IH0gZW1haWwgPyBlbWFpbC5UcnVuY2F0ZSgzMjApIDogbnVsbCwKICAgICAgICAgICAgQ2xpZW50SXAgPSBjbGllbnRJcC5UcnVuY2F0ZSg2NCksCiAgICAgICAgICAgIFVzZXJBZ2VudCA9IHJlcXVlc3QuSGVhZGVycy5Vc2VyQWdlbnQuVG9TdHJpbmcoKS5UcnVuY2F0ZSg1MDApLAogICAgICAgICAgICBSZXF1ZXN0Qm9keSA9IHJlcXVlc3RCb2R5LAogICAgICAgICAgICBFcnJvck1lc3NhZ2UgPSBlcnJvck1lc3NhZ2UuVHJ1bmNhdGUoMjAwMCkKICAgICAgICB9OwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8c3RyaW5nPz4gUmVhZEJvZHlBc3luYyhIdHRwQ29udGV4dCBjb250ZXh0KQogICAgewogICAgICAgIHZhciByZXF1ZXN0ID0gY29udGV4dC5SZXF1ZXN0OwogICAgICAgIGlmIChyZXF1ZXN0LkNvbnRlbnRMZW5ndGggaXMgbnVsbCBvciA8PSAwIG9yID4gTWF4Qm9keUJ5dGVzKQogICAgICAgICAgICByZXR1cm4gbnVsbDsKICAgICAgICBpZiAoIShyZXF1ZXN0LkNvbnRlbnRUeXBlPy5Db250YWlucygianNvbiIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbElnbm9yZUNhc2UpID8/IGZhbHNlKSkKICAgICAgICAgICAgcmV0dXJuIG51bGw7CgogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgcmVxdWVzdC5FbmFibGVCdWZmZXJpbmcoKTsKICAgICAgICAgICAgdXNpbmcgdmFyIHJlYWRlciA9IG5ldyBTdHJlYW1SZWFkZXIoCiAgICAgICAgICAgICAgICByZXF1ZXN0LkJvZHksIEVuY29kaW5nLlVURjgsIGRldGVjdEVuY29kaW5nRnJvbUJ5dGVPcmRlck1hcmtzOiBmYWxzZSwgbGVhdmVPcGVuOiB0cnVlKTsKICAgICAgICAgICAgdmFyIGJvZHkgPSBhd2FpdCByZWFkZXIuUmVhZFRvRW5kQXN5bmMoQ2FuY2VsbGF0aW9uVG9rZW4uTm9uZSk7CiAgICAgICAgICAgIHZhciBzYW5pdGl6ZWQgPSBTZW5zaXRpdmVWYWx1ZVBhdHRlcm4uUmVwbGFjZShib2R5LCBtYXRjaCA9PgogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICB2YXIgY29sb24gPSBtYXRjaC5WYWx1ZS5JbmRleE9mKCc6Jyk7CiAgICAgICAgICAgICAgICByZXR1cm4gY29sb24gPCAwID8gIlwiKioqXCIiIDogbWF0Y2guVmFsdWVbLi4oY29sb24gKyAxKV0gKyAiIFwiKioqXCIiOwogICAgICAgICAgICB9KTsKICAgICAgICAgICAgcmV0dXJuIHNhbml0aXplZC5MZW5ndGggPiBNYXhCb2R5TGVuZ3RoID8gc2FuaXRpemVkWy4uTWF4Qm9keUxlbmd0aF0gKyAi4oCmIiA6IHNhbml0aXplZDsKICAgICAgICB9CiAgICAgICAgY2F0Y2gKICAgICAgICB7CiAgICAgICAgICAgIHJldHVybiBudWxsOwogICAgICAgIH0KICAgICAgICBmaW5hbGx5CiAgICAgICAgewogICAgICAgICAgICB0cnkgeyByZXF1ZXN0LkJvZHkuUG9zaXRpb24gPSAwOyB9IGNhdGNoIHsgLyogYm9keSBhbHJlYWR5IGNvbnN1bWVkICovIH0KICAgICAgICB9CiAgICB9Cn0KCnB1YmxpYyBzdGF0aWMgY2xhc3MgQXBpTG9nZ2luZ01pZGRsZXdhcmVFeHRlbnNpb25zCnsKICAgIHB1YmxpYyBzdGF0aWMgSUFwcGxpY2F0aW9uQnVpbGRlciBVc2VBcGlMb2dnaW5nKHRoaXMgSUFwcGxpY2F0aW9uQnVpbGRlciBhcHApCiAgICAgICAgPT4gYXBwLlVzZU1pZGRsZXdhcmU8QXBpTG9nZ2luZ01pZGRsZXdhcmU+KCk7Cn0K
+using System.Diagnostics;
+using System.Security.Claims;
+using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using QuantHub.Api.Infrastructure;
+using QuantHub.Api.Models;
+using QuantHub.Api.Monitoring;
+using QuantHub.Api.Security;
+
+namespace QuantHub.Api.Middleware;
+
+/// <summary>
+/// Records every /api request into [ApiLogs]. Logging is best-effort: a failure to
+/// persist a log entry must never change the outcome of the originating request.
+/// </summary>
+public sealed class ApiLoggingMiddleware(
+    RequestDelegate next,
+    ApiLogWriter logWriter)
+{
+    private const int MaxBodyLength = 2000;
+    private const long MaxBodyBytes = 64 * 1024;
+
+    // Passwords, tokens and secrets are replaced before the request body is stored.
+    private static readonly Regex SensitiveValuePattern = new(
+        "\"(?:password|currentpassword|newpassword|confirmpassword|token|accesstoken|refreshtoken|secret|apikey|jwt)\"\\s*:\\s*\"(?:\\\\.|[^\"\\\\])*\"",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    public async Task InvokeAsync(HttpContext context)
+    {
+        if (!context.Request.Path.StartsWithSegments("/api"))
+        {
+            await next(context);
+            return;
+        }
+
+        // 一键测试页的探测请求：不写 ApiLog，避免几百个并发探测污染性能统计并产生 SQLite 写锁竞争。
+        // 判定必须是服务端可验证的（内部 token / 本机来源 / 管理员会话），见 ProbeRequest。
+        if (ProbeRequest.IsProbe(context))
+        {
+            await next(context);
+            return;
+        }
+
+        var startedAt = DateTimeOffset.UtcNow;
+        var stopwatch = Stopwatch.StartNew();
+        var requestBody = await ReadBodyAsync(context);
+        var statusCode = 500;
+        string? errorMessage = null;
+        try
+        {
+            await next(context);
+            statusCode = context.Response.StatusCode;
+        }
+        catch (Exception exception)
+        {
+            errorMessage = exception.Message;
+            throw;
+        }
+        finally
+        {
+            stopwatch.Stop();
+            // 日志是 best-effort：入队即返回，SQLite 写入由后台批量完成，不增加接口延迟。
+            logWriter.TryEnqueue(BuildLog(
+                context, startedAt, statusCode, stopwatch.ElapsedMilliseconds, requestBody, errorMessage));
+        }
+    }
+
+    private static ApiLog BuildLog(
+        HttpContext context,
+        DateTimeOffset startedAt,
+        int statusCode,
+        long durationMs,
+        string? requestBody,
+        string? errorMessage)
+    {
+        var request = context.Request;
+        var user = context.User;
+        // Align the display timestamp with the indexed millisecond column so that
+        // "sort by time" is exact even for calls landing in the same millisecond.
+        var requestedAtMs = startedAt.ToUnixTimeMilliseconds();
+        var userIdValue = user.FindFirstValue(ClaimTypes.NameIdentifier);
+        var descriptor = context.GetEndpoint()?.Metadata.GetMetadata<ControllerActionDescriptor>();
+        var forwarded = request.Headers["X-Forwarded-For"].ToString();
+        var clientIp = forwarded.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            .FirstOrDefault() ?? context.Connection.RemoteIpAddress?.ToString();
+
+        return new ApiLog
+        {
+            RequestedAtUtc = DateTimeOffset.FromUnixTimeMilliseconds(requestedAtMs),
+            RequestedAtUnixMs = requestedAtMs,
+            Method = request.Method.Truncate(12) ?? string.Empty,
+            Path = request.Path.Value.Truncate(500) ?? string.Empty,
+            QueryString = request.QueryString.Value.Truncate(1000),
+            RouteTemplate = descriptor?.AttributeRouteInfo?.Template is { } template
+                ? (template.StartsWith('/') ? template : "/" + template).Truncate(500)
+                : null,
+            StatusCode = statusCode,
+            DurationMs = durationMs,
+            Succeeded = statusCode is >= 200 and < 400,
+            UserId = int.TryParse(userIdValue, out var userId) ? userId : null,
+            UserEmail = user.FindFirstValue(ClaimTypes.Email) is { } email ? email.Truncate(320) : null,
+            ClientIp = clientIp.Truncate(64),
+            UserAgent = request.Headers.UserAgent.ToString().Truncate(500),
+            RequestBody = requestBody,
+            ErrorMessage = errorMessage.Truncate(2000)
+        };
+    }
+
+    private static async Task<string?> ReadBodyAsync(HttpContext context)
+    {
+        var request = context.Request;
+        if (request.ContentLength is null or <= 0 or > MaxBodyBytes)
+            return null;
+        if (!(request.ContentType?.Contains("json", StringComparison.OrdinalIgnoreCase) ?? false))
+            return null;
+
+        try
+        {
+            request.EnableBuffering();
+            using var reader = new StreamReader(
+                request.Body, Encoding.UTF8, detectEncodingFromByteOrderMarks: false, leaveOpen: true);
+            var body = await reader.ReadToEndAsync(CancellationToken.None);
+            var sanitized = SensitiveValuePattern.Replace(body, match =>
+            {
+                var colon = match.Value.IndexOf(':');
+                return colon < 0 ? "\"***\"" : match.Value[..(colon + 1)] + " \"***\"";
+            });
+            return sanitized.Length > MaxBodyLength ? sanitized[..MaxBodyLength] + "…" : sanitized;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            try { request.Body.Position = 0; } catch { /* body already consumed */ }
+        }
+    }
+}
+
+public static class ApiLoggingMiddlewareExtensions
+{
+    public static IApplicationBuilder UseApiLogging(this IApplicationBuilder app)
+        => app.UseMiddleware<ApiLoggingMiddleware>();
+}

@@ -1,1 +1,101 @@
-dXNpbmcgU3lzdGVtLkdsb2JhbGl6YXRpb247CnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOwp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuU2VydmljZXMuU3luYy5Kb2JzOwoKLy8vIDxzdW1tYXJ5PgovLy8g44CM5Z+656GA5pWw5o2u44CN5ZCM5q2l5Lu75Yqh55qE5YWs5YWx5bel5YW377ya5pel5pyf5YiG54mH44CB5pWw5YC86Kej5p6Q5LiO5bmC562JIHVwc2VydOOAggovLy8g5omA5pyJ5Lu75Yqh5YWx55So5ZCM5LiA562W55Wl4oCU4oCU5Y+q5o+S5YWlL+abtOaWsO+8jOS7juS4jeWIoOmZpOacrOWcsOWtmOmHj+aVsOaNruOAggovLy8gPC9zdW1tYXJ5PgppbnRlcm5hbCBzdGF0aWMgY2xhc3MgVHVzaGFyZVN5bmNIZWxwZXJzCnsKICAgIHB1YmxpYyBjb25zdCBzdHJpbmcgS2V5U2VwYXJhdG9yID0gIlx1MDAxZiI7CgogICAgLy8vIDxzdW1tYXJ5PuaMieiHqueEtuW5tOWIh+WIhiBbZnJvbVllYXIsIHRvWWVhcl3vvIzov5Tlm54geXl5eU1NZGQg6LW35q2i5Yy66Ze044CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBJRW51bWVyYWJsZTwoc3RyaW5nIFN0YXJ0RGF0ZSwgc3RyaW5nIEVuZERhdGUpPiBZZWFyUmFuZ2VzKGludCBmcm9tWWVhciwgaW50IHRvWWVhcikKICAgIHsKICAgICAgICBmb3IgKHZhciB5ZWFyID0gZnJvbVllYXI7IHllYXIgPD0gdG9ZZWFyOyB5ZWFyKyspCiAgICAgICAgICAgIHlpZWxkIHJldHVybiAoJCJ7eWVhcn0wMTAxIiwgJCJ7eWVhcn0xMjMxIik7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuacgOi/kSBkYXlzIOS4quiHqueEtuaXpe+8iOWQq+S7iuWkqe+8ie+8jOS7juaXqeWIsOaZmu+8jOagvOW8jyB5eXl5TU1kZOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgSVJlYWRPbmx5TGlzdDxzdHJpbmc+IFJlY2VudERhdGVzKGludCBkYXlzKQogICAgewogICAgICAgIHZhciB0b2RheSA9IERhdGVUaW1lLlV0Y05vdy5EYXRlOwogICAgICAgIHZhciBsaXN0ID0gbmV3IExpc3Q8c3RyaW5nPihkYXlzKTsKICAgICAgICBmb3IgKHZhciBpID0gZGF5cyAtIDE7IGkgPj0gMDsgaS0tKQogICAgICAgICAgICBsaXN0LkFkZCh0b2RheS5BZGREYXlzKC1pKS5Ub1N0cmluZygieXl5eU1NZGQiKSk7CiAgICAgICAgcmV0dXJuIGxpc3Q7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuaKiiB0c19jb2RlIOWIl+ihqOWIh+aJueW5tueUqOmAl+WPt+i/nuaOpe+8jOS9nOS4uuaOpeWPo+eahCB0c19jb2RlIOWPguaVsO+8iOaUr+aMgeWkmuS4quS7o+egge+8ieOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgSUVudW1lcmFibGU8c3RyaW5nPiBDb2RlQmF0Y2hlcyhJRW51bWVyYWJsZTxzdHJpbmc+IGNvZGVzLCBpbnQgYmF0Y2hTaXplKQogICAgewogICAgICAgIHZhciBidWZmZXIgPSBuZXcgTGlzdDxzdHJpbmc+KGJhdGNoU2l6ZSk7CiAgICAgICAgZm9yZWFjaCAodmFyIGNvZGUgaW4gY29kZXMpCiAgICAgICAgewogICAgICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShjb2RlKSkgY29udGludWU7CiAgICAgICAgICAgIGJ1ZmZlci5BZGQoY29kZSk7CiAgICAgICAgICAgIGlmIChidWZmZXIuQ291bnQgPCBiYXRjaFNpemUpIGNvbnRpbnVlOwoKICAgICAgICAgICAgeWllbGQgcmV0dXJuIHN0cmluZy5Kb2luKCIsIiwgYnVmZmVyKTsKICAgICAgICAgICAgYnVmZmVyLkNsZWFyKCk7CiAgICAgICAgfQoKICAgICAgICBpZiAoYnVmZmVyLkNvdW50ID4gMCkgeWllbGQgcmV0dXJuIHN0cmluZy5Kb2luKCIsIiwgYnVmZmVyKTsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIGRvdWJsZT8gUGFyc2VEb3VibGUoc3RyaW5nPyByYXcpCiAgICAgICAgPT4gZG91YmxlLlRyeVBhcnNlKHJhdywgTnVtYmVyU3R5bGVzLkFueSwgQ3VsdHVyZUluZm8uSW52YXJpYW50Q3VsdHVyZSwgb3V0IHZhciB2YWx1ZSkgPyB2YWx1ZSA6IG51bGw7CgogICAgcHVibGljIHN0YXRpYyBpbnQ/IFBhcnNlSW50KHN0cmluZz8gcmF3KQogICAgICAgID0+IGludC5UcnlQYXJzZShyYXcsIE51bWJlclN0eWxlcy5BbnksIEN1bHR1cmVJbmZvLkludmFyaWFudEN1bHR1cmUsIG91dCB2YXIgdmFsdWUpID8gdmFsdWUgOiBudWxsOwoKICAgIC8vLyA8c3VtbWFyeT7mi7zmjqXlpI3lkIjkuLvplK7vvIznqbrlgLzmjInnqbrkuLLlpITnkIbvvIzpgb/lhY0gbnVsbCDlj4LkuI7mr5TovoPjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIHN0cmluZyBLZXkocGFyYW1zIHN0cmluZz9bXSBwYXJ0cykKICAgICAgICA9PiBzdHJpbmcuSm9pbihLZXlTZXBhcmF0b3IsIHBhcnRzLlNlbGVjdChwID0+IHAgPz8gc3RyaW5nLkVtcHR5KSk7CgogICAgLy8vIDxzdW1tYXJ5PgogICAgLy8vIOW5guetieWGmeWFpe+8muaMiSA8cGFyYW1yZWYgbmFtZT0ia2V5T2YiLz4g5Y676YeN5ZCO77yM5LiOIDxwYXJhbXJlZiBuYW1lPSJleGlzdGluZ1F1ZXJ5Ii8+IOWRveS4reeahOacrOWcsOihjOavlOWvue+8mwogICAgLy8vIOW3suWtmOWcqOWImeeUqCA8cGFyYW1yZWYgbmFtZT0iYXBwbHkiLz4g6KaG55uW5a2X5q6177yM5LiN5a2Y5Zyo5YiZ5paw5aKe44CC6L+U5ZueICjmlrDlop4sIOabtOaWsCkg6KGM5pWw44CCCiAgICAvLy8gPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBhc3luYyBUYXNrPChpbnQgSW5zZXJ0ZWQsIGludCBVcGRhdGVkKT4gVXBzZXJ0QXN5bmM8VFJvdywgVEVudGl0eT4oCiAgICAgICAgQXBwRGJDb250ZXh0IGRiLAogICAgICAgIElRdWVyeWFibGU8VEVudGl0eT4gZXhpc3RpbmdRdWVyeSwKICAgICAgICBJUmVhZE9ubHlMaXN0PFRSb3c+IHJvd3MsCiAgICAgICAgRnVuYzxUUm93LCBzdHJpbmc+IGtleU9mLAogICAgICAgIEZ1bmM8VEVudGl0eSwgc3RyaW5nPiBlbnRpdHlLZXlPZiwKICAgICAgICBGdW5jPFRSb3csIFRFbnRpdHk+IGNyZWF0ZSwKICAgICAgICBBY3Rpb248VEVudGl0eSwgVFJvdz4gYXBwbHksCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY3QpIHdoZXJlIFRFbnRpdHkgOiBjbGFzcwogICAgewogICAgICAgIHZhciBkZWR1cGVkID0gbmV3IERpY3Rpb25hcnk8c3RyaW5nLCBUUm93PihTdHJpbmdDb21wYXJlci5PcmRpbmFsKTsKICAgICAgICBmb3JlYWNoICh2YXIgcm93IGluIHJvd3MpIGRlZHVwZWRba2V5T2Yocm93KV0gPSByb3c7CgogICAgICAgIHZhciBleGlzdGluZyA9IG5ldyBEaWN0aW9uYXJ5PHN0cmluZywgVEVudGl0eT4oU3RyaW5nQ29tcGFyZXIuT3JkaW5hbCk7CiAgICAgICAgZm9yZWFjaCAodmFyIGVudGl0eSBpbiBhd2FpdCBleGlzdGluZ1F1ZXJ5LlRvTGlzdEFzeW5jKGN0KSkKICAgICAgICAgICAgZXhpc3RpbmdbZW50aXR5S2V5T2YoZW50aXR5KV0gPSBlbnRpdHk7CgogICAgICAgIHZhciBzZXQgPSBkYi5TZXQ8VEVudGl0eT4oKTsKICAgICAgICB2YXIgaW5zZXJ0ZWQgPSAwOwogICAgICAgIHZhciB1cGRhdGVkID0gMDsKICAgICAgICBmb3JlYWNoICh2YXIgcm93IGluIGRlZHVwZWQuVmFsdWVzKQogICAgICAgIHsKICAgICAgICAgICAgdmFyIGtleSA9IGtleU9mKHJvdyk7CiAgICAgICAgICAgIGlmIChleGlzdGluZy5UcnlHZXRWYWx1ZShrZXksIG91dCB2YXIgY3VycmVudCkpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGFwcGx5KGN1cnJlbnQsIHJvdyk7CiAgICAgICAgICAgICAgICB1cGRhdGVkKys7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxzZQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBzZXQuQWRkKGNyZWF0ZShyb3cpKTsKICAgICAgICAgICAgICAgIGluc2VydGVkKys7CiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIGF3YWl0IGRiLlNhdmVDaGFuZ2VzQXN5bmMoY3QpOwogICAgICAgIHJldHVybiAoaW5zZXJ0ZWQsIHVwZGF0ZWQpOwogICAgfQp9Cg==
+using System.Globalization;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+
+namespace QuantHub.Api.Services.Sync.Jobs;
+
+/// <summary>
+/// 「基础数据」同步任务的公共工具：日期分片、数值解析与幂等 upsert。
+/// 所有任务共用同一策略——只插入/更新，从不删除本地存量数据。
+/// </summary>
+internal static class TushareSyncHelpers
+{
+    public const string KeySeparator = "\u001f";
+
+    /// <summary>按自然年切分 [fromYear, toYear]，返回 yyyyMMdd 起止区间。</summary>
+    public static IEnumerable<(string StartDate, string EndDate)> YearRanges(int fromYear, int toYear)
+    {
+        for (var year = fromYear; year <= toYear; year++)
+            yield return ($"{year}0101", $"{year}1231");
+    }
+
+    /// <summary>最近 days 个自然日（含今天），从早到晚，格式 yyyyMMdd。</summary>
+    public static IReadOnlyList<string> RecentDates(int days)
+    {
+        var today = DateTime.UtcNow.Date;
+        var list = new List<string>(days);
+        for (var i = days - 1; i >= 0; i--)
+            list.Add(today.AddDays(-i).ToString("yyyyMMdd"));
+        return list;
+    }
+
+    /// <summary>把 ts_code 列表切批并用逗号连接，作为接口的 ts_code 参数（支持多个代码）。</summary>
+    public static IEnumerable<string> CodeBatches(IEnumerable<string> codes, int batchSize)
+    {
+        var buffer = new List<string>(batchSize);
+        foreach (var code in codes)
+        {
+            if (string.IsNullOrWhiteSpace(code)) continue;
+            buffer.Add(code);
+            if (buffer.Count < batchSize) continue;
+
+            yield return string.Join(",", buffer);
+            buffer.Clear();
+        }
+
+        if (buffer.Count > 0) yield return string.Join(",", buffer);
+    }
+
+    public static double? ParseDouble(string? raw)
+        => double.TryParse(raw, NumberStyles.Any, CultureInfo.InvariantCulture, out var value) ? value : null;
+
+    public static int? ParseInt(string? raw)
+        => int.TryParse(raw, NumberStyles.Any, CultureInfo.InvariantCulture, out var value) ? value : null;
+
+    /// <summary>拼接复合主键，空值按空串处理，避免 null 参与比较。</summary>
+    public static string Key(params string?[] parts)
+        => string.Join(KeySeparator, parts.Select(p => p ?? string.Empty));
+
+    /// <summary>
+    /// 幂等写入：按 <paramref name="keyOf"/> 去重后，与 <paramref name="existingQuery"/> 命中的本地行比对；
+    /// 已存在则用 <paramref name="apply"/> 覆盖字段，不存在则新增。返回 (新增, 更新) 行数。
+    /// </summary>
+    public static async Task<(int Inserted, int Updated)> UpsertAsync<TRow, TEntity>(
+        AppDbContext db,
+        IQueryable<TEntity> existingQuery,
+        IReadOnlyList<TRow> rows,
+        Func<TRow, string> keyOf,
+        Func<TEntity, string> entityKeyOf,
+        Func<TRow, TEntity> create,
+        Action<TEntity, TRow> apply,
+        CancellationToken ct) where TEntity : class
+    {
+        var deduped = new Dictionary<string, TRow>(StringComparer.Ordinal);
+        foreach (var row in rows) deduped[keyOf(row)] = row;
+
+        var existing = new Dictionary<string, TEntity>(StringComparer.Ordinal);
+        foreach (var entity in await existingQuery.ToListAsync(ct))
+            existing[entityKeyOf(entity)] = entity;
+
+        var set = db.Set<TEntity>();
+        var inserted = 0;
+        var updated = 0;
+        foreach (var row in deduped.Values)
+        {
+            var key = keyOf(row);
+            if (existing.TryGetValue(key, out var current))
+            {
+                apply(current, row);
+                updated++;
+            }
+            else
+            {
+                set.Add(create(row));
+                inserted++;
+            }
+        }
+
+        await db.SaveChangesAsync(ct);
+        return (inserted, updated);
+    }
+}

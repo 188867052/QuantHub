@@ -1,1 +1,40 @@
-dXNpbmcgU3lzdGVtLkNvbGxlY3Rpb25zLkNvbmN1cnJlbnQ7CgpuYW1lc3BhY2UgUXVhbnRIdWIuQXBpLlNlcnZpY2VzLlN5bmM7CgovLy8gPHN1bW1hcnk+Ci8vLyDorrDlvZXmraPlnKjmiafooYznmoTlkIzmraXov5DooYzlkIToh6rnmoTlj5bmtojku6TniYzvvJrov5DooYzlvIDlp4vml7bnmbvorrDjgIHmiafooYznu5PmnZ/ml7bms6jplIDjgIIKLy8vIOeuoeeQhuerr+OAjOeri+WNs+WBnOatouOAjemAmui/h+Wug+S4reaWreWvueW6lOeahOWQjuWPsCBUYXNr77yILk5FVCDku7vliqHvvInmiJblrZDov5vnqIvvvIhQeXRob24g5Lu75Yqh77yJ44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgU3luY1J1bkNhbmNlbGxhdGlvblJlZ2lzdHJ5CnsKICAgIHByaXZhdGUgcmVhZG9ubHkgQ29uY3VycmVudERpY3Rpb25hcnk8bG9uZywgQ2FuY2VsbGF0aW9uVG9rZW5Tb3VyY2U+IF9zb3VyY2VzID0gbmV3KCk7CgogICAgLy8vIDxzdW1tYXJ5PueZu+iusOS4gOasoei/kOihjOeahOWPlua2iOS7pOeJjO+8m+WQjOS4gOi/kOihjOmHjeWkjeeZu+iusOaXtuS/neeVmeW3suacieS7pOeJjOOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyB2b2lkIFJlZ2lzdGVyKGxvbmcgcnVuSWQpID0+IF9zb3VyY2VzLlRyeUFkZChydW5JZCwgbmV3IENhbmNlbGxhdGlvblRva2VuU291cmNlKCkpOwoKICAgIC8vLyA8c3VtbWFyeT7lj5bor6Xov5DooYznmoTlj5bmtojku6TniYzvvJvmnKrnmbvorrDvvIjlt7Lnu5PmnZ/miJbkuI3lnKjmnKzov5vnqIvvvInml7bov5Tlm54gPHNlZSBjcmVmPSJDYW5jZWxsYXRpb25Ub2tlbi5Ob25lIi8+44CCPC9zdW1tYXJ5PgogICAgcHVibGljIENhbmNlbGxhdGlvblRva2VuIFRva2VuRm9yKGxvbmcgcnVuSWQpCiAgICAgICAgPT4gX3NvdXJjZXMuVHJ5R2V0VmFsdWUocnVuSWQsIG91dCB2YXIgc291cmNlKSA/IHNvdXJjZS5Ub2tlbiA6IENhbmNlbGxhdGlvblRva2VuLk5vbmU7CgogICAgLy8vIDxzdW1tYXJ5PuWPkeWHuuWPlua2iOaMh+S7pO+8m+i/lOWbniBmYWxzZSDooajnpLrmnKzov5vnqIvmsqHmnInor6Xov5DooYznmoTlj6/lj5bmtojku6TniYzjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgYm9vbCBSZXF1ZXN0U3RvcChsb25nIHJ1bklkKQogICAgewogICAgICAgIGlmICghX3NvdXJjZXMuVHJ5R2V0VmFsdWUocnVuSWQsIG91dCB2YXIgc291cmNlKSkgcmV0dXJuIGZhbHNlOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgc291cmNlLkNhbmNlbCgpOwogICAgICAgICAgICByZXR1cm4gdHJ1ZTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKE9iamVjdERpc3Bvc2VkRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+6L+Q6KGM57uT5p2f5ZCO6YeK5pS+5Y+W5raI5Luk54mM44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHZvaWQgUmVtb3ZlKGxvbmcgcnVuSWQpCiAgICB7CiAgICAgICAgaWYgKF9zb3VyY2VzLlRyeVJlbW92ZShydW5JZCwgb3V0IHZhciBzb3VyY2UpKSBzb3VyY2UuRGlzcG9zZSgpOwogICAgfQp9Cg==
+using System.Collections.Concurrent;
+
+namespace QuantHub.Api.Services.Sync;
+
+/// <summary>
+/// 记录正在执行的同步运行各自的取消令牌：运行开始时登记、执行结束时注销。
+/// 管理端「立即停止」通过它中断对应的后台 Task（.NET 任务）或子进程（Python 任务）。
+/// </summary>
+public sealed class SyncRunCancellationRegistry
+{
+    private readonly ConcurrentDictionary<long, CancellationTokenSource> _sources = new();
+
+    /// <summary>登记一次运行的取消令牌；同一运行重复登记时保留已有令牌。</summary>
+    public void Register(long runId) => _sources.TryAdd(runId, new CancellationTokenSource());
+
+    /// <summary>取该运行的取消令牌；未登记（已结束或不在本进程）时返回 <see cref="CancellationToken.None"/>。</summary>
+    public CancellationToken TokenFor(long runId)
+        => _sources.TryGetValue(runId, out var source) ? source.Token : CancellationToken.None;
+
+    /// <summary>发出取消指令；返回 false 表示本进程没有该运行的可取消令牌。</summary>
+    public bool RequestStop(long runId)
+    {
+        if (!_sources.TryGetValue(runId, out var source)) return false;
+        try
+        {
+            source.Cancel();
+            return true;
+        }
+        catch (ObjectDisposedException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>运行结束后释放取消令牌。</summary>
+    public void Remove(long runId)
+    {
+        if (_sources.TryRemove(runId, out var source)) source.Dispose();
+    }
+}

@@ -1,1 +1,86 @@
-dXNpbmcgU3lzdGVtLk5ldDsKdXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNsYWltczsKdXNpbmcgU3lzdGVtLlNlY3VyaXR5LkNyeXB0b2dyYXBoeTsKdXNpbmcgU3lzdGVtLlRleHQ7CnVzaW5nIE1pY3Jvc29mdC5FbnRpdHlGcmFtZXdvcmtDb3JlOwp1c2luZyBRdWFudEh1Yi5BcGkuRGF0YTsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuU2VjdXJpdHk7CgovLy8gPHN1bW1hcnk+Ci8vLyDmjqLmtYvor7fmsYLvvIjkuIDplK7mtYvor5UgLyDmgKfog73moKHlh4bvvInliKTlrprvvJrlkb3kuK3lkI7ot7Pov4fphY3pop3jgIHosIPnlKjorrDlvZXkuI4gQXBpTG9n44CCCi8vLyDliKTlrprlv4XpobvmnI3liqHnq6/lj6/pqozor4HvvIzlrqLmiLfnq6/ml6Dms5Xlj6rpnaDor7fmsYLlpLTkvKrpgKDvvJoKLy8vIDEpIOWGhemDqCB0b2tlbu+8mlgtUHJvYmUtVG9rZW4g5LiO6YWN572uIFByb2JlOlRva2VuIOS4gOiHtO+8mwovLy8gMikg5pys5py65p2l5rqQ77ya5bimIFgtUHJvYmUtUmVxdWVzdCDkuJQgVENQIOWvueerr+aYr+WbnueOr+WcsOWdgO+8mwovLy8gMykg566h55CG5ZGY5Lya6K+d77ya5bimIFgtUHJvYmUtUmVxdWVzdCDkuJTlt7LnmbvlvZXlubblhbflpIfml6Xlv5cv55uR5o6n5p2D6ZmQ44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzdGF0aWMgY2xhc3MgUHJvYmVSZXF1ZXN0CnsKICAgIHByaXZhdGUgY29uc3Qgc3RyaW5nIE1hcmtlckhlYWRlciA9ICJYLVByb2JlLVJlcXVlc3QiOwogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgVG9rZW5IZWFkZXIgPSAiWC1Qcm9iZS1Ub2tlbiI7CiAgICBwcml2YXRlIGNvbnN0IHN0cmluZyBUb2tlbkNvbmZpZ0tleSA9ICJQcm9iZTpUb2tlbiI7CiAgICBwcml2YXRlIGNvbnN0IHN0cmluZyBJdGVtS2V5ID0gIlF1YW50SHViLlByb2JlUmVxdWVzdCI7CgogICAgcHJpdmF0ZSBzdGF0aWMgcmVhZG9ubHkgc3RyaW5nW10gQWRtaW5QZXJtaXNzaW9ucyA9IFsibG9ncy5tYW5hZ2UiLCAic3lzdGVtLm1vbml0b3IiXTsKCiAgICAvLy8gPHN1bW1hcnk+6K+35rGC5YWl56uZ5pe25Yik5a6a5LiA5qyh77yM57uT5p6c5YaZ5YWlIEh0dHBDb250ZXh0Lkl0ZW1z77yM5L6b5pel5b+XIC8g6ZmQ5rWBIC8g6YWN6aKd5YWx55So44CCPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBhc3luYyBUYXNrPGJvb2w+IERldGVjdEFzeW5jKEh0dHBDb250ZXh0IGh0dHAsIElDb25maWd1cmF0aW9uIGNvbmZpZ3VyYXRpb24pCiAgICB7CiAgICAgICAgaWYgKEhhc1ZhbGlkVG9rZW4oaHR0cCwgY29uZmlndXJhdGlvbikpCiAgICAgICAgICAgIHJldHVybiB0cnVlOwoKICAgICAgICBpZiAoIWh0dHAuUmVxdWVzdC5IZWFkZXJzLkNvbnRhaW5zS2V5KE1hcmtlckhlYWRlcikpCiAgICAgICAgICAgIHJldHVybiBmYWxzZTsKCiAgICAgICAgcmV0dXJuIElzTG9vcGJhY2soaHR0cC5Db25uZWN0aW9uLlJlbW90ZUlwQWRkcmVzcykgfHwgYXdhaXQgSGFzQWRtaW5QZXJtaXNzaW9uQXN5bmMoaHR0cCk7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBib29sIElzUHJvYmUoSHR0cENvbnRleHQgaHR0cCkKICAgICAgICA9PiBodHRwLkl0ZW1zLlRyeUdldFZhbHVlKEl0ZW1LZXksIG91dCB2YXIgdmFsdWUpICYmIHZhbHVlIGlzIHRydWU7CgogICAgcHVibGljIHN0YXRpYyB2b2lkIE1hcmsoSHR0cENvbnRleHQgaHR0cCwgYm9vbCBpc1Byb2JlKSA9PiBodHRwLkl0ZW1zW0l0ZW1LZXldID0gaXNQcm9iZTsKCiAgICBwcml2YXRlIHN0YXRpYyBib29sIEhhc1ZhbGlkVG9rZW4oSHR0cENvbnRleHQgaHR0cCwgSUNvbmZpZ3VyYXRpb24gY29uZmlndXJhdGlvbikKICAgIHsKICAgICAgICB2YXIgZXhwZWN0ZWQgPSBjb25maWd1cmF0aW9uW1Rva2VuQ29uZmlnS2V5XTsKICAgICAgICBpZiAoc3RyaW5nLklzTnVsbE9yV2hpdGVTcGFjZShleHBlY3RlZCkpCiAgICAgICAgICAgIHJldHVybiBmYWxzZTsKCiAgICAgICAgdmFyIHByb3ZpZGVkID0gaHR0cC5SZXF1ZXN0LkhlYWRlcnNbVG9rZW5IZWFkZXJdLlRvU3RyaW5nKCk7CiAgICAgICAgaWYgKHByb3ZpZGVkLkxlbmd0aCA9PSAwKQogICAgICAgICAgICByZXR1cm4gZmFsc2U7CgogICAgICAgIHZhciBhY3R1YWxCeXRlcyA9IEVuY29kaW5nLlVURjguR2V0Qnl0ZXMocHJvdmlkZWQpOwogICAgICAgIHZhciBleHBlY3RlZEJ5dGVzID0gRW5jb2RpbmcuVVRGOC5HZXRCeXRlcyhleHBlY3RlZCk7CiAgICAgICAgcmV0dXJuIGFjdHVhbEJ5dGVzLkxlbmd0aCA9PSBleHBlY3RlZEJ5dGVzLkxlbmd0aAogICAgICAgICAgICAmJiBDcnlwdG9ncmFwaGljT3BlcmF0aW9ucy5GaXhlZFRpbWVFcXVhbHMoYWN0dWFsQnl0ZXMsIGV4cGVjdGVkQnl0ZXMpOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGJvb2wgSXNMb29wYmFjayhJUEFkZHJlc3M/IGFkZHJlc3MpCiAgICB7CiAgICAgICAgaWYgKGFkZHJlc3MgaXMgbnVsbCkKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIGlmIChhZGRyZXNzLklzSVB2NE1hcHBlZFRvSVB2NikKICAgICAgICAgICAgYWRkcmVzcyA9IGFkZHJlc3MuTWFwVG9JUHY0KCk7CiAgICAgICAgcmV0dXJuIElQQWRkcmVzcy5Jc0xvb3BiYWNrKGFkZHJlc3MpOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGFzeW5jIFRhc2s8Ym9vbD4gSGFzQWRtaW5QZXJtaXNzaW9uQXN5bmMoSHR0cENvbnRleHQgaHR0cCkKICAgIHsKICAgICAgICBpZiAoaHR0cC5Vc2VyLklkZW50aXR5Py5Jc0F1dGhlbnRpY2F0ZWQgIT0gdHJ1ZSkKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIGlmICghaW50LlRyeVBhcnNlKGh0dHAuVXNlci5GaW5kRmlyc3RWYWx1ZShDbGFpbVR5cGVzLk5hbWVJZGVudGlmaWVyKSwgb3V0IHZhciB1c2VySWQpKQogICAgICAgICAgICByZXR1cm4gZmFsc2U7CgogICAgICAgIHZhciBkYiA9IGh0dHAuUmVxdWVzdFNlcnZpY2VzLkdldFNlcnZpY2U8QXBwRGJDb250ZXh0PigpOwogICAgICAgIGlmIChkYiBpcyBudWxsKQogICAgICAgICAgICByZXR1cm4gZmFsc2U7CgogICAgICAgIHJldHVybiBhd2FpdCAoCiAgICAgICAgICAgIGZyb20gdXNlclJvbGUgaW4gZGIuVXNlclJvbGVzLkFzTm9UcmFja2luZygpCiAgICAgICAgICAgIGpvaW4gcm9sZVBlcm1pc3Npb24gaW4gZGIuUm9sZVBlcm1pc3Npb25zLkFzTm9UcmFja2luZygpCiAgICAgICAgICAgICAgICBvbiB1c2VyUm9sZS5Sb2xlS2V5IGVxdWFscyByb2xlUGVybWlzc2lvbi5Sb2xlS2V5CiAgICAgICAgICAgIHdoZXJlIHVzZXJSb2xlLlVzZXJJZCA9PSB1c2VySWQgJiYgQWRtaW5QZXJtaXNzaW9ucy5Db250YWlucyhyb2xlUGVybWlzc2lvbi5QZXJtaXNzaW9uS2V5KQogICAgICAgICAgICBzZWxlY3QgdXNlclJvbGUuVXNlcklkKS5BbnlBc3luYygpOwogICAgfQp9Cg==
+using System.Net;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.EntityFrameworkCore;
+using QuantHub.Api.Data;
+
+namespace QuantHub.Api.Security;
+
+/// <summary>
+/// 探测请求（一键测试 / 性能校准）判定：命中后跳过配额、调用记录与 ApiLog。
+/// 判定必须服务端可验证，客户端无法只靠请求头伪造：
+/// 1) 内部 token：X-Probe-Token 与配置 Probe:Token 一致；
+/// 2) 本机来源：带 X-Probe-Request 且 TCP 对端是回环地址；
+/// 3) 管理员会话：带 X-Probe-Request 且已登录并具备日志/监控权限。
+/// </summary>
+public static class ProbeRequest
+{
+    private const string MarkerHeader = "X-Probe-Request";
+    private const string TokenHeader = "X-Probe-Token";
+    private const string TokenConfigKey = "Probe:Token";
+    private const string ItemKey = "QuantHub.ProbeRequest";
+
+    private static readonly string[] AdminPermissions = ["logs.manage", "system.monitor"];
+
+    /// <summary>请求入站时判定一次，结果写入 HttpContext.Items，供日志 / 限流 / 配额共用。</summary>
+    public static async Task<bool> DetectAsync(HttpContext http, IConfiguration configuration)
+    {
+        if (HasValidToken(http, configuration))
+            return true;
+
+        if (!http.Request.Headers.ContainsKey(MarkerHeader))
+            return false;
+
+        return IsLoopback(http.Connection.RemoteIpAddress) || await HasAdminPermissionAsync(http);
+    }
+
+    public static bool IsProbe(HttpContext http)
+        => http.Items.TryGetValue(ItemKey, out var value) && value is true;
+
+    public static void Mark(HttpContext http, bool isProbe) => http.Items[ItemKey] = isProbe;
+
+    private static bool HasValidToken(HttpContext http, IConfiguration configuration)
+    {
+        var expected = configuration[TokenConfigKey];
+        if (string.IsNullOrWhiteSpace(expected))
+            return false;
+
+        var provided = http.Request.Headers[TokenHeader].ToString();
+        if (provided.Length == 0)
+            return false;
+
+        var actualBytes = Encoding.UTF8.GetBytes(provided);
+        var expectedBytes = Encoding.UTF8.GetBytes(expected);
+        return actualBytes.Length == expectedBytes.Length
+            && CryptographicOperations.FixedTimeEquals(actualBytes, expectedBytes);
+    }
+
+    private static bool IsLoopback(IPAddress? address)
+    {
+        if (address is null)
+            return false;
+        if (address.IsIPv4MappedToIPv6)
+            address = address.MapToIPv4();
+        return IPAddress.IsLoopback(address);
+    }
+
+    private static async Task<bool> HasAdminPermissionAsync(HttpContext http)
+    {
+        if (http.User.Identity?.IsAuthenticated != true)
+            return false;
+        if (!int.TryParse(http.User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            return false;
+
+        var db = http.RequestServices.GetService<AppDbContext>();
+        if (db is null)
+            return false;
+
+        return await (
+            from userRole in db.UserRoles.AsNoTracking()
+            join rolePermission in db.RolePermissions.AsNoTracking()
+                on userRole.RoleKey equals rolePermission.RoleKey
+            where userRole.UserId == userId && AdminPermissions.Contains(rolePermission.PermissionKey)
+            select userRole.UserId).AnyAsync();
+    }
+}

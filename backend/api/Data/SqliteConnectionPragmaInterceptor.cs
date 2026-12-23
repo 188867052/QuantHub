@@ -1,1 +1,34 @@
-dXNpbmcgU3lzdGVtLkRhdGEuQ29tbW9uOwp1c2luZyBNaWNyb3NvZnQuRW50aXR5RnJhbWV3b3JrQ29yZS5EaWFnbm9zdGljczsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuRGF0YTsKCi8vLyA8c3VtbWFyeT4KLy8vIFNRTGl0ZSDnmoQgYnVzeV90aW1lb3V0IC8gc3luY2hyb25vdXMg5piv6L+e5o6l57qn6K6+572u77yM5LiN5YaZ6L+b6L+e5o6l5Liy44CCCi8vLyDmr4/kuKrnlLEgRUYg5omT5byA77yI5ZCr6L+e5o6l5rGg5Y+W5Ye655qE77yJ6L+e5o6l6YO95omn6KGM5LiA5qyh77yM6YG/5YWN5bm25Y+R5YaZ5YWl5pe256uL5Yi75oqbIFNRTElURV9CVVNZ44CCCi8vLyBqb3VybmFsX21vZGU9V0FMIOaYr+W6k+e6p+aMgeS5heiuvue9ru+8jOWPquWcqOWQr+WKqOaXtuaJp+ihjOS4gOasoe+8jOingSBTcWxpdGVQcmFnbWFzLkVuYWJsZVdhbEFzeW5j44CCCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgU3FsaXRlQ29ubmVjdGlvblByYWdtYUludGVyY2VwdG9yIDogRGJDb25uZWN0aW9uSW50ZXJjZXB0b3IKewogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgUHJhZ21hU3FsID0gIlBSQUdNQSBidXN5X3RpbWVvdXQgPSA1MDAwOyBQUkFHTUEgc3luY2hyb25vdXMgPSBOT1JNQUw7IjsKCiAgICBwdWJsaWMgb3ZlcnJpZGUgdm9pZCBDb25uZWN0aW9uT3BlbmVkKERiQ29ubmVjdGlvbiBjb25uZWN0aW9uLCBDb25uZWN0aW9uRW5kRXZlbnREYXRhIGV2ZW50RGF0YSkKICAgICAgICA9PiBBcHBseShjb25uZWN0aW9uKTsKCiAgICBwdWJsaWMgb3ZlcnJpZGUgYXN5bmMgVGFzayBDb25uZWN0aW9uT3BlbmVkQXN5bmMoCiAgICAgICAgRGJDb25uZWN0aW9uIGNvbm5lY3Rpb24sCiAgICAgICAgQ29ubmVjdGlvbkVuZEV2ZW50RGF0YSBldmVudERhdGEsCiAgICAgICAgQ2FuY2VsbGF0aW9uVG9rZW4gY2FuY2VsbGF0aW9uVG9rZW4gPSBkZWZhdWx0KQogICAgewogICAgICAgIGF3YWl0IHVzaW5nIHZhciBjb21tYW5kID0gY29ubmVjdGlvbi5DcmVhdGVDb21tYW5kKCk7CiAgICAgICAgY29tbWFuZC5Db21tYW5kVGV4dCA9IFByYWdtYVNxbDsKICAgICAgICBhd2FpdCBjb21tYW5kLkV4ZWN1dGVOb25RdWVyeUFzeW5jKGNhbmNlbGxhdGlvblRva2VuKTsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyB2b2lkIEFwcGx5KERiQ29ubmVjdGlvbiBjb25uZWN0aW9uKQogICAgewogICAgICAgIHVzaW5nIHZhciBjb21tYW5kID0gY29ubmVjdGlvbi5DcmVhdGVDb21tYW5kKCk7CiAgICAgICAgY29tbWFuZC5Db21tYW5kVGV4dCA9IFByYWdtYVNxbDsKICAgICAgICBjb21tYW5kLkV4ZWN1dGVOb25RdWVyeSgpOwogICAgfQp9Cg==
+using System.Data.Common;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+
+namespace QuantHub.Api.Data;
+
+/// <summary>
+/// SQLite 的 busy_timeout / synchronous 是连接级设置，不写进连接串。
+/// 每个由 EF 打开（含连接池取出的）连接都执行一次，避免并发写入时立刻抛 SQLITE_BUSY。
+/// journal_mode=WAL 是库级持久设置，只在启动时执行一次，见 SqlitePragmas.EnableWalAsync。
+/// </summary>
+public sealed class SqliteConnectionPragmaInterceptor : DbConnectionInterceptor
+{
+    private const string PragmaSql = "PRAGMA busy_timeout = 5000; PRAGMA synchronous = NORMAL;";
+
+    public override void ConnectionOpened(DbConnection connection, ConnectionEndEventData eventData)
+        => Apply(connection);
+
+    public override async Task ConnectionOpenedAsync(
+        DbConnection connection,
+        ConnectionEndEventData eventData,
+        CancellationToken cancellationToken = default)
+    {
+        await using var command = connection.CreateCommand();
+        command.CommandText = PragmaSql;
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    private static void Apply(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = PragmaSql;
+        command.ExecuteNonQuery();
+    }
+}

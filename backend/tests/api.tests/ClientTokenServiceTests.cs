@@ -1,1 +1,74 @@
-dXNpbmcgTWljcm9zb2Z0LkFzcE5ldENvcmUuSHR0cDsKdXNpbmcgUXVhbnRIdWIuQXBpLkluZnJhc3RydWN0dXJlOwp1c2luZyBYdW5pdDsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuVGVzdHM7CgovLy8gPHN1bW1hcnk+Ci8vLyBMb2NrcyB0aGUgY2xpZW50IEFQSSB0b2tlbiBjb250cmFjdDogcWZfIHByZWZpeCArIDY0IGhleCBjaGFycywgaGFzaC1vbmx5IHN0b3JhZ2UsCi8vLyBhbmQgZXh0cmFjdGlvbiBmcm9tIHF1ZXJ5IC8gaGVhZGVyIC8gQmVhcmVyIGluIHRoYXQgb3JkZXIuCi8vLyA8L3N1bW1hcnk+CnB1YmxpYyBjbGFzcyBDbGllbnRUb2tlblNlcnZpY2VUZXN0cwp7CiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIEdlbmVyYXRlX1Byb2R1Y2VzVG9rZW5XaXRoUHJlZml4QW5kTWF0Y2hpbmdIYXNoKCkKICAgIHsKICAgICAgICB2YXIgKHBsYWluLCBoYXNoLCBwcmVmaXgpID0gQ2xpZW50VG9rZW5TZXJ2aWNlLkdlbmVyYXRlKCk7CgogICAgICAgIEFzc2VydC5TdGFydHNXaXRoKENsaWVudFRva2VuU2VydmljZS5QcmVmaXgsIHBsYWluKTsKICAgICAgICBBc3NlcnQuRXF1YWwoQ2xpZW50VG9rZW5TZXJ2aWNlLlByZWZpeC5MZW5ndGggKyA2NCwgcGxhaW4uTGVuZ3RoKTsKICAgICAgICBBc3NlcnQuRXF1YWwoNjQsIGhhc2guTGVuZ3RoKTsKICAgICAgICBBc3NlcnQuRXF1YWwoQ2xpZW50VG9rZW5TZXJ2aWNlLkhhc2gocGxhaW4pLCBoYXNoKTsKICAgICAgICBBc3NlcnQuRXF1YWwoQ2xpZW50VG9rZW5TZXJ2aWNlLlByZWZpeCArIHBsYWluW0NsaWVudFRva2VuU2VydmljZS5QcmVmaXguTGVuZ3RoLi5dWy4uOF0sIHByZWZpeCk7CiAgICAgICAgQXNzZXJ0Lk5vdEVxdWFsKHBsYWluLCBoYXNoKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIEdlbmVyYXRlX1Byb2R1Y2VzVW5pcXVlVG9rZW5zKCkKICAgIHsKICAgICAgICB2YXIgKGZpcnN0LCBfLCBfKSA9IENsaWVudFRva2VuU2VydmljZS5HZW5lcmF0ZSgpOwogICAgICAgIHZhciAoc2Vjb25kLCBfLCBfKSA9IENsaWVudFRva2VuU2VydmljZS5HZW5lcmF0ZSgpOwogICAgICAgIEFzc2VydC5Ob3RFcXVhbChmaXJzdCwgc2Vjb25kKTsKICAgIH0KCiAgICBbVGhlb3J5XQogICAgW0lubGluZURhdGEobnVsbCwgZmFsc2UpXQogICAgW0lubGluZURhdGEoIiIsIGZhbHNlKV0KICAgIFtJbmxpbmVEYXRhKCJxZl9zaG9ydCIsIGZhbHNlKV0KICAgIFtJbmxpbmVEYXRhKCJleUpoYkdjaU9pLmp3dC5wYXlsb2FkIiwgZmFsc2UpXQogICAgcHVibGljIHZvaWQgSXNDbGllbnRUb2tlbl9SZWplY3RzTm9uQ2xpZW50VG9rZW5zKHN0cmluZz8gdmFsdWUsIGJvb2wgZXhwZWN0ZWQpCiAgICB7CiAgICAgICAgQXNzZXJ0LkVxdWFsKGV4cGVjdGVkLCBDbGllbnRUb2tlblNlcnZpY2UuSXNDbGllbnRUb2tlbih2YWx1ZSkpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQgSXNDbGllbnRUb2tlbl9BY2NlcHRzR2VuZXJhdGVkVG9rZW4oKQogICAgewogICAgICAgIHZhciAocGxhaW4sIF8sIF8pID0gQ2xpZW50VG9rZW5TZXJ2aWNlLkdlbmVyYXRlKCk7CiAgICAgICAgQXNzZXJ0LlRydWUoQ2xpZW50VG9rZW5TZXJ2aWNlLklzQ2xpZW50VG9rZW4ocGxhaW4pKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIEV4dHJhY3RfUHJlZmVyc1F1ZXJ5VGhlbkhlYWRlclRoZW5CZWFyZXIoKQogICAgewogICAgICAgIHZhciAocXVlcnlUb2tlbiwgXywgXykgPSBDbGllbnRUb2tlblNlcnZpY2UuR2VuZXJhdGUoKTsKICAgICAgICB2YXIgKGhlYWRlclRva2VuLCBfLCBfKSA9IENsaWVudFRva2VuU2VydmljZS5HZW5lcmF0ZSgpOwogICAgICAgIHZhciAoYmVhcmVyVG9rZW4sIF8sIF8pID0gQ2xpZW50VG9rZW5TZXJ2aWNlLkdlbmVyYXRlKCk7CgogICAgICAgIHZhciBjb250ZXh0ID0gbmV3IERlZmF1bHRIdHRwQ29udGV4dCgpOwogICAgICAgIGNvbnRleHQuUmVxdWVzdC5RdWVyeVN0cmluZyA9IG5ldyBRdWVyeVN0cmluZygkIj9hcGlfa2V5PXtxdWVyeVRva2VufSIpOwogICAgICAgIGNvbnRleHQuUmVxdWVzdC5IZWFkZXJzWyJYLUFQSS1LZXkiXSA9IGhlYWRlclRva2VuOwogICAgICAgIGNvbnRleHQuUmVxdWVzdC5IZWFkZXJzLkF1dGhvcml6YXRpb24gPSAkIkJlYXJlciB7YmVhcmVyVG9rZW59IjsKICAgICAgICBBc3NlcnQuRXF1YWwocXVlcnlUb2tlbiwgQ2xpZW50VG9rZW5TZXJ2aWNlLkV4dHJhY3QoY29udGV4dCkpOwoKICAgICAgICBjb250ZXh0LlJlcXVlc3QuUXVlcnlTdHJpbmcgPSBRdWVyeVN0cmluZy5FbXB0eTsKICAgICAgICBBc3NlcnQuRXF1YWwoaGVhZGVyVG9rZW4sIENsaWVudFRva2VuU2VydmljZS5FeHRyYWN0KGNvbnRleHQpKTsKCiAgICAgICAgY29udGV4dC5SZXF1ZXN0LkhlYWRlcnMuUmVtb3ZlKCJYLUFQSS1LZXkiKTsKICAgICAgICBBc3NlcnQuRXF1YWwoYmVhcmVyVG9rZW4sIENsaWVudFRva2VuU2VydmljZS5FeHRyYWN0KGNvbnRleHQpKTsKCiAgICAgICAgLy8g55m75b2VIEpXVCDkuI3mmK/lrqLmiLcgdG9rZW7vvIzkuI3lupTooqvor6/or4bliKvjgIIKICAgICAgICBjb250ZXh0LlJlcXVlc3QuSGVhZGVycy5BdXRob3JpemF0aW9uID0gIkJlYXJlciBleUpoYkdjaU9pLmp3dC5wYXlsb2FkIjsKICAgICAgICBBc3NlcnQuTnVsbChDbGllbnRUb2tlblNlcnZpY2UuRXh0cmFjdChjb250ZXh0KSk7CiAgICB9Cn0K
+using Microsoft.AspNetCore.Http;
+using QuantHub.Api.Infrastructure;
+using Xunit;
+
+namespace QuantHub.Api.Tests;
+
+/// <summary>
+/// Locks the client API token contract: qf_ prefix + 64 hex chars, hash-only storage,
+/// and extraction from query / header / Bearer in that order.
+/// </summary>
+public class ClientTokenServiceTests
+{
+    [Fact]
+    public void Generate_ProducesTokenWithPrefixAndMatchingHash()
+    {
+        var (plain, hash, prefix) = ClientTokenService.Generate();
+
+        Assert.StartsWith(ClientTokenService.Prefix, plain);
+        Assert.Equal(ClientTokenService.Prefix.Length + 64, plain.Length);
+        Assert.Equal(64, hash.Length);
+        Assert.Equal(ClientTokenService.Hash(plain), hash);
+        Assert.Equal(ClientTokenService.Prefix + plain[ClientTokenService.Prefix.Length..][..8], prefix);
+        Assert.NotEqual(plain, hash);
+    }
+
+    [Fact]
+    public void Generate_ProducesUniqueTokens()
+    {
+        var (first, _, _) = ClientTokenService.Generate();
+        var (second, _, _) = ClientTokenService.Generate();
+        Assert.NotEqual(first, second);
+    }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData("", false)]
+    [InlineData("qf_short", false)]
+    [InlineData("eyJhbGciOi.jwt.payload", false)]
+    public void IsClientToken_RejectsNonClientTokens(string? value, bool expected)
+    {
+        Assert.Equal(expected, ClientTokenService.IsClientToken(value));
+    }
+
+    [Fact]
+    public void IsClientToken_AcceptsGeneratedToken()
+    {
+        var (plain, _, _) = ClientTokenService.Generate();
+        Assert.True(ClientTokenService.IsClientToken(plain));
+    }
+
+    [Fact]
+    public void Extract_PrefersQueryThenHeaderThenBearer()
+    {
+        var (queryToken, _, _) = ClientTokenService.Generate();
+        var (headerToken, _, _) = ClientTokenService.Generate();
+        var (bearerToken, _, _) = ClientTokenService.Generate();
+
+        var context = new DefaultHttpContext();
+        context.Request.QueryString = new QueryString($"?api_key={queryToken}");
+        context.Request.Headers["X-API-Key"] = headerToken;
+        context.Request.Headers.Authorization = $"Bearer {bearerToken}";
+        Assert.Equal(queryToken, ClientTokenService.Extract(context));
+
+        context.Request.QueryString = QueryString.Empty;
+        Assert.Equal(headerToken, ClientTokenService.Extract(context));
+
+        context.Request.Headers.Remove("X-API-Key");
+        Assert.Equal(bearerToken, ClientTokenService.Extract(context));
+
+        // 登录 JWT 不是客户 token，不应被误识别。
+        context.Request.Headers.Authorization = "Bearer eyJhbGciOi.jwt.payload";
+        Assert.Null(ClientTokenService.Extract(context));
+    }
+}
