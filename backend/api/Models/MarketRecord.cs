@@ -1,15 +1,1 @@
-namespace QuantFold.Api.Models;
-
-public sealed class MarketRecord
-{
-    public long Id { get; set; }
-    public required string DataSetSlug { get; set; }
-    public required string Symbol { get; set; }
-    public DateOnly TradeDate { get; set; }
-    public decimal Open { get; set; }
-    public decimal High { get; set; }
-    public decimal Low { get; set; }
-    public decimal Close { get; set; }
-    public long Volume { get; set; }
-    public decimal Amount { get; set; }
-}
+bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCnB1YmxpYyBzZWFsZWQgY2xhc3MgTWFya2V0UmVjb3JkDQp7DQogICAgcHVibGljIGxvbmcgSWQgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgRGF0YVNldFNsdWcgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgU3ltYm9sIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgRGF0ZU9ubHkgVHJhZGVEYXRlIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgZGVjaW1hbCBPcGVuIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgZGVjaW1hbCBIaWdoIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgZGVjaW1hbCBMb3cgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBkZWNpbWFsIENsb3NlIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgbG9uZyBWb2x1bWUgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBkZWNpbWFsIEFtb3VudCB7IGdldDsgc2V0OyB9DQp9DQo=

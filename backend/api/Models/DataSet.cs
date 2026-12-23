@@ -1,14 +1,1 @@
-namespace QuantFold.Api.Models;
-
-public sealed class DataSet
-{
-    public required string Slug { get; set; }
-    public required string Name { get; set; }
-    public required string Market { get; set; }
-    public required string Frequency { get; set; }
-    public required string Description { get; set; }
-    public required string FieldsJson { get; set; }
-    public DateOnly CoverageStart { get; set; }
-    public DateOnly UpdatedOn { get; set; }
-    public long RecordCount { get; set; }
-}
+bmFtZXNwYWNlIFF1YW50SHViLkFwaS5Nb2RlbHM7DQoNCnB1YmxpYyBzZWFsZWQgY2xhc3MgRGF0YVNldA0Kew0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgU2x1ZyB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBOYW1lIHsgZ2V0OyBzZXQ7IH0NCiAgICBwdWJsaWMgcmVxdWlyZWQgc3RyaW5nIE1hcmtldCB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBGcmVxdWVuY3kgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgRGVzY3JpcHRpb24geyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyByZXF1aXJlZCBzdHJpbmcgRmllbGRzSnNvbiB7IGdldDsgc2V0OyB9DQogICAgcHVibGljIERhdGVPbmx5IENvdmVyYWdlU3RhcnQgeyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBEYXRlT25seSBVcGRhdGVkT24geyBnZXQ7IHNldDsgfQ0KICAgIHB1YmxpYyBsb25nIFJlY29yZENvdW50IHsgZ2V0OyBzZXQ7IH0NCn0NCg==
