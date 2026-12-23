@@ -29,7 +29,7 @@ describe("左上角品牌名站点切换", () => {
     fireEvent.click(screen.getByRole("button", { name: "切换站点" }));
     const current = screen.getByText("当前").closest("a");
     expect(current).toHaveAttribute("href", "/");
-    const jira = screen.getByText("Jira Lite").closest("a");
+    const jira = screen.getByText("Agent Pilot").closest("a");
     expect(jira).toHaveAttribute("href", "http://122.51.32.81:8082/");
     expect(jira).toHaveAttribute("target", "_blank");
     expect(jira).toHaveAttribute("rel", "noreferrer");
