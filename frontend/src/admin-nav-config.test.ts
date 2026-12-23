@@ -25,4 +25,10 @@ describe("filterNavGroups 购买功能开关", () => {
     const groups = filterNavGroups(onlyPurchase, false);
     expect(groups.some((group) => group.key === "business")).toBe(false);
   });
+
+  it("Token 管理菜单描述为第三方Token管理", () => {
+    const items = filterNavGroups(allPermissions, true).flatMap((group) => group.items ?? []);
+    const tokensItem = items.find((item) => item.to === "/admin/tokens");
+    expect(tokensItem?.desc).toBe("第三方Token管理");
+  });
 });

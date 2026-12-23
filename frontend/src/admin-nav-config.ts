@@ -52,7 +52,7 @@ export const NAV_GROUPS = [
     key: "settings", label: "系统设置", icon: "system",
     items: [
       { to: "/admin/variables", label: "系统变量", icon: "variables", perm: "system.variables.manage", desc: "配置系统运行参数。" },
-      { to: "/admin/tokens", label: "Token 管理", icon: "tokens", perm: "system.variables.manage", desc: "查看并管理 API Token。" }
+      { to: "/admin/tokens", label: "Token 管理", icon: "tokens", perm: "system.variables.manage", desc: "第三方Token管理" }
     ]
   }
 ];
