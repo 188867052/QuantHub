@@ -7,6 +7,7 @@ import { formatMoney } from "../lib/format";
 import { planKindLabel } from "../lib/orders";
 import { OfferChannel } from "../lib/enums";
 import { useEscapeKey } from "../hooks/use-escape-key";
+import { redirectToSsoLogin } from "../lib/sso-login";
 
 // 打包类商品名里常带「（打包）」，与右侧的「打包」角标重复，展示时去掉后缀只留角标
 const offerName = (offer) => (offer.bundle ? offer.name.replace(/（打包）/g, "").trim() : offer.name);
@@ -128,7 +129,7 @@ export default function PricingPage() {
   const toggle = (id) => setCart((current) => current.includes(id) ? current.filter((x) => x !== id) : [...current, id]);
   const goCheckout = (ids) => navigate(`/checkout?offer=${encodeURIComponent(ids.join(","))}`);
   const onCartGo = () => {
-    if (!isAuthenticated) navigate(`/login?next=${encodeURIComponent(`/checkout?offer=${cart.join(",")}`)}`);
+    if (!isAuthenticated) { void redirectToSsoLogin(`/checkout?offer=${cart.join(",")}`); return; }
     else goCheckout(cart);
   };
   const checkoutEnabled = quoteState === "ready" && !quote?.alreadyOwned?.length && !quote?.error;

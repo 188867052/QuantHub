@@ -1,8 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthContext } from "../app-context";
+import { redirectToSsoLogin } from "../lib/sso-login";
 import RequireAuth from "./require-auth";
+
+vi.mock("../lib/sso-login", () => ({ redirectToSsoLogin: vi.fn() }));
 
 function LocationProbe() {
   const location = useLocation();
@@ -14,7 +17,6 @@ function renderRoute(path: string, isAuthenticated: boolean) {
     <AuthContext.Provider value={{ isAuthenticated } as any}>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
-          <Route path="/login" element={<div>登录页</div>} />
           <Route element={<RequireAuth />}>
             <Route path="/admin/sync" element={<div>数据同步管理</div>} />
           </Route>
@@ -26,25 +28,28 @@ function renderRoute(path: string, isAuthenticated: boolean) {
 }
 
 describe("RequireAuth", () => {
-  it("未登录访问管理页时跳转登录页，并带上原地址", async () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("未登录访问管理页时直接跳转 SSO，并带上原地址", () => {
     renderRoute("/admin/sync", false);
 
-    expect(await screen.findByText("登录页")).toBeInTheDocument();
+    expect(redirectToSsoLogin).toHaveBeenCalledWith("/admin/sync");
     expect(screen.queryByText("数据同步管理")).not.toBeInTheDocument();
-    expect(screen.getByTestId("location")).toHaveTextContent("/login?next=%2Fadmin%2Fsync");
+    expect(screen.getByTestId("location")).toHaveTextContent("/admin/sync");
   });
 
-  it("未登录时保留原地址的查询参数", async () => {
+  it("未登录时保留原地址的查询参数传给 SSO", () => {
     renderRoute("/admin/sync?job=tushare.daily", false);
 
-    expect(await screen.findByText("登录页")).toBeInTheDocument();
-    expect(screen.getByTestId("location")).toHaveTextContent("/login?next=%2Fadmin%2Fsync%3Fjob%3Dtushare.daily");
+    expect(redirectToSsoLogin).toHaveBeenCalledWith("/admin/sync?job=tushare.daily");
+    expect(screen.queryByText("数据同步管理")).not.toBeInTheDocument();
   });
 
-  it("已登录时正常渲染受保护页面", () => {
+  it("已登录时正常渲染受保护页面且不触发 SSO 跳转", () => {
     renderRoute("/admin/sync", true);
 
     expect(screen.getByText("数据同步管理")).toBeInTheDocument();
     expect(screen.getByTestId("location")).toHaveTextContent("/admin/sync");
+    expect(redirectToSsoLogin).not.toHaveBeenCalled();
   });
 });

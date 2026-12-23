@@ -55,6 +55,8 @@ button { color: inherit; }
 .main-nav a:hover, .main-nav a.active { color: var(--white); }
 .main-nav a.active:not(.nav-login) { color: var(--lime); }
 .nav-login { max-width: 220px; overflow: hidden; padding: 10px 15px; border: 1px solid #394038; border-radius: 6px; color: var(--white); text-overflow: ellipsis; white-space: nowrap; }
+button.nav-login { background: transparent; cursor: pointer; }
+.sso-link-button { border: 0; padding: 0; background: transparent; color: var(--lime); font-size: inherit; font-weight: 600; cursor: pointer; }
 .nav-login span { color: var(--lime); padding-left: 9px; }
 .theme-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #394038; border-radius: 6px; color: #a7aea5; background: transparent; font-size: 11px; cursor: pointer; transition: .2s ease; }
 .theme-toggle span:first-child { color: var(--lime); font-size: 15px; line-height: 1; }

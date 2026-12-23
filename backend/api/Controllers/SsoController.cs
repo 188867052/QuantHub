@@ -25,8 +25,8 @@ public sealed class SsoController(IConfiguration configuration, SsoClient sso) :
         CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(ticket))
-            return Redirect("/login?error=sso");
+            return Redirect("/?error=sso");
         var result = await sso.RedeemAsync(ticket, state ?? string.Empty, next ?? "/account", cancellationToken);
-        return result.Success ? Redirect(result.ValueOrError) : Redirect($"/login?error=sso&message={Uri.EscapeDataString(result.ValueOrError)}");
+        return result.Success ? Redirect(result.ValueOrError) : Redirect($"/?error=sso&message={Uri.EscapeDataString(result.ValueOrError)}");
     }
 }

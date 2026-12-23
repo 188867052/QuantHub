@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { AuthContext, ThemeContext, useAuth } from "./app-context";
 import { usePurchase } from "./purchase-context";
 import { openPasswordDialog } from "./components/password-dialog";
+import { SsoLoginLink } from "./components/sso-login-link";
 import NotificationBell from "./notification-bell";
 import { SSO_SITES } from "./lib/sites";
 
@@ -140,7 +141,7 @@ function Header() {
               ? <button className="nav-login account-menu-trigger" onClick={() => setAccountOpen((value) => !value)} aria-expanded={accountOpen} title={accountEmail} aria-label={`账户 ${accountEmail}`}>
                   <AccountMenuIcon name="user" />{accountEmail} <span aria-hidden="true">{accountOpen ? "▲" : "▼"}</span>
                 </button>
-              : <Link className="nav-login" to="/login" aria-label="登录">登录 <span aria-hidden="true">↗</span></Link>}
+              : <SsoLoginLink className="nav-login" ariaLabel="登录">登录 <span aria-hidden="true">↗</span></SsoLoginLink>}
             {isAuthenticated && accountOpen && <AccountMenu onClose={() => setAccountOpen(false)} />}
           </div>
         </nav>
