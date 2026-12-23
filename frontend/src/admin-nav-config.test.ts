@@ -26,9 +26,10 @@ describe("filterNavGroups 购买功能开关", () => {
     expect(groups.some((group) => group.key === "business")).toBe(false);
   });
 
-  it("Token 管理菜单描述为第三方Token管理", () => {
+  it("Token 管理菜单名称与描述均为第三方Token管理", () => {
     const items = filterNavGroups(allPermissions, true).flatMap((group) => group.items ?? []);
     const tokensItem = items.find((item) => item.to === "/admin/tokens");
+    expect(tokensItem?.label).toBe("第三方Token管理");
     expect(tokensItem?.desc).toBe("第三方Token管理");
   });
 });
