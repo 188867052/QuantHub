@@ -315,10 +315,27 @@ public abstract class DataApiControllerBase : ControllerBase
         CancellationToken cancellationToken = default)
     {
         var result = await ExecuteAsync(key, limit, http, cancellationToken);
-        if (result.Result is not null)
-            return result.Result; // 配额拒绝 / 404 等错误原样透传。
 
-        var data = result.Value?.Data;
+        // ExecuteAsync 的成功分支返回 Ok(DataApiResult)，在 ActionResult<T> 中落在 Result
+        // （OkObjectResult，StatusCode=200），Value 反而是 null；错误分支（404/401/429）同样是
+        // ObjectResult。因此必须先按状态码区分：只有非 2xx 才原样透传，2xx 要取出 DataApiResult 生成 xlsx。
+        DataApiResultData? data;
+        if (result.Result is ObjectResult objectResult)
+        {
+            var status = objectResult.StatusCode ?? StatusCodes.Status200OK;
+            if (status < 200 || status >= 300)
+                return objectResult; // 配额拒绝 / 404 等错误原样透传。
+            data = (objectResult.Value as DataApiResult)?.Data;
+        }
+        else if (result.Result is not null)
+        {
+            return result.Result; // 其他非 ObjectResult 的 IActionResult 原样透传。
+        }
+        else
+        {
+            data = result.Value?.Data;
+        }
+
         if (data is null)
             return NotFound(new { message = "没有找到该数据集。" });
 
