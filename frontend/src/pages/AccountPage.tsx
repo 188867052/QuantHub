@@ -5,12 +5,18 @@ import { usePurchase } from "../purchase-context";
 import { SectionLabel } from "../site-layout";
 import { openPasswordDialog } from "../components/password-dialog";
 import { useMyTokens } from "../hooks/use-my-tokens";
+import { useMyTrialRequests } from "../hooks/use-my-trial-requests";
 import { copyText } from "../lib/clipboard";
 import { redirectToSsoLogin } from "../lib/sso-login";
 import { formatBeijingTime, formatCount, maskToken } from "../lib/format";
 import { TokenTestResultView, useTokenTest } from "../components/token-test";
 
 const ROLE_LABELS = { admin: "管理员", user: "普通用户" };
+const TRIAL_STATUS_LABELS: Record<string, string> = {
+  Pending: "待审批",
+  Approved: "已通过",
+  Rejected: "已拒绝"
+};
 
 /** 会员中心「我的账户」：展示当前账号信息、我的 API Token，并提供修改密码入口。 */
 export default function AccountPage() {
@@ -27,6 +33,9 @@ export default function AccountPage() {
 
   const tokensQuery = useMyTokens(accountEmail ?? null, isAuthenticated);
   const tokens = tokensQuery.data?.items ?? [];
+  const trialsQuery = useMyTrialRequests(accountEmail ?? null, isAuthenticated);
+  const trials = trialsQuery.data?.items ?? [];
+  const hasTrialRequest = trials.length > 0;
 
   if (!isAuthenticated) return null;
 
@@ -79,17 +88,50 @@ export default function AccountPage() {
       </div>
     </div>
 
+    <section className="my-trials-section">
+      <div className="my-trials-head">
+        <h2>我的试用申请</h2>
+        {!hasTrialRequest && <Link to="/trial" className="my-tokens-apply">申请试用 <span aria-hidden="true">↗</span></Link>}
+      </div>
+      <p className="my-tokens-hint">这里展示当前邮箱提交的试用申请与审批进度，审批通过后签发的 API token 会显示在下方。</p>
+
+      {trialsQuery.isLoading && <p className="my-tokens-empty">加载中…</p>}
+      {trialsQuery.isError && <p className="my-tokens-empty my-tokens-error">{trialsQuery.error?.message ?? "加载失败"}</p>}
+      {trialsQuery.isSuccess && trials.length === 0 && (
+        <p className="my-tokens-empty">当前邮箱还没有试用申请。</p>
+      )}
+      {trials.length > 0 && <div className="my-trials-list">
+        {trials.map((trial) => (
+          <div className="my-trial-card" key={trial.id}>
+            <div className="my-trial-card-head">
+              <span className={"my-trial-status " + trial.status.toLowerCase()}>
+                {TRIAL_STATUS_LABELS[trial.status] ?? trial.status}
+              </span>
+              <span className="my-trial-time">提交：{formatBeijingTime(trial.createdAtUtc)}</span>
+            </div>
+            <div className="my-trial-meta">
+              {trial.company && <span>公司：{trial.company}</span>}
+              {trial.purpose && <span>用途：{trial.purpose}</span>}
+              {trial.reviewedAtUtc && <span>审批：{formatBeijingTime(trial.reviewedAtUtc)}</span>}
+            </div>
+            {trial.reviewNote && <p className="my-trial-note">审批备注：{trial.reviewNote}</p>}
+          </div>
+        ))}
+      </div>}
+    </section>
+
     <section className="my-tokens-section">
       <div className="my-tokens-head">
         <h2>我的 API Token</h2>
-        <Link to="/trial" className="my-tokens-apply">申请试用 <span aria-hidden="true">↗</span></Link>
       </div>
       <p className="my-tokens-hint">这里展示审批通过后签发给当前邮箱的 token，可随时复制使用。请妥善保管，勿泄露给他人。</p>
 
       {tokensQuery.isLoading && <p className="my-tokens-empty">加载中…</p>}
       {tokensQuery.isError && <p className="my-tokens-empty my-tokens-error">{tokensQuery.error?.message ?? "加载失败"}</p>}
       {tokensQuery.isSuccess && tokens.length === 0 && (
-        <p className="my-tokens-empty">当前邮箱还没有 API token。<Link to="/trial">去申请试用</Link></p>
+        <p className="my-tokens-empty">{hasTrialRequest
+          ? "试用申请已提交，审批通过后 API token 会展示在这里。"
+          : <>当前邮箱还没有 API token。<Link to="/trial">去申请试用</Link></>}</p>
       )}
 
       {tokens.length > 0 && <div className="my-tokens-grid">

@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -78,5 +80,55 @@ public class TrialRequestTests
         var result = await controller.GetTokens(null, 1, 20, CancellationToken.None);
 
         Assert.IsType<OkObjectResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task GetMine_ReturnsOnlyCurrentEmailRequests()
+    {
+        await using var db = await CreateDbAsync();
+        var now = DateTimeOffset.UtcNow;
+        db.TrialRequests.AddRange(
+            new TrialRequest { Email = "me@example.com", Company = "示例科技", Purpose = "接入行情", Status = "Pending", CreatedAtUtc = now },
+            new TrialRequest { Email = "me@example.com", Status = "Approved", ReviewNote = "已开通", ReviewedAtUtc = now, CreatedAtUtc = now.AddMinutes(-10) },
+            new TrialRequest { Email = "other@example.com", Status = "Pending", CreatedAtUtc = now });
+        await db.SaveChangesAsync();
+
+        var controller = new TrialRequestsController(db)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Email, "ME@Example.com")], "Test"))
+                }
+            }
+        };
+
+        var result = await controller.GetMine(CancellationToken.None);
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var body = Assert.IsType<MyTrialRequestsResponse>(ok.Value);
+        Assert.Equal("me@example.com", body.Email);
+        Assert.Equal(2, body.Items.Count);
+        Assert.Contains(body.Items, item => item.Status == "Pending" && item.Company == "示例科技" && item.Purpose == "接入行情");
+        Assert.Contains(body.Items, item => item.Status == "Approved" && item.ReviewNote == "已开通");
+        Assert.DoesNotContain(body.Items, item => item.Status == "Pending" && item.Company == null);
+    }
+
+    [Fact]
+    public async Task GetMine_WithoutEmailClaim_ReturnsUnauthorized()
+    {
+        await using var db = await CreateDbAsync();
+        var controller = new TrialRequestsController(db)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext { User = new ClaimsPrincipal(new ClaimsIdentity()) }
+            }
+        };
+
+        var result = await controller.GetMine(CancellationToken.None);
+
+        Assert.IsType<UnauthorizedResult>(result.Result);
     }
 }

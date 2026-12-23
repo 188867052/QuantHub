@@ -40,6 +40,14 @@ const activeToken = {
   isEnabled: true, isActive: true, callCount: 12, lastCalledAtUtc: "2026-12-21T10:00:00"
 };
 
+function mockAccountData(tokens: unknown[], trials: unknown[] = []) {
+  apiRequestMock.mockImplementation((path) => {
+    if (path === "/my-tokens") return Promise.resolve({ email: "me@example.com", items: tokens });
+    if (path === "/trial-requests/mine") return Promise.resolve({ email: "me@example.com", items: trials });
+    return Promise.resolve(null);
+  });
+}
+
 describe("AccountPage 我的 API Token", () => {
   beforeEach(() => {
     apiRequestMock.mockReset();
@@ -51,7 +59,7 @@ describe("AccountPage 我的 API Token", () => {
   });
 
   it("拉取本人 token 并展示脱敏明文与调用次数", async () => {
-    apiRequestMock.mockResolvedValue({ email: "me@example.com", items: [activeToken] });
+    mockAccountData([activeToken]);
     renderPage();
 
     const code = await screen.findByText(maskToken(activeToken.token));
@@ -62,7 +70,7 @@ describe("AccountPage 我的 API Token", () => {
   });
 
   it("点击复制按钮复制完整 token 并显示已复制", async () => {
-    apiRequestMock.mockResolvedValue({ email: "me@example.com", items: [activeToken] });
+    mockAccountData([activeToken]);
     copyTextMock.mockResolvedValue(true);
     renderPage();
 
@@ -73,23 +81,22 @@ describe("AccountPage 我的 API Token", () => {
   });
 
   it("无 token 时显示申请引导", async () => {
-    apiRequestMock.mockResolvedValue({ email: "me@example.com", items: [] });
+    mockAccountData([]);
     renderPage();
 
     expect(await screen.findByText(/当前邮箱还没有 API token/)).toBeInTheDocument();
+    expect(screen.getByText("去申请试用")).toBeInTheDocument();
   });
 
   it("历史 token 无明文时提示重新申请", async () => {
-    apiRequestMock.mockResolvedValue({
-      email: "me@example.com",
-      items: [{ ...activeToken, token: null, isActive: false }]
-    });
+    mockAccountData([{ ...activeToken, token: null, isActive: false }]);
     renderPage();
 
     expect(await screen.findByText(/历史 token 无法查看明文/)).toBeInTheDocument();
   });
 
   it("点击测试 token 调用 my-tokens 测试接口并展示结果", async () => {
+    mockAccountData([activeToken]);
     apiRequestMock.mockImplementation((path) => {
       if (path === "/my-tokens") return Promise.resolve({ email: "me@example.com", items: [activeToken] });
       if (path === "/my-tokens/test") return Promise.resolve({
@@ -107,5 +114,34 @@ describe("AccountPage 我的 API Token", () => {
     expect(apiRequestMock).toHaveBeenCalledWith("/my-tokens/test", {
       method: "POST", body: JSON.stringify({ token: activeToken.token })
     });
+  });
+
+  it("已提交试用申请时展示申请状态，且不再显示申请试用链接", async () => {
+    mockAccountData([], [{
+      id: 7, company: "示例科技", purpose: "接入行情数据", status: "Pending",
+      reviewNote: null, createdAtUtc: "2026-12-23T00:00:00", reviewedAtUtc: null, tokenId: null
+    }]);
+    renderPage();
+
+    expect(await screen.findByText("待审批")).toBeInTheDocument();
+    expect(screen.getByText("公司：示例科技")).toBeInTheDocument();
+    expect(screen.getByText("用途：接入行情数据")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /申请试用/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/试用申请已提交，审批通过后 API token/)).toBeInTheDocument();
+    expect(apiRequestMock).toHaveBeenCalledWith("/trial-requests/mine");
+  });
+
+  it("审批通过的试用申请展示审批备注，同时仍展示已签发 token", async () => {
+    mockAccountData([activeToken], [{
+      id: 8, company: null, purpose: null, status: "Approved",
+      reviewNote: "已开通 30 天试用", createdAtUtc: "2026-12-21T00:00:00",
+      reviewedAtUtc: "2026-12-21T01:00:00", tokenId: 1
+    }]);
+    renderPage();
+
+    expect(await screen.findByText("已通过")).toBeInTheDocument();
+    expect(screen.getByText(/已开通 30 天试用/)).toBeInTheDocument();
+    expect(screen.getByText(maskToken(activeToken.token))).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /申请试用/ })).not.toBeInTheDocument();
   });
 });

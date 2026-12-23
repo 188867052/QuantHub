@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -49,9 +51,39 @@ public sealed class TrialRequestsController(AppDbContext db) : ControllerBase
         await db.SaveChangesAsync(cancellationToken);
         return Ok(new { message = "申请已提交，待管理员审批。" });
     }
+
+    /// <summary>会员中心「我的账户」用：查看当前登录邮箱提交的试用申请及审批状态。</summary>
+    [Authorize]
+    [HttpGet("mine")]
+    public async Task<ActionResult<MyTrialRequestsResponse>> GetMine(CancellationToken cancellationToken)
+    {
+        var email = User.FindFirstValue(ClaimTypes.Email)?.Trim().ToLowerInvariant();
+        if (string.IsNullOrEmpty(email)) return Unauthorized();
+
+        var items = await db.TrialRequests.AsNoTracking()
+            .Where(item => item.Email == email)
+            .OrderByDescending(item => item.Id)
+            .Select(item => new MyTrialRequestDto(
+                item.Id, item.Company, item.Purpose, item.Status,
+                item.ReviewNote, item.CreatedAtUtc, item.ReviewedAtUtc, item.TokenId))
+            .ToListAsync(cancellationToken);
+        return Ok(new MyTrialRequestsResponse(email, items));
+    }
 }
 
 public sealed record SubmitTrialRequest(
     [Required, EmailAddress, MaxLength(320)] string Email,
     [MaxLength(200)] string? Company = null,
     [MaxLength(1000)] string? Purpose = null);
+
+public sealed record MyTrialRequestDto(
+    int Id,
+    string? Company,
+    string? Purpose,
+    string Status,
+    string? ReviewNote,
+    DateTimeOffset CreatedAtUtc,
+    DateTimeOffset? ReviewedAtUtc,
+    int? TokenId);
+
+public sealed record MyTrialRequestsResponse(string Email, IReadOnlyList<MyTrialRequestDto> Items);

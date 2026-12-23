@@ -571,6 +571,23 @@ h1, h2, h3, p { margin-top: 0; }
 .account-page-note { margin: 20px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
 
 /* 会员中心 · 我的 API Token */
+.my-trials-section { margin: 0 0 24px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.my-trials-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.my-trials-head h2 { margin: 0; color: var(--white); font: 600 16px Manrope, "Microsoft YaHei", sans-serif; }
+.my-trials-list { display: grid; gap: 12px; }
+.my-trial-card { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.my-trial-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.my-trial-status { display: inline-block; padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 9px; white-space: nowrap; }
+.my-trial-status.pending { color: #e6c26b; border-color: rgba(230,194,107,.45); background: rgba(230,194,107,.10); }
+.my-trial-status.approved { color: #8fca4e; border-color: rgba(143,202,78,.45); background: rgba(143,202,78,.10); }
+.my-trial-status.rejected { color: #e08a72; border-color: rgba(224,138,114,.45); background: rgba(224,138,114,.10); }
+.my-trial-time { color: var(--muted); font-size: 10px; }
+.my-trial-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; color: var(--muted); font-size: 10px; }
+.my-trial-note { margin: 10px 0 0; color: var(--muted); font-size: 10px; }
+:root[data-theme="light"] .my-trials-head h2 { color: #293426; }
+:root[data-theme="light"] .my-trial-status.pending { color: #8a6512; }
+:root[data-theme="light"] .my-trial-status.approved { color: #4d7a1f; }
+:root[data-theme="light"] .my-trial-status.rejected { color: #a34a32; }
 .my-tokens-section { margin: 0 0 24px; padding: 22px 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
 .my-tokens-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .my-tokens-head h2 { margin: 0; color: var(--white); font: 600 16px Manrope, "Microsoft YaHei", sans-serif; }
