@@ -1,11 +1,1 @@
-using System.ComponentModel.DataAnnotations;
-
-namespace QuantFold.Api.Models;
-
-/// <summary>商品分类（前台筛选分组），由初始化脚本导入，展示顺序按 SortOrder。</summary>
-public sealed class OfferCategory
-{
-    [Key]
-    public required string Name { get; set; }
-    public int SortOrder { get; set; }
-}
+dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsLkRhdGFBbm5vdGF0aW9uczsKCm5hbWVzcGFjZSBRdWFudEh1Yi5BcGkuTW9kZWxzOwoKLy8vIDxzdW1tYXJ5PuWVhuWTgeWIhuexu++8iOWJjeWPsOetm+mAieWIhue7hO+8ie+8jOeUseWIneWni+WMluiEmuacrOWvvOWFpe+8jOWxleekuumhuuW6j+aMiSBTb3J0T3JkZXLjgII8L3N1bW1hcnk+CnB1YmxpYyBzZWFsZWQgY2xhc3MgT2ZmZXJDYXRlZ29yeQp7CiAgICBbS2V5XQogICAgcHVibGljIHJlcXVpcmVkIHN0cmluZyBOYW1lIHsgZ2V0OyBzZXQ7IH0KICAgIHB1YmxpYyBpbnQgU29ydE9yZGVyIHsgZ2V0OyBzZXQ7IH0KfQo=
