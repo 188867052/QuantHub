@@ -221,6 +221,36 @@ async function main() {
     await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "UI 退出后回到 SSO 登录页");
     const uiLogoutSession = await cdp.eval("fetch('/api/auth/session').then((r) => r.json())");
     assert(uiLogoutSession.authenticated === false, "从 QuantHub UI 退出后 SSO 会话仍有效");
+    // QH-36: 退出后落到 SSO 登录页时必须带 quant 的 clientId/redirectUri，重新登录直接回 QuantHub
+    const qh36LogoutPage = await cdp.eval(`(() => ({
+      pathname: location.pathname,
+      clientId: new URLSearchParams(location.search).get('clientId'),
+      redirectUri: new URLSearchParams(location.search).get('redirectUri')
+    }))()`);
+    assert(qh36LogoutPage.pathname === "/login" && qh36LogoutPage.clientId === "quant"
+      && qh36LogoutPage.redirectUri?.includes("/api/auth/sso/callback"),
+      `QH-36 退出后 SSO 登录页未携带 quant 目标：${JSON.stringify(qh36LogoutPage)}`);
+    await cdp.waitFor("document.querySelector('.sso-form input[type=\"email\"]') !== null", "SSO 登录表单输入");
+    await cdp.eval(`(() => {
+      const set = (el, value) => {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+        setter.call(el, value);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      set(document.querySelector('.sso-form input[type="email"]'), ${JSON.stringify(EMAIL)});
+      set(document.querySelector('.sso-form input[type="password"]'), ${JSON.stringify(PASSWORD)});
+      document.querySelector('.sso-form .sso-button').click();
+    })()`);
+    await cdp.waitFor(`location.origin === ${JSON.stringify(BASE)} && !!localStorage.getItem('qf_token')`, "QH-36 重新登录直接返回 QuantHub", 15000);
+    const shotQh36 = await cdp.screenshot("qh36-logout-relogin-direct.png");
+    record("QH-36 从 QuantHub 退出后重新登录直接跳回",
+      `退出后 SSO 登录页携带 clientId=quant 与 QuantHub 回跳地址，输入账号密码后直接回到 ${BASE} 且 qf_token 建立，未出现「选择要进入的系统」，截图 ${shotQh36}`);
+    // 再次退出，恢复未登录态供后续用例校验
+    await cdp.waitFor("document.querySelector('button.account-menu-trigger') !== null", "账户菜单入口");
+    await cdp.eval("document.querySelector('button.account-menu-trigger').click()");
+    await cdp.waitFor("document.querySelector('button.account-menu-signout') !== null", "退出登录菜单项");
+    await cdp.eval("document.querySelector('button.account-menu-signout').click()");
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login' && new URLSearchParams(location.search).get('clientId') === 'quant'`, "QH-36 二次退出回到 SSO 登录页");
     await cdp.navigate(`${BASE}/login`);
     await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login' && new URLSearchParams(location.search).get('clientId') === 'quant'`, "退出后再进入 QuantHub 登录页");
     await cdp.waitFor("document.querySelector('.sso-form') !== null", "SSO 登录表单渲染完成");
