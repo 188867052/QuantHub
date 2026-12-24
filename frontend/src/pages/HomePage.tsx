@@ -19,7 +19,6 @@ export default function HomePage() {
         <section className="hero">
           <div className="hero-grid">
             <div className="hero-copy">
-              <Link className="trial-banner" to="/trial"><span className="trial-banner-tag">限时</span> 免费申请 API Token，审批通过即送 30 天全接口访问 <span aria-hidden="true">→</span></Link>
               <div className="eyebrow"><span className="live-dot" />面向独立研究者与开发者</div>
               <h1>把市场数据<br /><span>变成研究优势。</span></h1>
               <p className="hero-description">整洁、可追溯、易于调用的量化数据。专注你的假设，不必把时间花在整理数据上。</p>

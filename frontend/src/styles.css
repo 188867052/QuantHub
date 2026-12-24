@@ -484,14 +484,7 @@ h1, h2, h3, p { margin-top: 0; }
 .support-card h2 { margin: 10px 0 0; color: var(--white); font: 600 23px Manrope, "Microsoft YaHei", sans-serif; }
 .support-card-heading { margin-bottom: 22px; }
 .account-chip { max-width: 190px; overflow: hidden; padding: 7px 9px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-/* 申请试用：首页顶部入口条 */
-.trial-banner { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-bottom: 18px; padding: 8px 14px; border: 1px solid rgba(137,186,95,.45); border-radius: 999px; background: rgba(137,186,95,.10); color: var(--text); font-size: 13px; text-decoration: none; transition: border-color .15s, background .15s; }
-.trial-banner:hover { border-color: var(--lime); background: rgba(137,186,95,.18); }
-.trial-banner-tag { padding: 2px 7px; border-radius: 999px; background: var(--lime); color: #101410; font-weight: 700; font-size: 11px; }
-:root[data-theme="light"] .trial-banner { border-color: #91ca4e; background: #eef6e4; }
-:root[data-theme="light"] .trial-banner-tag { color: #1a2410; }
-
-/* 申请试用页 */
+/* 申请 Token 页 */
 .trial-page { max-width: 720px; }
 .trial-intro { margin: 14px 0 28px; color: var(--muted); font-size: 14px; line-height: 1.75; }
 .trial-form { display: grid; gap: 18px; padding: 26px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
