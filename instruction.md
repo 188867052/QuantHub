@@ -182,3 +182,9 @@ QuantHub 数据平台：面向量化研究的数据产品网站 MVP。React 前�
 - [ ] **涉及 UI 的改动已执行自动 UI 测试，截图已上传为 Agent Pilot 附件并在 Jira comment 内嵌显示（不能只写路径），另附测试流程**（见 `instruction-testing.md` 第 3 节）
 - [ ] 数据库与脚本零漂移（列、索引一致）
 - [ ] 本次改动已同步到 Jira 看板 QUANT（`http://122.51.32.81:8082/p/QUANT/board`）创建/复用 issue；开工已置 `In Progress`，部署校验通过后已置 `Done`(122) 并追加格式化 comment（附 test evidence），未反复改 description，未自置 `Close`(123)
+
+## 评论身份标记（AP-131）
+
+- 任何 agent（AI 助手，如 TRAE、Work Buddy、Cursor 等）在 issue 下追加 comment 时，**正文开头必须标注自身身份**，格式为方括号标记，例如 `[TRAE]`、`[Work Buddy]`；可与状态说明写在一起：`[TRAE] 状态：To Do → In Progress…`。
+- 同一个 agent 在同一 issue 的后续 comment 保持同一身份标记；人工账号写入的 comment 不需要标记。
+- 目的：多个 AI 助手并行处理时，人能一眼看出每条 comment 由谁产出，便于回溯。
