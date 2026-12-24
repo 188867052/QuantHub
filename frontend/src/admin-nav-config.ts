@@ -44,8 +44,7 @@ export const NAV_GROUPS = [
     items: [
       { to: "/admin/logs", label: "API 日志", icon: "logs", perm: "logs.manage", desc: "查看、检索与清理 API 调用日志。" },
       { to: "/admin/performance", label: "响应速度统计", icon: "monitor", perm: "logs.manage", desc: "按接口查看 P50/P95/P99 耗时，定位需要优化的页面。" },
-      { to: "/admin/data-api-usage", label: "用户API统计", icon: "logs", perm: "logs.manage", desc: "用户API统计" },
-      { to: "/admin/releases", label: "Release 记录", icon: "releases", perm: "releases.view", desc: "按批次查看每次发布执行的脚本与结果。" }
+      { to: "/admin/data-api-usage", label: "用户API统计", icon: "logs", perm: "logs.manage", desc: "用户API统计" }
     ]
   },
   {
