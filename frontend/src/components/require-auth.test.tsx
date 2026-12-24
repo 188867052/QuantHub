@@ -12,9 +12,9 @@ function LocationProbe() {
   return <div data-testid="location">{`${location.pathname}${location.search}`}</div>;
 }
 
-function renderRoute(path: string, isAuthenticated: boolean) {
+function renderRoute(path: string, isAuthenticated: boolean, signingOut = false) {
   return render(
-    <AuthContext.Provider value={{ isAuthenticated } as any}>
+    <AuthContext.Provider value={{ isAuthenticated, signingOut } as any}>
       <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route element={<RequireAuth />}>
@@ -51,5 +51,13 @@ describe("RequireAuth", () => {
     expect(screen.getByText("数据同步管理")).toBeInTheDocument();
     expect(screen.getByTestId("location")).toHaveTextContent("/admin/sync");
     expect(redirectToSsoLogin).not.toHaveBeenCalled();
+  });
+
+  it("全局登出过程中不抢先跳转 SSO 登录页，避免中止 /logout", () => {
+    renderRoute("/admin/sync", false, true);
+
+    expect(redirectToSsoLogin).not.toHaveBeenCalled();
+    expect(screen.getByText(/正在退出所有系统/)).toBeInTheDocument();
+    expect(screen.queryByText("数据同步管理")).not.toBeInTheDocument();
   });
 });
