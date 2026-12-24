@@ -23,7 +23,7 @@ export default function SsoCallbackPage() {
         return;
       }
       signIn(accessToken, email);
-      window.history.replaceState(null, "", next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+      window.history.replaceState(null, "", next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
       navigate(window.location.pathname, { replace: true });
     } catch {
       setMessage("单点登录失败，请重新登录。");

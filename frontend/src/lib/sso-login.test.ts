@@ -5,9 +5,9 @@ describe("sso-login", () => {
   it("只允许站内绝对路径作为回跳地址", () => {
     expect(safeNextPath("/admin/sync")).toBe("/admin/sync");
     expect(safeNextPath("/checkout?offer=pro")).toBe("/checkout?offer=pro");
-    expect(safeNextPath("//evil.com")).toBe("/account");
-    expect(safeNextPath("https://evil.com")).toBe("/account");
-    expect(safeNextPath(null)).toBe("/account");
+    expect(safeNextPath("//evil.com")).toBe("/");
+    expect(safeNextPath("https://evil.com")).toBe("/");
+    expect(safeNextPath(null)).toBe("/");
   });
 
   it("在后端下发的 SSO 登录地址上补齐 state 和 next", () => {

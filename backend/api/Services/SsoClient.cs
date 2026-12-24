@@ -96,7 +96,7 @@ public sealed class SsoClient(
     }
 
     private static string SafeNext(string? next)
-        => !string.IsNullOrEmpty(next) && next.StartsWith('/') && !next.StartsWith("//") ? next : "/account";
+        => !string.IsNullOrEmpty(next) && next.StartsWith('/') && !next.StartsWith("//") ? next : "/";
 
     private static string RandomPassword()
         => Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
