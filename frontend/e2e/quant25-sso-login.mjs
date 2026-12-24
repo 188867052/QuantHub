@@ -216,16 +216,20 @@ async function main() {
     await cdp.waitFor("document.querySelector('button.account-menu-signout') !== null", "退出登录菜单项");
     const shotBeforeUiLogout = await cdp.screenshot("quant18-before-ui-logout.png");
     await cdp.eval("document.querySelector('button.account-menu-signout').click()");
-    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login' && new URLSearchParams(location.search).get('clientId') === 'quant'`, "UI 退出后跳转 SSO 登录页");
-    await cdp.waitFor("document.querySelector('.sso-form') !== null", "SSO 登录表单渲染完成");
-    assert(await cdp.eval("document.querySelector('.sso-confirm') === null"), "从 QuantHub UI 退出后仍显示「检测到你已登录 SSO」二次确认页");
+    // SSO /logout 的 safeReturnUrl 只保留 pathname，因此会落到 SSO 站点；
+    // 会话已撤销时 SSO 首页随即重定向到 /login，重新进入 QuantHub 时应展示登录表单而非二次确认页。
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login'`, "UI 退出后回到 SSO 登录页");
     const uiLogoutSession = await cdp.eval("fetch('/api/auth/session').then((r) => r.json())");
     assert(uiLogoutSession.authenticated === false, "从 QuantHub UI 退出后 SSO 会话仍有效");
+    await cdp.navigate(`${BASE}/login`);
+    await cdp.waitFor(`location.origin === ${JSON.stringify(SSO)} && location.pathname === '/login' && new URLSearchParams(location.search).get('clientId') === 'quant'`, "退出后再进入 QuantHub 登录页");
+    await cdp.waitFor("document.querySelector('.sso-form') !== null", "SSO 登录表单渲染完成");
+    assert(await cdp.eval("document.querySelector('.sso-confirm') === null"), "从 QuantHub UI 退出后仍显示「检测到你已登录 SSO」二次确认页");
     const shotUiLogout = await cdp.screenshot("quant18-ui-logout-no-confirm.png");
     await cdp.navigate(`${BASE}/`);
     await cdp.waitFor("!localStorage.getItem('qf_token')", "UI 退出后 QuantHub 登录态已清");
     record("QuantHub UI 退出登录不出现 SSO 二次确认",
-      `点击账户菜单「退出登录」后 SSO session authenticated=false、登录页无二次确认，截图 ${shotBeforeUiLogout} / ${shotUiLogout}`);
+      `点击账户菜单「退出登录」后 SSO session authenticated=false、再次进入 QuantHub 无二次确认，截图 ${shotBeforeUiLogout} / ${shotUiLogout}`);
   } finally {
     cdp?.close();
     chrome.kill();
