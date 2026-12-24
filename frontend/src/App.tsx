@@ -46,7 +46,7 @@ import { apiRequest } from "./api";
 import PasswordDialog from "./components/password-dialog";
 import RequireAuth from "./components/require-auth";
 import SsoLogoutPage from "./pages/SsoLogoutPage";
-import { redirectToSsoLogin } from "./lib/sso-login";
+import { buildLogoutReturnUrl, redirectToSsoLogin } from "./lib/sso-login";
 
 function getEmailFromToken(token) {
   if (!token) return "";
@@ -150,7 +150,15 @@ export default function App() {
         window.location.assign("/");
         return;
       }
-      const returnUrl = `${window.location.origin}/`;
+      // QH-36: 退出后直接回到 SSO 登录页并携带 quant 的 clientId/redirectUri，
+      // 重新登录直接跳回 QuantHub，不经过「选择要进入的系统」页面。
+      const state = Math.random().toString(36).slice(2);
+      try {
+        sessionStorage.setItem("qf_sso_state", state);
+      } catch {
+        // 隐私模式下忽略。
+      }
+      const returnUrl = buildLogoutReturnUrl(config.loginUrl ?? "", state, "/");
       window.location.assign(`${config.logoutUrl}?returnUrl=${encodeURIComponent(returnUrl)}`);
     } catch {
       clearSession();
