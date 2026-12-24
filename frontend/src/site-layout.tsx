@@ -106,7 +106,7 @@ function Header() {
     ["/catalog", "数据目录"],
     ["/docs", "API 文档"],
     ["/learn", "研究指南"],
-    ["/trial", "申请试用"],
+    ["/trial", "申请Token"],
     ["/support", "联系客服"]
   ];
 

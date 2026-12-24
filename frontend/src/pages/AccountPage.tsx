@@ -17,7 +17,7 @@ const TRIAL_STATUS_LABELS: Record<string, string> = {
   Rejected: "已拒绝"
 };
 
-/** 会员中心「我的账户」：展示当前账号信息、我的试用申请与 API Token。 */
+/** 会员中心「我的账户」：展示当前账号信息、我的 Token 申请与 API Token。 */
 export default function AccountPage() {
   const { accountEmail, isAuthenticated, roles, profileLoaded } = useAuth();
   const { purchaseEnabled } = usePurchase();
@@ -57,7 +57,7 @@ export default function AccountPage() {
   return <main className="member-page account-page">
     <SectionLabel>MEMBER CENTER · ACCOUNT</SectionLabel>
     <h1>我的账户</h1>
-    <p className="account-page-lead">查看当前登录的账号信息、试用申请与 API Token。</p>
+    <p className="account-page-lead">查看当前登录的账号信息、Token 申请与 API Token。</p>
 
     <section className="account-info-card">
       <div className="account-info-icon">q</div>
@@ -89,15 +89,15 @@ export default function AccountPage() {
 
     <section className="my-trials-section">
       <div className="my-trials-head">
-        <h2>我的试用申请</h2>
-        {!hasTrialRequest && <Link to="/trial" className="my-tokens-apply">申请试用 <span aria-hidden="true">↗</span></Link>}
+        <h2>我的 Token 申请</h2>
+        {!hasTrialRequest && <Link to="/trial" className="my-tokens-apply">申请Token <span aria-hidden="true">↗</span></Link>}
       </div>
-      <p className="my-tokens-hint">这里展示当前邮箱提交的试用申请与审批进度，审批通过后签发的 API token 会显示在下方。</p>
+      <p className="my-tokens-hint">这里展示当前邮箱提交的 Token 申请与审批进度，审批通过后签发的 API token 会显示在下方。</p>
 
       {trialsQuery.isLoading && <p className="my-tokens-empty">加载中…</p>}
       {trialsQuery.isError && <p className="my-tokens-empty my-tokens-error">{trialsQuery.error?.message ?? "加载失败"}</p>}
       {trialsQuery.isSuccess && trials.length === 0 && (
-        <p className="my-tokens-empty">当前邮箱还没有试用申请。</p>
+        <p className="my-tokens-empty">当前邮箱还没有 Token 申请。</p>
       )}
       {trials.length > 0 && <div className="my-trials-list">
         {trials.map((trial) => (
@@ -129,8 +129,8 @@ export default function AccountPage() {
       {tokensQuery.isError && <p className="my-tokens-empty my-tokens-error">{tokensQuery.error?.message ?? "加载失败"}</p>}
       {tokensQuery.isSuccess && tokens.length === 0 && (
         <p className="my-tokens-empty">{hasTrialRequest
-          ? "试用申请已提交，审批通过后 API token 会展示在这里。"
-          : <>当前邮箱还没有 API token。<Link to="/trial">去申请试用</Link></>}</p>
+          ? "Token 申请已提交，审批通过后 API token 会展示在这里。"
+          : <>当前邮箱还没有 API token。<Link to="/trial">去申请Token</Link></>}</p>
       )}
 
       {tokens.length > 0 && <div className="my-tokens-grid">
@@ -150,7 +150,7 @@ export default function AccountPage() {
                 </button>
               </div>
             ) : (
-              <p className="my-token-legacy">历史 token 无法查看明文，请重新申请试用。</p>
+              <p className="my-token-legacy">历史 token 无法查看明文，请重新申请 Token。</p>
             )}
             <div className="my-token-meta">
               <span>签发：{formatBeijingTime(token.issuedAtUtc)}</span>

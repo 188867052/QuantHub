@@ -84,7 +84,7 @@ describe("AccountPage 我的 API Token", () => {
     renderPage();
 
     expect(await screen.findByText(/当前邮箱还没有 API token/)).toBeInTheDocument();
-    expect(screen.getByText("去申请试用")).toBeInTheDocument();
+    expect(screen.getByText("去申请Token")).toBeInTheDocument();
   });
 
   it("历史 token 无明文时提示重新申请", async () => {
@@ -115,7 +115,7 @@ describe("AccountPage 我的 API Token", () => {
     });
   });
 
-  it("已提交试用申请时展示申请状态，且不再显示申请试用链接", async () => {
+  it("已提交 Token 申请时展示申请状态，且不再显示申请Token链接", async () => {
     mockAccountData([], [{
       id: 7, company: "示例科技", purpose: "接入行情数据", status: "Pending",
       reviewNote: null, createdAtUtc: "2026-12-23T00:00:00", reviewedAtUtc: null, tokenId: null
@@ -125,12 +125,12 @@ describe("AccountPage 我的 API Token", () => {
     expect(await screen.findByText("待审批")).toBeInTheDocument();
     expect(screen.getByText("公司：示例科技")).toBeInTheDocument();
     expect(screen.getByText("用途：接入行情数据")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /申请试用/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/试用申请已提交，审批通过后 API token/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /申请Token/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/Token 申请已提交，审批通过后 API token/)).toBeInTheDocument();
     expect(apiRequestMock).toHaveBeenCalledWith("/trial-requests/mine");
   });
 
-  it("审批通过的试用申请展示审批备注，同时仍展示已签发 token", async () => {
+  it("审批通过的 Token 申请展示审批备注，同时仍展示已签发 token", async () => {
     mockAccountData([activeToken], [{
       id: 8, company: null, purpose: null, status: "Approved",
       reviewNote: "已开通 30 天试用", createdAtUtc: "2026-12-21T00:00:00",
@@ -141,7 +141,7 @@ describe("AccountPage 我的 API Token", () => {
     expect(await screen.findByText("已通过")).toBeInTheDocument();
     expect(screen.getByText(/已开通 30 天试用/)).toBeInTheDocument();
     expect(screen.getByText(maskToken(activeToken.token))).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /申请试用/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /申请Token/ })).not.toBeInTheDocument();
   });
 
   it("账户页不再展示修改密码与退出登录按钮", async () => {

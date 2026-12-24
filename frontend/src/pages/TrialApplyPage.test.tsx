@@ -31,6 +31,8 @@ describe("TrialApplyPage", () => {
   it("提交申请调用 trial-requests 接口并显示成功提示", async () => {
     apiRequestMock.mockResolvedValue({ message: "ok" });
     renderPage();
+    expect(screen.getByRole("heading", { name: "申请Token" })).toBeInTheDocument();
+    expect(screen.queryByText("申请试用")).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText(/邮箱/), { target: { value: "user@example.com" } });
     fireEvent.change(screen.getByLabelText(/公司/), { target: { value: "Acme" } });
