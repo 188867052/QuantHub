@@ -37,15 +37,15 @@ export default function TrialApplyPage() {
   return (
     <Layout>
       <main className="page-shell trial-page">
-        <SectionLabel>免费试用 · API 接入</SectionLabel>
-        <h1>申请试用</h1>
+        <SectionLabel>免费申请 · API 接入</SectionLabel>
+        <h1>申请Token</h1>
         <p className="trial-intro">提交申请后，管理员审批通过即签发一个有效期 30 天的 API token，可访问全部数据接口。审批结果将通过邮件联系。</p>
 
         {submitted ? (
           <div className="trial-result">
             <div className="trial-result-check">✓</div>
             <h2>申请已提交</h2>
-            <p>我们已收到 <b>{form.email}</b> 的试用申请，管理员审批通过后会将 token 发送到该邮箱。请留意邮件通知。</p>
+            <p>我们已收到 <b>{form.email}</b> 的 Token 申请，管理员审批通过后会将 token 发送到该邮箱。请留意邮件通知。</p>
             <Link className="button button-quiet" to="/">返回首页</Link>
           </div>
         ) : (

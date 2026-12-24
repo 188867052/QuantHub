@@ -19,11 +19,11 @@ export default function HomePage() {
         <section className="hero">
           <div className="hero-grid">
             <div className="hero-copy">
-              <Link className="trial-banner" to="/trial"><span className="trial-banner-tag">限时</span> 免费申请 API 试用，审批通过即送 30 天全接口访问 <span aria-hidden="true">→</span></Link>
+              <Link className="trial-banner" to="/trial"><span className="trial-banner-tag">限时</span> 免费申请 API Token，审批通过即送 30 天全接口访问 <span aria-hidden="true">→</span></Link>
               <div className="eyebrow"><span className="live-dot" />面向独立研究者与开发者</div>
               <h1>把市场数据<br /><span>变成研究优势。</span></h1>
               <p className="hero-description">整洁、可追溯、易于调用的量化数据。专注你的假设，不必把时间花在整理数据上。</p>
-              <div className="hero-actions"><Link className="button button-lime" to="/trial">申请试用 <span>↗</span></Link><Link className="button button-quiet" to="/catalog">探索数据目录 <span>↗</span></Link><Link className="button button-quiet" to="/docs">阅读 API 文档 <span>→</span></Link></div>
+              <div className="hero-actions"><Link className="button button-lime" to="/trial">申请Token <span>↗</span></Link><Link className="button button-quiet" to="/catalog">探索数据目录 <span>↗</span></Link><Link className="button button-quiet" to="/docs">阅读 API 文档 <span>→</span></Link></div>
               <div className="hero-proof"><div className="avatar-stack"><b>Q</b><b>R</b><b>D</b></div><span>为严谨的研究工作流而构建</span></div>
             </div>
             <div className="hero-visual">

@@ -113,7 +113,7 @@ export default function AdminClientTokensPage() {
 
   return <div className="admin-shell client-tokens-admin-shell">
     <AdminHeading eyebrow="QUANTHUB ADMIN · CLIENT TOKENS" title={<>客户 Token 管理</>}
-      description={<>审批试用申请，管理客户 API token 的启用状态与到期时间，查看各客户的接口调用统计。</>} backTo="/admin" />
+      description={<>审批 Token 申请，管理客户 API token 的启用状态与到期时间，查看各客户的接口调用统计。</>} backTo="/admin" />
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="客户 Token 管理" />
 
     {canManage && <>

@@ -156,9 +156,9 @@ async function main() {
     assert(submit.ok || submit.status === 409, `提交试用申请失败：${submit.status} ${await submit.text()}`);
     record("提交试用申请", `HTTP ${submit.status}（409 表示已有待审批申请，同样满足展示条件）`);
 
-    // 3) 刷新账户页，验证「我的试用申请」展示且不再出现「申请试用」链接
+    // 3) 刷新账户页，验证「我的 Token 申请」展示且不再出现「申请Token」链接
     await cdp.navigate(`${BASE}/account`);
-    await cdp.waitFor("document.querySelector('.my-trials-section .my-trial-card') !== null", "我的试用申请卡片");
+    await cdp.waitFor("document.querySelector('.my-trials-section .my-trial-card') !== null", "我的 Token 申请卡片");
     const state = await cdp.eval(`(() => {
       const card = document.querySelector('.my-trials-section .my-trial-card');
       return {
@@ -169,11 +169,11 @@ async function main() {
         heading: document.querySelector('.my-trials-head h2')?.textContent?.trim()
       };
     })()`);
-    assert(state.heading === "我的试用申请", `未找到「我的试用申请」区块：${JSON.stringify(state)}`);
+    assert(state.heading === "我的 Token 申请", `未找到「我的 Token 申请」区块：${JSON.stringify(state)}`);
     assert(state.status === "待审批" || state.status === "已通过", `申请状态异常：${JSON.stringify(state)}`);
-    assert(state.trialLinks === 0, `仍显示「申请试用」链接：${JSON.stringify(state)}`);
+    assert(state.trialLinks === 0, `仍显示「申请Token」链接：${JSON.stringify(state)}`);
     const shot = await cdp.screenshot("account-trial-pending.png");
-    record("账户页展示我的试用申请", `状态=${state.status}，申请试用链接数=${state.trialLinks}，截图 ${shot}`);
+    record("账户页展示我的 Token 申请", `状态=${state.status}，申请试用链接数=${state.trialLinks}，截图 ${shot}`);
   } finally {
     cdp?.close();
     chrome.kill();
