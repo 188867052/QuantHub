@@ -6,7 +6,7 @@ const SSO_STATE_KEY = "qf_sso_state";
 
 /** 只允许站内绝对路径，避免 next=//evil.com 造成开放重定向。 */
 export function safeNextPath(next?: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
 }
 
 /** 在后端下发的 SSO 登录地址上补齐 state 与回跳地址。 */

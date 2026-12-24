@@ -260,6 +260,26 @@ async function main() {
     await cdp.waitFor("!localStorage.getItem('qf_token')", "UI 退出后 QuantHub 登录态已清");
     record("QuantHub UI 退出登录不出现 SSO 二次确认",
       `点击账户菜单「退出登录」后 SSO session authenticated=false、再次进入 QuantHub 无二次确认，截图 ${shotBeforeUiLogout} / ${shotUiLogout}`);
+
+    // 7) QH-37: 单点登录未指定 next 时默认回 QuantHub 首页，而不是 /account
+    const qh37LoginUrl = `${SSO}/login?clientId=quant&redirectUri=${encodeURIComponent(`${BASE}/api/auth/sso/callback`)}&state=qh37-default-home`;
+    await cdp.navigate(qh37LoginUrl);
+    await cdp.waitFor("document.querySelector('.sso-form input[type=\"email\"]') !== null", "QH-37 SSO 登录表单");
+    await cdp.eval(`(() => {
+      const set = (el, value) => {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+        setter.call(el, value);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      set(document.querySelector('.sso-form input[type="email"]'), ${JSON.stringify(EMAIL)});
+      set(document.querySelector('.sso-form input[type="password"]'), ${JSON.stringify(PASSWORD)});
+      document.querySelector('.sso-form .sso-button').click();
+    })()`);
+    await cdp.waitFor(`location.origin === ${JSON.stringify(BASE)} && !!localStorage.getItem('qf_token')`, "QH-37 登录回跳 QuantHub");
+    const qh37Path = await cdp.eval("location.pathname");
+    assert(qh37Path === "/", `QH-37 未指定 next 时应回首页，实际 ${qh37Path}`);
+    const shotQh37 = await cdp.screenshot("qh37-default-home.png");
+    record("QH-37 单点登录未指定跳转页时回首页", `SSO 登录未带 next 时直接回 QuantHub 首页（pathname=/，非 /account），截图 ${shotQh37}`);
   } finally {
     cdp?.close();
     chrome.kill();

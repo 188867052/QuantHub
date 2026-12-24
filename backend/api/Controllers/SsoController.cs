@@ -12,7 +12,7 @@ public sealed class SsoController(IConfiguration configuration, SsoClient sso) :
     public IActionResult Config() => Ok(new
     {
         enabled = configuration.GetValue("Sso:Enabled", true),
-        loginUrl = sso.BuildLoginUrl(Guid.NewGuid().ToString("N"), "/account"),
+        loginUrl = sso.BuildLoginUrl(Guid.NewGuid().ToString("N"), "/"),
         logoutUrl = sso.BuildLogoutUrl()
     });
 
@@ -26,7 +26,7 @@ public sealed class SsoController(IConfiguration configuration, SsoClient sso) :
     {
         if (string.IsNullOrWhiteSpace(ticket))
             return Redirect("/?error=sso");
-        var result = await sso.RedeemAsync(ticket, state ?? string.Empty, next ?? "/account", cancellationToken);
+        var result = await sso.RedeemAsync(ticket, state ?? string.Empty, next ?? "/", cancellationToken);
         return result.Success ? Redirect(result.ValueOrError) : Redirect($"/?error=sso&message={Uri.EscapeDataString(result.ValueOrError)}");
     }
 }
