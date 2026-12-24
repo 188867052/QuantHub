@@ -29,7 +29,6 @@ const AdminClientTokensPage = lazy(() => import("./pages/AdminClientTokensPage")
 const AdminApiTestsPage = lazy(() => import("./pages/AdminApiTestsPage"));
 const AdminDataMonitorPage = lazy(() => import("./pages/AdminDataMonitorPage"));
 const AdminDataMonitorDetailPage = lazy(() => import("./pages/AdminDataMonitorDetailPage"));
-const AdminReleasesPage = lazy(() => import("./pages/AdminReleasesPage"));
 const AdminNetdiskPage = lazy(() => import("./pages/AdminNetdiskPage"));
 const AdminProductsPage = lazy(() => import("./pages/AdminProductsPage"));
 const AdminDatabasePage = lazy(() => import("./pages/AdminDatabasePage"));
@@ -288,7 +287,6 @@ export default function App() {
             <Route path="tokens" element={<AdminTokensPage />} />
             <Route path="client-tokens" element={<AdminClientTokensPage />} />
             <Route path="api-tests" element={<AdminApiTestsPage />} />
-            <Route path="releases" element={<AdminReleasesPage />} />
             <Route path="netdisk" element={<AdminNetdiskPage />} />
             <Route path="prices" element={<PurchaseRoute><AdminProductsPage /></PurchaseRoute>} />
             <Route path="products" element={<PurchaseRoute><AdminProductsPage /></PurchaseRoute>} />

@@ -1422,48 +1422,9 @@ h1, h2, h3, p { margin-top: 0; }
 :root[data-theme="light"] .monitor-meta { background: #fff; }
 :root[data-theme="light"] .monitor-bar-track { background: #e8ede4; }
 
-/* ---------- Release SQL execution log ---------- */
-.releases-batches { margin: 16px 0 6px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
-.releases-batches-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-.releases-batches-head strong { color: var(--text); font-size: 15px; }
-.releases-batches-head span { color: var(--muted); font-size: 12px; margin-right: auto; }
-.releases-batches-head .button { padding: 6px 12px; font-size: 12px; }
-.releases-batch-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 9px; max-height: 290px; overflow-y: auto; }
-.releases-batch { display: grid; gap: 5px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--muted); text-align: left; font: inherit; }
-.releases-batch:hover { border-color: #789a53; }
-.releases-batch.is-active { border-color: var(--lime); background: rgba(137,186,95,.10); }
-.releases-batch code { color: var(--text); font: 12px "DM Mono", monospace; overflow-wrap: anywhere; }
-.releases-batch-pick { display: grid; gap: 5px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
-.release-ref { color: inherit; text-decoration: none; }
-.release-ref code { border-bottom: 1px dotted currentColor; }
-.release-ref:hover code { color: var(--lime); }
-.releases-batch-time { font: 11px "DM Mono", monospace; }
-.releases-batch-meta { font-size: 12px; }
-.releases-batch-types { display: flex; flex-wrap: wrap; gap: 4px; }
-.releases-batch-types em { padding: 2px 6px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font: 11px "DM Mono", monospace; font-style: normal; }
-.releases-batch-code { color: var(--muted); font: 11px "DM Mono", monospace; }
-.releases-commits { margin: 6px 0 16px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
-.releases-commits-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
-.releases-commits-head strong { color: var(--text); font-size: 15px; }
-.releases-commits-head span { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-.releases-commits-table td, .releases-commits-table th { padding: 7px 9px; font-size: 11.5px; }
-.releases-commit-subject { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
-.jira-ref { color: var(--lime); font-weight: 600; text-decoration: none; border-bottom: 1px dotted currentColor; }
-.jira-ref:hover { color: var(--text); background: rgba(182,243,107,.12); }
-:root[data-theme="light"] .jira-ref { color: #426b22; }
-:root[data-theme="light"] .jira-ref:hover { color: #2c4a12; background: #eef6e4; }
+/* ---------- 类型徽标（网盘链接管理页使用） ---------- */
 .releases-type-badge { display: inline-block; padding: 3px 8px; border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-size: 11px; white-space: nowrap; }
-.releases-last { color: var(--muted); font-size: 12px; }
-
-@media (max-width: 760px) {
-  .releases-batch-list { grid-template-columns: 1fr; max-height: none; }
-  .releases-last { flex-basis: 100%; }
-}
-
-:root[data-theme="light"] .releases-batches, :root[data-theme="light"] .releases-commits { border-color: var(--border); background: #fff; }
-:root[data-theme="light"] .releases-batch { border-color: var(--border); background: #ffffff; }
-:root[data-theme="light"] .releases-batch.is-active { border-color: #91ca4e; background: #eef6e4; }
-:root[data-theme="light"] .releases-batch code, :root[data-theme="light"] .releases-type-badge { color: #293426; }
+:root[data-theme="light"] .releases-type-badge { color: #293426; }
 
 /* ---------- Docs: basic data API explorer & Try-it console ---------- */
 .docs-api-feedback { margin: 12px 0; }

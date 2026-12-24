@@ -39,4 +39,10 @@ describe("filterNavGroups 购买功能开关", () => {
     expect(usageItem?.label).toBe("用户API统计");
     expect(usageItem?.desc).toBe("用户API统计");
   });
+
+  it("Release 记录页面已下线，导航不再提供任何入口", () => {
+    const items = filterNavGroups(allPermissions, true).flatMap((group) => group.items ?? []);
+    expect(items.some((item) => item.to === "/admin/releases")).toBe(false);
+    expect(items.map((item) => item.label)).not.toContain("Release 记录");
+  });
 });
