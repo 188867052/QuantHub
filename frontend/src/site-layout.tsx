@@ -5,48 +5,16 @@ import { usePurchase } from "./purchase-context";
 import { openPasswordDialog } from "./components/password-dialog";
 import { SsoLoginLink } from "./components/sso-login-link";
 import NotificationBell from "./notification-bell";
-import { SSO_SITES } from "./lib/sites";
 
 function BrandMark() {
   return <><span className="brand-mark">Q</span><span>quant<span className="brand-accent">hub</span></span></>;
 }
 
-/** 左上角品牌名：点击展开 SSO 站点下拉，可切换到其他已接入单点登录的站点。 */
+/** 品牌标识：点击回到首页。QH-42 去掉了原先的「切换站点」下拉菜单。 */
 export function Brand() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onDown = (event) => { if (ref.current && !ref.current.contains(event.target)) setOpen(false); };
-    const onKey = (event) => { if (event.key === "Escape") setOpen(false); };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  return <div className="brand-switcher" ref={ref}>
-    <button type="button" className="brand brand-trigger" onClick={() => setOpen((value) => !value)}
-      aria-label="切换站点" aria-expanded={open} title="切换站点">
-      <BrandMark /><span className="brand-caret" aria-hidden="true">{open ? "▲" : "▼"}</span>
-    </button>
-    {open && <div className="site-menu" role="menu" aria-label="切换站点">
-      <div className="site-menu-head">切换站点</div>
-      {SSO_SITES.map((site) => site.url === "/"
-        ? <Link key={site.id} to="/" role="menuitem" className="site-menu-item is-current" onClick={() => setOpen(false)}>
-            <span className="site-menu-item-label"><strong>{site.name}</strong><small>{site.description}</small></span>
-            <span className="site-menu-current">当前</span>
-          </Link>
-        : <a key={site.id} href={site.url} role="menuitem" className="site-menu-item" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-            <span className="site-menu-item-label"><strong>{site.name}</strong><small>{site.description}</small></span>
-            <span className="site-menu-arrow" aria-hidden="true">↗</span>
-          </a>)}
-      <div className="site-menu-foot">站点均已接入 SSO，登录一次即可访问</div>
-    </div>}
-  </div>;
+  return <Link className="brand" to="/" aria-label="QuantHub 首页">
+    <BrandMark />
+  </Link>;
 }
 
 const ACCOUNT_MENU_ICONS = {
