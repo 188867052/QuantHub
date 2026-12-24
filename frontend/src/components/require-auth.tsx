@@ -8,16 +8,19 @@ import { redirectToSsoLogin } from "../lib/sso-login";
  * 登录成功后由 SSO 回调把 next 带回本站。
  */
 export default function RequireAuth() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, signingOut } = useAuth();
   const location = useLocation();
 
   useEffect(() => {
-    if (isAuthenticated) return;
+    // 全局登出期间让路，避免抢先跳到 SSO /login 中止 /logout 导航导致会话未撤销。
+    if (isAuthenticated || signingOut) return;
     const next = `${location.pathname}${location.search}${location.hash}`;
     void redirectToSsoLogin(next);
-  }, [isAuthenticated, location.pathname, location.search, location.hash]);
+  }, [isAuthenticated, signingOut, location.pathname, location.search, location.hash]);
 
-  if (!isAuthenticated) return <div className="page-shell route-loading">正在跳转到统一身份认证…</div>;
+  if (!isAuthenticated) return <div className="page-shell route-loading">
+    {signingOut ? "正在退出所有系统…" : "正在跳转到统一身份认证…"}
+  </div>;
 
   return <Outlet />;
 }

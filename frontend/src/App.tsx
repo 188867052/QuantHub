@@ -1,4 +1,4 @@
-import { lazy, Suspense, useContext, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AuthContext, ThemeContext } from "./app-context";
 import { PurchaseContext } from "./purchase-context";
@@ -120,6 +120,8 @@ export default function App() {
       profileLoaded: false
     };
   });
+  const signingOutRef = useRef(false);
+  const [signingOut, setSigningOut] = useState(false);
   const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
 
   const signIn = (token, email) => {
@@ -135,20 +137,29 @@ export default function App() {
     setAuth(EMPTY_AUTH);
   };
   // 退出走 SSO：撤销全局会话并通知其他接入系统，不能只清本站 token。
+  // 关键顺序：先拿到 SSO /logout 地址，再清本地态并跳转；否则 RequireAuth 会抢先跳到
+  // SSO /login?clientId=quant... 中断 /logout 导航，导致 SSO 会话未撤销、仍显示二次确认页。
   const signOut = async () => {
-    clearSession();
+    if (signingOutRef.current) return;
+    signingOutRef.current = true;
+    setSigningOut(true);
     try {
       const config = await apiRequest("/auth/sso/config");
-      if (!config.enabled || !config.logoutUrl) return;
+      clearSession();
+      if (!config.enabled || !config.logoutUrl) {
+        window.location.assign("/");
+        return;
+      }
       const returnUrl = `${window.location.origin}/`;
       window.location.assign(`${config.logoutUrl}?returnUrl=${encodeURIComponent(returnUrl)}`);
     } catch {
+      clearSession();
       window.location.assign("/");
     }
   };
 
   useEffect(() => {
-    const handleUnauthorized = () => clearSession();
+    const handleUnauthorized = () => { if (!signingOutRef.current) clearSession(); };
     // SSO 退出页通过 iframe 清了本站 localStorage，其他已打开的标签页同步退出。
     const handleStorage = (event) => {
       if (event.key === "qf_token" && !event.newValue && localStorage.getItem("qf_token")) clearSession();
@@ -211,6 +222,7 @@ export default function App() {
 
   const authValue = useMemo(() => ({
     ...auth,
+    signingOut,
     signIn,
     signOut,
     // 刷新时用缓存权限先渲染完整布局；若缓存为空且仍在加载，
@@ -222,7 +234,7 @@ export default function App() {
       }
       return true;
     }
-  }), [auth]);
+  }), [auth, signingOut]);
   const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme]);
 
   const purchaseValue = useMemo(() => ({ purchaseEnabled }), [purchaseEnabled]);
