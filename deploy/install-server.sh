@@ -76,7 +76,7 @@ if [[ ! -f /etc/qdcdata/qdcdata.env ]]; then
     cat > /etc/qdcdata/qdcdata.env <<EOF
 ASPNETCORE_ENVIRONMENT=Production
 Database__Provider=SqlServer
-ConnectionStrings__Default=Server=localhost,1433;Database=qdcdata;User Id=sa;Password=REPLACE_WITH_SQL_PASSWORD;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30
+ConnectionStrings__Default=Server=localhost,1433;Database=quant-hub;User Id=sa;Password=REPLACE_WITH_SQL_PASSWORD;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30
 Jwt__Key=$jwt_key
 EOF
     chmod 0600 /etc/qdcdata/qdcdata.env

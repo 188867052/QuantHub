@@ -38,7 +38,7 @@ public sealed class AdminDatabaseController(
     private const int MaxExportRows = 50_000;
 
     private string ConnectionString => configuration.GetConnectionString("Default")
-        ?? "Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False";
+        ?? "Server=localhost;Database=quant-hub;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False";
 
     [HttpGet("tables")]
     public async Task<ActionResult<DatabaseTablesDto>> ListTables(CancellationToken ct)
