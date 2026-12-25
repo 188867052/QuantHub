@@ -19,8 +19,9 @@ namespace QuantHub.Api.Controllers;
 [EnableRateLimiting(RateLimitPolicies.DataApi)]
 public sealed class DataApiController : DataApiControllerBase
 {
-    public DataApiController(AppDbContext db, ILogger<DataApiController> logger, IConfiguration configuration)
-        : base(db, logger, configuration)
+    public DataApiController(
+        AppDbContext db, ILogger<DataApiController> logger, IConfiguration configuration, IAppCache? cache = null)
+        : base(db, logger, configuration, cache)
     {
     }
 

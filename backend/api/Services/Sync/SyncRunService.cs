@@ -20,17 +20,19 @@ public sealed class SyncRunService
     private readonly SystemVariableService _variables;
     private readonly SyncRunCancellationRegistry _cancellations;
     private readonly TableStatsService _tableStats;
+    private readonly IAppCache? _cache;
     private readonly ILogger<SyncRunService> _logger;
 
     public SyncRunService(AppDbContext db, SyncJobRegistry registry, SystemVariableService variables,
         SyncRunCancellationRegistry cancellations, TableStatsService tableStats,
-        ILogger<SyncRunService> logger)
+        ILogger<SyncRunService> logger, IAppCache? cache = null)
     {
         _db = db;
         _registry = registry;
         _variables = variables;
         _cancellations = cancellations;
         _tableStats = tableStats;
+        _cache = cache;
         _logger = logger;
     }
 
@@ -195,6 +197,10 @@ public sealed class SyncRunService
         // 数据监控页读物化统计字段；成功后刷新对应数据集表的行数统计。
         if (success)
             await _tableStats.RefreshForJobAsync(job.JobKey);
+
+        // QH-48：同步写入新数据后让数据 API 读缓存整组失效，下一次请求重新查库并回填缓存。
+        if (success && _cache is not null)
+            await _cache.BumpScopesAsync(new[] { CacheScopes.Data });
     }
 
     private async Task LogAsync(long runId, string level, string message)
