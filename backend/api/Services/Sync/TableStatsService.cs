@@ -87,7 +87,7 @@ public sealed class TableStatsService
         IConfiguration configuration, ILogger<TableStatsService> logger, IMemoryCache cache)
     {
         _connectionString = configuration.GetConnectionString("Default")
-            ?? "Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30";
+            ?? "Server=localhost;Database=quant-hub;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30";
         _logger = logger;
         _cache = cache;
     }

@@ -8,7 +8,7 @@
       "applicationUrl": "http://localhost:5081",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__Default": "Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False",
+        "ConnectionStrings__Default": "Server=localhost;Database=quant-hub;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False",
         "Database__Provider": "SqlServer"
       }
     }

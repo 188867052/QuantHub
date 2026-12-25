@@ -32,7 +32,7 @@ frontend/               React、Vite、响应式网站
 
 ## 本地运行
 
-需要 .NET 10 SDK 和 Node.js 20.19+（或 22.12+）。本地开发与云端统一使用 SQL Server，默认连接串见 `backend/api/appsettings.json`（`Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30`）。
+需要 .NET 10 SDK 和 Node.js 20.19+（或 22.12+）。本地开发与云端统一使用 SQL Server，默认连接串见 `backend/api/appsettings.json`（`Server=localhost;Database=quant-hub;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30`）。
 
 打开两个 PowerShell 终端，并在两个终端中先进入项目目录：
 
