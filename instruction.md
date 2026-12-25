@@ -83,44 +83,15 @@ git branch -d feature/<简短描述> && git push origin --delete feature/<简短
 
 **规则**：每次对仓库有实质改动（代码、配置、文档、部署），都要在 Jira 项目 **QUANT** 创建一条 issue。即使是小改动也要记录，方便追溯。**用户已报的 bug / 需求 issue 直接复用，不要为同一修复另建 issue。**
 
-- 看板：`http://122.51.32.81:8082/p/QUANT/board`（Jira Lite，自建 SPA，项目 Key `QUANT`，ProjectId = 3）
-- 列 Id：Draft=121、To Do=8、In Progress=9、Done=122、Close=123（旧 Done=10 已废弃，勿再使用）。
+- 看板：`http://117.62.207.234:8082/p/QH/board`（Agent Pilot，项目 Key `QH`）
+- 列 Id：Draft=121、To Do=8、In Progress=9、Pending Review=122、Closed=123。
 - 类型建议：新功能 `Story`、界面/配置调整 `Task`、缺陷修复 `Bug`；优先级一般 `Medium`，重要修复 `High`。
 - issue 内容至少包含：变更时间、涉及文件/范围、改动内容、验证结果（测试结果 / 部署结果）、commit hash（若有）。
 - **description 只在创建时写一次**：作为本次变更的原始快照。创建后新增的验证结果、PR 链接、merge commit、部署结果、截图说明、后续决策等，**必须追加 comment**，禁止反复覆盖 description。
 - **最高优先级：禁止改动用户已在 Jira 添加的描述（description）**：纯文本、HTML、含附件引用的内容均不可覆盖、精简、清空或改写；「先备份到 comment 再精简」同样禁止。发现被误改时须立即从 comment 备份或历史记录恢复原描述，并停用导致覆盖的脚本/seed。
-- 写入方式：Jira Lite 的创建接口需 SSO 登录 token，自动化不可靠；**约定直接写服务端 SQLite 库**（`root@122.51.32.81:/var/lib/jira/jira.db`），这是本项目已采用的写法。
-
-写入模板（在服务器上执行，需先查出 `Number` 与 `Rank` 的下一个值）：
-
-```bash
-ssh root@122.51.32.81 'sqlite3 /var/lib/jira/jira.db "
-INSERT INTO Issues
-  (ProjectId, Number, Title, Description, Type, Priority, ColumnId, ReporterId, Rank, CreatedAtUtc, UpdatedAtUtc)
-SELECT
-  3,
-  COALESCE((SELECT MAX(Number) FROM Issues WHERE ProjectId=3), 0) + 1,
-  '<标题>',
-  '<描述：时间/范围/内容/验证/commit>',
-  'Task', 'Medium',
-  10,            -- QUANT 的 Done 列（ColumnId=10）；进行中可用 9，待办用 8
-  6,             -- ReporterId=6 即 542153354@qq.com
-  COALESCE((SELECT MAX(Rank) FROM Issues WHERE ProjectId=3), 0) + 1024,
-  datetime('now'), datetime('now');
-"'
-```
-
-写入后校验：`sqlite3 /var/lib/jira/jira.db "SELECT Number,Title FROM Issues WHERE ProjectId=3 AND Number=(SELECT MAX(Number) FROM Issues WHERE ProjectId=3);"` 拿到新 issue 的 `Number` 与 `Id`。
-
-> 注意：描述里的单引号需转义为 `''`；换行用 `\n` 或直接写在同一行。不要把密码、token 等敏感信息写进 issue。
-
-**追加 comment（后续补充一律走这里）**：`IssueId` 用数据库 `Issues.Id`，不是 QUANT-N 展示编号。新版详情页 URL 是 `/p/issues/QUANT-N`（不含 Id），可用 `sqlite3 /var/lib/jira/jira.db "SELECT Id FROM Issues WHERE ProjectId=3 AND Number=N;"` 查到。
-
-```bash
-ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (IssueId, AuthorId, Body, CreatedAtUtc, UpdatedAtUtc) VALUES (156, 9, '<p><strong>需求</strong>：...</p><p><strong>改动</strong>：...</p>', datetime('now'), datetime('now'));\""
-```
-
-> 注意：Body 里的单引号同样需转义为 `''`；一条 comment 只记录一次补充，不要把多次更新堆到 description。AuthorId=9 为 Agent。
+- 写入方式：通过 Agent Pilot 看板（`http://117.62.207.234:8082`，项目 Key `QH`）的 MCP 接口读写，不再直接写看板数据库。MCP 入口为 `POST http://117.62.207.234:8082/api/mcp`（JSON-RPC 2.0，`Authorization: Bearer <token>`），token 通过 SSO 登录获取（`http://117.62.207.234:8083`，账号 `agent@sso.com`，clientId=`jira`）。
+- 常用工具：`list_issues` / `get_issue` 查询，`create_issue` 创建，`add_comment` 追加评论，`move_issue` 流转状态（先 `get_project` 查列 id），`update_issue` 修改标题/描述/优先级等；参数以 `tools/list` 返回的 JSON Schema 为准。
+- 写入约定：comment 正文为 HTML 富文本，单条不超过 4000 字符；不要把密码、token 等敏感信息写进 issue。
 
 **comment 格式规范（Agent 追加的 comment 必须遵守）**：
 
@@ -147,7 +118,7 @@ ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (Iss
 - **部署完成、`/api/health` 返回 ok 且线上校验（含 test evidence）通过后，把 `ColumnId` 改成 `Done`(122)**，同时按上述格式追加收尾 comment。
 - **不要自己改成 `Close`(123)**：`Close` 只能由人工验收通过后关闭（参考 `jira/instruction.md` 0.1）。
 - **每次变更 issue 状态都必须同时追加一条 comment 说明状态变更原因与当前处理策略**，评论作者必须为 Agent（`AuthorId=9` / `agent@sso.com`）；不要只改状态不留记录。
-- 状态更新可用 `PUT /api/issues/<IssueId>`（带完整字段快照，避免覆盖丢失）或直接写服务端 SQLite（本项目约定）；`IssueHistories` 会记录流转。
+- 状态更新通过 MCP 的 `move_issue`（按 `issueKey` + 目标 `columnId`）完成，看板会自动记录流转历史。
 
 **commit title 与可点击链接**：提交的 title 必须带 `QUANT-N`（N 即上面的 Number），格式为 `<type>: QUANT-N <描述>`，例如 `fix: QUANT-5 迁移 Jira 看板`。Release 记录页的「提交说明」列用正则扫描整个标题、把 `QUANT-N` 渲染成 Jira 链接（历史 `SSO-N` 也识别，统一指向 QUANT 项目），因此 type 前缀不影响链接识别。Jira Lite 新版详情页按 issue key 定位（`/p/issues/QUANT-N`），`frontend/src/lib/jira.ts` 直接按 key 生成链接，**新建 issue 无需登记映射、无需改 jira.ts**；只有迁出 QUANT 的历史编号（SSO-1/SSO-2）在 `MIGRATED_OUT_NUMBERS` 中保留为纯文本避免死链。链接规则变更时同步更新 `lib/jira.test.ts`。
 

@@ -13,10 +13,6 @@ frontend/public/git-history.json
 artifacts/
 **/TestResults/
 **/coverage/
-*.db
-*.db-shm
-*.db-wal
-*.db-journal
 *.user
 *.suo
 *.userosscache
