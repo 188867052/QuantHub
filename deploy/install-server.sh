@@ -128,7 +128,7 @@ systemctl enable qdcdata.service
 systemctl restart qdcdata.service
 
 ready=0
-for _ in $(seq 1 30); do
+for _ in $(seq 1 120); do
     if curl --fail --silent "http://127.0.0.1:${http_port}/api/health" >/dev/null; then
         ready=1
         break
