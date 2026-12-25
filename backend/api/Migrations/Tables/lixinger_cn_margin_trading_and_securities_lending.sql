@@ -1,22 +1,28 @@
-CREATE TABLE IF NOT EXISTS [lixinger_cn_margin_trading_and_securities_lending] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_lixinger_cn_margin_trading_and_securities_lending] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [date] TEXT NULL,
-    [financingPurchaseAmount] INTEGER NULL,
-    [financingBalance] INTEGER NULL,
-    [securitiesSellVolume] INTEGER NULL,
-    [securitiesMargin] INTEGER NULL,
-    [securitiesBalance] INTEGER NULL,
-    [financingSecuritiesBalance] INTEGER NULL,
-    [securitiesSellAmount] INTEGER NULL,
-    [securitiesRepaymentAmount] INTEGER NULL,
-    [financingRepaymentAmount] INTEGER NULL,
-    [financingNetPurchaseAmount] INTEGER NULL,
-    [securitiesNetSellAmount] INTEGER NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[lixinger_cn_margin_trading_and_securities_lending]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[lixinger_cn_margin_trading_and_securities_lending] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [date] nvarchar(max) NULL,
+        [financingPurchaseAmount] bigint NULL,
+        [financingBalance] bigint NULL,
+        [securitiesSellVolume] bigint NULL,
+        [securitiesMargin] bigint NULL,
+        [securitiesBalance] bigint NULL,
+        [financingSecuritiesBalance] bigint NULL,
+        [securitiesSellAmount] bigint NULL,
+        [securitiesRepaymentAmount] bigint NULL,
+        [financingRepaymentAmount] bigint NULL,
+        [financingNetPurchaseAmount] bigint NULL,
+        [securitiesNetSellAmount] bigint NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_lixinger_cn_margin_trading_and_securities_lending] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_margin_trading_and_securities_lending_StockCode] ON [lixinger_cn_margin_trading_and_securities_lending] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_margin_trading_and_securities_lending_DataDate] ON [lixinger_cn_margin_trading_and_securities_lending] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_margin_trading_and_securities_lending]', N'U') AND [name] = N'IX_lixinger_cn_margin_trading_and_securities_lending_StockCode')
+CREATE INDEX [IX_lixinger_cn_margin_trading_and_securities_lending_StockCode] ON [dbo].[lixinger_cn_margin_trading_and_securities_lending] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_margin_trading_and_securities_lending]', N'U') AND [name] = N'IX_lixinger_cn_margin_trading_and_securities_lending_DataDate')
+CREATE INDEX [IX_lixinger_cn_margin_trading_and_securities_lending_DataDate] ON [dbo].[lixinger_cn_margin_trading_and_securities_lending] ([DataDate]);

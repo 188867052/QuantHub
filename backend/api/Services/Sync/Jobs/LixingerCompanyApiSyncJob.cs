@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using QuantHub.Api.Data;
 using QuantHub.Api.Models;
@@ -225,7 +225,7 @@ public sealed class LixingerCompanyApiSyncJob : ISyncJob
             ? v.ValueKind == JsonValueKind.String ? v.GetString() : v.ToString()
             : null;
 
-    /// <summary>把 JSON 值转成适合 SQLite 参数的对象：空/null → DBNull，其余按字符串。</summary>
+    /// <summary>把 JSON 值转成适合 SQL Server 参数的对象：空/null → DBNull，其余按字符串。</summary>
     private static object? ReadValue(JsonElement e, string name)
     {
         if (!e.TryGetProperty(name, out var v) || v.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined)
@@ -236,7 +236,7 @@ public sealed class LixingerCompanyApiSyncJob : ISyncJob
     private async Task<int> FlushAsync(AppDbContext db, IReadOnlyList<PreparedRow> rows, CancellationToken ct)
     {
         // 用原生 SQL 批量 upsert 到该接口独立表，避免加载整表到内存。
-        var connection = (SqliteConnection)db.Database.GetDbConnection();
+        var connection = (SqlConnection)db.Database.GetDbConnection();
         if (connection.State != System.Data.ConnectionState.Open) await connection.OpenAsync(ct);
         var q = LixingerCompanyTableSchema.Quote;
         var table = q(LixingerCompanyTableSchema.TableName(_spec));
@@ -253,16 +253,19 @@ public sealed class LixingerCompanyApiSyncJob : ISyncJob
         columns.Add(LixingerCompanyTableSchema.SyncedColumn);
 
         var columnList = string.Join(", ", columns.Select(q));
-        var placeholders = string.Join(", ", columns.Select(c => "$" + c));
+        var placeholders = string.Join(", ", columns.Select(c => "@" + c));
+        var sourceCols = string.Join(", ", columns.Select(c => "S." + q(c)));
         var updateSet = string.Join(",\n    ", columns
             .Where(c => !string.Equals(c, LixingerCompanyTableSchema.RowKeyColumn, StringComparison.OrdinalIgnoreCase))
-            .Select(c => $"{q(c)}=excluded.{q(c)}"));
+            .Select(c => $"T.{q(c)}=S.{q(c)}"));
 
         var sql = $@"
-INSERT INTO {table} ({columnList})
-VALUES ({placeholders})
-ON CONFLICT({q(LixingerCompanyTableSchema.RowKeyColumn)}) DO UPDATE SET
-    {updateSet};";
+MERGE INTO {table} AS T
+USING (VALUES ({placeholders})) AS S ({columnList})
+ON T.{q(LixingerCompanyTableSchema.RowKeyColumn)} = S.{q(LixingerCompanyTableSchema.RowKeyColumn)}
+WHEN MATCHED THEN UPDATE SET
+    {updateSet}
+WHEN NOT MATCHED THEN INSERT ({columnList}) VALUES ({sourceCols});";
 
         var written = 0;
         using (var tx = await connection.BeginTransactionAsync(ct))
@@ -270,16 +273,16 @@ ON CONFLICT({q(LixingerCompanyTableSchema.RowKeyColumn)}) DO UPDATE SET
             foreach (var row in rows)
             {
                 using var cmd = connection.CreateCommand();
-                cmd.Transaction = (SqliteTransaction)tx;
+                cmd.Transaction = (SqlTransaction)tx;
                 cmd.CommandText = sql;
-                cmd.Parameters.AddWithValue("$RowKey", row.RowKey);
-                cmd.Parameters.AddWithValue("$StockCode", (object?)row.StockCode ?? DBNull.Value);
-                cmd.Parameters.AddWithValue("$DataDate", (object?)row.DataDate ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@RowKey", row.RowKey);
+                cmd.Parameters.AddWithValue("@StockCode", (object?)row.StockCode ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@DataDate", (object?)row.DataDate ?? DBNull.Value);
                 foreach (var field in LixingerCompanyTableSchema.RealColumns(_spec))
-                    cmd.Parameters.AddWithValue("$" + field.Name,
+                    cmd.Parameters.AddWithValue("@" + field.Name,
                         row.Values.TryGetValue(field.Name, out var v) ? v ?? DBNull.Value : DBNull.Value);
-                cmd.Parameters.AddWithValue("$PayloadJson", row.PayloadJson);
-                cmd.Parameters.AddWithValue("$SyncedAtUtc", row.SyncedAtUtc.ToString("O"));
+                cmd.Parameters.AddWithValue("@PayloadJson", row.PayloadJson);
+                cmd.Parameters.AddWithValue("@SyncedAtUtc", row.SyncedAtUtc.ToString("O"));
                 await cmd.ExecuteNonQueryAsync(ct);
                 written++;
             }

@@ -1,20 +1,26 @@
-CREATE TABLE IF NOT EXISTS [lixinger_cn_hot_shnc] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_lixinger_cn_hot_shnc] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [shnc_rld] TEXT NULL,
-    [shnc_rln] INTEGER NULL,
-    [shnc_d90] REAL NULL,
-    [shnc_qld] TEXT NULL,
-    [shnc_qln] INTEGER NULL,
-    [shnc_q1] REAL NULL,
-    [shnc_q2] REAL NULL,
-    [shnc_q3] REAL NULL,
-    [shnc_y1] REAL NULL,
-    [shnc_y2] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[lixinger_cn_hot_shnc]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[lixinger_cn_hot_shnc] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [shnc_rld] nvarchar(max) NULL,
+        [shnc_rln] bigint NULL,
+        [shnc_d90] float NULL,
+        [shnc_qld] nvarchar(max) NULL,
+        [shnc_qln] bigint NULL,
+        [shnc_q1] float NULL,
+        [shnc_q2] float NULL,
+        [shnc_q3] float NULL,
+        [shnc_y1] float NULL,
+        [shnc_y2] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_lixinger_cn_hot_shnc] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_hot_shnc_StockCode] ON [lixinger_cn_hot_shnc] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_hot_shnc_DataDate] ON [lixinger_cn_hot_shnc] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_hot_shnc]', N'U') AND [name] = N'IX_lixinger_cn_hot_shnc_StockCode')
+CREATE INDEX [IX_lixinger_cn_hot_shnc_StockCode] ON [dbo].[lixinger_cn_hot_shnc] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_hot_shnc]', N'U') AND [name] = N'IX_lixinger_cn_hot_shnc_DataDate')
+CREATE INDEX [IX_lixinger_cn_hot_shnc_DataDate] ON [dbo].[lixinger_cn_hot_shnc] ([DataDate]);

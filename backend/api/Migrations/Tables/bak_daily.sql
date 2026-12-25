@@ -1,39 +1,45 @@
-CREATE TABLE IF NOT EXISTS [bak_daily] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_bak_daily] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [name] TEXT NULL,
-    [pct_change] REAL NULL,
-    [close] REAL NULL,
-    [change] REAL NULL,
-    [open] REAL NULL,
-    [high] REAL NULL,
-    [low] REAL NULL,
-    [pre_close] REAL NULL,
-    [vol_ratio] REAL NULL,
-    [turn_over] REAL NULL,
-    [swing] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [selling] REAL NULL,
-    [buying] REAL NULL,
-    [total_share] REAL NULL,
-    [float_share] REAL NULL,
-    [pe] REAL NULL,
-    [industry] TEXT NULL,
-    [area] TEXT NULL,
-    [float_mv] REAL NULL,
-    [total_mv] REAL NULL,
-    [avg_price] REAL NULL,
-    [strength] REAL NULL,
-    [activity] REAL NULL,
-    [avg_turnover] REAL NULL,
-    [attack] REAL NULL,
-    [interval_3] REAL NULL,
-    [interval_6] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[bak_daily]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[bak_daily] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [name] nvarchar(max) NULL,
+        [pct_change] float NULL,
+        [close] float NULL,
+        [change] float NULL,
+        [open] float NULL,
+        [high] float NULL,
+        [low] float NULL,
+        [pre_close] float NULL,
+        [vol_ratio] float NULL,
+        [turn_over] float NULL,
+        [swing] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [selling] float NULL,
+        [buying] float NULL,
+        [total_share] float NULL,
+        [float_share] float NULL,
+        [pe] float NULL,
+        [industry] nvarchar(max) NULL,
+        [area] nvarchar(max) NULL,
+        [float_mv] float NULL,
+        [total_mv] float NULL,
+        [avg_price] float NULL,
+        [strength] float NULL,
+        [activity] float NULL,
+        [avg_turnover] float NULL,
+        [attack] float NULL,
+        [interval_3] float NULL,
+        [interval_6] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_bak_daily] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_bak_daily_StockCode] ON [bak_daily] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_bak_daily_DataDate] ON [bak_daily] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[bak_daily]', N'U') AND [name] = N'IX_bak_daily_StockCode')
+CREATE INDEX [IX_bak_daily_StockCode] ON [dbo].[bak_daily] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[bak_daily]', N'U') AND [name] = N'IX_bak_daily_DataDate')
+CREATE INDEX [IX_bak_daily_DataDate] ON [dbo].[bak_daily] ([DataDate]);

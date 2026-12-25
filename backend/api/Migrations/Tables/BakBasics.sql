@@ -1,30 +1,34 @@
-CREATE TABLE IF NOT EXISTS [BakBasics] (
-    [TradeDate] TEXT NOT NULL,
-    [TsCode] TEXT NOT NULL,
-    [Name] TEXT NULL,
-    [Industry] TEXT NULL,
-    [Area] TEXT NULL,
-    [Pe] REAL NULL,
-    [FloatShare] REAL NULL,
-    [TotalShare] REAL NULL,
-    [TotalAssets] REAL NULL,
-    [LiquidAssets] REAL NULL,
-    [FixedAssets] REAL NULL,
-    [Reserved] REAL NULL,
-    [ReservedPershare] REAL NULL,
-    [Eps] REAL NULL,
-    [Bvps] REAL NULL,
-    [Pb] REAL NULL,
-    [ListDate] TEXT NULL,
-    [Undp] REAL NULL,
-    [PerUndp] REAL NULL,
-    [RevYoy] REAL NULL,
-    [ProfitYoy] REAL NULL,
-    [Gpr] REAL NULL,
-    [Npr] REAL NULL,
-    [HolderNum] INTEGER NULL,
-    [SyncedAtUtc] TEXT NOT NULL,
-    CONSTRAINT [PK_BakBasics] PRIMARY KEY ([TradeDate], [TsCode])
-);
+IF OBJECT_ID(N'[dbo].[BakBasics]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[BakBasics] (
+        [TradeDate] nvarchar(8) NOT NULL,
+        [TsCode] nvarchar(32) NOT NULL,
+        [Name] nvarchar(64) NULL,
+        [Industry] nvarchar(64) NULL,
+        [Area] nvarchar(64) NULL,
+        [Pe] float NULL,
+        [FloatShare] float NULL,
+        [TotalShare] float NULL,
+        [TotalAssets] float NULL,
+        [LiquidAssets] float NULL,
+        [FixedAssets] float NULL,
+        [Reserved] float NULL,
+        [ReservedPershare] float NULL,
+        [Eps] float NULL,
+        [Bvps] float NULL,
+        [Pb] float NULL,
+        [ListDate] nvarchar(8) NULL,
+        [Undp] float NULL,
+        [PerUndp] float NULL,
+        [RevYoy] float NULL,
+        [ProfitYoy] float NULL,
+        [Gpr] float NULL,
+        [Npr] float NULL,
+        [HolderNum] int NULL,
+        [SyncedAtUtc] datetime2 NOT NULL,
+        CONSTRAINT [PK_BakBasics] PRIMARY KEY ([TradeDate], [TsCode])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_BakBasics_TsCode] ON [BakBasics] ([TsCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[BakBasics]', N'U') AND [name] = N'IX_BakBasics_TsCode')
+CREATE INDEX [IX_BakBasics_TsCode] ON [dbo].[BakBasics] ([TsCode]);

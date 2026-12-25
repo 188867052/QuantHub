@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [fx_reserves] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fx_reserves] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [month] TEXT NULL,
-    [ann_date] TEXT NULL,
-    [fc_res_usd] REAL NULL,
-    [fc_res_sdr] REAL NULL,
-    [usd_sdr] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fx_reserves]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fx_reserves] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [month] nvarchar(max) NULL,
+        [ann_date] nvarchar(max) NULL,
+        [fc_res_usd] float NULL,
+        [fc_res_sdr] float NULL,
+        [usd_sdr] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fx_reserves] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fx_reserves_StockCode] ON [fx_reserves] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fx_reserves_DataDate] ON [fx_reserves] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fx_reserves]', N'U') AND [name] = N'IX_fx_reserves_StockCode')
+CREATE INDEX [IX_fx_reserves_StockCode] ON [dbo].[fx_reserves] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fx_reserves]', N'U') AND [name] = N'IX_fx_reserves_DataDate')
+CREATE INDEX [IX_fx_reserves_DataDate] ON [dbo].[fx_reserves] ([DataDate]);

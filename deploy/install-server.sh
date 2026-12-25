@@ -75,8 +75,8 @@ if [[ ! -f /etc/qdcdata/qdcdata.env ]]; then
     umask 077
     cat > /etc/qdcdata/qdcdata.env <<EOF
 ASPNETCORE_ENVIRONMENT=Production
-Database__Provider=Sqlite
-ConnectionStrings__Default=Data Source=/var/lib/qdcdata/qdcdata.db;Pooling=True;Default Timeout=30
+Database__Provider=SqlServer
+ConnectionStrings__Default=Server=localhost,1433;Database=qdcdata;User Id=sa;Password=REPLACE_WITH_SQL_PASSWORD;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30
 Jwt__Key=$jwt_key
 EOF
     chmod 0600 /etc/qdcdata/qdcdata.env
@@ -166,4 +166,4 @@ fi
 
 echo "Deployment ready: http://$(hostname -I | awk '{print $1}'):${http_port}"
 echo "API health: http://127.0.0.1:${http_port}/api/health"
-echo "SQLite data: /var/lib/qdcdata/qdcdata.db"
+echo "SQL Server connection: configure ConnectionStrings__Default in /etc/qdcdata/qdcdata.env"

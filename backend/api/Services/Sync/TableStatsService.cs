@@ -1,16 +1,16 @@
+using System.Data;
 using System.Globalization;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace QuantHub.Api.Services.Sync;
 
 /// <summary>
-/// 数据监控页的数据集行数来自 SQLite 系统表 sqlite_stat1（由 ANALYZE 写入），
+/// 数据监控页的数据集行数来自 SQL Server 系统视图 sys.partitions（索引 0/1 的行数估算），
 /// 而不是对每张业务表执行 COUNT(*)。统计在启动时初始化，并在对应同步任务成功后刷新。
-/// 当前 .NET 内置 SQLite 未编译 dbstat 虚拟表，sqlite_stat1 是唯一可用的系统表行数来源。
 /// 覆盖 14 个基础数据集 + 全部 Tushare 积分接口独立表。
 /// </summary>
-public sealed class SqliteTableStatsService
+public sealed class TableStatsService
 {
     /// <summary>数据监控页展示的数据集：同步任务标识 -> 物理表名。</summary>
     public static readonly IReadOnlyDictionary<string, string> DatasetTableByJobKey = BuildTableMap();
@@ -72,9 +72,7 @@ public sealed class SqliteTableStatsService
         return map;
     }
 
-    // sqlite_stat1 只在 ANALYZE 时刷新，日志/记录表频繁增删，快照会过期
-    // （线上曾出现 ApiLogs 快照 652 行、实际 315 行）。这几张表用精确 COUNT(*)，
-    // 其余表保留 stat1 估算，避免对大表做全表扫描。新增高频写入表时请加入此集合。
+    // sys.partitions 的行数可能落后于频繁增删，日志/记录表用精确 COUNT(*)。
     private static readonly HashSet<string> VolatileTables = new(StringComparer.OrdinalIgnoreCase)
     {
         "ApiLogs", "TushareApiCalls", "__MigrationLogs"
@@ -82,21 +80,20 @@ public sealed class SqliteTableStatsService
 
     private readonly string _connectionString;
     private readonly SemaphoreSlim _analyzeLock = new(1, 1);
-    private readonly ILogger<SqliteTableStatsService> _logger;
+    private readonly ILogger<TableStatsService> _logger;
     private readonly IMemoryCache _cache;
 
-    public SqliteTableStatsService(
-        IConfiguration configuration, ILogger<SqliteTableStatsService> logger, IMemoryCache cache)
+    public TableStatsService(
+        IConfiguration configuration, ILogger<TableStatsService> logger, IMemoryCache cache)
     {
-        _connectionString = configuration.GetConnectionString("Default") ?? "Data Source=qdcdata.db";
+        _connectionString = configuration.GetConnectionString("Default")
+            ?? "Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False;Connect Timeout=30";
         _logger = logger;
         _cache = cache;
     }
 
     /// <summary>
     /// 一次性读取单张表的行数、列数、最新日期与写入时间，全程复用一个连接。
-    /// 数据监控详情页原来分别调用 GetRowCount/GetFreshness/GetColumnCounts，
-    /// 每次都 OpenAsync 一个新连接；这里合并为一次往返，降低 SQLite 连接开销。
     /// </summary>
     public async Task<TableStatsSnapshot> GetTableStatsAsync(
         string table, string? dateColumn, CancellationToken ct = default)
@@ -104,34 +101,31 @@ public sealed class SqliteTableStatsService
         if (!IsSafeTableName(table))
             return new TableStatsSnapshot(0, 0, new TableFreshness(null, null, null));
 
-        await using var connection = new SqliteConnection(_connectionString);
+        await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
         if (!await TableExistsAsync(connection, table, ct))
             return new TableStatsSnapshot(0, 0, new TableFreshness(null, null, null));
 
         var counts = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
         await ReadStatsAsync(connection, new[] { table }, counts, ct);
-        if (!counts.ContainsKey(table))
-        {
-            await EnsureAnalyzedAsync(connection, new[] { table }, ct);
-            counts.Clear();
-            await ReadStatsAsync(connection, new[] { table }, counts, ct);
-        }
         var rowCount = counts.TryGetValue(table, out var rc) ? rc : await CountAsync(connection, table, ct);
+        if (VolatileTables.Contains(table))
+            await ReadExactRowCountsAsync(connection, new[] { table }, counts, ct);
+        if (counts.TryGetValue(table, out var exact)) rowCount = exact;
 
         var columnCount = await ReadColumnCountAsync(connection, table, ct);
         var freshness = await ReadFreshnessAsync(connection, table, dateColumn, ct);
         return new TableStatsSnapshot(rowCount, columnCount, freshness);
     }
 
-    /// <summary>取单张表的行数；优先读 sqlite_stat1，缺失时补做 ANALYZE，再退化为 COUNT(*)。</summary>
+    /// <summary>取单张表的行数；优先读 sys.partitions，高频写入表用精确 COUNT(*)。</summary>
     public async Task<long> GetRowCountAsync(string tableName, CancellationToken ct = default)
     {
         var counts = await GetRowCountsAsync(new[] { tableName }, ct);
         return counts.TryGetValue(tableName, out var count) ? count : 0;
     }
 
-    /// <summary>批量取表行数：一次查询 sqlite_stat1，避免逐表 COUNT(*)。</summary>
+    /// <summary>批量取表行数：一次查询 sys.partitions，避免逐表 COUNT(*)。</summary>
     public async Task<IReadOnlyDictionary<string, long>> GetRowCountsAsync(
         IEnumerable<string> tableNames, CancellationToken ct = default)
     {
@@ -139,38 +133,29 @@ public sealed class SqliteTableStatsService
         var result = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
         if (names.Length == 0) return result;
 
-        await using var connection = new SqliteConnection(_connectionString);
+        await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
 
         await ReadStatsAsync(connection, names, result, ct);
 
-        // 统计缺失（首次运行 / 手动删过 sqlite_stat1）时补做一次 ANALYZE。
-        if (names.Any(name => !result.ContainsKey(name)))
-        {
-            await EnsureAnalyzedAsync(connection, names, ct);
-            result.Clear();
-            await ReadStatsAsync(connection, names, result, ct);
-        }
-
-        // 日志/记录表频繁增删，sqlite_stat1 快照会过期（线上 ApiLogs 快照 652 行、实际 315 行）。
-        // 这些表用 COUNT(*) 校正，保证列表与详情页一致；其余表保留 stat1，避免大表全表扫描。
         var volatileTables = names.Where(VolatileTables.Contains).ToArray();
         if (volatileTables.Length > 0)
             await ReadExactRowCountsAsync(connection, volatileTables, result, ct);
 
-        // 极端情况下仍拿不到统计，则退化为精确 COUNT(*)，保证页面数字可用。
         foreach (var name in names)
         {
             if (result.ContainsKey(name)) continue;
-            result[name] = await CountAsync(connection, name, ct);
+            result[name] = await TableExistsAsync(connection, name, ct)
+                ? await CountAsync(connection, name, ct)
+                : 0L;
         }
 
         return result;
     }
 
-    /// <summary>一次批量取指定表的精确行数（UNION ALL COUNT(*)），消除 sqlite_stat1 快照过期误差。</summary>
+    /// <summary>一次批量取指定表的精确行数（UNION ALL COUNT(*)），消除行数估算误差。</summary>
     private static async Task ReadExactRowCountsAsync(
-        SqliteConnection connection,
+        SqlConnection connection,
         string[] names,
         Dictionary<string, long> result,
         CancellationToken ct)
@@ -187,9 +172,8 @@ public sealed class SqliteTableStatsService
         }
     }
 
-    /// <summary>启动时为数据监控页涉及的表建立统计（在任务种子之前执行）。</summary>
-    public Task EnsureDatasetStatsAsync(CancellationToken ct = default)
-        => EnsureAnalyzedAsync(DatasetTables, ct);
+    /// <summary>启动时为数据监控页涉及的表建立统计（SQL Server 自动维护统计，无需 ANALYZE）。</summary>
+    public Task EnsureDatasetStatsAsync(CancellationToken ct = default) => Task.CompletedTask;
 
     /// <summary>任务种子之后把物化快照写入 SyncJobs，确保新种子的任务行也已存在。</summary>
     public Task RefreshAllMonitorSnapshotsAsync(CancellationToken ct = default)
@@ -198,8 +182,7 @@ public sealed class SqliteTableStatsService
     /// <summary>某个同步任务成功后刷新对应表的统计与物化快照。</summary>
     public async Task RefreshForJobAsync(string jobKey, CancellationToken ct = default)
     {
-        if (!DatasetTableByJobKey.TryGetValue(jobKey, out var table)) return;
-        await EnsureAnalyzedAsync(new[] { table }, ct);
+        if (!DatasetTableByJobKey.TryGetValue(jobKey, out _)) return;
         await RefreshMonitorSnapshotAsync(new[] { jobKey }, ct);
     }
 
@@ -218,7 +201,7 @@ public sealed class SqliteTableStatsService
 
         try
         {
-            await using var connection = new SqliteConnection(_connectionString);
+            await using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync(ct);
 
             var rowCounts = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
@@ -228,16 +211,16 @@ public sealed class SqliteTableStatsService
             await using var update = connection.CreateCommand();
             update.CommandText = """
                 UPDATE [SyncJobs]
-                SET [RowCount] = $rows, [ColumnCount] = $cols, [LatestDate] = $date,
-                    [EarliestDate] = $earliest, [DataSyncedAtUtc] = $synced
-                WHERE [JobKey] = $key;
+                SET [RowCount] = @rows, [ColumnCount] = @cols, [LatestDate] = @date,
+                    [EarliestDate] = @earliest, [DataSyncedAtUtc] = @synced
+                WHERE [JobKey] = @key;
                 """;
-            var rowsParam = update.Parameters.Add("$rows", SqliteType.Integer);
-            var colsParam = update.Parameters.Add("$cols", SqliteType.Integer);
-            var dateParam = update.Parameters.Add("$date", SqliteType.Text);
-            var earliestParam = update.Parameters.Add("$earliest", SqliteType.Text);
-            var syncedParam = update.Parameters.Add("$synced", SqliteType.Text);
-            var keyParam = update.Parameters.Add("$key", SqliteType.Text);
+            var rowsParam = update.Parameters.Add("@rows", SqlDbType.BigInt);
+            var colsParam = update.Parameters.Add("@cols", SqlDbType.Int);
+            var dateParam = update.Parameters.Add("@date", SqlDbType.NVarChar, 64);
+            var earliestParam = update.Parameters.Add("@earliest", SqlDbType.NVarChar, 64);
+            var syncedParam = update.Parameters.Add("@synced", SqlDbType.NVarChar, 64);
+            var keyParam = update.Parameters.Add("@key", SqlDbType.NVarChar, 256);
 
             foreach (var jobKey in jobs)
             {
@@ -250,6 +233,8 @@ public sealed class SqliteTableStatsService
                 var columnCount = await ReadColumnCountAsync(connection, table, ct);
                 var rowCount = rowCounts.TryGetValue(table, out var rc)
                     ? rc : await CountAsync(connection, table, ct);
+                if (VolatileTables.Contains(table))
+                    rowCount = await CountAsync(connection, table, ct);
 
                 rowsParam.Value = rowCount;
                 colsParam.Value = columnCount;
@@ -288,7 +273,7 @@ public sealed class SqliteTableStatsService
         var result = new Dictionary<string, TableFreshness>(StringComparer.OrdinalIgnoreCase);
         if (items.Length == 0) return result;
 
-        await using var connection = new SqliteConnection(_connectionString);
+        await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
         foreach (var item in items)
         {
@@ -300,16 +285,12 @@ public sealed class SqliteTableStatsService
     }
 
     /// <summary>
-    /// 缓存键前缀 + 当前 schema 版本。列数只在 DDL（建表/加列/删列）时变化，
-    /// 用 PRAGMA schema_version 作失效键：命中时只需一次标量查询（约 0.01ms），
-    /// 避免每次对 300+ 张表逐表 pragma_table_info（实测约 11ms，是 database/tables 的主要耗时）。
+    /// 缓存键前缀 + 当前 schema 版本。列数只在 DDL 时变化，
+    /// 用 sys.tables 的最大 modify_date 作失效键。
     /// </summary>
     private const string ColumnCountsCacheKeyPrefix = "table.column-counts.";
 
-    /// <summary>
-    /// 批量取表的列数（PRAGMA table_info），结果按 schema 版本缓存。
-    /// 缓存的是全库表，与调用方传入的表子集无关，因此任意请求都能命中；DDL 后版本变化自动失效。
-    /// </summary>
+    /// <summary>批量取表的列数（sys.columns），结果按 schema 版本缓存。</summary>
     public async Task<IReadOnlyDictionary<string, int>> GetColumnCountsAsync(
         IEnumerable<string> tableNames, CancellationToken ct = default)
     {
@@ -317,7 +298,7 @@ public sealed class SqliteTableStatsService
         var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         if (names.Length == 0) return result;
 
-        await using var connection = new SqliteConnection(_connectionString);
+        await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
 
         var schemaVersion = await ReadSchemaVersionAsync(connection, ct);
@@ -327,7 +308,6 @@ public sealed class SqliteTableStatsService
             all = await ReadAllColumnCountsAsync(connection, ct);
             _cache.Set(cacheKey, all, new MemoryCacheEntryOptions
             {
-                // 列数只在 DDL 时变化，缓存 1 小时足够；带 Size 以符合缓存 SizeLimit=10000。
                 Size = 1,
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1)
             });
@@ -338,47 +318,41 @@ public sealed class SqliteTableStatsService
         return result;
     }
 
-    /// <summary>
-    /// 读取当前 schema 版本，供调用方构造缓存键（DDL 变化时自动失效）。
-    /// 与列数缓存共用同一个版本信号，避免重复查询。
-    /// </summary>
+    /// <summary>读取当前 schema 版本，供调用方构造缓存键（DDL 变化时自动失效）。</summary>
     public async Task<int> GetSchemaVersionAsync(CancellationToken ct = default)
     {
-        await using var connection = new SqliteConnection(_connectionString);
+        await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
         return await ReadSchemaVersionAsync(connection, ct);
     }
 
-    private static async Task<int> ReadSchemaVersionAsync(SqliteConnection connection, CancellationToken ct)
+    private static async Task<int> ReadSchemaVersionAsync(SqlConnection connection, CancellationToken ct)
     {
         await using var command = connection.CreateCommand();
-        command.CommandText = "PRAGMA schema_version";
-        return Convert.ToInt32(await command.ExecuteScalarAsync(ct) ?? 0);
+        // DDL 会更新对应表的 modify_date；以全库最大值 + column 总数作为失效信号。
+        // 毫秒差自 2000 年起已超过 int 上限，取模回绕到 int 范围作为缓存签名。
+        command.CommandText = """
+            SELECT CAST(ISNULL(MAX(DATEDIFF_BIG(MILLISECOND, CAST('2000-01-01' AS datetime2), t.[modify_date])), 0) % 1999999997 AS int)
+                   + (SELECT COUNT(*) FROM sys.columns c JOIN sys.tables t2 ON t2.[object_id] = c.[object_id])
+            FROM sys.tables t
+            """;
+        var raw = await command.ExecuteScalarAsync(ct);
+        return Convert.ToInt32(raw ?? 0L);
     }
 
-    /// <summary>
-    /// 一次批量读取所有表的列数。表名拼接与 pragma_table_info 统计都下推到 SQLite 内部：
-    /// GROUP_CONCAT 用 quote() 生成安全的字符串字面量并拼出 UNION ALL，
-    /// C# 侧不再先把 300+ 表名读进内存再 foreach 拼接，整个统计只有一次往返。
-    /// </summary>
+    /// <summary>一次批量读取所有表的列数，单次往返。</summary>
     private static async Task<Dictionary<string, int>> ReadAllColumnCountsAsync(
-        SqliteConnection connection, CancellationToken ct)
+        SqlConnection connection, CancellationToken ct)
     {
         var result = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-
-        await using var namesCommand = connection.CreateCommand();
-        namesCommand.CommandText = """
-            SELECT GROUP_CONCAT(
-                'SELECT ' || quote(name) || ' AS n, COUNT(*) AS c FROM pragma_table_info(' || quote(name) || ')',
-                ' UNION ALL ') AS sql
-            FROM sqlite_master
-            WHERE type = 'table' AND name NOT LIKE 'sqlite_%'
-            """;
-        var sql = Convert.ToString(await namesCommand.ExecuteScalarAsync(ct));
-        if (string.IsNullOrEmpty(sql)) return result;
-
         await using var command = connection.CreateCommand();
-        command.CommandText = sql;
+        command.CommandText = """
+            SELECT t.[name], COUNT(c.[column_id])
+            FROM sys.tables t
+            JOIN sys.columns c ON c.[object_id] = t.[object_id]
+            WHERE t.[is_ms_shipped] = 0
+            GROUP BY t.[name]
+            """;
         await using var reader = await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
             result[reader.GetString(0)] = Convert.ToInt32(reader.GetValue(1));
@@ -386,23 +360,24 @@ public sealed class SqliteTableStatsService
     }
 
     private static async Task<int> ReadColumnCountAsync(
-        SqliteConnection connection, string table, CancellationToken ct)
+        SqlConnection connection, string table, CancellationToken ct)
     {
         await using var command = connection.CreateCommand();
-        command.CommandText = $"PRAGMA table_info({Quote(table)})";
-        var count = 0;
-        await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) count++;
-        return count;
+        command.CommandText = """
+            SELECT COUNT(*) FROM sys.columns
+            WHERE [object_id] = OBJECT_ID(@tbl, N'U')
+            """;
+        command.Parameters.AddWithValue("@tbl", $"[dbo].[{table}]");
+        return Convert.ToInt32(await command.ExecuteScalarAsync(ct) ?? 0);
     }
 
     private static async Task<bool> TableExistsAsync(
-        SqliteConnection connection, string table, CancellationToken ct)
+        SqlConnection connection, string table, CancellationToken ct)
     {
         await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = $tbl";
-        command.Parameters.AddWithValue("$tbl", table);
-        return await command.ExecuteScalarAsync(ct) is not null;
+        command.CommandText = "SELECT CASE WHEN OBJECT_ID(@tbl, N'U') IS NULL THEN 0 ELSE 1 END";
+        command.Parameters.AddWithValue("@tbl", $"[dbo].[{table}]");
+        return Convert.ToInt32(await command.ExecuteScalarAsync(ct) ?? 0) == 1;
     }
 
     /// <summary>按固定列分组取 Top N（orderByKey=true 时按键值倒序，适合日期序列）。</summary>
@@ -415,32 +390,33 @@ public sealed class SqliteTableStatsService
     {
         if (!IsSafeTableName(table) || !IsSafeTableName(column)) return Array.Empty<TableValueCount>();
 
-        await using var connection = new SqliteConnection(_connectionString);
+        await using var connection = new SqlConnection(_connectionString);
         await connection.OpenAsync(ct);
         if (!await TableExistsAsync(connection, table, ct)) return Array.Empty<TableValueCount>();
 
         await using var command = connection.CreateCommand();
         var order = orderByKey ? "k DESC" : "c DESC";
+        var top = Math.Clamp(take, 1, 100);
         command.CommandText =
-            $"SELECT [{column}] AS k, COUNT(*) AS c FROM {Quote(table)} " +
-            $"WHERE [{column}] IS NOT NULL AND [{column}] <> '' GROUP BY [{column}] ORDER BY {order} LIMIT {Math.Clamp(take, 1, 100)}";
+            $"SELECT TOP (@take) [{column}] AS k, COUNT(*) AS c FROM {Quote(table)} " +
+            $"WHERE [{column}] IS NOT NULL AND CAST([{column}] AS nvarchar(4000)) <> '' " +
+            $"GROUP BY [{column}] ORDER BY {order}";
+        command.Parameters.AddWithValue("@take", top);
 
         var rows = new List<TableValueCount>();
         await using var reader = await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
         {
             rows.Add(new TableValueCount(
-                Convert.ToString(reader.GetValue(0), CultureInfo.InvariantCulture) ?? string.Empty,
+                FormatDateLike(reader.GetValue(0)) ?? string.Empty,
                 Convert.ToInt32(reader.GetValue(1), CultureInfo.InvariantCulture)));
         }
         return rows;
     }
 
     private static async Task<TableFreshness> ReadFreshnessAsync(
-        SqliteConnection connection, string table, string? dateColumn, CancellationToken ct)
+        SqlConnection connection, string table, string? dateColumn, CancellationToken ct)
     {
-        // 日期列逐表不同（基础表用 ListDate/TradeDate 等，通用表用 DataDate）；无日期列时只取写入时间。
-        // 一次扫描同时取最早/最新日期，避免为了「最老数据」再遍历一遍全表。
         var hasDate = !string.IsNullOrWhiteSpace(dateColumn) && IsSafeTableName(dateColumn);
         await using var command = connection.CreateCommand();
         var dateExpr = hasDate ? $"MAX([{dateColumn}]), MIN([{dateColumn}])" : "NULL, NULL";
@@ -448,97 +424,55 @@ public sealed class SqliteTableStatsService
         await using var reader = await command.ExecuteReaderAsync(ct);
         if (!await reader.ReadAsync(ct)) return new TableFreshness(null, null, null);
 
-        var latestDate = reader.IsDBNull(0) ? null : Convert.ToString(reader.GetValue(0), CultureInfo.InvariantCulture);
-        var earliestDate = reader.IsDBNull(1) ? null : Convert.ToString(reader.GetValue(1), CultureInfo.InvariantCulture);
+        var latestDate = reader.IsDBNull(0) ? null : FormatDateLike(reader.GetValue(0));
+        var earliestDate = reader.IsDBNull(1) ? null : FormatDateLike(reader.GetValue(1));
         DateTime? synced = null;
         if (!reader.IsDBNull(2))
         {
-            var raw = Convert.ToString(reader.GetValue(2), CultureInfo.InvariantCulture);
-            if (DateTime.TryParse(raw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var parsed))
+            if (reader.GetValue(2) is DateTime dt)
+                synced = dt;
+            else if (DateTime.TryParse(Convert.ToString(reader.GetValue(2), CultureInfo.InvariantCulture),
+                         CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var parsed))
                 synced = parsed;
         }
         return new TableFreshness(latestDate, earliestDate, synced);
     }
 
-    private async Task EnsureAnalyzedAsync(IEnumerable<string> tableNames, CancellationToken ct)
+    private static string? FormatDateLike(object? value)
     {
-        await _analyzeLock.WaitAsync(ct);
-        try
-        {
-            await using var connection = new SqliteConnection(_connectionString);
-            await connection.OpenAsync(ct);
-            await EnsureAnalyzedAsync(connection, tableNames, ct);
-        }
-        catch (Exception ex)
-        {
-            // ANALYZE 失败不应影响同步任务或监控页，后续读会退回 COUNT(*)。
-            _logger.LogWarning(ex, "刷新 SQLite 表统计失败");
-        }
-        finally
-        {
-            _analyzeLock.Release();
-        }
-    }
-
-    private static async Task EnsureAnalyzedAsync(
-        SqliteConnection connection, IEnumerable<string> tableNames, CancellationToken ct)
-    {
-        foreach (var table in tableNames.Where(IsSafeTableName).Distinct(StringComparer.OrdinalIgnoreCase))
-        {
-            // 表可能尚未由迁移脚本创建，跳过避免中断其余表的统计。
-            await using var exists = connection.CreateCommand();
-            exists.CommandText = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = $tbl";
-            exists.Parameters.AddWithValue("$tbl", table);
-            if (await exists.ExecuteScalarAsync(ct) is null) continue;
-
-            await using var analyze = connection.CreateCommand();
-            analyze.CommandText = $"ANALYZE {Quote(table)};";
-            await analyze.ExecuteNonQueryAsync(ct);
-
-            // 空表 ANALYZE 不会写入 sqlite_stat1，补一条 0，避免每次请求都退化成 COUNT(*)。
-            await using var stat = connection.CreateCommand();
-            stat.CommandText = "SELECT 1 FROM sqlite_stat1 WHERE tbl = $tbl LIMIT 1";
-            stat.Parameters.AddWithValue("$tbl", table);
-            if (await stat.ExecuteScalarAsync(ct) is not null) continue;
-
-            if (await CountAsync(connection, table, ct) != 0) continue;
-            await using var insert = connection.CreateCommand();
-            insert.CommandText = "INSERT OR REPLACE INTO sqlite_stat1 (tbl, idx, stat) VALUES ($tbl, NULL, '0')";
-            insert.Parameters.AddWithValue("$tbl", table);
-            await insert.ExecuteNonQueryAsync(ct);
-        }
+        if (value is null || value is DBNull) return null;
+        if (value is DateTime dt)
+            return dt.ToString(dt.TimeOfDay == TimeSpan.Zero ? "yyyy-MM-dd" : "yyyy-MM-dd HH:mm:ss",
+                CultureInfo.InvariantCulture);
+        if (value is DateOnly d)
+            return d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        return Convert.ToString(value, CultureInfo.InvariantCulture);
     }
 
     private static async Task ReadStatsAsync(
-        SqliteConnection connection,
+        SqlConnection connection,
         string[] names,
         Dictionary<string, long> result,
         CancellationToken ct)
     {
-        await using var exists = connection.CreateCommand();
-        exists.CommandText = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sqlite_stat1'";
-        if (await exists.ExecuteScalarAsync(ct) is null) return;
-
         await using var command = connection.CreateCommand();
-        var placeholders = string.Join(", ", names.Select((_, i) => $"$p{i}"));
-        // sqlite_stat1 每条索引记录的 stat 首位就是表行数；无索引表会有 idx IS NULL 的表级记录。
-        command.CommandText = $"SELECT tbl, stat FROM sqlite_stat1 WHERE tbl IN ({placeholders})";
+        var union = string.Join(" UNION ALL ", names.Select((_, i) =>
+            $"SELECT @p{i} AS [name], ISNULL(SUM(p.[rows]), 0) AS [rows] " +
+            "FROM sys.partitions p WHERE p.[object_id] = OBJECT_ID(@p" + i + ", N'U') AND p.[index_id] IN (0, 1)"));
+        command.CommandText = union;
         for (var i = 0; i < names.Length; i++)
-            command.Parameters.AddWithValue($"$p{i}", names[i]);
+            command.Parameters.AddWithValue($"@p{i}", $"[dbo].[{names[i]}]");
 
         await using var reader = await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
         {
-            var table = reader.GetString(0);
-            if (result.ContainsKey(table)) continue;
-            var stat = reader.GetString(1);
-            var first = stat.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
-            if (long.TryParse(first, out var count))
-                result[table] = count;
+            var table = reader.GetString(0).Trim('[', ']');
+            if (!result.ContainsKey(table))
+                result[table] = Convert.ToInt64(reader.GetValue(1));
         }
     }
 
-    private static async Task<long> CountAsync(SqliteConnection connection, string table, CancellationToken ct)
+    private static async Task<long> CountAsync(SqlConnection connection, string table, CancellationToken ct)
     {
         await using var command = connection.CreateCommand();
         command.CommandText = $"SELECT COUNT(*) FROM {Quote(table)}";
@@ -548,7 +482,7 @@ public sealed class SqliteTableStatsService
     private static bool IsSafeTableName(string? name)
         => !string.IsNullOrWhiteSpace(name) && name.All(ch => char.IsLetterOrDigit(ch) || ch == '_');
 
-    private static string Quote(string name) => $"\"{name.Replace("\"", "\"\"")}\"";
+    private static string Quote(string name) => $"[{name.Replace("]", "]]")}]";
 
     private static string SqlLiteral(string value) => "'" + value.Replace("'", "''") + "'";
 }

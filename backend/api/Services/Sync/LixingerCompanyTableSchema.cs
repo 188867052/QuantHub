@@ -25,12 +25,12 @@ public static class LixingerCompanyTableSchema
     /// <summary>接口对应的独立表名（即 API key，如 lixinger_cn_profile）。</summary>
     public static string TableName(LixingerCompanyApiSpec spec) => spec.Key;
 
-    /// <summary>API 字段类型 → SQLite 列类型。</summary>
+    /// <summary>API 字段类型 → SQL Server 列类型。</summary>
     public static string SqlType(string apiType) => apiType switch
     {
-        "int" => "INTEGER",
-        "float" => "REAL",
-        _ => "TEXT" // str / json / date / 其他
+        "int" => "bigint",
+        "float" => "float",
+        _ => "nvarchar(4000)" // str / json / date / 其他
     };
 
     /// <summary>

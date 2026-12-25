@@ -1,17 +1,23 @@
-CREATE TABLE IF NOT EXISTS [etf_index] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_etf_index] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [indx_name] TEXT NULL,
-    [indx_csname] TEXT NULL,
-    [pub_party_name] TEXT NULL,
-    [pub_date] TEXT NULL,
-    [base_date] TEXT NULL,
-    [bp] REAL NULL,
-    [adj_circle] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[etf_index]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[etf_index] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [indx_name] nvarchar(max) NULL,
+        [indx_csname] nvarchar(max) NULL,
+        [pub_party_name] nvarchar(max) NULL,
+        [pub_date] nvarchar(max) NULL,
+        [base_date] nvarchar(max) NULL,
+        [bp] float NULL,
+        [adj_circle] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_etf_index] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_etf_index_StockCode] ON [etf_index] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_etf_index_DataDate] ON [etf_index] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[etf_index]', N'U') AND [name] = N'IX_etf_index_StockCode')
+CREATE INDEX [IX_etf_index_StockCode] ON [dbo].[etf_index] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[etf_index]', N'U') AND [name] = N'IX_etf_index_DataDate')
+CREATE INDEX [IX_etf_index_DataDate] ON [dbo].[etf_index] ([DataDate]);

@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [lixinger_cn_hot_ple] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_lixinger_cn_hot_ple] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [ps_sc_r] INTEGER NULL,
-    [pc] INTEGER NULL,
-    [ps] INTEGER NULL,
-    [ps_mc] INTEGER NULL,
-    [ps_shbt10sh_r] INTEGER NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[lixinger_cn_hot_ple]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[lixinger_cn_hot_ple] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [ps_sc_r] bigint NULL,
+        [pc] bigint NULL,
+        [ps] bigint NULL,
+        [ps_mc] bigint NULL,
+        [ps_shbt10sh_r] bigint NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_lixinger_cn_hot_ple] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_hot_ple_StockCode] ON [lixinger_cn_hot_ple] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_hot_ple_DataDate] ON [lixinger_cn_hot_ple] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_hot_ple]', N'U') AND [name] = N'IX_lixinger_cn_hot_ple_StockCode')
+CREATE INDEX [IX_lixinger_cn_hot_ple_StockCode] ON [dbo].[lixinger_cn_hot_ple] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_hot_ple]', N'U') AND [name] = N'IX_lixinger_cn_hot_ple_DataDate')
+CREATE INDEX [IX_lixinger_cn_hot_ple_DataDate] ON [dbo].[lixinger_cn_hot_ple] ([DataDate]);

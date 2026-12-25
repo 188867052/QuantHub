@@ -1,16 +1,23 @@
-CREATE TABLE IF NOT EXISTS [DataApiCallLogs] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_DataApiCallLogs] PRIMARY KEY AUTOINCREMENT,
-    [ApiKey] TEXT NOT NULL,
-    [UserEmail] TEXT NULL,
-    [ClientIp] TEXT NULL,
-    [StatusCode] INTEGER NOT NULL DEFAULT 200,
-    [Rows] INTEGER NOT NULL DEFAULT 0,
-    [CalledAtUtc] TEXT NOT NULL,
-    [CalledAtUnixMs] INTEGER NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[DataApiCallLogs]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[DataApiCallLogs] (
+        [Id] bigint IDENTITY(1,1) NOT NULL,
+        [ApiKey] nvarchar(120) NOT NULL,
+        [UserEmail] nvarchar(320) NULL,
+        [ClientIp] nvarchar(64) NULL,
+        [StatusCode] int NOT NULL DEFAULT 200,
+        [Rows] int NOT NULL DEFAULT 0,
+        [CalledAtUtc] datetimeoffset NOT NULL,
+        [CalledAtUnixMs] bigint NOT NULL,
+        CONSTRAINT [PK_DataApiCallLogs] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_CalledAtUnixMs] ON [DataApiCallLogs] ([CalledAtUnixMs]);
-CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_UserEmail] ON [DataApiCallLogs] ([UserEmail]);
-CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_ApiKey] ON [DataApiCallLogs] ([ApiKey]);
-CREATE INDEX IF NOT EXISTS [IX_DataApiCallLogs_UserEmail_CalledAtUnixMs]
-    ON [DataApiCallLogs] ([UserEmail], [CalledAtUnixMs]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[DataApiCallLogs]', N'U') AND [name] = N'IX_DataApiCallLogs_CalledAtUnixMs')
+CREATE INDEX [IX_DataApiCallLogs_CalledAtUnixMs] ON [dbo].[DataApiCallLogs] ([CalledAtUnixMs]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[DataApiCallLogs]', N'U') AND [name] = N'IX_DataApiCallLogs_UserEmail')
+CREATE INDEX [IX_DataApiCallLogs_UserEmail] ON [dbo].[DataApiCallLogs] ([UserEmail]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[DataApiCallLogs]', N'U') AND [name] = N'IX_DataApiCallLogs_ApiKey')
+CREATE INDEX [IX_DataApiCallLogs_ApiKey] ON [dbo].[DataApiCallLogs] ([ApiKey]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[DataApiCallLogs]', N'U') AND [name] = N'IX_DataApiCallLogs_UserEmail_CalledAtUnixMs')
+CREATE INDEX [IX_DataApiCallLogs_UserEmail_CalledAtUnixMs] ON [dbo].[DataApiCallLogs] ([UserEmail], [CalledAtUnixMs]);

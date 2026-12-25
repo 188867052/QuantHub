@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [cn_schedule] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_cn_schedule] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [month] TEXT NULL,
-    [publish_date] TEXT NULL,
-    [title] TEXT NULL,
-    [issuing_org] TEXT NULL,
-    [data_api] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[cn_schedule]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[cn_schedule] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [month] nvarchar(max) NULL,
+        [publish_date] nvarchar(max) NULL,
+        [title] nvarchar(max) NULL,
+        [issuing_org] nvarchar(max) NULL,
+        [data_api] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_cn_schedule] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_cn_schedule_StockCode] ON [cn_schedule] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_cn_schedule_DataDate] ON [cn_schedule] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_schedule]', N'U') AND [name] = N'IX_cn_schedule_StockCode')
+CREATE INDEX [IX_cn_schedule_StockCode] ON [dbo].[cn_schedule] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_schedule]', N'U') AND [name] = N'IX_cn_schedule_DataDate')
+CREATE INDEX [IX_cn_schedule_DataDate] ON [dbo].[cn_schedule] ([DataDate]);

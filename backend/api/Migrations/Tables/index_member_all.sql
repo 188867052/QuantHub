@@ -1,20 +1,26 @@
-CREATE TABLE IF NOT EXISTS [index_member_all] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_index_member_all] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [l1_code] TEXT NULL,
-    [l1_name] TEXT NULL,
-    [l2_code] TEXT NULL,
-    [l2_name] TEXT NULL,
-    [l3_code] TEXT NULL,
-    [l3_name] TEXT NULL,
-    [name] TEXT NULL,
-    [in_date] TEXT NULL,
-    [out_date] TEXT NULL,
-    [is_new] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[index_member_all]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[index_member_all] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [l1_code] nvarchar(max) NULL,
+        [l1_name] nvarchar(max) NULL,
+        [l2_code] nvarchar(max) NULL,
+        [l2_name] nvarchar(max) NULL,
+        [l3_code] nvarchar(max) NULL,
+        [l3_name] nvarchar(max) NULL,
+        [name] nvarchar(max) NULL,
+        [in_date] nvarchar(max) NULL,
+        [out_date] nvarchar(max) NULL,
+        [is_new] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_index_member_all] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_index_member_all_StockCode] ON [index_member_all] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_index_member_all_DataDate] ON [index_member_all] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[index_member_all]', N'U') AND [name] = N'IX_index_member_all_StockCode')
+CREATE INDEX [IX_index_member_all_StockCode] ON [dbo].[index_member_all] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[index_member_all]', N'U') AND [name] = N'IX_index_member_all_DataDate')
+CREATE INDEX [IX_index_member_all_DataDate] ON [dbo].[index_member_all] ([DataDate]);

@@ -1,18 +1,24 @@
-CREATE TABLE IF NOT EXISTS [top10_floatholders] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_top10_floatholders] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [ann_date] TEXT NULL,
-    [end_date] TEXT NULL,
-    [holder_name] TEXT NULL,
-    [hold_amount] REAL NULL,
-    [hold_ratio] REAL NULL,
-    [hold_float_ratio] REAL NULL,
-    [hold_change] REAL NULL,
-    [holder_type] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[top10_floatholders]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[top10_floatholders] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [ann_date] nvarchar(max) NULL,
+        [end_date] nvarchar(max) NULL,
+        [holder_name] nvarchar(max) NULL,
+        [hold_amount] float NULL,
+        [hold_ratio] float NULL,
+        [hold_float_ratio] float NULL,
+        [hold_change] float NULL,
+        [holder_type] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_top10_floatholders] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_top10_floatholders_StockCode] ON [top10_floatholders] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_top10_floatholders_DataDate] ON [top10_floatholders] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[top10_floatholders]', N'U') AND [name] = N'IX_top10_floatholders_StockCode')
+CREATE INDEX [IX_top10_floatholders_StockCode] ON [dbo].[top10_floatholders] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[top10_floatholders]', N'U') AND [name] = N'IX_top10_floatholders_DataDate')
+CREATE INDEX [IX_top10_floatholders_DataDate] ON [dbo].[top10_floatholders] ([DataDate]);

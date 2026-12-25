@@ -15,7 +15,7 @@ public sealed class SyncJob
     public int? LastRowsAffected { get; set; }
     public string? LastErrorMessage { get; set; }
 
-    // 数据监控页物化统计：由启动时与同步成功后写入，页面直接读取，避免逐表 MAX/PRAGMA 查询。
+    // 数据监控页物化统计：由启动时与同步成功后写入，页面直接读取，避免逐表 MAX 查询。
     public long? RowCount { get; set; }
     public int? ColumnCount { get; set; }
     public string? LatestDate { get; set; }

@@ -1,22 +1,28 @@
-CREATE TABLE IF NOT EXISTS [fut_trade_param_cfx] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_trade_param_cfx] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [exchange] TEXT NULL,
-    [trade_type] TEXT NULL,
-    [trade_month] TEXT NULL,
-    [listing_date] TEXT NULL,
-    [product_id] TEXT NULL,
-    [upper_limit] TEXT NULL,
-    [lower_limit] TEXT NULL,
-    [end_trade_date] TEXT NULL,
-    [basis_price] TEXT NULL,
-    [long_limit] TEXT NULL,
-    [upper_limit_price] TEXT NULL,
-    [lower_limit_price] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_trade_param_cfx]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_trade_param_cfx] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [exchange] nvarchar(max) NULL,
+        [trade_type] nvarchar(max) NULL,
+        [trade_month] nvarchar(max) NULL,
+        [listing_date] nvarchar(max) NULL,
+        [product_id] nvarchar(max) NULL,
+        [upper_limit] nvarchar(max) NULL,
+        [lower_limit] nvarchar(max) NULL,
+        [end_trade_date] nvarchar(max) NULL,
+        [basis_price] nvarchar(max) NULL,
+        [long_limit] nvarchar(max) NULL,
+        [upper_limit_price] nvarchar(max) NULL,
+        [lower_limit_price] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_trade_param_cfx] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_trade_param_cfx_StockCode] ON [fut_trade_param_cfx] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_trade_param_cfx_DataDate] ON [fut_trade_param_cfx] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_trade_param_cfx]', N'U') AND [name] = N'IX_fut_trade_param_cfx_StockCode')
+CREATE INDEX [IX_fut_trade_param_cfx_StockCode] ON [dbo].[fut_trade_param_cfx] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_trade_param_cfx]', N'U') AND [name] = N'IX_fut_trade_param_cfx_DataDate')
+CREATE INDEX [IX_fut_trade_param_cfx_DataDate] ON [dbo].[fut_trade_param_cfx] ([DataDate]);

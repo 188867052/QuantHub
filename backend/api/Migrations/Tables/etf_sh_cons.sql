@@ -1,18 +1,24 @@
-CREATE TABLE IF NOT EXISTS [etf_sh_cons] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_etf_sh_cons] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [con_code] TEXT NULL,
-    [con_name] TEXT NULL,
-    [qty] INTEGER NULL,
-    [sub_flag] TEXT NULL,
-    [cpr] REAL NULL,
-    [rdr] REAL NULL,
-    [sca] REAL NULL,
-    [exchange] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[etf_sh_cons]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[etf_sh_cons] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [con_code] nvarchar(max) NULL,
+        [con_name] nvarchar(max) NULL,
+        [qty] bigint NULL,
+        [sub_flag] nvarchar(max) NULL,
+        [cpr] float NULL,
+        [rdr] float NULL,
+        [sca] float NULL,
+        [exchange] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_etf_sh_cons] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_etf_sh_cons_StockCode] ON [etf_sh_cons] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_etf_sh_cons_DataDate] ON [etf_sh_cons] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[etf_sh_cons]', N'U') AND [name] = N'IX_etf_sh_cons_StockCode')
+CREATE INDEX [IX_etf_sh_cons_StockCode] ON [dbo].[etf_sh_cons] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[etf_sh_cons]', N'U') AND [name] = N'IX_etf_sh_cons_DataDate')
+CREATE INDEX [IX_etf_sh_cons_DataDate] ON [dbo].[etf_sh_cons] ([DataDate]);

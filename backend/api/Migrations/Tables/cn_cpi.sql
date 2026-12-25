@@ -1,23 +1,29 @@
-CREATE TABLE IF NOT EXISTS [cn_cpi] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_cn_cpi] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [month] TEXT NULL,
-    [nt_val] REAL NULL,
-    [nt_yoy] REAL NULL,
-    [nt_mom] REAL NULL,
-    [nt_accu] REAL NULL,
-    [town_val] REAL NULL,
-    [town_yoy] REAL NULL,
-    [town_mom] REAL NULL,
-    [town_accu] REAL NULL,
-    [cnt_val] REAL NULL,
-    [cnt_yoy] REAL NULL,
-    [cnt_mom] REAL NULL,
-    [cnt_accu] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[cn_cpi]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[cn_cpi] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [month] nvarchar(max) NULL,
+        [nt_val] float NULL,
+        [nt_yoy] float NULL,
+        [nt_mom] float NULL,
+        [nt_accu] float NULL,
+        [town_val] float NULL,
+        [town_yoy] float NULL,
+        [town_mom] float NULL,
+        [town_accu] float NULL,
+        [cnt_val] float NULL,
+        [cnt_yoy] float NULL,
+        [cnt_mom] float NULL,
+        [cnt_accu] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_cn_cpi] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_cn_cpi_StockCode] ON [cn_cpi] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_cn_cpi_DataDate] ON [cn_cpi] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_cpi]', N'U') AND [name] = N'IX_cn_cpi_StockCode')
+CREATE INDEX [IX_cn_cpi_StockCode] ON [dbo].[cn_cpi] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_cpi]', N'U') AND [name] = N'IX_cn_cpi_DataDate')
+CREATE INDEX [IX_cn_cpi_DataDate] ON [dbo].[cn_cpi] ([DataDate]);

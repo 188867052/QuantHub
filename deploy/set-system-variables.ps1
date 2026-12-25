@@ -3,7 +3,7 @@
     Configure system variables (SystemVariables table) used by external APIs such as Tushare.
 
 .DESCRIPTION
-    Writes rows into the SystemVariables table of the target server's SQLite database over SSH.
+    Writes rows into the SystemVariables table of the target server's SQL Server database over SSH.
     Changes take effect immediately because every sync run re-reads the configuration;
     no service restart is required.
     Sensitive values (Token) are passed to the remote Python helper through standard input,
@@ -18,14 +18,15 @@
 .PARAMETER ShowOnly
     List current variables without changing anything
 
+.PARAMETER ConnectionString
+    Optional ODBC connection string. When omitted, the remote helper reads
+    ConnectionStrings__Default from /etc/qdcdata/qdcdata.env.
+
 .EXAMPLE
     .\set-system-variables.ps1 -BaseUrl http://165.99.43.204:24629
 
 .EXAMPLE
     .\set-system-variables.ps1 -Token 'your-token'
-
-.EXAMPLE
-    .\set-system-variables.ps1 -BaseUrl http://165.99.43.204:24629 -Token 'your-token' -TimeoutSeconds 90
 
 .EXAMPLE
     .\set-system-variables.ps1 -ShowOnly
@@ -34,7 +35,7 @@ param(
     [string]$Server = "122.51.32.81",
     [string]$User = "root",
     [int]$SshPort = 22,
-    [string]$Database = "/var/lib/qdcdata/qdcdata.db",
+    [string]$ConnectionString = "",
     [string]$BaseUrl,
     [string]$Token,
     [int]$TimeoutSeconds = 0,
@@ -88,14 +89,32 @@ if (-not $ShowOnly -and $entries.Count -eq 0) {
 }
 
 $pythonTemplate = @'
-import json, sqlite3, sys
+import json, os, sys
 from datetime import datetime, timezone
 
+try:
+    import pyodbc
+except ImportError:
+    print("ERROR: pyodbc is required on the remote server (pip install pyodbc + Microsoft ODBC Driver 18).")
+    sys.exit(3)
+
 cfg = json.loads(sys.stdin.read())
-con = sqlite3.connect(cfg["db"], timeout=20)
+conn_str = cfg.get("conn") or ""
+if not conn_str:
+    with open("/etc/qdcdata/qdcdata.env", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("ConnectionStrings__Default="):
+                conn_str = line.split("=", 1)[1].strip()
+if not conn_str:
+    print("ERROR: ConnectionStrings__Default not found. Pass -ConnectionString or configure /etc/qdcdata/qdcdata.env.")
+    sys.exit(2)
+if "DRIVER=" not in conn_str.upper():
+    conn_str = "DRIVER={ODBC Driver 18 for SQL Server};" + conn_str
+
+con = pyodbc.connect(conn_str, timeout=20, autocommit=True)
 cur = con.cursor()
-cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='SystemVariables'")
-if cur.fetchone() is None:
+cur.execute("SELECT CASE WHEN OBJECT_ID(N'[dbo].[SystemVariables]', N'U') IS NULL THEN 0 ELSE 1 END")
+if cur.fetchone()[0] == 0:
     print("ERROR: SystemVariables table not found. Start the application once so migrations create it.")
     sys.exit(2)
 
@@ -104,17 +123,16 @@ written = []
 for item in (cfg.get("entries") or []):
     name = item["name"]
     secret = 1 if item.get("secret") else 0
-    cur.execute("SELECT VariableValue FROM SystemVariables WHERE VariableName=?", (name,))
+    cur.execute("SELECT VariableValue FROM [dbo].[SystemVariables] WHERE [VariableName]=?", (name,))
     if cur.fetchone() is None:
         cur.execute(
-            "INSERT INTO SystemVariables (VariableName, VariableValue, ValueType, Description, IsSecret, UpdatedAtUtc) VALUES (?,?,?,?,?,?)",
+            "INSERT INTO [dbo].[SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc]) VALUES (?,?,?,?,?,?)",
             (name, item["value"], item["type"], item["desc"], secret, now))
     else:
         cur.execute(
-            "UPDATE SystemVariables SET VariableValue=?, ValueType=?, Description=?, IsSecret=?, UpdatedAtUtc=? WHERE VariableName=?",
+            "UPDATE [dbo].[SystemVariables] SET [VariableValue]=?, [ValueType]=?, [Description]=?, [IsSecret]=?, [UpdatedAtUtc]=? WHERE [VariableName]=?",
             (item["value"], item["type"], item["desc"], secret, now, name))
     written.append(name)
-con.commit()
 
 def mask(v):
     if not v:
@@ -123,7 +141,7 @@ def mask(v):
         return "*" * len(v)
     return v[:4] + "*" * min(16, len(v) - 8) + v[-4:]
 
-cur.execute("SELECT VariableName, VariableValue, IsSecret, UpdatedAtUtc FROM SystemVariables ORDER BY VariableName")
+cur.execute("SELECT VariableName, VariableValue, IsSecret, UpdatedAtUtc FROM [dbo].[SystemVariables] ORDER BY VariableName")
 print("Current system variables:")
 for name, value, secret, updated in cur.fetchall():
     shown = mask(value) if secret else value
@@ -133,7 +151,7 @@ if written:
     print("Written: " + ", ".join(written))
 '@
 
-$payload = @{ db = $Database; entries = $entries } | ConvertTo-Json -Depth 6 -Compress
+$payload = @{ conn = $ConnectionString; entries = $entries } | ConvertTo-Json -Depth 6 -Compress
 
 # Ship the helper program as a file (it contains no secrets); credentials travel via stdin only.
 $suffix = [Guid]::NewGuid().ToString("N")
@@ -141,7 +159,7 @@ $localScript = Join-Path $env:TEMP "qdsysvar-$suffix.py"
 $remoteScript = "/tmp/qdsysvar-$suffix.py"
 $remoteTarget = "$User@$Server"
 
-Write-Host "Target: ${User}@${Server}:${Database}"
+Write-Host "Target: ${User}@${Server}"
 
 [System.IO.File]::WriteAllText($localScript, $pythonTemplate, (New-Object System.Text.UTF8Encoding($false)))
 try {
@@ -154,7 +172,7 @@ try {
     & ssh -p $SshPort $remoteTarget "rm -f $remoteScript" | Out-Null
 
     if ($exitCode -ne 0) {
-        throw "Remote write failed (exit $exitCode). Check server reachability, python3 availability and database path."
+        throw "Remote write failed (exit $exitCode). Check server reachability, pyodbc/ODBC driver and connection string."
     }
 }
 finally {

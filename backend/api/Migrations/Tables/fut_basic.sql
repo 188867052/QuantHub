@@ -1,25 +1,31 @@
-CREATE TABLE IF NOT EXISTS [fut_basic] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_basic] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [symbol] TEXT NULL,
-    [exchange] TEXT NULL,
-    [name] TEXT NULL,
-    [fut_code] TEXT NULL,
-    [multiplier] REAL NULL,
-    [trade_unit] TEXT NULL,
-    [per_unit] REAL NULL,
-    [quote_unit] TEXT NULL,
-    [quote_unit_desc] TEXT NULL,
-    [d_mode_desc] TEXT NULL,
-    [list_date] TEXT NULL,
-    [delist_date] TEXT NULL,
-    [d_month] TEXT NULL,
-    [last_ddate] TEXT NULL,
-    [trade_time_desc] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_basic]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_basic] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [symbol] nvarchar(max) NULL,
+        [exchange] nvarchar(max) NULL,
+        [name] nvarchar(max) NULL,
+        [fut_code] nvarchar(max) NULL,
+        [multiplier] float NULL,
+        [trade_unit] nvarchar(max) NULL,
+        [per_unit] float NULL,
+        [quote_unit] nvarchar(max) NULL,
+        [quote_unit_desc] nvarchar(max) NULL,
+        [d_mode_desc] nvarchar(max) NULL,
+        [list_date] nvarchar(max) NULL,
+        [delist_date] nvarchar(max) NULL,
+        [d_month] nvarchar(max) NULL,
+        [last_ddate] nvarchar(max) NULL,
+        [trade_time_desc] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_basic] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_basic_StockCode] ON [fut_basic] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_basic_DataDate] ON [fut_basic] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_basic]', N'U') AND [name] = N'IX_fut_basic_StockCode')
+CREATE INDEX [IX_fut_basic_StockCode] ON [dbo].[fut_basic] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_basic]', N'U') AND [name] = N'IX_fut_basic_DataDate')
+CREATE INDEX [IX_fut_basic_DataDate] ON [dbo].[fut_basic] ([DataDate]);

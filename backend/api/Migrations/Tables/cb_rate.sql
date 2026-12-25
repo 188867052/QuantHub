@@ -1,14 +1,20 @@
-CREATE TABLE IF NOT EXISTS [cb_rate] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_cb_rate] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [rate_freq] INTEGER NULL,
-    [rate_start_date] TEXT NULL,
-    [rate_end_date] TEXT NULL,
-    [coupon_rate] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[cb_rate]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[cb_rate] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [rate_freq] bigint NULL,
+        [rate_start_date] nvarchar(max) NULL,
+        [rate_end_date] nvarchar(max) NULL,
+        [coupon_rate] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_cb_rate] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_cb_rate_StockCode] ON [cb_rate] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_cb_rate_DataDate] ON [cb_rate] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cb_rate]', N'U') AND [name] = N'IX_cb_rate_StockCode')
+CREATE INDEX [IX_cb_rate_StockCode] ON [dbo].[cb_rate] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cb_rate]', N'U') AND [name] = N'IX_cb_rate_DataDate')
+CREATE INDEX [IX_cb_rate_DataDate] ON [dbo].[cb_rate] ([DataDate]);

@@ -1,25 +1,31 @@
-CREATE TABLE IF NOT EXISTS [fut_daily_adj] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_daily_adj] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [pre_close] REAL NULL,
-    [pre_settle] REAL NULL,
-    [open] REAL NULL,
-    [high] REAL NULL,
-    [low] REAL NULL,
-    [close] REAL NULL,
-    [settle] REAL NULL,
-    [change1] REAL NULL,
-    [change2] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [oi] REAL NULL,
-    [oi_chg] REAL NULL,
-    [delv_settle] REAL NULL,
-    [exchange] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_daily_adj]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_daily_adj] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [pre_close] float NULL,
+        [pre_settle] float NULL,
+        [open] float NULL,
+        [high] float NULL,
+        [low] float NULL,
+        [close] float NULL,
+        [settle] float NULL,
+        [change1] float NULL,
+        [change2] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [oi] float NULL,
+        [oi_chg] float NULL,
+        [delv_settle] float NULL,
+        [exchange] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_daily_adj] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_daily_adj_StockCode] ON [fut_daily_adj] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_daily_adj_DataDate] ON [fut_daily_adj] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_daily_adj]', N'U') AND [name] = N'IX_fut_daily_adj_StockCode')
+CREATE INDEX [IX_fut_daily_adj_StockCode] ON [dbo].[fut_daily_adj] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_daily_adj]', N'U') AND [name] = N'IX_fut_daily_adj_DataDate')
+CREATE INDEX [IX_fut_daily_adj_DataDate] ON [dbo].[fut_daily_adj] ([DataDate]);

@@ -1,5 +1,11 @@
-CREATE TABLE IF NOT EXISTS [Permissions] (
-    [PermissionKey] TEXT NOT NULL CONSTRAINT [PK_Permissions] PRIMARY KEY,
-    [DisplayName] TEXT NOT NULL,
-    [Description] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[Permissions]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[Permissions] (
+        [PermissionKey] nvarchar(100) NOT NULL,
+        [DisplayName] nvarchar(120) NOT NULL,
+        [Description] nvarchar(500) NOT NULL,
+        CONSTRAINT [PK_Permissions] PRIMARY KEY ([PermissionKey])
+    );
+END;
+
+

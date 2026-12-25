@@ -1,20 +1,26 @@
-CREATE TABLE IF NOT EXISTS [index_global] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_index_global] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [open] REAL NULL,
-    [close] REAL NULL,
-    [high] REAL NULL,
-    [low] REAL NULL,
-    [pre_close] REAL NULL,
-    [change] REAL NULL,
-    [pct_chg] REAL NULL,
-    [swing] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[index_global]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[index_global] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [open] float NULL,
+        [close] float NULL,
+        [high] float NULL,
+        [low] float NULL,
+        [pre_close] float NULL,
+        [change] float NULL,
+        [pct_chg] float NULL,
+        [swing] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_index_global] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_index_global_StockCode] ON [index_global] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_index_global_DataDate] ON [index_global] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[index_global]', N'U') AND [name] = N'IX_index_global_StockCode')
+CREATE INDEX [IX_index_global_StockCode] ON [dbo].[index_global] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[index_global]', N'U') AND [name] = N'IX_index_global_DataDate')
+CREATE INDEX [IX_index_global_DataDate] ON [dbo].[index_global] ([DataDate]);

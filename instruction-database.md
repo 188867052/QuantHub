@@ -31,7 +31,7 @@
 | 脚本有、线上缺的索引 | 自动 `CREATE [UNIQUE] INDEX` |
 | 线上有、脚本已删的**用户索引** | 自动 `DROP INDEX` |
 | 索引定义变化（列 / UNIQUE / WHERE） | 自动 DROP + CREATE（重建） |
-| `sqlite_autoindex_*`（UNIQUE / PK 约束自动创建） | **不动**，不对比、不删除 |
+| `sys.indexes` 中 `is_unique_constraint=1` / `is_primary_key=1` 的系统索引 | **不动**，不对比、不删除 |
 | 线上有、脚本没有的列（残留列 / rename / delete） | **只告警，不自动 DROP**——必须人工写 once 脚本 |
 | 每条 DDL | 独立自动提交并写入 `__MigrationLogs`（`ScriptType=Schema`） |
 
@@ -50,7 +50,7 @@
 2. **加索引**：在对应表脚本里加 `CREATE [UNIQUE] INDEX ...;` → 启动自动创建。
 3. **改索引**：直接改表脚本里的索引定义 → 启动自动 DROP + CREATE。
 4. **删索引**：从表脚本删掉该索引行 → 启动自动 DROP（用户索引）。
-5. **rename / delete 列**：新建 `Migrations/once/xxx.sql` 写迁移（SQLite 需重建表或 ALTER），追加到 `once/_Order.txt`，并同步更新表脚本定义。
+5. **rename / delete 列**：新建 `Migrations/once/xxx.sql` 写迁移（T-SQL 使用 ALTER TABLE 或新表迁移），追加到 `once/_Order.txt`，并同步更新表脚本定义。
 6. **新增表**：新建 `Tables/<T>.sql`，追加到 `Tables/_Order.txt`，确保幂等（`IF NOT EXISTS`）。
 7. **禁止修改已执行的一次性脚本**：需要变更就新建一个。
 8. 改完运行一致性检查：确认线上库与脚本零漂移（列、索引一一对应）。

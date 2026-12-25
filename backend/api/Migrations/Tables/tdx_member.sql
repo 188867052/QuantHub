@@ -1,12 +1,18 @@
-CREATE TABLE IF NOT EXISTS [tdx_member] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_tdx_member] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [con_code] TEXT NULL,
-    [con_name] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[tdx_member]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[tdx_member] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [con_code] nvarchar(max) NULL,
+        [con_name] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_tdx_member] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_tdx_member_StockCode] ON [tdx_member] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_tdx_member_DataDate] ON [tdx_member] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[tdx_member]', N'U') AND [name] = N'IX_tdx_member_StockCode')
+CREATE INDEX [IX_tdx_member_StockCode] ON [dbo].[tdx_member] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[tdx_member]', N'U') AND [name] = N'IX_tdx_member_DataDate')
+CREATE INDEX [IX_tdx_member_DataDate] ON [dbo].[tdx_member] ([DataDate]);

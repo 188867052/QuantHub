@@ -1,23 +1,27 @@
-CREATE TABLE IF NOT EXISTS [ClientTokens] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_ClientTokens] PRIMARY KEY AUTOINCREMENT,
-    [Email] TEXT NOT NULL,
-    [TokenHash] TEXT NOT NULL,
-    [TokenPrefix] TEXT NOT NULL,
-    [TokenCipher] TEXT NULL,
-    [TrialRequestId] INTEGER NULL,
-    [IssuedAtUtc] TEXT NOT NULL,
-    [ExpiresAtUtc] TEXT NOT NULL,
-    [IsEnabled] INTEGER NOT NULL DEFAULT 1,
-    [CallCount] INTEGER NOT NULL DEFAULT 0,
-    [LastCalledAtUtc] TEXT NULL,
-    [RevokedAtUtc] TEXT NULL
-);
+IF OBJECT_ID(N'[dbo].[ClientTokens]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[ClientTokens] (
+        [Id] int IDENTITY(1,1) NOT NULL,
+        [Email] nvarchar(320) NOT NULL,
+        [TokenHash] nvarchar(64) NOT NULL,
+        [TokenPrefix] nvarchar(32) NOT NULL,
+        [TokenCipher] nvarchar(max) NULL,
+        [TrialRequestId] int NULL,
+        [IssuedAtUtc] datetimeoffset NOT NULL,
+        [ExpiresAtUtc] datetimeoffset NOT NULL,
+        [IsEnabled] bit NOT NULL DEFAULT 1,
+        [CallCount] bigint NOT NULL DEFAULT 0,
+        [LastCalledAtUtc] datetimeoffset NULL,
+        [RevokedAtUtc] datetimeoffset NULL,
+        CONSTRAINT [PK_ClientTokens] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE UNIQUE INDEX IF NOT EXISTS [IX_ClientTokens_TokenHash]
-    ON [ClientTokens] ([TokenHash]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ClientTokens]', N'U') AND [name] = N'IX_ClientTokens_TokenHash')
+CREATE UNIQUE INDEX [IX_ClientTokens_TokenHash] ON [dbo].[ClientTokens] ([TokenHash]);
 
-CREATE INDEX IF NOT EXISTS [IX_ClientTokens_Email]
-    ON [ClientTokens] ([Email]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ClientTokens]', N'U') AND [name] = N'IX_ClientTokens_Email')
+CREATE INDEX [IX_ClientTokens_Email] ON [dbo].[ClientTokens] ([Email]);
 
-CREATE INDEX IF NOT EXISTS [IX_ClientTokens_TrialRequestId]
-    ON [ClientTokens] ([TrialRequestId]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ClientTokens]', N'U') AND [name] = N'IX_ClientTokens_TrialRequestId')
+CREATE INDEX [IX_ClientTokens_TrialRequestId] ON [dbo].[ClientTokens] ([TrialRequestId]);

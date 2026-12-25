@@ -32,7 +32,7 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
 
         var total = await query.CountAsync(cancellationToken);
         page = Paging.ClampPage(page, total, pageSize);
-        // SQLite 把 decimal 存成 TEXT，服务端 SUM 无法翻译（与 OrdersController 一致：取列后在内存求和）。
+        // 与 OrdersController 一致：取列后在内存求和。
         var amounts = await query
             .Select(x => new { x.Order.TotalAmount, x.Order.CreditAmount })
             .ToListAsync(cancellationToken);
@@ -112,7 +112,7 @@ public sealed class AdminOrdersController(AppDbContext db, IMapper mapper) : Con
             })
             .ToListAsync(cancellationToken);
 
-        // 明细直接与筛选后的订单查询做连接，避免订单很多时 IN (...) 超过 SQLite 参数上限。
+        // 明细直接与筛选后的订单查询做连接，避免订单很多时 IN (...) 超过 SQL Server 参数上限（2100）。
         var items = await (
             from item in db.OrderItems.AsNoTracking()
             join row in query on item.OrderId equals row.Order.Id

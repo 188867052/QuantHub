@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using AutoMapper;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,17 +14,12 @@ namespace QuantHub.Api.Tests;
 /// <summary>购买功能总开关：默认开启，可由系统变量关闭，公开/管理接口读取一致。</summary>
 public class PurchaseEnabledTests
 {
-    private static async Task<AppDbContext> CreateDbAsync()
+    private static async Task<AppDbContext> CreateDbAsync(TestDatabase database)
     {
-        var directory = Path.Combine(Path.GetTempPath(), $"quant-purchase-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(directory);
-        var connectionString = $"Data Source={Path.Combine(directory, "purchase.db")};Pooling=False";
-        var connection = new SqliteConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = database.OpenConnection();
         var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
         await MigrationRunner.ApplyAsync(connection, migrations);
-
-        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(database.ConnectionString).Options;
         return new AppDbContext(options);
     }
 
@@ -34,7 +29,8 @@ public class PurchaseEnabledTests
     [Fact]
     public async Task Unconfigured_DefaultsToEnabled()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var service = CreateService(db);
         Assert.True(await service.IsPurchaseEnabledAsync());
     }
@@ -44,7 +40,8 @@ public class PurchaseEnabledTests
     [InlineData("false", false)]
     public async Task ReadsConfiguredValue(string value, bool expected)
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var service = CreateService(db);
         await service.SetAsync(SystemVariableKeys.PurchaseEnabled, value, "bool", "购买功能总开关");
 
@@ -54,7 +51,8 @@ public class PurchaseEnabledTests
     [Fact]
     public async Task PublicEndpoint_ReturnsDisabledState()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var service = CreateService(db);
         await service.SetAsync(SystemVariableKeys.PurchaseEnabled, "false", "bool");
         var controller = new SiteSettingsController(service);
@@ -69,7 +67,8 @@ public class PurchaseEnabledTests
     [Fact]
     public async Task AdminUpsert_RejectsNonBooleanValue()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var service = CreateService(db);
         var services = new ServiceCollection();
         services.AddLogging();

@@ -1,17 +1,20 @@
-CREATE TABLE IF NOT EXISTS [MarketRecords] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_MarketRecords] PRIMARY KEY AUTOINCREMENT,
-    [DataSetSlug] TEXT NOT NULL,
-    [Symbol] TEXT NOT NULL,
-    [TradeDate] TEXT NOT NULL,
-    [Open] TEXT NOT NULL,
-    [High] TEXT NOT NULL,
-    [Low] TEXT NOT NULL,
-    [Close] TEXT NOT NULL,
-    [Volume] INTEGER NOT NULL,
-    [Amount] TEXT NOT NULL,
-    CONSTRAINT [FK_MarketRecords_DataSets_DataSetSlug]
-        FOREIGN KEY ([DataSetSlug]) REFERENCES [DataSets] ([Slug]) ON DELETE CASCADE
-);
+IF OBJECT_ID(N'[dbo].[MarketRecords]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[MarketRecords] (
+        [Id] bigint IDENTITY(1,1) NOT NULL,
+        [DataSetSlug] nvarchar(80) NOT NULL,
+        [Symbol] nvarchar(32) NOT NULL,
+        [TradeDate] date NOT NULL,
+        [Open] decimal(18, 4) NOT NULL,
+        [High] decimal(18, 4) NOT NULL,
+        [Low] decimal(18, 4) NOT NULL,
+        [Close] decimal(18, 4) NOT NULL,
+        [Volume] bigint NOT NULL,
+        [Amount] decimal(20, 2) NOT NULL,
+        CONSTRAINT [FK_MarketRecords_DataSets_DataSetSlug] FOREIGN KEY ([DataSetSlug]) REFERENCES [dbo].[DataSets] ([Slug]) ON DELETE CASCADE,
+        CONSTRAINT [PK_MarketRecords] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_MarketRecords_DataSetSlug_Symbol_TradeDate]
-    ON [MarketRecords] ([DataSetSlug], [Symbol], [TradeDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[MarketRecords]', N'U') AND [name] = N'IX_MarketRecords_DataSetSlug_Symbol_TradeDate')
+CREATE INDEX [IX_MarketRecords_DataSetSlug_Symbol_TradeDate] ON [dbo].[MarketRecords] ([DataSetSlug], [Symbol], [TradeDate]);

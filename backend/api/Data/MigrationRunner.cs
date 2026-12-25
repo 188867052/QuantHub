@@ -174,7 +174,7 @@ public static class MigrationRunner
             // 基表脚本已包含当前全部列；once 脚本里的 ADD COLUMN 在全新库上会重复。
             // 按列存在性跳过这些语句（其余 UPDATE / CREATE INDEX 照常执行）。
             var sql = string.Equals(scriptType, MigrationScriptType.Once.ToString(), StringComparison.Ordinal)
-                ? await SkipExistingAddColumnAsync(connection, rawSql, cancellationToken)
+                ? await SkipExistingAddColumnAsync(connection, rawSql, transaction, cancellationToken)
                 : rawSql;
             await using (var command = connection.CreateCommand())
             {
@@ -256,8 +256,8 @@ public static class MigrationRunner
         CancellationToken cancellationToken)
     {
         await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @Name;";
-        AddParameter(command, "@Name", tableName);
+        command.CommandText = "SELECT CASE WHEN OBJECT_ID(@Name, N'U') IS NULL THEN 0 ELSE 1 END;";
+        AddParameter(command, "@Name", $"[dbo].[{tableName}]");
 
         return Convert.ToInt32(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
     }
@@ -268,17 +268,18 @@ public static class MigrationRunner
         RegexOptions.Compiled);
 
     private static readonly Regex AddColumnStatement = new(
-        @"(?im)^[ \t]*ALTER\s+TABLE\s+\[([^\]]+)\]\s+ADD\s+COLUMN\s+\[([^\]]+)\][^;]*;",
+        @"(?im)^[ \t]*ALTER\s+TABLE\s+(?:\[[^\]]+\]\.)?\[([^\]]+)\]\s+ADD\s+(?:COLUMN\s+)?\[([^\]]+)\][^;]*;",
         RegexOptions.Compiled);
 
     /// <summary>
     /// 一次性补列脚本的兼容处理：基表脚本已经是当前结构的完整快照，
-    /// 全新库执行 once 脚本时这些列已存在，SQLite 的 ADD COLUMN 会报错。
+    /// 全新库执行 once 脚本时这些列已存在，SQL Server 的 ADD 会报错。
     /// 这里只跳过已存在的列，脚本中的回填 UPDATE 与 CREATE INDEX 仍然执行。
     /// </summary>
     private static async Task<string> SkipExistingAddColumnAsync(
         DbConnection connection,
         string sql,
+        DbTransaction transaction,
         CancellationToken cancellationToken)
     {
         var matches = AddColumnStatement.Matches(sql);
@@ -291,7 +292,7 @@ public static class MigrationRunner
             result.Append(sql, position, match.Index - position);
             var table = match.Groups[1].Value;
             var column = match.Groups[2].Value;
-            if (await ColumnExistsAsync(connection, table, column, cancellationToken))
+            if (await ColumnExistsAsync(connection, table, column, transaction, cancellationToken))
                 result.Append("-- [migrate] skipped existing column [").Append(column).Append("];");
             else
                 result.Append(match.Value);
@@ -305,11 +306,16 @@ public static class MigrationRunner
         DbConnection connection,
         string table,
         string column,
+        DbTransaction transaction,
         CancellationToken cancellationToken)
     {
         await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT COUNT(*) FROM pragma_table_info(@Table) WHERE [name] = @Column;";
-        AddParameter(command, "@Table", table);
+        command.Transaction = transaction;
+        command.CommandText = """
+            SELECT COUNT(*) FROM sys.columns
+            WHERE [object_id] = OBJECT_ID(@Table, N'U') AND [name] = @Column;
+            """;
+        AddParameter(command, "@Table", $"[dbo].[{table}]");
         AddParameter(command, "@Column", column);
         return Convert.ToInt64(await command.ExecuteScalarAsync(cancellationToken), CultureInfo.InvariantCulture) > 0;
     }

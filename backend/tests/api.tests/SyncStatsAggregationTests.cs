@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using QuantHub.Api.Data;
 using QuantHub.Api.Models;
@@ -14,10 +13,10 @@ namespace QuantHub.Api.Tests;
 /// </summary>
 public class SyncStatsAggregationTests
 {
-    private static async Task<AppDbContext> CreateDbAsync(SqliteConnection connection)
+    private static async Task<AppDbContext> CreateDbAsync(string database)
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlite(connection)
+            .UseSqlServer(SqlServerTestDb.ConnectionString(database))
             .Options;
         var db = new AppDbContext(options);
         await db.Database.EnsureCreatedAsync();
@@ -46,47 +45,57 @@ public class SyncStatsAggregationTests
     [Fact]
     public async Task GroupedAggregation_EmptyTable_ReturnsZeros()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        await using var db = await CreateDbAsync(connection);
-
-        var result = await AggregateAsync(db);
-
-        Assert.Equal((0L, 0L, 0L, 0L, 0L, 0L), result);
+        var database = SqlServerTestDb.CreateDatabase();
+        try
+        {
+            await using var db = await CreateDbAsync(database);
+            var result = await AggregateAsync(db);
+            Assert.Equal((0L, 0L, 0L, 0L, 0L, 0L), result);
+        }
+        finally
+        {
+            SqlServerTestDb.DropDatabase(database);
+        }
     }
 
     [Fact]
     public async Task GroupedAggregation_MatchesSeparateQueries()
     {
-        await using var connection = new SqliteConnection("Data Source=:memory:");
-        await connection.OpenAsync();
-        await using var db = await CreateDbAsync(connection);
+        var database = SqlServerTestDb.CreateDatabase();
+        try
+        {
+            await using var db = await CreateDbAsync(database);
 
-        db.SyncJobs.AddRange(
-            new SyncJob { JobKey = "job-a", DisplayName = "A" },
-            new SyncJob { JobKey = "job-b", DisplayName = "B" });
-        await db.SaveChangesAsync();
-        var jobA = db.SyncJobs.Local.First(j => j.JobKey == "job-a").Id;
-        var jobB = db.SyncJobs.Local.First(j => j.JobKey == "job-b").Id;
+            db.SyncJobs.AddRange(
+                new SyncJob { JobKey = "job-a", DisplayName = "A" },
+                new SyncJob { JobKey = "job-b", DisplayName = "B" });
+            await db.SaveChangesAsync();
+            var jobA = db.SyncJobs.Local.First(j => j.JobKey == "job-a").Id;
+            var jobB = db.SyncJobs.Local.First(j => j.JobKey == "job-b").Id;
 
-        db.SyncRuns.AddRange(
-            new SyncRun { JobId = jobA, Status = SyncRunStatus.Success, TriggeredBy = SyncTriggerKind.Manual, RowsAffected = 10 },
-            new SyncRun { JobId = jobA, Status = SyncRunStatus.Failed, TriggeredBy = SyncTriggerKind.Scheduled, RowsAffected = 0 },
-            new SyncRun { JobId = jobB, Status = SyncRunStatus.Success, TriggeredBy = SyncTriggerKind.Scheduled, RowsAffected = 25 },
-            new SyncRun { JobId = jobB, Status = SyncRunStatus.Running, TriggeredBy = SyncTriggerKind.Manual, RowsAffected = 5 });
-        await db.SaveChangesAsync();
+            db.SyncRuns.AddRange(
+                new SyncRun { JobId = jobA, Status = SyncRunStatus.Success, TriggeredBy = SyncTriggerKind.Manual, RowsAffected = 10 },
+                new SyncRun { JobId = jobA, Status = SyncRunStatus.Failed, TriggeredBy = SyncTriggerKind.Scheduled, RowsAffected = 0 },
+                new SyncRun { JobId = jobB, Status = SyncRunStatus.Success, TriggeredBy = SyncTriggerKind.Scheduled, RowsAffected = 25 },
+                new SyncRun { JobId = jobB, Status = SyncRunStatus.Running, TriggeredBy = SyncTriggerKind.Manual, RowsAffected = 5 });
+            await db.SaveChangesAsync();
 
-        var grouped = await AggregateAsync(db);
+            var grouped = await AggregateAsync(db);
 
-        var q = db.SyncRuns.AsNoTracking();
-        var expected = (
-            Total: await q.LongCountAsync(),
-            Success: await q.LongCountAsync(r => r.Status == SyncRunStatus.Success),
-            Failed: await q.LongCountAsync(r => r.Status == SyncRunStatus.Failed),
-            Running: await q.LongCountAsync(r => r.Status == SyncRunStatus.Running),
-            Manual: await q.LongCountAsync(r => r.TriggeredBy == SyncTriggerKind.Manual),
-            Rows: await q.SumAsync(r => (long?)r.RowsAffected) ?? 0L);
-        Assert.Equal(expected, grouped);
+            var q = db.SyncRuns.AsNoTracking();
+            var expected = (
+                Total: await q.LongCountAsync(),
+                Success: await q.LongCountAsync(r => r.Status == SyncRunStatus.Success),
+                Failed: await q.LongCountAsync(r => r.Status == SyncRunStatus.Failed),
+                Running: await q.LongCountAsync(r => r.Status == SyncRunStatus.Running),
+                Manual: await q.LongCountAsync(r => r.TriggeredBy == SyncTriggerKind.Manual),
+                Rows: await q.SumAsync(r => (long?)r.RowsAffected) ?? 0L);
+            Assert.Equal(expected, grouped);
+        }
+        finally
+        {
+            SqlServerTestDb.DropDatabase(database);
+        }
     }
 
     [Fact]
@@ -102,7 +111,7 @@ public class SyncStatsAggregationTests
         };
 
         var datasetTotalRows = jobs
-            .Where(j => SqliteTableStatsService.DatasetTableByJobKey.ContainsKey(j.JobKey)
+            .Where(j => TableStatsService.DatasetTableByJobKey.ContainsKey(j.JobKey)
                 && !j.JobKey.StartsWith("tushare.api_", StringComparison.Ordinal))
             .Sum(j => j.RowCount ?? 0);
 

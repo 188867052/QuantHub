@@ -1,16 +1,21 @@
-CREATE TABLE IF NOT EXISTS [Notifications] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_Notifications] PRIMARY KEY AUTOINCREMENT,
-    [UserId] INTEGER NOT NULL,
-    [Kind] TEXT NOT NULL,
-    [Title] TEXT NOT NULL,
-    [Message] TEXT NOT NULL,
-    [LinkUrl] TEXT NULL,
-    [IsRead] INTEGER NOT NULL DEFAULT 0,
-    [CreatedAtUtc] TEXT NOT NULL,
-    [ReadAtUtc] TEXT NULL,
-    CONSTRAINT [FK_Notifications_Users_UserId]
-        FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE CASCADE
-);
+IF OBJECT_ID(N'[dbo].[Notifications]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[Notifications] (
+        [Id] int IDENTITY(1,1) NOT NULL,
+        [UserId] int NOT NULL,
+        [Kind] nvarchar(24) NOT NULL,
+        [Title] nvarchar(120) NOT NULL,
+        [Message] nvarchar(500) NOT NULL,
+        [LinkUrl] nvarchar(200) NULL,
+        [IsRead] bit NOT NULL DEFAULT 0,
+        [CreatedAtUtc] datetimeoffset NOT NULL,
+        [ReadAtUtc] datetimeoffset NULL,
+        CONSTRAINT [FK_Notifications_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [dbo].[Users] ([Id]) ON DELETE CASCADE,
+        CONSTRAINT [PK_Notifications] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_Notifications_UserId_Id] ON [Notifications] ([UserId], [Id]);
-CREATE INDEX IF NOT EXISTS [IX_Notifications_UserId_IsRead] ON [Notifications] ([UserId], [IsRead]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[Notifications]', N'U') AND [name] = N'IX_Notifications_UserId_Id')
+CREATE INDEX [IX_Notifications_UserId_Id] ON [dbo].[Notifications] ([UserId], [Id]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[Notifications]', N'U') AND [name] = N'IX_Notifications_UserId_IsRead')
+CREATE INDEX [IX_Notifications_UserId_IsRead] ON [dbo].[Notifications] ([UserId], [IsRead]);

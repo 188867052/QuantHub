@@ -1,31 +1,37 @@
-CREATE TABLE IF NOT EXISTS [fund_aum_amc_kofia] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fund_aum_amc_kofia] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [value_type] TEXT NULL,
-    [investment_region] TEXT NULL,
-    [cis_type] TEXT NULL,
-    [public_private] TEXT NULL,
-    [company_name] TEXT NULL,
-    [securities_equity] REAL NULL,
-    [securities_hybrid_equity] REAL NULL,
-    [securities_hybrid_bond] REAL NULL,
-    [securities_bond] REAL NULL,
-    [securities_fund_of_funds] REAL NULL,
-    [short_term_finance] REAL NULL,
-    [derivatives] REAL NULL,
-    [real_estate] REAL NULL,
-    [special_asset] REAL NULL,
-    [hybrid_asset] REAL NULL,
-    [pef] REAL NULL,
-    [other_discretionary] REAL NULL,
-    [total] REAL NULL,
-    [under_fiduciary_mgmt] REAL NULL,
-    [change_prev_day] REAL NULL,
-    [change_prev_year] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fund_aum_amc_kofia]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fund_aum_amc_kofia] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [value_type] nvarchar(max) NULL,
+        [investment_region] nvarchar(max) NULL,
+        [cis_type] nvarchar(max) NULL,
+        [public_private] nvarchar(max) NULL,
+        [company_name] nvarchar(max) NULL,
+        [securities_equity] float NULL,
+        [securities_hybrid_equity] float NULL,
+        [securities_hybrid_bond] float NULL,
+        [securities_bond] float NULL,
+        [securities_fund_of_funds] float NULL,
+        [short_term_finance] float NULL,
+        [derivatives] float NULL,
+        [real_estate] float NULL,
+        [special_asset] float NULL,
+        [hybrid_asset] float NULL,
+        [pef] float NULL,
+        [other_discretionary] float NULL,
+        [total] float NULL,
+        [under_fiduciary_mgmt] float NULL,
+        [change_prev_day] float NULL,
+        [change_prev_year] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fund_aum_amc_kofia] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fund_aum_amc_kofia_StockCode] ON [fund_aum_amc_kofia] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fund_aum_amc_kofia_DataDate] ON [fund_aum_amc_kofia] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fund_aum_amc_kofia]', N'U') AND [name] = N'IX_fund_aum_amc_kofia_StockCode')
+CREATE INDEX [IX_fund_aum_amc_kofia_StockCode] ON [dbo].[fund_aum_amc_kofia] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fund_aum_amc_kofia]', N'U') AND [name] = N'IX_fund_aum_amc_kofia_DataDate')
+CREATE INDEX [IX_fund_aum_amc_kofia_DataDate] ON [dbo].[fund_aum_amc_kofia] ([DataDate]);

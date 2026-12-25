@@ -1,13 +1,19 @@
-CREATE TABLE IF NOT EXISTS [us_tradecal] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_us_tradecal] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [cal_date] TEXT NULL,
-    [is_open] INTEGER NULL,
-    [pretrade_date] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[us_tradecal]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[us_tradecal] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [cal_date] nvarchar(max) NULL,
+        [is_open] bigint NULL,
+        [pretrade_date] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_us_tradecal] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_us_tradecal_StockCode] ON [us_tradecal] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_us_tradecal_DataDate] ON [us_tradecal] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_tradecal]', N'U') AND [name] = N'IX_us_tradecal_StockCode')
+CREATE INDEX [IX_us_tradecal_StockCode] ON [dbo].[us_tradecal] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_tradecal]', N'U') AND [name] = N'IX_us_tradecal_DataDate')
+CREATE INDEX [IX_us_tradecal_DataDate] ON [dbo].[us_tradecal] ([DataDate]);

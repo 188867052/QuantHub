@@ -1,16 +1,22 @@
-CREATE TABLE IF NOT EXISTS [stk_funding_kofia] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_stk_funding_kofia] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [investor_deposits] REAL NULL,
-    [investor_deposits_deriv] REAL NULL,
-    [rp_sales_balance] REAL NULL,
-    [brokerage_receivables] REAL NULL,
-    [liquidated_amount] REAL NULL,
-    [liq_to_recv_ratio] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[stk_funding_kofia]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[stk_funding_kofia] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [investor_deposits] float NULL,
+        [investor_deposits_deriv] float NULL,
+        [rp_sales_balance] float NULL,
+        [brokerage_receivables] float NULL,
+        [liquidated_amount] float NULL,
+        [liq_to_recv_ratio] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_stk_funding_kofia] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_stk_funding_kofia_StockCode] ON [stk_funding_kofia] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_stk_funding_kofia_DataDate] ON [stk_funding_kofia] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_funding_kofia]', N'U') AND [name] = N'IX_stk_funding_kofia_StockCode')
+CREATE INDEX [IX_stk_funding_kofia_StockCode] ON [dbo].[stk_funding_kofia] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_funding_kofia]', N'U') AND [name] = N'IX_stk_funding_kofia_DataDate')
+CREATE INDEX [IX_stk_funding_kofia_DataDate] ON [dbo].[stk_funding_kofia] ([DataDate]);

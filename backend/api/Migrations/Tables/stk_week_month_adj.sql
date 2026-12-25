@@ -1,29 +1,35 @@
-CREATE TABLE IF NOT EXISTS [stk_week_month_adj] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_stk_week_month_adj] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [end_date] TEXT NULL,
-    [freq] TEXT NULL,
-    [open] REAL NULL,
-    [high] REAL NULL,
-    [low] REAL NULL,
-    [close] REAL NULL,
-    [pre_close] REAL NULL,
-    [open_qfq] REAL NULL,
-    [high_qfq] REAL NULL,
-    [low_qfq] REAL NULL,
-    [close_qfq] REAL NULL,
-    [open_hfq] REAL NULL,
-    [high_hfq] REAL NULL,
-    [low_hfq] REAL NULL,
-    [close_hfq] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [change] REAL NULL,
-    [pct_chg] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[stk_week_month_adj]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[stk_week_month_adj] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [end_date] nvarchar(max) NULL,
+        [freq] nvarchar(max) NULL,
+        [open] float NULL,
+        [high] float NULL,
+        [low] float NULL,
+        [close] float NULL,
+        [pre_close] float NULL,
+        [open_qfq] float NULL,
+        [high_qfq] float NULL,
+        [low_qfq] float NULL,
+        [close_qfq] float NULL,
+        [open_hfq] float NULL,
+        [high_hfq] float NULL,
+        [low_hfq] float NULL,
+        [close_hfq] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [change] float NULL,
+        [pct_chg] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_stk_week_month_adj] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_stk_week_month_adj_StockCode] ON [stk_week_month_adj] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_stk_week_month_adj_DataDate] ON [stk_week_month_adj] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_week_month_adj]', N'U') AND [name] = N'IX_stk_week_month_adj_StockCode')
+CREATE INDEX [IX_stk_week_month_adj_StockCode] ON [dbo].[stk_week_month_adj] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_week_month_adj]', N'U') AND [name] = N'IX_stk_week_month_adj_DataDate')
+CREATE INDEX [IX_stk_week_month_adj_DataDate] ON [dbo].[stk_week_month_adj] ([DataDate]);

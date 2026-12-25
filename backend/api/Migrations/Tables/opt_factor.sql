@@ -1,19 +1,25 @@
-CREATE TABLE IF NOT EXISTS [opt_factor] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_opt_factor] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [contract_name] TEXT NULL,
-    [contract_id] TEXT NULL,
-    [symbol] TEXT NULL,
-    [call_put] TEXT NULL,
-    [delta] REAL NULL,
-    [gamma] REAL NULL,
-    [theta] REAL NULL,
-    [vega] REAL NULL,
-    [rho] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[opt_factor]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[opt_factor] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [contract_name] nvarchar(max) NULL,
+        [contract_id] nvarchar(max) NULL,
+        [symbol] nvarchar(max) NULL,
+        [call_put] nvarchar(max) NULL,
+        [delta] float NULL,
+        [gamma] float NULL,
+        [theta] float NULL,
+        [vega] float NULL,
+        [rho] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_opt_factor] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_opt_factor_StockCode] ON [opt_factor] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_opt_factor_DataDate] ON [opt_factor] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_factor]', N'U') AND [name] = N'IX_opt_factor_StockCode')
+CREATE INDEX [IX_opt_factor_StockCode] ON [dbo].[opt_factor] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_factor]', N'U') AND [name] = N'IX_opt_factor_DataDate')
+CREATE INDEX [IX_opt_factor_DataDate] ON [dbo].[opt_factor] ([DataDate]);

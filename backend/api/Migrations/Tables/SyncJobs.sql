@@ -1,25 +1,28 @@
-CREATE TABLE IF NOT EXISTS [SyncJobs] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_SyncJobs] PRIMARY KEY AUTOINCREMENT,
-    [JobKey] TEXT NOT NULL,
-    [DisplayName] TEXT NOT NULL,
-    [ApiName] TEXT NOT NULL,
-    [IsEnabled] INTEGER NOT NULL DEFAULT 0,
-    [DailyRunAt] TEXT NOT NULL DEFAULT '02:00',
-    [NextRunAtUtc] TEXT NULL,
-    [LastStatus] TEXT NULL,
-    [LastStartedAtUtc] TEXT NULL,
-    [LastFinishedAtUtc] TEXT NULL,
-    [LastRowsAffected] INTEGER NULL,
-    [LastErrorMessage] TEXT NULL,
-    [CreatedAtUtc] TEXT NOT NULL,
-    [UpdatedAtUtc] TEXT NOT NULL,
-    -- 数据监控页物化统计字段（历史版本由 once 脚本补列，新库直接建在基表里）。
-    [RowCount] INTEGER NULL,
-    [ColumnCount] INTEGER NULL,
-    [LatestDate] TEXT NULL,
-    [DataSyncedAtUtc] TEXT NULL,
-    [EarliestDate] TEXT NULL
-);
+IF OBJECT_ID(N'[dbo].[SyncJobs]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[SyncJobs] (
+        [Id] int IDENTITY(1,1) NOT NULL,
+        [JobKey] nvarchar(120) NOT NULL,
+        [DisplayName] nvarchar(120) NOT NULL,
+        [ApiName] nvarchar(120) NOT NULL,
+        [IsEnabled] bit NOT NULL DEFAULT 0,
+        [DailyRunAt] nvarchar(8) NOT NULL DEFAULT N'02:00',
+        [NextRunAtUtc] datetime2 NULL,
+        [LastStatus] nvarchar(16) NULL,
+        [LastStartedAtUtc] datetime2 NULL,
+        [LastFinishedAtUtc] datetime2 NULL,
+        [LastRowsAffected] int NULL,
+        [LastErrorMessage] nvarchar(2000) NULL,
+        [CreatedAtUtc] datetime2 NOT NULL,
+        [UpdatedAtUtc] datetime2 NOT NULL,
+        [RowCount] bigint NULL,
+        [ColumnCount] int NULL,
+        [LatestDate] nvarchar(max) NULL,
+        [DataSyncedAtUtc] datetime2 NULL,
+        [EarliestDate] nvarchar(max) NULL,
+        CONSTRAINT [PK_SyncJobs] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE UNIQUE INDEX IF NOT EXISTS [IX_SyncJobs_JobKey] ON [SyncJobs] ([JobKey]);
-
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[SyncJobs]', N'U') AND [name] = N'IX_SyncJobs_JobKey')
+CREATE UNIQUE INDEX [IX_SyncJobs_JobKey] ON [dbo].[SyncJobs] ([JobKey]);

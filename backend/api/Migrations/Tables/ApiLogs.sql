@@ -1,25 +1,34 @@
-CREATE TABLE IF NOT EXISTS [ApiLogs] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_ApiLogs] PRIMARY KEY AUTOINCREMENT,
-    [RequestedAtUtc] TEXT NOT NULL,
-    [Method] TEXT NOT NULL,
-    [Path] TEXT NOT NULL,
-    [QueryString] TEXT NULL,
-    [RouteTemplate] TEXT NULL,
-    [StatusCode] INTEGER NOT NULL,
-    [DurationMs] INTEGER NOT NULL DEFAULT 0,
-    [Succeeded] INTEGER NOT NULL DEFAULT 1,
-    [UserId] INTEGER NULL,
-    [UserEmail] TEXT NULL,
-    [ClientIp] TEXT NULL,
-    [UserAgent] TEXT NULL,
-    [RequestBody] TEXT NULL,
-    [ErrorMessage] TEXT NULL,
-    [RequestedAtUnixMs] INTEGER NOT NULL DEFAULT 0
-);
+IF OBJECT_ID(N'[dbo].[ApiLogs]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[ApiLogs] (
+        [Id] bigint IDENTITY(1,1) NOT NULL,
+        [RequestedAtUtc] datetimeoffset NOT NULL,
+        [Method] nvarchar(12) NOT NULL,
+        [Path] nvarchar(450) NOT NULL,
+        [QueryString] nvarchar(1000) NULL,
+        [RouteTemplate] nvarchar(500) NULL,
+        [StatusCode] int NOT NULL,
+        [DurationMs] bigint NOT NULL DEFAULT 0,
+        [Succeeded] bit NOT NULL DEFAULT 1,
+        [UserId] int NULL,
+        [UserEmail] nvarchar(320) NULL,
+        [ClientIp] nvarchar(64) NULL,
+        [UserAgent] nvarchar(500) NULL,
+        [RequestBody] nvarchar(4000) NULL,
+        [ErrorMessage] nvarchar(2000) NULL,
+        [RequestedAtUnixMs] bigint NOT NULL DEFAULT 0,
+        CONSTRAINT [PK_ApiLogs] PRIMARY KEY ([Id])
+    );
+END;
 
 -- 历史遗留索引：线上库已存在，保留定义以免全新库与线上结构不一致。
-CREATE INDEX IF NOT EXISTS [IX_ApiLogs_RequestedAtUtc] ON [ApiLogs] ([RequestedAtUtc]);
-CREATE INDEX IF NOT EXISTS [IX_ApiLogs_StatusCode] ON [ApiLogs] ([StatusCode]);
-CREATE INDEX IF NOT EXISTS [IX_ApiLogs_Path] ON [ApiLogs] ([Path]);
-CREATE INDEX IF NOT EXISTS [IX_ApiLogs_UserEmail] ON [ApiLogs] ([UserEmail]);
-CREATE INDEX IF NOT EXISTS [IX_ApiLogs_RequestedAtUnixMs] ON [ApiLogs] ([RequestedAtUnixMs]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ApiLogs]', N'U') AND [name] = N'IX_ApiLogs_RequestedAtUtc')
+CREATE INDEX [IX_ApiLogs_RequestedAtUtc] ON [dbo].[ApiLogs] ([RequestedAtUtc]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ApiLogs]', N'U') AND [name] = N'IX_ApiLogs_StatusCode')
+CREATE INDEX [IX_ApiLogs_StatusCode] ON [dbo].[ApiLogs] ([StatusCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ApiLogs]', N'U') AND [name] = N'IX_ApiLogs_Path')
+CREATE INDEX [IX_ApiLogs_Path] ON [dbo].[ApiLogs] ([Path]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ApiLogs]', N'U') AND [name] = N'IX_ApiLogs_UserEmail')
+CREATE INDEX [IX_ApiLogs_UserEmail] ON [dbo].[ApiLogs] ([UserEmail]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ApiLogs]', N'U') AND [name] = N'IX_ApiLogs_RequestedAtUnixMs')
+CREATE INDEX [IX_ApiLogs_RequestedAtUnixMs] ON [dbo].[ApiLogs] ([RequestedAtUnixMs]);

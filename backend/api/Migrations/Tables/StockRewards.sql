@@ -1,13 +1,17 @@
-CREATE TABLE IF NOT EXISTS [StockRewards] (
-    [TsCode] TEXT NOT NULL,
-    [EndDate] TEXT NOT NULL,
-    [Name] TEXT NOT NULL,
-    [Title] TEXT NOT NULL,
-    [AnnDate] TEXT NULL,
-    [Reward] REAL NULL,
-    [HoldVol] REAL NULL,
-    [SyncedAtUtc] TEXT NOT NULL,
-    CONSTRAINT [PK_StockRewards] PRIMARY KEY ([TsCode], [EndDate], [Name], [Title])
-);
+IF OBJECT_ID(N'[dbo].[StockRewards]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[StockRewards] (
+        [TsCode] nvarchar(32) NOT NULL,
+        [EndDate] nvarchar(8) NOT NULL,
+        [Name] nvarchar(64) NOT NULL,
+        [Title] nvarchar(200) NOT NULL,
+        [AnnDate] nvarchar(8) NULL,
+        [Reward] float NULL,
+        [HoldVol] float NULL,
+        [SyncedAtUtc] datetime2 NOT NULL,
+        CONSTRAINT [PK_StockRewards] PRIMARY KEY ([TsCode], [EndDate], [Name], [Title])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_StockRewards_EndDate] ON [StockRewards] ([EndDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[StockRewards]', N'U') AND [name] = N'IX_StockRewards_EndDate')
+CREATE INDEX [IX_StockRewards_EndDate] ON [dbo].[StockRewards] ([EndDate]);

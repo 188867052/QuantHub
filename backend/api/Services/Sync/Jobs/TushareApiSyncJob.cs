@@ -1,6 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using QuantHub.Api.Data;
 
@@ -165,7 +165,7 @@ public sealed class TushareApiSyncJob : ISyncJob
 
     private async Task<int> FlushAsync(AppDbContext db, IReadOnlyList<PreparedRow> rows, CancellationToken ct)
     {
-        var connection = (SqliteConnection)db.Database.GetDbConnection();
+        var connection = (SqlConnection)db.Database.GetDbConnection();
         if (connection.State != System.Data.ConnectionState.Open) await connection.OpenAsync(ct);
         var q = TushareApiTableSchema.Quote;
         var table = q(TushareApiTableSchema.TableName(_spec));
@@ -182,16 +182,19 @@ public sealed class TushareApiSyncJob : ISyncJob
         columns.Add(TushareApiTableSchema.SyncedColumn);
 
         var columnList = string.Join(", ", columns.Select(q));
-        var placeholders = string.Join(", ", columns.Select(c => "$" + c));
+        var placeholders = string.Join(", ", columns.Select(c => "@" + c));
+        var sourceCols = string.Join(", ", columns.Select(c => "S." + q(c)));
         var updateSet = string.Join(",\n    ", columns
             .Where(c => !string.Equals(c, TushareApiTableSchema.RowKeyColumn, StringComparison.OrdinalIgnoreCase))
-            .Select(c => $"{q(c)}=excluded.{q(c)}"));
+            .Select(c => $"T.{q(c)}=S.{q(c)}"));
 
         var sql = $@"
-INSERT INTO {table} ({columnList})
-VALUES ({placeholders})
-ON CONFLICT({q(TushareApiTableSchema.RowKeyColumn)}) DO UPDATE SET
-    {updateSet};";
+MERGE INTO {table} AS T
+USING (VALUES ({placeholders})) AS S ({columnList})
+ON T.{q(TushareApiTableSchema.RowKeyColumn)} = S.{q(TushareApiTableSchema.RowKeyColumn)}
+WHEN MATCHED THEN UPDATE SET
+    {updateSet}
+WHEN NOT MATCHED THEN INSERT ({columnList}) VALUES ({sourceCols});";
 
         var written = 0;
         using (var tx = await connection.BeginTransactionAsync(ct))
@@ -199,19 +202,19 @@ ON CONFLICT({q(TushareApiTableSchema.RowKeyColumn)}) DO UPDATE SET
             foreach (var row in rows)
             {
                 using var cmd = connection.CreateCommand();
-                cmd.Transaction = (SqliteTransaction)tx;
+                cmd.Transaction = (SqlTransaction)tx;
                 cmd.CommandText = sql;
-                cmd.Parameters.AddWithValue("$RowKey", row.RowKey);
-                cmd.Parameters.AddWithValue("$StockCode", row.StockCode is null ? DBNull.Value : row.StockCode);
-                cmd.Parameters.AddWithValue("$DataDate", row.DataDate is null ? DBNull.Value : row.DataDate);
+                cmd.Parameters.AddWithValue("@RowKey", row.RowKey);
+                cmd.Parameters.AddWithValue("@StockCode", row.StockCode is null ? DBNull.Value : row.StockCode);
+                cmd.Parameters.AddWithValue("@DataDate", row.DataDate is null ? DBNull.Value : row.DataDate);
                 foreach (var field in realColumns)
                 {
                     var column = TushareApiTableSchema.PhysicalColumn(field.Name);
                     var val = row.Values.TryGetValue(column, out var v) ? v : DBNull.Value;
-                    cmd.Parameters.AddWithValue("$" + field.Name, val ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@" + field.Name, val ?? DBNull.Value);
                 }
-                cmd.Parameters.AddWithValue("$PayloadJson", row.PayloadJson);
-                cmd.Parameters.AddWithValue("$SyncedAtUtc", row.SyncedAtUtc.ToString("O"));
+                cmd.Parameters.AddWithValue("@PayloadJson", row.PayloadJson);
+                cmd.Parameters.AddWithValue("@SyncedAtUtc", row.SyncedAtUtc.ToString("O"));
                 await cmd.ExecuteNonQueryAsync(ct);
                 written++;
             }

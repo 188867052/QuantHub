@@ -1,18 +1,24 @@
-CREATE TABLE IF NOT EXISTS [margin] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_margin] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [exchange_id] TEXT NULL,
-    [rzye] REAL NULL,
-    [rzmre] REAL NULL,
-    [rzche] REAL NULL,
-    [rqye] REAL NULL,
-    [rqmcl] REAL NULL,
-    [rzrqye] REAL NULL,
-    [rqyl] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[margin]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[margin] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [exchange_id] nvarchar(max) NULL,
+        [rzye] float NULL,
+        [rzmre] float NULL,
+        [rzche] float NULL,
+        [rqye] float NULL,
+        [rqmcl] float NULL,
+        [rzrqye] float NULL,
+        [rqyl] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_margin] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_margin_StockCode] ON [margin] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_margin_DataDate] ON [margin] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[margin]', N'U') AND [name] = N'IX_margin_StockCode')
+CREATE INDEX [IX_margin_StockCode] ON [dbo].[margin] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[margin]', N'U') AND [name] = N'IX_margin_DataDate')
+CREATE INDEX [IX_margin_DataDate] ON [dbo].[margin] ([DataDate]);

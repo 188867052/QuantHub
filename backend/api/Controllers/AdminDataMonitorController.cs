@@ -22,10 +22,10 @@ public sealed class AdminDataMonitorController : ControllerBase
     private const string SectionsCacheKeyPrefix = "dataset.sections.v2.";
 
     private readonly AppDbContext _db;
-    private readonly SqliteTableStatsService _tableStats;
+    private readonly TableStatsService _tableStats;
     private readonly IMemoryCache _cache;
 
-    public AdminDataMonitorController(AppDbContext db, SqliteTableStatsService tableStats, IMemoryCache cache)
+    public AdminDataMonitorController(AppDbContext db, TableStatsService tableStats, IMemoryCache cache)
     {
         _db = db;
         _tableStats = tableStats;
@@ -88,7 +88,7 @@ public sealed class AdminDataMonitorController : ControllerBase
 
         var filtered = FilterMetas(search, category);
         // 一次查询加载全部任务；行数/列数/最早与最新日期/最近同步时间已在启动时与同步成功后
-        // 物化到 SyncJobs（见 SqliteTableStatsService），列表页不再逐表查询。
+        // 物化到 SyncJobs（见 TableStatsService），列表页不再逐表查询。
         var jobs = await _db.SyncJobs.AsNoTracking().ToDictionaryAsync(j => j.JobKey, ct);
 
         var totalRows = filtered.Sum(m =>

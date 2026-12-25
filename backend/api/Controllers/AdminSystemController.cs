@@ -7,7 +7,7 @@ using QuantHub.Api.Security;
 
 namespace QuantHub.Api.Controllers;
 
-/// <summary>Live host resource metrics and SQLite file sizes for the admin dashboard.</summary>
+/// <summary>Live host resource metrics and SQL Server database file sizes for the admin dashboard.</summary>
 [ApiController]
 [Route("api/admin/system")]
 public sealed class AdminSystemController(
@@ -20,7 +20,7 @@ public sealed class AdminSystemController(
     public ActionResult<SystemStatusResponse> GetStatus()
     {
         var snapshot = metrics.GetSnapshot();
-        var provider = configuration["Database:Provider"] ?? "Sqlite";
+        var provider = configuration["Database:Provider"] ?? "SqlServer";
         var database = metrics.BuildDatabaseMetrics(provider, db);
 
         return Ok(new SystemStatusResponse(

@@ -34,7 +34,7 @@ public sealed record NetworkMetrics(
 /// <summary>Cumulative counters for one non-loopback network interface.</summary>
 public sealed record NetworkInterfaceStat(string Name, long ReceivedBytes, long SentBytes);
 
-/// <summary>SQLite database file sizes and disk capacity of the volume holding it.</summary>
+/// <summary>SQL Server database file sizes and disk capacity of the volume holding them.</summary>
 public sealed record DatabaseMetrics(
     string Provider,
     string Path,

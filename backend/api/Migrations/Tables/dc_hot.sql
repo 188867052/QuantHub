@@ -1,16 +1,22 @@
-CREATE TABLE IF NOT EXISTS [dc_hot] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_dc_hot] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [data_type] TEXT NULL,
-    [ts_name] TEXT NULL,
-    [rank] INTEGER NULL,
-    [pct_change] REAL NULL,
-    [current_price] REAL NULL,
-    [rank_time] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[dc_hot]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[dc_hot] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [data_type] nvarchar(max) NULL,
+        [ts_name] nvarchar(max) NULL,
+        [rank] bigint NULL,
+        [pct_change] float NULL,
+        [current_price] float NULL,
+        [rank_time] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_dc_hot] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_dc_hot_StockCode] ON [dc_hot] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_dc_hot_DataDate] ON [dc_hot] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[dc_hot]', N'U') AND [name] = N'IX_dc_hot_StockCode')
+CREATE INDEX [IX_dc_hot_StockCode] ON [dbo].[dc_hot] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[dc_hot]', N'U') AND [name] = N'IX_dc_hot_DataDate')
+CREATE INDEX [IX_dc_hot_DataDate] ON [dbo].[dc_hot] ([DataDate]);

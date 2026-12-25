@@ -1,41 +1,47 @@
-CREATE TABLE IF NOT EXISTS [cn_ppi] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_cn_ppi] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [month] TEXT NULL,
-    [ppi_yoy] REAL NULL,
-    [ppi_mp_yoy] REAL NULL,
-    [ppi_mp_qm_yoy] REAL NULL,
-    [ppi_mp_rm_yoy] REAL NULL,
-    [ppi_mp_p_yoy] REAL NULL,
-    [ppi_cg_yoy] REAL NULL,
-    [ppi_cg_f_yoy] REAL NULL,
-    [ppi_cg_c_yoy] REAL NULL,
-    [ppi_cg_adu_yoy] REAL NULL,
-    [ppi_cg_dcg_yoy] REAL NULL,
-    [ppi_mom] REAL NULL,
-    [ppi_mp_mom] REAL NULL,
-    [ppi_mp_qm_mom] REAL NULL,
-    [ppi_mp_rm_mom] REAL NULL,
-    [ppi_mp_p_mom] REAL NULL,
-    [ppi_cg_mom] REAL NULL,
-    [ppi_cg_f_mom] REAL NULL,
-    [ppi_cg_c_mom] REAL NULL,
-    [ppi_cg_adu_mom] REAL NULL,
-    [ppi_cg_dcg_mom] REAL NULL,
-    [ppi_accu] REAL NULL,
-    [ppi_mp_accu] REAL NULL,
-    [ppi_mp_qm_accu] REAL NULL,
-    [ppi_mp_rm_accu] REAL NULL,
-    [ppi_mp_p_accu] REAL NULL,
-    [ppi_cg_accu] REAL NULL,
-    [ppi_cg_f_accu] REAL NULL,
-    [ppi_cg_c_accu] REAL NULL,
-    [ppi_cg_adu_accu] REAL NULL,
-    [ppi_cg_dcg_accu] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[cn_ppi]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[cn_ppi] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [month] nvarchar(max) NULL,
+        [ppi_yoy] float NULL,
+        [ppi_mp_yoy] float NULL,
+        [ppi_mp_qm_yoy] float NULL,
+        [ppi_mp_rm_yoy] float NULL,
+        [ppi_mp_p_yoy] float NULL,
+        [ppi_cg_yoy] float NULL,
+        [ppi_cg_f_yoy] float NULL,
+        [ppi_cg_c_yoy] float NULL,
+        [ppi_cg_adu_yoy] float NULL,
+        [ppi_cg_dcg_yoy] float NULL,
+        [ppi_mom] float NULL,
+        [ppi_mp_mom] float NULL,
+        [ppi_mp_qm_mom] float NULL,
+        [ppi_mp_rm_mom] float NULL,
+        [ppi_mp_p_mom] float NULL,
+        [ppi_cg_mom] float NULL,
+        [ppi_cg_f_mom] float NULL,
+        [ppi_cg_c_mom] float NULL,
+        [ppi_cg_adu_mom] float NULL,
+        [ppi_cg_dcg_mom] float NULL,
+        [ppi_accu] float NULL,
+        [ppi_mp_accu] float NULL,
+        [ppi_mp_qm_accu] float NULL,
+        [ppi_mp_rm_accu] float NULL,
+        [ppi_mp_p_accu] float NULL,
+        [ppi_cg_accu] float NULL,
+        [ppi_cg_f_accu] float NULL,
+        [ppi_cg_c_accu] float NULL,
+        [ppi_cg_adu_accu] float NULL,
+        [ppi_cg_dcg_accu] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_cn_ppi] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_cn_ppi_StockCode] ON [cn_ppi] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_cn_ppi_DataDate] ON [cn_ppi] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_ppi]', N'U') AND [name] = N'IX_cn_ppi_StockCode')
+CREATE INDEX [IX_cn_ppi_StockCode] ON [dbo].[cn_ppi] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_ppi]', N'U') AND [name] = N'IX_cn_ppi_DataDate')
+CREATE INDEX [IX_cn_ppi_DataDate] ON [dbo].[cn_ppi] ([DataDate]);

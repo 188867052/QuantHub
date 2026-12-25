@@ -78,7 +78,7 @@ public sealed class PythonSyncJobRunner
         }
 
         // Persist script logs only after the process exits: the Python task writes to
-        // the same SQLite file, and concurrent EF writes would raise SQLITE_BUSY.
+        // the same SQL Server database, and concurrent EF writes would contend on locks.
         await FlushLogsAsync(ctx, pending);
         if (tail.Count > 0)
             await ctx.WarnAsync("Python stderr：" + string.Join(" | ", tail.TakeLast(3)));

@@ -1,19 +1,25 @@
-CREATE TABLE IF NOT EXISTS [stk_ah_comparison] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_stk_ah_comparison] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [hk_code] TEXT NULL,
-    [hk_name] TEXT NULL,
-    [hk_pct_chg] REAL NULL,
-    [hk_close] REAL NULL,
-    [name] TEXT NULL,
-    [close] REAL NULL,
-    [pct_chg] REAL NULL,
-    [ah_comparison] REAL NULL,
-    [ah_premium] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[stk_ah_comparison]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[stk_ah_comparison] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [hk_code] nvarchar(max) NULL,
+        [hk_name] nvarchar(max) NULL,
+        [hk_pct_chg] float NULL,
+        [hk_close] float NULL,
+        [name] nvarchar(max) NULL,
+        [close] float NULL,
+        [pct_chg] float NULL,
+        [ah_comparison] float NULL,
+        [ah_premium] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_stk_ah_comparison] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_stk_ah_comparison_StockCode] ON [stk_ah_comparison] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_stk_ah_comparison_DataDate] ON [stk_ah_comparison] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_ah_comparison]', N'U') AND [name] = N'IX_stk_ah_comparison_StockCode')
+CREATE INDEX [IX_stk_ah_comparison_StockCode] ON [dbo].[stk_ah_comparison] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_ah_comparison]', N'U') AND [name] = N'IX_stk_ah_comparison_DataDate')
+CREATE INDEX [IX_stk_ah_comparison_DataDate] ON [dbo].[stk_ah_comparison] ([DataDate]);

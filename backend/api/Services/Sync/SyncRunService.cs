@@ -19,11 +19,11 @@ public sealed class SyncRunService
     private readonly SyncJobRegistry _registry;
     private readonly SystemVariableService _variables;
     private readonly SyncRunCancellationRegistry _cancellations;
-    private readonly SqliteTableStatsService _tableStats;
+    private readonly TableStatsService _tableStats;
     private readonly ILogger<SyncRunService> _logger;
 
     public SyncRunService(AppDbContext db, SyncJobRegistry registry, SystemVariableService variables,
-        SyncRunCancellationRegistry cancellations, SqliteTableStatsService tableStats,
+        SyncRunCancellationRegistry cancellations, TableStatsService tableStats,
         ILogger<SyncRunService> logger)
     {
         _db = db;
@@ -192,7 +192,7 @@ public sealed class SyncRunService
 
         await _db.SaveChangesAsync();
 
-        // 数据监控页读 sqlite_stat1；成功后刷新对应数据集表的行数统计。
+        // 数据监控页读物化统计字段；成功后刷新对应数据集表的行数统计。
         if (success)
             await _tableStats.RefreshForJobAsync(job.JobKey);
     }
