@@ -11,8 +11,8 @@ CREATE TABLE IF NOT EXISTS [BaiduPanLinks] (
     [SortOrder] INTEGER NOT NULL DEFAULT 0,
     [ExpireAtUtc] TEXT NULL,
     [Remark] TEXT NULL,
-    -- 历史遗留列：EF Core 已不再读写，保留以兼容既有库与数据。
-    [CopyCount] INTEGER NULL,
+    -- 历史遗留列：EF Core 已不再读写，保留以兼容既有库与数据；NOT NULL DEFAULT 0 与线上库一致（QH-44）。
+    [CopyCount] INTEGER NOT NULL DEFAULT 0,
     [LastCopiedAtUtc] TEXT NULL,
     [CreatedAtUtc] TEXT NOT NULL,
     [UpdatedAtUtc] TEXT NOT NULL,
