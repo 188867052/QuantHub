@@ -48,6 +48,11 @@ public partial class Program
         // 登录失败退避（账号维度）与 RateLimiter（IP 维度）互补；缓存条目有上限，避免被随机邮箱撑爆内存。
         builder.Services.AddMemoryCache(options => options.SizeLimit = 10_000);
         builder.Services.AddSingleton<LoginThrottle>();
+        // QH-48：Redis 读缓存（数据 API 查询结果）。未配置连接串时退化为进程内内存缓存，Redis 异常时直查数据库。
+        builder.Services.Configure<CacheOptions>(builder.Configuration.GetSection(CacheOptions.SectionName));
+        builder.Services.AddSingleton<IAppCache>(provider => new RedisAppCache(
+            provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<CacheOptions>>().Value,
+            provider.GetRequiredService<ILogger<RedisAppCache>>()));
 
         builder.Services.AddControllers().AddJsonOptions(options =>
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))

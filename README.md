@@ -247,6 +247,7 @@ Swagger UI 地址为 `http://122.51.32.81:8080/swagger`，OpenAPI JSON 地址为
 - 生产环境通过 systemd 设置 `Database__Provider=SqlServer` 并在 `ConnectionStrings__Default` 配置 SQL Server 连接串；本地开发同样使用 SQL Server。
 - `appsettings.Development.json` 中的 JWT key 仅供本地开发使用；生产环境通过环境变量或密钥管理系统设置至少 32 字节的 `Jwt__Key`。
 - 首次管理员通过环境变量 `Bootstrap__AdminEmail` 配置；在服务器环境文件中设置该邮箱后重启 API。完成一次初始化后，可在管理后台分配其余账户和权限。
+- 数据 API（`/api/data/{key}/records`）查询结果支持 Redis 读缓存：在 `/etc/qdcdata/qdcdata.env` 配置 `Redis__ConnectionString`（如 `127.0.0.1:6379,password=***,abortConnect=false`）与 `DataApi__CacheTtlSeconds`（默认 30 秒，0 关闭）；未配置时退化为进程内内存缓存，Redis 不可用时自动直查数据库。同步任务成功后会递增缓存版本号使旧结果整体失效。
 - 登录令牌目前保存在浏览器 `localStorage`；已支持登录后自助修改密码，上线前仍应评估改用安全的 HttpOnly Cookie、限流、邮箱验证、密码找回和账户审计。
 - 样本记录为静态模拟数据。接入市场数据前，确认授权、数据口径、复权策略和更新 SLA。
 - 购买页与结算页的价格、套餐权益、订单均仅用于演示：不接入支付、不发货、不分配后台权限，也不会产生扣款。商品目录由 `backend/api/Models/OfferCatalog.cs` 定义，是服务端核价的唯一价格来源。

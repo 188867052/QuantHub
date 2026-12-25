@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using System.Data.Common;
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Authorization;
@@ -24,15 +26,21 @@ public abstract class DataApiControllerBase : ControllerBase
     private readonly AppDbContext db;
     private readonly ILogger logger;
     private readonly IConfiguration configuration;
+    private readonly IAppCache? cache;
 
-    protected DataApiControllerBase(AppDbContext db, ILogger logger, IConfiguration configuration)
+    protected DataApiControllerBase(
+        AppDbContext db, ILogger logger, IConfiguration configuration, IAppCache? cache = null)
     {
         this.db = db;
         this.logger = logger;
         this.configuration = configuration;
+        this.cache = cache;
     }
 
     private const int MaxLimit = 200;
+
+    /// <summary>数据 API 查询结果缓存 TTL 默认值（秒），配置项 DataApi:CacheTtlSeconds；0 表示关闭缓存。</summary>
+    private const int DefaultCacheTtlSeconds = 30;
 
     /// <summary>匿名调用（未登录）按来源 IP 统计的每日上限默认值，配置项 DataApi:AnonymousDailyLimit。</summary>
     private const int DefaultAnonymousDailyLimit = 20;
@@ -265,6 +273,8 @@ public abstract class DataApiControllerBase : ControllerBase
     /// <summary>
     /// 两个读取分支共用的查询执行：总数统计（快照优先）+ 分页读取 + 组装响应。
     /// 差异部分（列表达式、过滤条件、排序）由调用方构建后传入。
+    /// QH-48：同一查询（数据集 + 列 + 过滤条件 + 排序 + 条数）在 TTL 内命中 Redis 读缓存，
+    /// 不再重复执行 COUNT(*) 与大表分页查询；同步任务成功写入新数据后整组失效。
     /// </summary>
     private async Task<ActionResult<DataApiResult>> QueryRowsAsync(
         DbConnection connection,
@@ -278,31 +288,106 @@ public abstract class DataApiControllerBase : ControllerBase
         Stopwatch watch,
         CancellationToken cancellationToken)
     {
+        var ttl = ResolveCacheTtl();
+        CachedRows rows;
+        if (cache is not null && ttl > TimeSpan.Zero)
+        {
+            var cacheKey = BuildRowsCacheKey(doc.DatasetKey, effectiveLimit, columnList, where, parameters, orderBy);
+            rows = await cache.GetOrCreateAsync(
+                CacheScopes.Data,
+                cacheKey,
+                ttl,
+                ct => LoadRowsAsync(connection, doc.Table, effectiveLimit, columnList, fields, where, parameters, orderBy, ct),
+                cancellationToken);
+        }
+        else
+        {
+            rows = await LoadRowsAsync(
+                connection, doc.Table, effectiveLimit, columnList, fields, where, parameters, orderBy, cancellationToken);
+        }
+
+        return Ok(BuildResult(doc, effectiveLimit, fields, AsItemObjects(rows), rows.Total, watch));
+    }
+
+    /// <summary>实际查库：总数（无过滤读 sys.partitions 快照，有过滤精确 COUNT(*)）+ TOP N 分页读取。</summary>
+    private static async Task<CachedRows> LoadRowsAsync(
+        DbConnection connection,
+        string table,
+        int limit,
+        string columnList,
+        string[] fields,
+        string where,
+        IReadOnlyList<(string Name, object Value)> parameters,
+        string orderBy,
+        CancellationToken cancellationToken)
+    {
         var total = await ResolveRowCountAsync(
-            connection, doc.Table, parameters.Count > 0,
-            $"SELECT COUNT(*) FROM {Quote(doc.Table)}{where}", parameters, cancellationToken);
+            connection, table, parameters.Count > 0,
+            $"SELECT COUNT(*) FROM {Quote(table)}{where}", parameters, cancellationToken);
 
         using var command = connection.CreateCommand();
-        command.CommandText = $"SELECT TOP (@p_limit) {columnList} FROM {Quote(doc.Table)}{where} ORDER BY {orderBy}";
+        command.CommandText = $"SELECT TOP (@p_limit) {columnList} FROM {Quote(table)}{where} ORDER BY {orderBy}";
         BindParameters(command, parameters);
         var limitParameter = command.CreateParameter();
         limitParameter.ParameterName = "@p_limit";
-        limitParameter.Value = effectiveLimit;
+        limitParameter.Value = limit;
         command.Parameters.Add(limitParameter);
 
-        var items = new List<object?[]>();
+        var items = new List<string?[]>();
         using (var reader = await command.ExecuteReaderAsync(cancellationToken))
         {
             while (await reader.ReadAsync(cancellationToken))
             {
-                var row = new object?[fields.Length];
+                var row = new string?[fields.Length];
                 for (var i = 0; i < fields.Length; i++)
                     row[i] = ReadCell(reader, i);
                 items.Add(row);
             }
         }
-        return Ok(BuildResult(doc, effectiveLimit, fields, items, total, watch));
+        return new CachedRows(items.ToArray(), total);
     }
+
+    /// <summary>缓存 TTL（秒）：DataApi:CacheTtlSeconds，&lt;= 0 关闭缓存。</summary>
+    private TimeSpan ResolveCacheTtl()
+    {
+        var seconds = configuration.GetValue("DataApi:CacheTtlSeconds", DefaultCacheTtlSeconds);
+        return seconds > 0 ? TimeSpan.FromSeconds(seconds) : TimeSpan.Zero;
+    }
+
+    /// <summary>
+    /// 查询缓存键：数据集 + 条数 + 查询形态（列/排序/条件/参数）的 SHA-256 摘要，
+    /// 键短且不含用户输入原文，不会因 query string 顺序或特殊字符造成误命中/超长键。
+    /// </summary>
+    private static string BuildRowsCacheKey(
+        string datasetKey,
+        int limit,
+        string columnList,
+        string where,
+        IReadOnlyList<(string Name, object Value)> parameters,
+        string orderBy)
+    {
+        var canonical = new StringBuilder()
+            .Append(datasetKey).Append('\n')
+            .Append(columnList).Append('\n')
+            .Append(orderBy).Append('\n')
+            .Append(where);
+        foreach (var (name, value) in parameters)
+            canonical.Append('\n').Append(name).Append('=')
+                .Append(Convert.ToString(value, CultureInfo.InvariantCulture));
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical.ToString())));
+        return $"{datasetKey}:{limit}:{hash[..32]}";
+    }
+
+    private static IReadOnlyList<object?[]> AsItemObjects(CachedRows rows)
+    {
+        var result = new object?[rows.Items.Length][];
+        for (var i = 0; i < rows.Items.Length; i++)
+            result[i] = rows.Items[i]; // ReadCell 只产出 string/null，string?[] 协变为 object?[]。
+        return result;
+    }
+
+    /// <summary>缓存中的查询结果：单元格已字符串化，字段/总数与实时查询一致。</summary>
+    private sealed record CachedRows(string?[][] Items, long Total);
 
     /// <summary>
     /// 把读取结果写成 Excel：复用 ExecuteAsync 的配额/限流/读数据/调用记录，
@@ -446,7 +531,7 @@ public abstract class DataApiControllerBase : ControllerBase
     private static string NormalizeDateValue(string raw)
         => raw.Length == 10 && raw[4] == '-' && raw[7] == '-' ? raw.Replace("-", string.Empty) : raw;
 
-    private static object? ReadCell(System.Data.Common.DbDataReader reader, int index)
+    private static string? ReadCell(System.Data.Common.DbDataReader reader, int index)
     {
         if (reader.IsDBNull(index)) return null;
         var value = reader.GetValue(index);
