@@ -1,22 +1,28 @@
-CREATE TABLE IF NOT EXISTS [opt_mkt_d] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_opt_mkt_d] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [underlying_name] TEXT NULL,
-    [exchange] TEXT NULL,
-    [contract_num] TEXT NULL,
-    [total_amount] REAL NULL,
-    [total_vol] REAL NULL,
-    [call_vol] REAL NULL,
-    [put_vol] REAL NULL,
-    [put_call_vol_ratio] REAL NULL,
-    [oi_total] REAL NULL,
-    [oi_call] REAL NULL,
-    [oi_put] REAL NULL,
-    [put_call_oi_ratio] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[opt_mkt_d]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[opt_mkt_d] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [underlying_name] nvarchar(max) NULL,
+        [exchange] nvarchar(max) NULL,
+        [contract_num] nvarchar(max) NULL,
+        [total_amount] float NULL,
+        [total_vol] float NULL,
+        [call_vol] float NULL,
+        [put_vol] float NULL,
+        [put_call_vol_ratio] float NULL,
+        [oi_total] float NULL,
+        [oi_call] float NULL,
+        [oi_put] float NULL,
+        [put_call_oi_ratio] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_opt_mkt_d] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_opt_mkt_d_StockCode] ON [opt_mkt_d] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_opt_mkt_d_DataDate] ON [opt_mkt_d] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_mkt_d]', N'U') AND [name] = N'IX_opt_mkt_d_StockCode')
+CREATE INDEX [IX_opt_mkt_d_StockCode] ON [dbo].[opt_mkt_d] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_mkt_d]', N'U') AND [name] = N'IX_opt_mkt_d_DataDate')
+CREATE INDEX [IX_opt_mkt_d_DataDate] ON [dbo].[opt_mkt_d] ([DataDate]);

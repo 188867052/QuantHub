@@ -1,21 +1,27 @@
-CREATE TABLE IF NOT EXISTS [opt_daily] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_opt_daily] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [exchange] TEXT NULL,
-    [pre_settle] REAL NULL,
-    [pre_close] REAL NULL,
-    [open] REAL NULL,
-    [high] REAL NULL,
-    [low] REAL NULL,
-    [close] REAL NULL,
-    [settle] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [oi] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[opt_daily]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[opt_daily] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [exchange] nvarchar(max) NULL,
+        [pre_settle] float NULL,
+        [pre_close] float NULL,
+        [open] float NULL,
+        [high] float NULL,
+        [low] float NULL,
+        [close] float NULL,
+        [settle] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [oi] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_opt_daily] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_opt_daily_StockCode] ON [opt_daily] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_opt_daily_DataDate] ON [opt_daily] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_daily]', N'U') AND [name] = N'IX_opt_daily_StockCode')
+CREATE INDEX [IX_opt_daily_StockCode] ON [dbo].[opt_daily] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_daily]', N'U') AND [name] = N'IX_opt_daily_DataDate')
+CREATE INDEX [IX_opt_daily_DataDate] ON [dbo].[opt_daily] ([DataDate]);

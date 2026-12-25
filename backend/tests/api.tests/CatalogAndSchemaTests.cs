@@ -65,11 +65,11 @@ public class CatalogAndSchemaTests
         => Assert.Equal(expected, LixingerCompanyTableSchema.PhysicalColumn(field));
 
     [Theory]
-    [InlineData("int", "INTEGER")]
-    [InlineData("float", "REAL")]
-    [InlineData("str", "TEXT")]
-    [InlineData("date", "TEXT")]
-    public void SqlType_MapsApiTypeToSqliteType(string apiType, string expected)
+    [InlineData("int", "bigint")]
+    [InlineData("float", "float")]
+    [InlineData("str", "nvarchar(4000)")]
+    [InlineData("date", "nvarchar(4000)")]
+    public void SqlType_MapsApiTypeToSqlServerType(string apiType, string expected)
     {
         Assert.Equal(expected, TushareApiTableSchema.SqlType(apiType));
         Assert.Equal(expected, LixingerCompanyTableSchema.SqlType(apiType));

@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [slb_len] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_slb_len] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [ob] REAL NULL,
-    [auc_amount] REAL NULL,
-    [repo_amount] REAL NULL,
-    [repay_amount] REAL NULL,
-    [cb] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[slb_len]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[slb_len] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [ob] float NULL,
+        [auc_amount] float NULL,
+        [repo_amount] float NULL,
+        [repay_amount] float NULL,
+        [cb] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_slb_len] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_slb_len_StockCode] ON [slb_len] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_slb_len_DataDate] ON [slb_len] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[slb_len]', N'U') AND [name] = N'IX_slb_len_StockCode')
+CREATE INDEX [IX_slb_len_StockCode] ON [dbo].[slb_len] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[slb_len]', N'U') AND [name] = N'IX_slb_len_DataDate')
+CREATE INDEX [IX_slb_len_DataDate] ON [dbo].[slb_len] ([DataDate]);

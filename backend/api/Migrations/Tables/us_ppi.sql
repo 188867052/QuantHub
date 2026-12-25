@@ -1,13 +1,19 @@
-CREATE TABLE IF NOT EXISTS [us_ppi] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_us_ppi] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [category] TEXT NULL,
-    [unit] TEXT NULL,
-    [value] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[us_ppi]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[us_ppi] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [category] nvarchar(max) NULL,
+        [unit] nvarchar(max) NULL,
+        [value] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_us_ppi] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_us_ppi_StockCode] ON [us_ppi] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_us_ppi_DataDate] ON [us_ppi] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_ppi]', N'U') AND [name] = N'IX_us_ppi_StockCode')
+CREATE INDEX [IX_us_ppi_StockCode] ON [dbo].[us_ppi] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_ppi]', N'U') AND [name] = N'IX_us_ppi_DataDate')
+CREATE INDEX [IX_us_ppi_DataDate] ON [dbo].[us_ppi] ([DataDate]);

@@ -1,25 +1,31 @@
-CREATE TABLE IF NOT EXISTS [fut_trade_param_gfe] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_trade_param_gfe] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [exchange] TEXT NULL,
-    [trade_type] TEXT NULL,
-    [type] TEXT NULL,
-    [spec_buy_rate] REAL NULL,
-    [spec_buy] REAL NULL,
-    [hedge_buy_rate] REAL NULL,
-    [hedge_buy] REAL NULL,
-    [rise_limit_rate] REAL NULL,
-    [rise_limit] REAL NULL,
-    [fall_limit] REAL NULL,
-    [agent_tot_buy_posi_quota] REAL NULL,
-    [self_tot_buy_posi_quota] REAL NULL,
-    [client_buy_posi_quota] REAL NULL,
-    [self_tot_buy_ser_limit] REAL NULL,
-    [client_buy_ser_limit] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_trade_param_gfe]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_trade_param_gfe] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [exchange] nvarchar(max) NULL,
+        [trade_type] nvarchar(max) NULL,
+        [type] nvarchar(max) NULL,
+        [spec_buy_rate] float NULL,
+        [spec_buy] float NULL,
+        [hedge_buy_rate] float NULL,
+        [hedge_buy] float NULL,
+        [rise_limit_rate] float NULL,
+        [rise_limit] float NULL,
+        [fall_limit] float NULL,
+        [agent_tot_buy_posi_quota] float NULL,
+        [self_tot_buy_posi_quota] float NULL,
+        [client_buy_posi_quota] float NULL,
+        [self_tot_buy_ser_limit] float NULL,
+        [client_buy_ser_limit] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_trade_param_gfe] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_trade_param_gfe_StockCode] ON [fut_trade_param_gfe] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_trade_param_gfe_DataDate] ON [fut_trade_param_gfe] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_trade_param_gfe]', N'U') AND [name] = N'IX_fut_trade_param_gfe_StockCode')
+CREATE INDEX [IX_fut_trade_param_gfe_StockCode] ON [dbo].[fut_trade_param_gfe] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_trade_param_gfe]', N'U') AND [name] = N'IX_fut_trade_param_gfe_DataDate')
+CREATE INDEX [IX_fut_trade_param_gfe_DataDate] ON [dbo].[fut_trade_param_gfe] ([DataDate]);

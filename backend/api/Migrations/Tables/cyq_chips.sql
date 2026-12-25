@@ -1,12 +1,18 @@
-CREATE TABLE IF NOT EXISTS [cyq_chips] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_cyq_chips] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [price] REAL NULL,
-    [percent] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[cyq_chips]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[cyq_chips] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [price] float NULL,
+        [percent] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_cyq_chips] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_cyq_chips_StockCode] ON [cyq_chips] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_cyq_chips_DataDate] ON [cyq_chips] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cyq_chips]', N'U') AND [name] = N'IX_cyq_chips_StockCode')
+CREATE INDEX [IX_cyq_chips_StockCode] ON [dbo].[cyq_chips] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cyq_chips]', N'U') AND [name] = N'IX_cyq_chips_DataDate')
+CREATE INDEX [IX_cyq_chips_DataDate] ON [dbo].[cyq_chips] ([DataDate]);

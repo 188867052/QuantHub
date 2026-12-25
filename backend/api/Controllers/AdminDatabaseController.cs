@@ -1,8 +1,9 @@
 using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using QuantHub.Api.Infrastructure;
 using QuantHub.Api.Security;
 using QuantHub.Api.Services.Sync;
@@ -11,13 +12,13 @@ namespace QuantHub.Api.Controllers;
 
 /// <summary>
 /// 只读数据库浏览：列出所有表并分页查看表数据，支持按当前搜索/排序导出整表为 Excel。
-/// 只执行 SELECT / PRAGMA，表名经白名单与正则双重校验，杜绝注入与任何写操作。
+/// 只执行 SELECT，表名经白名单与正则双重校验，杜绝注入与任何写操作。
 /// </summary>
 [ApiController]
 [Route("api/admin/database")]
 [RequirePermission("database.view")]
 public sealed class AdminDatabaseController(
-    IConfiguration configuration, SqliteTableStatsService tableStats) : ControllerBase
+    IConfiguration configuration, TableStatsService tableStats) : ControllerBase
 {
     private static readonly Regex TableNamePattern = new("^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled);
     private static readonly Regex IsoDateTimePattern = new(
@@ -36,26 +37,25 @@ public sealed class AdminDatabaseController(
     // 单次导出上限：防止大表一次性写入 Excel 占满内存；超过时截断并在响应头告知前端。
     private const int MaxExportRows = 50_000;
 
-    private string ConnectionString => configuration.GetConnectionString("Default") ?? "Data Source=qdcdata.db";
+    private string ConnectionString => configuration.GetConnectionString("Default")
+        ?? "Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False";
 
     [HttpGet("tables")]
     public async Task<ActionResult<DatabaseTablesDto>> ListTables(CancellationToken ct)
     {
-        await using var connection = new SqliteConnection(ConnectionString);
+        await using var connection = new SqlConnection(ConnectionString);
         await connection.OpenAsync(ct);
 
         var tables = new List<DatabaseTableDto>();
         await using (var cmd = connection.CreateCommand())
         {
-            cmd.CommandText = "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name";
+            cmd.CommandText = "SELECT [name] FROM sys.tables ORDER BY [name]";
             await using var reader = await cmd.ExecuteReaderAsync(ct);
             while (await reader.ReadAsync(ct))
                 tables.Add(new DatabaseTableDto(reader.GetString(0), 0, 0));
         }
 
-        // 行数读 sqlite_stat1（ANALYZE 快照）：一次系统表查询即可覆盖全部表，
-        // 取代对 300+ 张表逐张 COUNT(*) 全表扫描（stk_rewards 118 万行等大表是主要慢源）。
-        // 列数只在 DDL 时变化，按 schema_version 缓存全库列数，命中时零 pragma 查询。
+        // 行数与列数均从 SQL Server 系统目录读取，避免对 300+ 张表逐张 COUNT(*)。
         var rowCounts = await tableStats.GetRowCountsAsync(tables.Select(t => t.Name), ct);
         var columnCounts = await tableStats.GetColumnCountsAsync(tables.Select(t => t.Name), ct);
         foreach (var table in tables)
@@ -67,17 +67,14 @@ public sealed class AdminDatabaseController(
         return Ok(new DatabaseTablesDto(tables, tables.Count));
     }
 
-    /// <summary>
-    /// 读取指定表的 DDL：CREATE TABLE 语句与该表的用户索引定义（来自 sqlite_master.sql）。
-    /// 系统自动索引没有 SQL（值为 NULL），天然被过滤。
-    /// </summary>
+    /// <summary>读取指定表的 DDL：CREATE TABLE 与用户索引定义（从 SQL Server 系统目录重建）。</summary>
     [HttpGet("tables/{tableName}/ddl")]
     public async Task<ActionResult<DatabaseDdlDto>> GetDdl(string tableName, CancellationToken ct)
     {
         if (!IsValidTableName(tableName))
             return BadRequest(new { message = "无效的表名。" });
 
-        await using var connection = new SqliteConnection(ConnectionString);
+        await using var connection = new SqlConnection(ConnectionString);
         await connection.OpenAsync(ct);
 
         if (!await TableExistsAsync(connection, tableName, ct))
@@ -87,85 +84,102 @@ public sealed class AdminDatabaseController(
         return Ok(new DatabaseDdlDto(tableName, ddl?.CreateSql ?? string.Empty, ddl?.Indexes ?? []));
     }
 
-    /// <summary>从 sqlite_master 读取建表语句与用户索引 DDL，供接口与测试共用。</summary>
+    /// <summary>从 SQL Server 系统目录重建建表语句与用户索引 DDL，供接口与测试共用。</summary>
     internal static async Task<(string CreateSql, List<string> Indexes)?> ReadDdlAsync(
-        SqliteConnection connection, string tableName, CancellationToken ct)
+        SqlConnection connection, string tableName, CancellationToken ct)
     {
-        string? createSql = null;
+        var columns = new List<string>();
+        await using (var cmd = connection.CreateCommand())
+        {
+            cmd.CommandText = """
+                SELECT c.[name], ty.[name], c.[max_length], c.[precision], c.[scale],
+                       c.[is_nullable], c.[is_identity], dc.[definition]
+                FROM sys.columns c
+                JOIN sys.types ty ON ty.[user_type_id] = c.[user_type_id]
+                LEFT JOIN sys.default_constraints dc ON dc.[parent_object_id] = c.[object_id] AND dc.[parent_column_id] = c.[column_id]
+                WHERE c.[object_id] = OBJECT_ID(@name, N'U')
+                ORDER BY c.[column_id];
+                """;
+            cmd.Parameters.AddWithValue("@name", $"[dbo].[{tableName}]");
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                var col = reader.GetString(0);
+                var type = reader.GetString(1);
+                var maxLen = reader.GetInt16(2);
+                var precision = reader.GetByte(3);
+                var scale = reader.GetByte(4);
+                var nullable = reader.GetBoolean(5);
+                var identity = reader.GetBoolean(6);
+                var defaultExpr = reader.IsDBNull(7) ? null : reader.GetString(7);
+
+                var sqlType = type switch
+                {
+                    "nvarchar" or "nchar" => $"{type}({(maxLen == -1 ? "max" : (maxLen / 2).ToString(CultureInfo.InvariantCulture))})",
+                    "varchar" or "char" => $"{type}({(maxLen == -1 ? "max" : maxLen.ToString(CultureInfo.InvariantCulture))})",
+                    "varbinary" or "binary" => $"{type}({(maxLen == -1 ? "max" : maxLen.ToString(CultureInfo.InvariantCulture))})",
+                    "decimal" or "numeric" => $"{type}({precision},{scale})",
+                    "datetime2" or "datetimeoffset" or "time" => $"{type}({scale})",
+                    _ => type
+                };
+                var line = new StringBuilder($"    [{col}] {sqlType}");
+                if (identity) line.Append(" IDENTITY(1,1)");
+                line.Append(nullable ? " NULL" : " NOT NULL");
+                if (defaultExpr is not null) line.Append(" DEFAULT ").Append(defaultExpr);
+                columns.Add(line.ToString());
+            }
+        }
+        if (columns.Count == 0) return null;
+
+        var pkColumns = new List<string>();
+        await using (var cmd = connection.CreateCommand())
+        {
+            cmd.CommandText = """
+                SELECT c.[name]
+                FROM sys.index_columns ic
+                JOIN sys.columns c ON c.[object_id] = ic.[object_id] AND c.[column_id] = ic.[column_id]
+                WHERE ic.[object_id] = OBJECT_ID(@name, N'U') AND ic.[is_included_column] = 0
+                  AND ic.[index_id] = (SELECT i.[index_id] FROM sys.indexes i
+                                       WHERE i.[object_id] = ic.[object_id] AND i.[is_primary_key] = 1)
+                ORDER BY ic.[key_ordinal];
+                """;
+            cmd.Parameters.AddWithValue("@name", $"[dbo].[{tableName}]");
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct)) pkColumns.Add($"[{reader.GetString(0)}]");
+        }
+        if (pkColumns.Count > 0)
+            columns.Add($"    CONSTRAINT [PK_{tableName}] PRIMARY KEY ({string.Join(", ", pkColumns)})");
+
+        var createSql = $"CREATE TABLE [dbo].[{tableName}] (\n{string.Join(",\n", columns)}\n);";
+
         var indexes = new List<string>();
-        await using var cmd = connection.CreateCommand();
-        cmd.CommandText = """
-            SELECT type, sql FROM sqlite_master
-            WHERE tbl_name = @name AND type IN ('table', 'index') AND sql IS NOT NULL
-            ORDER BY CASE type WHEN 'table' THEN 0 ELSE 1 END, name
-            """;
-        var parameter = cmd.CreateParameter();
-        parameter.ParameterName = "@name";
-        parameter.Value = tableName;
-        cmd.Parameters.Add(parameter);
-
-        await using var reader = await cmd.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct))
+        await using (var cmd = connection.CreateCommand())
         {
-            var sql = reader.GetString(1);
-            if (string.Equals(reader.GetString(0), "table", StringComparison.Ordinal))
-                createSql = NormalizeIdentifierQuotes(sql);
-            else
-                indexes.Add(NormalizeIdentifierQuotes(sql));
-        }
-        return createSql is null ? null : (createSql, indexes);
-    }
-
-    /// <summary>
-    /// 把 DDL 中的双引号标识符统一为方括号，与 Tables 脚本风格一致。
-    /// sqlite_master 里 EF Core 建的表用双引号（如 "Users"），迁移脚本建的表用方括号（如 [Users]），
-    /// 两者在 SQLite 中语义等价。仅转换双引号包裹的标识符，跳过单引号字符串字面量（如 DEFAULT 'a"b'）。
-    /// </summary>
-    internal static string NormalizeIdentifierQuotes(string sql)
-    {
-        var sb = new System.Text.StringBuilder(sql.Length);
-        for (var i = 0; i < sql.Length; i++)
-        {
-            var c = sql[i];
-            if (c == '\'')
+            cmd.CommandText = """
+                SELECT i.[name], i.[is_unique], i.[filter_definition],
+                       STUFF((SELECT ', ' + QUOTENAME(c.[name])
+                              FROM sys.index_columns ic
+                              JOIN sys.columns c ON c.[object_id] = ic.[object_id] AND c.[column_id] = ic.[column_id]
+                              WHERE ic.[object_id] = i.[object_id] AND ic.[index_id] = i.[index_id] AND ic.[is_included_column] = 0
+                              ORDER BY ic.[key_ordinal]
+                              FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS [cols]
+                FROM sys.indexes i
+                WHERE i.[object_id] = OBJECT_ID(@name, N'U')
+                  AND i.[is_primary_key] = 0 AND i.[is_unique_constraint] = 0 AND i.[name] IS NOT NULL
+                ORDER BY i.[name];
+                """;
+            cmd.Parameters.AddWithValue("@name", $"[dbo].[{tableName}]");
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
             {
-                // 字符串字面量：原样复制到配对的单引号（含 '' 转义）。
-                sb.Append(c);
-                i++;
-                while (i < sql.Length)
-                {
-                    sb.Append(sql[i]);
-                    if (sql[i] == '\'')
-                    {
-                        if (i + 1 < sql.Length && sql[i + 1] == '\'') { sb.Append(sql[i + 1]); i++; }
-                        else break;
-                    }
-                    i++;
-                }
-            }
-            else if (c == '"')
-            {
-                // 双引号标识符：转为方括号，内容里的 "" 转义原样保留。
-                sb.Append('[');
-                i++;
-                while (i < sql.Length)
-                {
-                    if (sql[i] == '"')
-                    {
-                        if (i + 1 < sql.Length && sql[i + 1] == '"') { sb.Append('"'); sb.Append('"'); i++; }
-                        else break;
-                    }
-                    sb.Append(sql[i]);
-                    i++;
-                }
-                sb.Append(']');
-            }
-            else
-            {
-                sb.Append(c);
+                var name = reader.GetString(0);
+                var unique = reader.GetBoolean(1);
+                var filter = reader.IsDBNull(2) ? string.Empty : " WHERE " + reader.GetString(2);
+                var cols = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
+                indexes.Add($"CREATE {(unique ? "UNIQUE " : string.Empty)}INDEX [{name}] ON [dbo].[{tableName}] ({cols}){filter};");
             }
         }
-        return sb.ToString();
+        return (createSql, indexes);
     }
 
     [HttpGet("tables/{tableName}/rows")]
@@ -181,7 +195,7 @@ public sealed class AdminDatabaseController(
         if (!IsValidTableName(tableName))
             return BadRequest(new { message = "无效的表名。" });
 
-        await using var connection = new SqliteConnection(ConnectionString);
+        await using var connection = new SqlConnection(ConnectionString);
         await connection.OpenAsync(ct);
 
         if (!await TableExistsAsync(connection, tableName, ct))
@@ -196,7 +210,7 @@ public sealed class AdminDatabaseController(
         var total = 0;
         await using (var countCmd = connection.CreateCommand())
         {
-            countCmd.CommandText = $"SELECT COUNT(*) FROM [{tableName}]{where}";
+            countCmd.CommandText = $"SELECT COUNT(*) FROM [dbo].[{tableName}]{where}";
             AddSearchParameter(countCmd, searchFilter);
             total = Convert.ToInt32(await countCmd.ExecuteScalarAsync(ct));
         }
@@ -205,16 +219,10 @@ public sealed class AdminDatabaseController(
         var rows = new List<Dictionary<string, object?>>();
         await using (var cmd = connection.CreateCommand())
         {
-            cmd.CommandText = $"SELECT * FROM [{tableName}]{where} ORDER BY {orderBy} LIMIT @take OFFSET @skip";
+            cmd.CommandText = $"SELECT * FROM [dbo].[{tableName}]{where} ORDER BY {orderBy} OFFSET @skip ROWS FETCH NEXT @take ROWS ONLY";
             AddSearchParameter(cmd, searchFilter);
-            var take = cmd.CreateParameter();
-            take.ParameterName = "@take";
-            take.Value = pageSize;
-            cmd.Parameters.Add(take);
-            var skip = cmd.CreateParameter();
-            skip.ParameterName = "@skip";
-            skip.Value = (page - 1) * pageSize;
-            cmd.Parameters.Add(skip);
+            cmd.Parameters.AddWithValue("@take", pageSize);
+            cmd.Parameters.AddWithValue("@skip", (page - 1) * pageSize);
 
             await using var reader = await cmd.ExecuteReaderAsync(ct);
             while (await reader.ReadAsync(ct))
@@ -261,7 +269,7 @@ public sealed class AdminDatabaseController(
         if (!IsValidTableName(tableName))
             return BadRequest(new { message = "无效的表名。" });
 
-        await using var connection = new SqliteConnection(ConnectionString);
+        await using var connection = new SqlConnection(ConnectionString);
         await connection.OpenAsync(ct);
 
         if (!await TableExistsAsync(connection, tableName, ct))
@@ -274,7 +282,7 @@ public sealed class AdminDatabaseController(
         var total = 0;
         await using (var countCmd = connection.CreateCommand())
         {
-            countCmd.CommandText = $"SELECT COUNT(*) FROM [{tableName}]{where}";
+            countCmd.CommandText = $"SELECT COUNT(*) FROM [dbo].[{tableName}]{where}";
             AddSearchParameter(countCmd, searchFilter);
             total = Convert.ToInt32(await countCmd.ExecuteScalarAsync(ct));
         }
@@ -285,25 +293,16 @@ public sealed class AdminDatabaseController(
             workbook, tableName, columns.Select(c => c.Name).ToArray());
 
         var isSystemVariables = tableName.Equals("SystemVariables", StringComparison.OrdinalIgnoreCase);
-        var secretFlagIndex = isSystemVariables
-            ? FindColumn(columns, "IsSecret")
-            : -1;
-        var secretValueIndex = isSystemVariables
-            ? FindColumn(columns, "VariableValue")
-            : -1;
+        var secretFlagIndex = isSystemVariables ? FindColumn(columns, "IsSecret") : -1;
+        var secretValueIndex = isSystemVariables ? FindColumn(columns, "VariableValue") : -1;
 
         var lastRow = 1;
         await using (var cmd = connection.CreateCommand())
         {
-            cmd.CommandText = $"SELECT * FROM [{tableName}]{where} ORDER BY {orderBy} LIMIT @take";
+            cmd.CommandText = $"SELECT TOP (@take) * FROM [dbo].[{tableName}]{where} ORDER BY {orderBy}";
             AddSearchParameter(cmd, searchFilter);
-            var take = cmd.CreateParameter();
-            take.ParameterName = "@take";
-            take.Value = MaxExportRows;
-            cmd.Parameters.Add(take);
+            cmd.Parameters.AddWithValue("@take", MaxExportRows);
 
-            // SQLite 是本地同步读取：一次性把整行物化到数组，避免逐单元格 await
-            // IsDBNullAsync/GetValue 产生数万次异步状态机开销（导出 5 万行时尤其明显）。
             await using var reader = await cmd.ExecuteReaderAsync(ct);
             var values = new object?[columns.Count];
             while (await reader.ReadAsync(ct))
@@ -333,8 +332,6 @@ public sealed class AdminDatabaseController(
             }
         }
 
-        // 直接把流交给 FileStreamResult，避免 ToArray() 再复制一份完整工作簿；
-        // 流由框架在响应结束后释放，这里只负责在异常时回收。
         var stream = ExcelExport.Save(workbook, sheet, columns.Count, widths, lastRow);
 
         Response.Headers["X-Export-Rows"] = exportRows.ToString(CultureInfo.InvariantCulture);
@@ -346,21 +343,41 @@ public sealed class AdminDatabaseController(
         return File(stream, ExcelExport.ContentType, fileName);
     }
 
-    private static async Task<List<ColumnInfo>> LoadColumnsAsync(SqliteConnection connection, string tableName, CancellationToken ct)
+    private static async Task<List<ColumnInfo>> LoadColumnsAsync(SqlConnection connection, string tableName, CancellationToken ct)
     {
         var columns = new List<ColumnInfo>();
         await using var cmd = connection.CreateCommand();
-        cmd.CommandText = $"PRAGMA table_info([{tableName}])";
+        cmd.CommandText = """
+            SELECT c.[name], ty.[name], c.[max_length], c.[is_nullable],
+                   CASE WHEN pk.[column_id] IS NOT NULL THEN 1 ELSE 0 END AS [is_pk]
+            FROM sys.columns c
+            JOIN sys.types ty ON ty.[user_type_id] = c.[user_type_id]
+            LEFT JOIN (
+                SELECT ic.[object_id], ic.[column_id]
+                FROM sys.index_columns ic
+                JOIN sys.indexes i ON i.[object_id] = ic.[object_id] AND i.[index_id] = ic.[index_id]
+                WHERE i.[is_primary_key] = 1
+            ) pk ON pk.[object_id] = c.[object_id] AND pk.[column_id] = c.[column_id]
+            WHERE c.[object_id] = OBJECT_ID(@name, N'U')
+            ORDER BY c.[column_id];
+            """;
+        cmd.Parameters.AddWithValue("@name", $"[dbo].[{tableName}]");
         await using var reader = await cmd.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
         {
-            var type = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
-            columns.Add(new ColumnInfo(reader.GetString(1), type, reader.GetInt32(5) > 0));
+            var type = reader.GetString(1);
+            var maxLen = reader.GetInt16(2);
+            var displayType = type is "nvarchar" or "nchar" && maxLen != -1
+                ? $"{type}({maxLen / 2})"
+                : type is "varchar" or "char" or "varbinary" or "binary" && maxLen != -1
+                    ? $"{type}({maxLen})"
+                    : type;
+            columns.Add(new ColumnInfo(reader.GetString(0), displayType, reader.GetInt32(3) == 1));
         }
         return columns;
     }
 
-    /// <summary>按搜索词生成 WHERE（字段搜索，参数化），按排序列生成 ORDER BY（列名来自 PRAGMA 白名单）。</summary>
+    /// <summary>按搜索词生成 WHERE（参数化），按排序列生成 ORDER BY（列名来自系统目录白名单）。</summary>
     private static (string Where, string OrderBy) BuildFilterAndOrder(
         IReadOnlyList<ColumnInfo> columns,
         string searchFilter,
@@ -370,21 +387,20 @@ public sealed class AdminDatabaseController(
         var where = string.Empty;
         if (searchFilter.Length > 0)
         {
-            var clauses = columns.Select(c => $"CAST([{c.Name}] AS TEXT) LIKE @search");
+            var clauses = columns.Select(c => $"CAST([{c.Name}] AS nvarchar(max)) LIKE @search");
             where = " WHERE " + string.Join(" OR ", clauses);
         }
 
-        // 排序：列名必须来自 PRAGMA 白名单，方向只允许 asc/desc；追加主键保证分页/导出顺序稳定。
+        // 排序：列名必须来自系统目录白名单，方向只允许 asc/desc；追加主键保证分页/导出顺序稳定。
         var pkColumns = columns.Where(c => c.IsPrimaryKey).Select(c => $"[{c.Name}]").ToList();
-        var stableTail = pkColumns.Count > 0 ? string.Join(", ", pkColumns) : "rowid";
+        var stableTail = pkColumns.Count > 0 ? string.Join(", ", pkColumns) : $"[{columns[0].Name}]";
         var sortColumn = columns.FirstOrDefault(
             c => string.Equals(c.Name, sortBy?.Trim(), StringComparison.OrdinalIgnoreCase));
         string orderBy;
         if (sortColumn != null)
         {
             var direction = string.Equals(sortDir, "desc", StringComparison.OrdinalIgnoreCase) ? "DESC" : "ASC";
-            var collate = IsTextColumn(sortColumn.Type) ? " COLLATE NOCASE" : string.Empty;
-            orderBy = $"[{sortColumn.Name}]{collate} {direction}, {stableTail}";
+            orderBy = $"[{sortColumn.Name}] {direction}, {stableTail}";
         }
         else
         {
@@ -401,7 +417,6 @@ public sealed class AdminDatabaseController(
         return -1;
     }
 
-    // 布尔/整数/浮点写为数值，文本原样写入；返回显示宽度（用于估算列宽），空值返回 0。
     private static int WriteCell(IXLCell cell, object? value)
     {
         switch (value)
@@ -427,6 +442,12 @@ public sealed class AdminDatabaseController(
             case decimal amount:
                 cell.Value = (double)amount;
                 return amount.ToString("0.############", CultureInfo.InvariantCulture).Length;
+            case DateTime dt:
+                cell.Value = dt;
+                return 19;
+            case DateTimeOffset dto:
+                cell.Value = dto.UtcDateTime;
+                return 19;
             default:
                 var fallback = Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
                 cell.Value = fallback;
@@ -446,22 +467,13 @@ public sealed class AdminDatabaseController(
 
         if (key.EndsWith("AtUtc", StringComparison.OrdinalIgnoreCase))
         {
-            // SQLite 中 *AtUtc 以无时区字符串存储（UTC）；带 Z/偏移的按原偏移换算。
             if (!DateTime.TryParse(text, CultureInfo.InvariantCulture,
                     DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var utc))
                 return text;
             return BeijingTime.FromUtc(utc).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
         }
-        if (time == "00:00:00")
-        {
-            // 非 *AtUtc 的 ISO 时间戳，时间恰好是 00:00:00（如 1991-04-03T00:00:00+08:00）只保留日期。
-            return date;
-        }
-        if (match.Groups["time"].Success)
-        {
-            // 带有效时分的 ISO 时间戳保留可读的日期时间。
-            return $"{date} {time}";
-        }
+        if (time == "00:00:00") return date;
+        if (match.Groups["time"].Success) return $"{date} {time}";
         return text;
     }
 
@@ -471,8 +483,18 @@ public sealed class AdminDatabaseController(
         {
             foreach (var key in row.Keys.ToList())
             {
-                if (row[key] is not string text || text.Length == 0) continue;
-                row[key] = FormatDisplayValue(key, text);
+                var value = row[key];
+                if (value is DateTime dt)
+                    row[key] = key.EndsWith("AtUtc", StringComparison.OrdinalIgnoreCase)
+                        ? BeijingTime.FromUtc(dt.Kind == DateTimeKind.Utc ? dt : DateTime.SpecifyKind(dt, DateTimeKind.Utc))
+                            .ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                        : dt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                else if (value is DateTimeOffset dto)
+                    row[key] = key.EndsWith("AtUtc", StringComparison.OrdinalIgnoreCase)
+                        ? BeijingTime.FromUtc(dto.UtcDateTime).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                        : dto.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                else if (value is string text && text.Length > 0)
+                    row[key] = FormatDisplayValue(key, text);
             }
         }
     }
@@ -481,16 +503,13 @@ public sealed class AdminDatabaseController(
     {
         if (string.IsNullOrWhiteSpace(type)) return true;
         var upper = type.ToUpperInvariant();
-        return upper.Contains("CHAR") || upper.Contains("CLOB") || upper.Contains("TEXT");
+        return upper.Contains("CHAR") || upper.Contains("TEXT");
     }
 
-    private static void AddSearchParameter(SqliteCommand cmd, string searchFilter)
+    private static void AddSearchParameter(SqlCommand cmd, string searchFilter)
     {
         if (searchFilter.Length == 0) return;
-        var parameter = cmd.CreateParameter();
-        parameter.ParameterName = "@search";
-        parameter.Value = $"%{searchFilter}%";
-        cmd.Parameters.Add(parameter);
+        cmd.Parameters.AddWithValue("@search", $"%{searchFilter}%");
     }
 
     private static void ApplyMasking(string tableName, List<Dictionary<string, object?>> rows)
@@ -513,17 +532,13 @@ public sealed class AdminDatabaseController(
 
     private static bool IsValidTableName(string name)
         => !string.IsNullOrWhiteSpace(name)
-           && TableNamePattern.IsMatch(name)
-           && !name.StartsWith("sqlite_", StringComparison.OrdinalIgnoreCase);
+           && TableNamePattern.IsMatch(name);
 
-    private static async Task<bool> TableExistsAsync(SqliteConnection connection, string tableName, CancellationToken ct)
+    private static async Task<bool> TableExistsAsync(SqlConnection connection, string tableName, CancellationToken ct)
     {
         await using var cmd = connection.CreateCommand();
-        cmd.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=@name";
-        var parameter = cmd.CreateParameter();
-        parameter.ParameterName = "@name";
-        parameter.Value = tableName;
-        cmd.Parameters.Add(parameter);
+        cmd.CommandText = "SELECT CASE WHEN OBJECT_ID(@name, N'U') IS NULL THEN 0 ELSE 1 END";
+        cmd.Parameters.AddWithValue("@name", $"[dbo].[{tableName}]");
         return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct)) > 0;
     }
 

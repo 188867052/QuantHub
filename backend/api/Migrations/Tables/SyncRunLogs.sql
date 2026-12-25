@@ -1,10 +1,15 @@
-CREATE TABLE IF NOT EXISTS [SyncRunLogs] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_SyncRunLogs] PRIMARY KEY AUTOINCREMENT,
-    [RunId] INTEGER NOT NULL,
-    [Level] TEXT NOT NULL,
-    [Message] TEXT NOT NULL,
-    [CreatedAtUtc] TEXT NOT NULL,
-    CONSTRAINT [FK_SyncRunLogs_SyncRuns_RunId] FOREIGN KEY ([RunId]) REFERENCES [SyncRuns] ([Id]) ON DELETE CASCADE
-);
+IF OBJECT_ID(N'[dbo].[SyncRunLogs]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[SyncRunLogs] (
+        [Id] bigint IDENTITY(1,1) NOT NULL,
+        [RunId] bigint NOT NULL,
+        [Level] nvarchar(8) NOT NULL,
+        [Message] nvarchar(4000) NOT NULL,
+        [CreatedAtUtc] datetime2 NOT NULL,
+        CONSTRAINT [FK_SyncRunLogs_SyncRuns_RunId] FOREIGN KEY ([RunId]) REFERENCES [dbo].[SyncRuns] ([Id]) ON DELETE CASCADE,
+        CONSTRAINT [PK_SyncRunLogs] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_SyncRunLogs_RunId_Id] ON [SyncRunLogs] ([RunId], [Id]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[SyncRunLogs]', N'U') AND [name] = N'IX_SyncRunLogs_RunId_Id')
+CREATE INDEX [IX_SyncRunLogs_RunId_Id] ON [dbo].[SyncRunLogs] ([RunId], [Id]);

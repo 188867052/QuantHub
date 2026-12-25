@@ -36,7 +36,7 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper, ApiLogW
         var (sortField, descending) = NormalizeSort(sortBy, sortDir);
         var ordered = ApplyOrder(query, sortField, descending);
 
-        // 四个聚合值合并为一次往返：SQLite 把条件 Count 翻译成 SUM(CASE WHEN ...)，
+        // 四个聚合值合并为一次往返：SQL Server 把条件 Count 翻译成 SUM(CASE WHEN ...)，
         // 相比原先四次独立 COUNT/AVERAGE 查询，减少三次数据库往返。
         var todayStartMs = BeijingTime.TodayStartMs;
         var stats = await query
@@ -53,7 +53,7 @@ public sealed class AdminLogsController(AppDbContext db, IMapper mapper, ApiLogW
         var failedCalls = stats?.Failed ?? 0;
         var averageDuration = stats?.Average ?? 0;
         var callsToday = stats?.Today ?? 0;
-        // Grouping is done in memory over the most recent rows: SQLite cannot translate
+        // Grouping is done in memory over the most recent rows: SQL Server cannot translate
         // a GroupBy key built from COALESCE(RouteTemplate, Path).
         var recentEndpoints = await query
             .OrderByDescending(x => x.Id)

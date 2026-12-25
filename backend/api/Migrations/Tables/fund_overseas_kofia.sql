@@ -1,19 +1,25 @@
-CREATE TABLE IF NOT EXISTS [fund_overseas_kofia] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fund_overseas_kofia] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [cis_type] TEXT NULL,
-    [public_private] TEXT NULL,
-    [fund_type] TEXT NULL,
-    [overseas_fund_count] REAL NULL,
-    [overseas_aum] REAL NULL,
-    [overseas_nav] REAL NULL,
-    [mixed_fund_count] REAL NULL,
-    [mixed_aum] REAL NULL,
-    [mixed_nav] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fund_overseas_kofia]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fund_overseas_kofia] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [cis_type] nvarchar(max) NULL,
+        [public_private] nvarchar(max) NULL,
+        [fund_type] nvarchar(max) NULL,
+        [overseas_fund_count] float NULL,
+        [overseas_aum] float NULL,
+        [overseas_nav] float NULL,
+        [mixed_fund_count] float NULL,
+        [mixed_aum] float NULL,
+        [mixed_nav] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fund_overseas_kofia] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fund_overseas_kofia_StockCode] ON [fund_overseas_kofia] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fund_overseas_kofia_DataDate] ON [fund_overseas_kofia] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fund_overseas_kofia]', N'U') AND [name] = N'IX_fund_overseas_kofia_StockCode')
+CREATE INDEX [IX_fund_overseas_kofia_StockCode] ON [dbo].[fund_overseas_kofia] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fund_overseas_kofia]', N'U') AND [name] = N'IX_fund_overseas_kofia_DataDate')
+CREATE INDEX [IX_fund_overseas_kofia_DataDate] ON [dbo].[fund_overseas_kofia] ([DataDate]);

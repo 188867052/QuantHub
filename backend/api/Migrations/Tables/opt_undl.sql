@@ -1,31 +1,37 @@
-CREATE TABLE IF NOT EXISTS [opt_undl] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_opt_undl] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [undl_code] TEXT NULL,
-    [ulacode] TEXT NULL,
-    [undl_name] TEXT NULL,
-    [opt_name] TEXT NULL,
-    [effect_date] TEXT NULL,
-    [out_date] TEXT NULL,
-    [exchange] TEXT NULL,
-    [call_put] TEXT NULL,
-    [opt_type] TEXT NULL,
-    [contract_size] REAL NULL,
-    [order_unit] TEXT NULL,
-    [expire_month_rule] TEXT NULL,
-    [strike_rule] TEXT NULL,
-    [exercise_type] TEXT NULL,
-    [settle_type] TEXT NULL,
-    [exercise_date_desc] TEXT NULL,
-    [trade_time_desc] TEXT NULL,
-    [tick] REAL NULL,
-    [price_limit_rule] TEXT NULL,
-    [opt_status] TEXT NULL,
-    [contract_size_unit] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[opt_undl]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[opt_undl] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [undl_code] nvarchar(max) NULL,
+        [ulacode] nvarchar(max) NULL,
+        [undl_name] nvarchar(max) NULL,
+        [opt_name] nvarchar(max) NULL,
+        [effect_date] nvarchar(max) NULL,
+        [out_date] nvarchar(max) NULL,
+        [exchange] nvarchar(max) NULL,
+        [call_put] nvarchar(max) NULL,
+        [opt_type] nvarchar(max) NULL,
+        [contract_size] float NULL,
+        [order_unit] nvarchar(max) NULL,
+        [expire_month_rule] nvarchar(max) NULL,
+        [strike_rule] nvarchar(max) NULL,
+        [exercise_type] nvarchar(max) NULL,
+        [settle_type] nvarchar(max) NULL,
+        [exercise_date_desc] nvarchar(max) NULL,
+        [trade_time_desc] nvarchar(max) NULL,
+        [tick] float NULL,
+        [price_limit_rule] nvarchar(max) NULL,
+        [opt_status] nvarchar(max) NULL,
+        [contract_size_unit] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_opt_undl] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_opt_undl_StockCode] ON [opt_undl] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_opt_undl_DataDate] ON [opt_undl] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_undl]', N'U') AND [name] = N'IX_opt_undl_StockCode')
+CREATE INDEX [IX_opt_undl_StockCode] ON [dbo].[opt_undl] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_undl]', N'U') AND [name] = N'IX_opt_undl_DataDate')
+CREATE INDEX [IX_opt_undl_DataDate] ON [dbo].[opt_undl] ([DataDate]);

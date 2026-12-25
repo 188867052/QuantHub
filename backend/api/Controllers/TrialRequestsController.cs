@@ -29,7 +29,7 @@ public sealed class TrialRequestsController(AppDbContext db) : ControllerBase
         if (hasPending)
             return Conflict(new { message = "该邮箱已有待审批的申请，请耐心等待。" });
 
-        // SQLite 把 DateTimeOffset 存成 TEXT，EF provider 无法在 SQL 谓词里翻译时间比较。
+        // EF provider 无法在 SQL 谓词里直接翻译部分时间比较。
         // 每个邮箱的 token 很少，只投影到期时间到内存再比较，避免翻译失败导致 500。
         var now = DateTimeOffset.UtcNow;
         var activeExpiries = await db.ClientTokens.AsNoTracking()

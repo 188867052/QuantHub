@@ -1,21 +1,27 @@
-CREATE TABLE IF NOT EXISTS [stk_weekly_monthly] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_stk_weekly_monthly] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [end_date] TEXT NULL,
-    [freq] TEXT NULL,
-    [open] REAL NULL,
-    [high] REAL NULL,
-    [low] REAL NULL,
-    [close] REAL NULL,
-    [pre_close] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [change] REAL NULL,
-    [pct_chg] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[stk_weekly_monthly]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[stk_weekly_monthly] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [end_date] nvarchar(max) NULL,
+        [freq] nvarchar(max) NULL,
+        [open] float NULL,
+        [high] float NULL,
+        [low] float NULL,
+        [close] float NULL,
+        [pre_close] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [change] float NULL,
+        [pct_chg] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_stk_weekly_monthly] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_stk_weekly_monthly_StockCode] ON [stk_weekly_monthly] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_stk_weekly_monthly_DataDate] ON [stk_weekly_monthly] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_weekly_monthly]', N'U') AND [name] = N'IX_stk_weekly_monthly_StockCode')
+CREATE INDEX [IX_stk_weekly_monthly_StockCode] ON [dbo].[stk_weekly_monthly] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_weekly_monthly]', N'U') AND [name] = N'IX_stk_weekly_monthly_DataDate')
+CREATE INDEX [IX_stk_weekly_monthly_DataDate] ON [dbo].[stk_weekly_monthly] ([DataDate]);

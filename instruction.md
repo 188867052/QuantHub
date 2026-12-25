@@ -37,7 +37,7 @@
 
 **任何代码改动都不能直接提交到 `main`。必须走完整 PR 流程：建分支 → 提交 → push 分支 → 创建 PR → merge 到 main。**
 
-- 仓库：`https://github.com/188867052/QuantHub`（私有；匿名 GitHub API 返回 404，需带 token）
+- 仓库：`https://github.com/188867052/quant-hub`（私有；匿名 GitHub API 返回 404，需带 token）
 - 认证：本机 git credential manager 已配置，`git push` 可直接用；调 GitHub API 取 token：
 
 ```bash
@@ -61,13 +61,13 @@ git push -u origin feature/<简短描述>
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
   -H "Content-Type: application/json" \
   -d '{"title":"feat: QUANT-N 改动说明","head":"feature/<简短描述>","base":"main","body":"变更内容/验证结果"}' \
-  https://api.github.com/repos/188867052/QuantHub/pulls
+  https://api.github.com/repos/188867052/quant-hub/pulls
 
 # 5) squash merge（<PR号> 为上一步返回的 number）
 curl -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
   -H "Content-Type: application/json" \
   -d '{"commit_title":"feat: QUANT-N 改动说明 (#<PR号>)","merge_method":"squash"}' \
-  https://api.github.com/repos/188867052/QuantHub/pulls/<PR号>/merge
+  https://api.github.com/repos/188867052/quant-hub/pulls/<PR号>/merge
 
 # 6) 本地同步并清理分支
 git checkout main && git pull origin main
@@ -135,7 +135,7 @@ ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (Iss
 <ul><li>改了什么 1（用户可见行为优先，必要时附关键实现）。</li><li>改了什么 2。</li></ul>
 <p><strong>验证</strong>：</p>
 <ul><li>dotnet test / npm test / typecheck / build 结果。</li><li>部署批次、/api/health、线上校验结果；涉及 UI 的改动附 test evidence（截图上传为 Jira 附件并内嵌到本条 comment，另附可复现测试流程）。</li></ul>
-<p><strong>关联</strong>：<a href="https://github.com/188867052/QuantHub/pull/N">PR #N</a>（Merged）；merge commit <code>&lt;sha&gt;</code>。</p>
+<p><strong>关联</strong>：<a href="https://github.com/188867052/quant-hub/pull/N">PR #N</a>（Merged）；merge commit <code>&lt;sha&gt;</code>。</p>
 <p><strong>附注</strong>：（可选）补充说明，例如描述恢复、遗留事项。</p>
 ```
 
@@ -155,7 +155,7 @@ ssh root@122.51.32.81 "sqlite3 /var/lib/jira/jira.db \"INSERT INTO Comments (Iss
 
 ## 1. 项目概览
 
-QuantHub 数据平台：面向量化研究的数据产品网站 MVP。React 前端 + ASP.NET Core Web API + SQLite。当前行情为模拟样本，不作为投资依据。
+QuantHub 数据平台：面向量化研究的数据产品网站 MVP。React 前端 + ASP.NET Core Web API + SQL Server。当前行情为模拟样本，不作为投资依据。
 
 - 线上地址：`http://122.51.32.81:8080`（HTTP，systemd 服务 `qdcdata`）
 - 本仓库路径：`D:\repos\quant`
@@ -164,9 +164,9 @@ QuantHub 数据平台：面向量化研究的数据产品网站 MVP。React 前�
 
 | 层 | 技术 |
 |---|---|
-| 后端 | .NET 10 / ASP.NET Core Web API / EF Core / SQLite |
+| 后端 | .NET 10 / ASP.NET Core Web API / EF Core / SQL Server |
 | 前端 | React + Vite + TypeScript（`.ts/.tsx`）+ React Router 7 + TanStack Query |
-| 数据库 | SQLite（本地与线上统一），线上主库 `/var/lib/qdcdata/qdcdata.db` |
+| 数据库 | SQL Server（本地与线上统一），连接串由 `ConnectionStrings__Default` 配置 |
 | 测试 | 后端 xUnit；前端 Vitest + Testing Library |
 | 部署 | `deploy/deploy.ps1`（PowerShell）/ `deploy/deploy.sh`（Git Bash）via SSH/SCP |
 

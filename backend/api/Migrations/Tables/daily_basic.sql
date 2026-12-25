@@ -1,27 +1,33 @@
-CREATE TABLE IF NOT EXISTS [daily_basic] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_daily_basic] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [close] REAL NULL,
-    [turnover_rate] REAL NULL,
-    [turnover_rate_f] REAL NULL,
-    [volume_ratio] REAL NULL,
-    [pe] REAL NULL,
-    [pe_ttm] REAL NULL,
-    [pb] REAL NULL,
-    [ps] REAL NULL,
-    [ps_ttm] REAL NULL,
-    [dv_ratio] REAL NULL,
-    [dv_ttm] REAL NULL,
-    [total_share] REAL NULL,
-    [float_share] REAL NULL,
-    [free_share] REAL NULL,
-    [total_mv] REAL NULL,
-    [circ_mv] REAL NULL,
-    [limit_status] INTEGER NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[daily_basic]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[daily_basic] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [close] float NULL,
+        [turnover_rate] float NULL,
+        [turnover_rate_f] float NULL,
+        [volume_ratio] float NULL,
+        [pe] float NULL,
+        [pe_ttm] float NULL,
+        [pb] float NULL,
+        [ps] float NULL,
+        [ps_ttm] float NULL,
+        [dv_ratio] float NULL,
+        [dv_ttm] float NULL,
+        [total_share] float NULL,
+        [float_share] float NULL,
+        [free_share] float NULL,
+        [total_mv] float NULL,
+        [circ_mv] float NULL,
+        [limit_status] bigint NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_daily_basic] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_daily_basic_StockCode] ON [daily_basic] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_daily_basic_DataDate] ON [daily_basic] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[daily_basic]', N'U') AND [name] = N'IX_daily_basic_StockCode')
+CREATE INDEX [IX_daily_basic_StockCode] ON [dbo].[daily_basic] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[daily_basic]', N'U') AND [name] = N'IX_daily_basic_DataDate')
+CREATE INDEX [IX_daily_basic_DataDate] ON [dbo].[daily_basic] ([DataDate]);

@@ -1,21 +1,27 @@
-CREATE TABLE IF NOT EXISTS [fx_obasic] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fx_obasic] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [name] TEXT NULL,
-    [classify] TEXT NULL,
-    [exchange] TEXT NULL,
-    [min_unit] REAL NULL,
-    [max_unit] REAL NULL,
-    [pip] REAL NULL,
-    [pip_cost] REAL NULL,
-    [traget_spread] REAL NULL,
-    [min_stop_distance] REAL NULL,
-    [trading_hours] TEXT NULL,
-    [break_time] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fx_obasic]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fx_obasic] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [name] nvarchar(max) NULL,
+        [classify] nvarchar(max) NULL,
+        [exchange] nvarchar(max) NULL,
+        [min_unit] float NULL,
+        [max_unit] float NULL,
+        [pip] float NULL,
+        [pip_cost] float NULL,
+        [traget_spread] float NULL,
+        [min_stop_distance] float NULL,
+        [trading_hours] nvarchar(max) NULL,
+        [break_time] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fx_obasic] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fx_obasic_StockCode] ON [fx_obasic] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fx_obasic_DataDate] ON [fx_obasic] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fx_obasic]', N'U') AND [name] = N'IX_fx_obasic_StockCode')
+CREATE INDEX [IX_fx_obasic_StockCode] ON [dbo].[fx_obasic] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fx_obasic]', N'U') AND [name] = N'IX_fx_obasic_DataDate')
+CREATE INDEX [IX_fx_obasic_DataDate] ON [dbo].[fx_obasic] ([DataDate]);

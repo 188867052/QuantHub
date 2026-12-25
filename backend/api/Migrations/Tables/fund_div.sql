@@ -1,25 +1,31 @@
-CREATE TABLE IF NOT EXISTS [fund_div] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fund_div] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [ann_date] TEXT NULL,
-    [imp_anndate] TEXT NULL,
-    [base_date] TEXT NULL,
-    [div_proc] TEXT NULL,
-    [record_date] TEXT NULL,
-    [ex_date] TEXT NULL,
-    [pay_date] TEXT NULL,
-    [earpay_date] TEXT NULL,
-    [net_ex_date] TEXT NULL,
-    [div_cash] REAL NULL,
-    [base_unit] REAL NULL,
-    [ear_distr] REAL NULL,
-    [ear_amount] REAL NULL,
-    [account_date] TEXT NULL,
-    [base_year] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fund_div]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fund_div] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [ann_date] nvarchar(max) NULL,
+        [imp_anndate] nvarchar(max) NULL,
+        [base_date] nvarchar(max) NULL,
+        [div_proc] nvarchar(max) NULL,
+        [record_date] nvarchar(max) NULL,
+        [ex_date] nvarchar(max) NULL,
+        [pay_date] nvarchar(max) NULL,
+        [earpay_date] nvarchar(max) NULL,
+        [net_ex_date] nvarchar(max) NULL,
+        [div_cash] float NULL,
+        [base_unit] float NULL,
+        [ear_distr] float NULL,
+        [ear_amount] float NULL,
+        [account_date] nvarchar(max) NULL,
+        [base_year] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fund_div] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fund_div_StockCode] ON [fund_div] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fund_div_DataDate] ON [fund_div] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fund_div]', N'U') AND [name] = N'IX_fund_div_StockCode')
+CREATE INDEX [IX_fund_div_StockCode] ON [dbo].[fund_div] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fund_div]', N'U') AND [name] = N'IX_fund_div_DataDate')
+CREATE INDEX [IX_fund_div_DataDate] ON [dbo].[fund_div] ([DataDate]);

@@ -1,17 +1,23 @@
-CREATE TABLE IF NOT EXISTS [fut_rcpt_mat] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_rcpt_mat] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [exchange] TEXT NULL,
-    [fut_code] TEXT NULL,
-    [fut_name] TEXT NULL,
-    [unit] TEXT NULL,
-    [cur_month] REAL NULL,
-    [next_month] REAL NULL,
-    [next_two_month] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_rcpt_mat]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_rcpt_mat] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [exchange] nvarchar(max) NULL,
+        [fut_code] nvarchar(max) NULL,
+        [fut_name] nvarchar(max) NULL,
+        [unit] nvarchar(max) NULL,
+        [cur_month] float NULL,
+        [next_month] float NULL,
+        [next_two_month] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_rcpt_mat] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_rcpt_mat_StockCode] ON [fut_rcpt_mat] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_rcpt_mat_DataDate] ON [fut_rcpt_mat] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_rcpt_mat]', N'U') AND [name] = N'IX_fut_rcpt_mat_StockCode')
+CREATE INDEX [IX_fut_rcpt_mat_StockCode] ON [dbo].[fut_rcpt_mat] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_rcpt_mat]', N'U') AND [name] = N'IX_fut_rcpt_mat_DataDate')
+CREATE INDEX [IX_fut_rcpt_mat_DataDate] ON [dbo].[fut_rcpt_mat] ([DataDate]);

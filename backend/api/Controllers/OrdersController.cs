@@ -122,7 +122,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
 
         var baseQuery = db.Orders.AsNoTracking().Where(x => x.UserId == userId);
 
-        // SQLite 不支持对 decimal 做服务端 SUM，订单量小，取回内存求和即可。
+        // 订单量小，取回内存求和即可。
         var amounts = await baseQuery
             .Select(x => x.TotalAmount)
             .ToListAsync(cancellationToken);
@@ -172,7 +172,7 @@ public sealed class OrdersController(AppDbContext db, OfferPricingService pricin
             from order in db.Orders.AsNoTracking()
             join item in db.OrderItems.AsNoTracking() on order.Id equals item.OrderId
             where order.UserId == userId && order.Status == OrderStatus.Confirmed
-            // SQLite cannot sort DateTimeOffset values; order IDs increase with creation time.
+            // Order IDs increase with creation time.
             orderby order.Id descending, item.Id
             select new
             {

@@ -35,9 +35,8 @@ public partial class Program
     private static void AddCoreServices(WebApplicationBuilder builder)
     {
         builder.Services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlite(builder.Configuration.GetConnectionString("Default"))
-                // SQLite 的 busy_timeout / synchronous 是连接级设置，靠拦截器在每个新连接上执行。
-                .AddInterceptors(new SqliteConnectionPragmaInterceptor()));
+            options.UseSqlServer(builder.Configuration.GetConnectionString("Default"),
+                sql => sql.EnableRetryOnFailure()));
         builder.Services.AddScoped<IPasswordHasher<SiteUser>, PasswordHasher<SiteUser>>();
         builder.Services.AddScoped<TokenService>();
         // SSO 会话校验短缓存，避免每个请求都跨服务调用；5 秒后自动失效。
@@ -191,7 +190,7 @@ public partial class Program
         builder.Services.AddAuthorization();
         builder.Services.AddSingleton<SystemMetricsService>();
         builder.Services.AddHostedService(provider => provider.GetRequiredService<SystemMetricsService>());
-        // API 日志改为后台批量落库，避免每个请求同步等待 SQLite 写入。
+        // API 日志改为后台批量落库，避免每个请求同步等待数据库写入。
         builder.Services.AddSingleton<ApiLogWriter>();
         builder.Services.AddHostedService(provider => provider.GetRequiredService<ApiLogWriter>());
         builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
@@ -280,8 +279,8 @@ public partial class Program
         builder.Services.AddSingleton<ISyncJob, DailyQuoteSyncJob>();
 
         builder.Services.AddSingleton<SyncJobRegistry>();
-        // 数据监控页行数：从 sqlite_stat1 系统表读取，启动/同步成功后由该服务刷新。
-        builder.Services.AddSingleton<SqliteTableStatsService>();
+        // 数据监控页行数：从 SQL Server 系统目录读取，启动/同步成功后由该服务刷新。
+        builder.Services.AddSingleton<TableStatsService>();
         builder.Services.AddScoped<SystemVariableService>();
         builder.Services.AddSingleton<TushareCallRecorder>();
         builder.Services.AddSingleton<SyncRunCancellationRegistry>();

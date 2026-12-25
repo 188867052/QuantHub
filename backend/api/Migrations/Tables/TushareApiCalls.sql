@@ -1,14 +1,20 @@
-CREATE TABLE IF NOT EXISTS [TushareApiCalls] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_TushareApiCalls] PRIMARY KEY AUTOINCREMENT,
-    [ApiName] TEXT NOT NULL,
-    [Source] TEXT NULL,
-    [Success] INTEGER NOT NULL DEFAULT 1,
-    [Rows] INTEGER NOT NULL DEFAULT 0,
-    [DurationMs] INTEGER NOT NULL DEFAULT 0,
-    [CalledAtUtc] TEXT NOT NULL,
-    [CalledAtUnixMs] INTEGER NOT NULL,
-    [ErrorMessage] TEXT NULL
-);
+IF OBJECT_ID(N'[dbo].[TushareApiCalls]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[TushareApiCalls] (
+        [Id] bigint IDENTITY(1,1) NOT NULL,
+        [ApiName] nvarchar(120) NOT NULL,
+        [Source] nvarchar(120) NULL,
+        [Success] bit NOT NULL DEFAULT 1,
+        [Rows] int NOT NULL DEFAULT 0,
+        [DurationMs] bigint NOT NULL DEFAULT 0,
+        [CalledAtUtc] datetimeoffset NOT NULL,
+        [CalledAtUnixMs] bigint NOT NULL,
+        [ErrorMessage] nvarchar(2000) NULL,
+        CONSTRAINT [PK_TushareApiCalls] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_TushareApiCalls_CalledAtUnixMs] ON [TushareApiCalls] ([CalledAtUnixMs]);
-CREATE INDEX IF NOT EXISTS [IX_TushareApiCalls_ApiName] ON [TushareApiCalls] ([ApiName]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[TushareApiCalls]', N'U') AND [name] = N'IX_TushareApiCalls_CalledAtUnixMs')
+CREATE INDEX [IX_TushareApiCalls_CalledAtUnixMs] ON [dbo].[TushareApiCalls] ([CalledAtUnixMs]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[TushareApiCalls]', N'U') AND [name] = N'IX_TushareApiCalls_ApiName')
+CREATE INDEX [IX_TushareApiCalls_ApiName] ON [dbo].[TushareApiCalls] ([ApiName]);

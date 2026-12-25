@@ -1,18 +1,24 @@
-CREATE TABLE IF NOT EXISTS [opt_vol_org] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_opt_vol_org] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [underlying_name] TEXT NULL,
-    [exchange] TEXT NULL,
-    [call_put] TEXT NULL,
-    [total_trade_vol] REAL NULL,
-    [rank_no] TEXT NULL,
-    [org_name] TEXT NULL,
-    [trade_vol] REAL NULL,
-    [vol_ratio] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[opt_vol_org]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[opt_vol_org] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [underlying_name] nvarchar(max) NULL,
+        [exchange] nvarchar(max) NULL,
+        [call_put] nvarchar(max) NULL,
+        [total_trade_vol] float NULL,
+        [rank_no] nvarchar(max) NULL,
+        [org_name] nvarchar(max) NULL,
+        [trade_vol] float NULL,
+        [vol_ratio] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_opt_vol_org] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_opt_vol_org_StockCode] ON [opt_vol_org] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_opt_vol_org_DataDate] ON [opt_vol_org] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_vol_org]', N'U') AND [name] = N'IX_opt_vol_org_StockCode')
+CREATE INDEX [IX_opt_vol_org_StockCode] ON [dbo].[opt_vol_org] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[opt_vol_org]', N'U') AND [name] = N'IX_opt_vol_org_DataDate')
+CREATE INDEX [IX_opt_vol_org_DataDate] ON [dbo].[opt_vol_org] ([DataDate]);

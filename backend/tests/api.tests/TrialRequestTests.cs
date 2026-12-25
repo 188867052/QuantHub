@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using QuantHub.Api.Controllers;
@@ -13,29 +13,25 @@ using Xunit;
 namespace QuantHub.Api.Tests;
 
 /// <summary>
-/// 试用申请的端到端回归：直接用 SQLite 跑 Controller.Submit，锁定查询能被 EF 翻译，
+/// 试用申请的端到端回归：直接用 SQL Server 跑 Controller.Submit，锁定查询能被 EF 翻译，
 /// 以及同邮箱去重语义。历史 bug：LINQ 里直接用 DateTimeOffset.UtcNow 导致 500。
 /// </summary>
 public class TrialRequestTests
 {
-    private static async Task<AppDbContext> CreateDbAsync()
+    private static async Task<AppDbContext> CreateDbAsync(TestDatabase database)
     {
-        var directory = Path.Combine(Path.GetTempPath(), $"quant-trial-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(directory);
-        var connectionString = $"Data Source={Path.Combine(directory, "trial.db")};Pooling=False";
-        var connection = new SqliteConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = database.OpenConnection();
         var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
         await MigrationRunner.ApplyAsync(connection, migrations);
-
-        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(database.ConnectionString).Options;
         return new AppDbContext(options);
     }
 
     [Fact]
     public async Task Submit_NewEmail_PersistsPendingRequest()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var controller = new TrialRequestsController(db);
 
         var result = await controller.Submit(
@@ -48,7 +44,8 @@ public class TrialRequestTests
     [Fact]
     public async Task Submit_DuplicatePendingEmail_ReturnsConflict()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var controller = new TrialRequestsController(db);
         var request = new SubmitTrialRequest("demo@quantfold.dev");
 
@@ -60,9 +57,10 @@ public class TrialRequestTests
     }
 
     [Fact]
-    public async Task AdminClientTokenList_WithTokens_TranslatesOnSqlite()
+    public async Task AdminClientTokenList_WithTokens_TranslatesOnSqlServer()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         db.ClientTokens.Add(new ClientToken
         {
             Email = "demo@quantfold.dev",
@@ -85,7 +83,8 @@ public class TrialRequestTests
     [Fact]
     public async Task GetMine_ReturnsOnlyCurrentEmailRequests()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var now = DateTimeOffset.UtcNow;
         db.TrialRequests.AddRange(
             new TrialRequest { Email = "me@example.com", Company = "示例科技", Purpose = "接入行情", Status = "Pending", CreatedAtUtc = now },
@@ -118,7 +117,8 @@ public class TrialRequestTests
     [Fact]
     public async Task GetMine_WithoutEmailClaim_ReturnsUnauthorized()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var controller = new TrialRequestsController(db)
         {
             ControllerContext = new ControllerContext

@@ -1,14 +1,20 @@
-CREATE TABLE IF NOT EXISTS [sf_month] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_sf_month] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [month] TEXT NULL,
-    [inc_month] REAL NULL,
-    [inc_cumval] REAL NULL,
-    [stk_endval] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[sf_month]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[sf_month] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [month] nvarchar(max) NULL,
+        [inc_month] float NULL,
+        [inc_cumval] float NULL,
+        [stk_endval] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_sf_month] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_sf_month_StockCode] ON [sf_month] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_sf_month_DataDate] ON [sf_month] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[sf_month]', N'U') AND [name] = N'IX_sf_month_StockCode')
+CREATE INDEX [IX_sf_month_StockCode] ON [dbo].[sf_month] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[sf_month]', N'U') AND [name] = N'IX_sf_month_DataDate')
+CREATE INDEX [IX_sf_month_DataDate] ON [dbo].[sf_month] ([DataDate]);

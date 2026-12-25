@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using QuantHub.Api.Data;
 using QuantHub.Api.Models;
@@ -55,59 +55,74 @@ public sealed class SystemMetricsService : BackgroundService
 
     public double UptimeSeconds => (DateTimeOffset.UtcNow - _startedAt).TotalSeconds;
 
-    /// <summary>Resolves the database file path from the configured connection string.</summary>
+    /// <summary>Resolves the SQL Server instance and database file sizes from sys.master_files.</summary>
     public DatabaseMetrics BuildDatabaseMetrics(string provider, AppDbContext db)
     {
         var dataSource = string.Empty;
         try
         {
-            if (provider.Equals("sqlite", StringComparison.OrdinalIgnoreCase))
-                dataSource = new SqliteConnectionStringBuilder(_configuration.GetConnectionString("Default")).DataSource;
+            dataSource = db.Database.GetDbConnection().DataSource ?? string.Empty;
         }
         catch (Exception exception)
         {
-            _logger.LogDebug(exception, "Unable to parse SQLite connection string.");
+            _logger.LogDebug(exception, "Unable to read database connection data source.");
         }
 
-        if (string.IsNullOrWhiteSpace(dataSource))
-        {
-            try
-            {
-                dataSource = db.Database.GetDbConnection().DataSource;
-            }
-            catch (Exception exception)
-            {
-                _logger.LogDebug(exception, "Unable to read database connection data source.");
-            }
-        }
-
-        var path = dataSource ?? string.Empty;
-        if (path.Length > 0 && !Path.IsPathRooted(path))
-        {
-            var workingDirectoryCandidate = Path.GetFullPath(path);
-            var baseDirectoryCandidate = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, path));
-            path = File.Exists(workingDirectoryCandidate) ? workingDirectoryCandidate
-                : File.Exists(baseDirectoryCandidate) ? baseDirectoryCandidate
-                : workingDirectoryCandidate;
-        }
-
+        var path = dataSource;
         long fileSize = 0;
         long walSize = 0;
-        long shmSize = 0;
+        const long shmSize = 0;
         DateTimeOffset? lastModifiedUtc = null;
-        if (path.Length > 0 && File.Exists(path))
+
+        try
         {
-            fileSize = FileSize(path);
-            walSize = FileSize(path + "-wal");
-            shmSize = FileSize(path + "-shm");
-            try
+            var connectionString = _configuration.GetConnectionString("Default");
+            if (!string.IsNullOrWhiteSpace(connectionString))
             {
-                lastModifiedUtc = new FileInfo(path).LastWriteTimeUtc;
+                using var connection = new SqlConnection(connectionString);
+                connection.Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = """
+                    SELECT [type_desc], CAST([size] AS bigint) * 8192 AS [bytes],
+                           [physical_name]
+                    FROM sys.master_files
+                    WHERE [database_id] = DB_ID()
+                    """;
+                using var reader = command.ExecuteReader();
+                var primaryPath = string.Empty;
+                while (reader.Read())
+                {
+                    var type = reader.GetString(0);
+                    var bytes = reader.GetInt64(1);
+                    var physical = reader.GetString(2);
+                    if (type.Equals("ROWS", StringComparison.OrdinalIgnoreCase))
+                    {
+                        fileSize += bytes;
+                        if (string.IsNullOrEmpty(primaryPath)) primaryPath = physical;
+                    }
+                    else if (type.Equals("LOG", StringComparison.OrdinalIgnoreCase))
+                    {
+                        walSize += bytes;
+                        if (string.IsNullOrEmpty(primaryPath)) primaryPath = physical;
+                    }
+                }
+                if (!string.IsNullOrEmpty(primaryPath))
+                {
+                    path = primaryPath;
+                    try
+                    {
+                        lastModifiedUtc = new FileInfo(primaryPath).LastWriteTimeUtc;
+                    }
+                    catch (Exception exception)
+                    {
+                        _logger.LogDebug(exception, "Unable to read database file timestamp.");
+                    }
+                }
             }
-            catch (Exception exception)
-            {
-                _logger.LogDebug(exception, "Unable to read database file timestamp.");
-            }
+        }
+        catch (Exception exception)
+        {
+            _logger.LogDebug(exception, "Unable to read SQL Server database file sizes.");
         }
 
         long diskTotal = 0;

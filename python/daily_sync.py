@@ -2,9 +2,8 @@
 """Tushare ``daily`` (doc_id=27, A股日线行情) sync task, written in Python.
 
 This script is launched by the .NET sync job ``tushare.daily`` (see
-``Services/Sync/Jobs/DailyQuoteSyncJob.cs``). It is intentionally dependency-free:
-only the Python standard library is used, so the production host needs nothing
-beyond ``python3``.
+``Services/Sync/Jobs/DailyQuoteSyncJob.cs``). It uses ``pyodbc`` to talk to
+SQL Server (same database as the .NET host).
 
 Configuration is passed through environment variables (never command-line args,
 so the Tushare token never appears in process listings):
@@ -13,7 +12,7 @@ so the Tushare token never appears in process listings):
     QDC_TUSHARE_BASE_URL     Tushare HTTP endpoint, e.g. https://api.886018.xyz
     QDC_TUSHARE_PAGE_LIMIT   rows per request (default 6000)
     QDC_TUSHARE_TIMEOUT      per-request timeout in seconds (default 60)
-    QDC_DB_PATH              SQLite database file (required)
+    QDC_DB_CONNECTION        SQL Server connection string (required)
     QDC_DAILY_DAYS           number of most recent trading days (default 5)
     QDC_DAILY_START_DATE     optional explicit range start, YYYYMMDD
     QDC_DAILY_END_DATE       optional explicit range end, YYYYMMDD
@@ -31,11 +30,15 @@ The process exits 0 on success and 1 on failure (with an ERROR log line).
 import datetime as _dt
 import json
 import os
-import sqlite3
 import sys
 import time
 import urllib.error
 import urllib.request
+
+try:
+    import pyodbc
+except ImportError:
+    pyodbc = None
 
 API_NAME = "daily"
 TABLE = "DailyQuotes"
@@ -81,7 +84,6 @@ def env_int(name, default, low, high):
 
 def utc_now_text():
     now = _dt.datetime.now(_dt.timezone.utc)
-    # EF Core SQLite stores DateTime as "yyyy-MM-dd HH:mm:ss.fffffff".
     return now.strftime("%Y-%m-%d %H:%M:%S.") + f"{now.microsecond:06d}0"
 
 
@@ -92,17 +94,19 @@ def compact(date):
 def config():
     token = os.environ.get("QDC_TUSHARE_TOKEN", "").strip()
     base_url = os.environ.get("QDC_TUSHARE_BASE_URL", "").strip().rstrip("/")
-    db_path = os.environ.get("QDC_DB_PATH", "").strip()
+    db_conn = os.environ.get("QDC_DB_CONNECTION", "").strip()
     if not token:
         die("Tushare token 未配置（QDC_TUSHARE_TOKEN）。")
     if not base_url:
         die("Tushare 接口地址未配置（QDC_TUSHARE_BASE_URL）。")
-    if not db_path:
-        die("SQLite 数据库路径未配置（QDC_DB_PATH）。")
+    if not db_conn:
+        die("SQL Server 连接字符串未配置（QDC_DB_CONNECTION）。")
+    if pyodbc is None:
+        die("缺少 pyodbc 依赖，请先安装 pyodbc 与 Microsoft ODBC Driver 17/18 for SQL Server。")
     return {
         "token": token,
         "base_url": base_url,
-        "db_path": db_path,
+        "db_conn": db_conn,
         "limit": env_int("QDC_TUSHARE_PAGE_LIMIT", 6000, 1, 10000),
         "timeout": env_int("QDC_TUSHARE_TIMEOUT", 60, 5, 300),
         "days": env_int("QDC_DAILY_DAYS", 5, 1, 60),
@@ -143,7 +147,7 @@ def trading_days(conn, cfg):
             "ORDER BY [CalDate]", (start, end),
         ).fetchall()
         days = [r[0] for r in rows]
-    except sqlite3.Error as exc:
+    except Exception as exc:
         warn(f"读取交易日历失败（{exc}），回退到工作日推断。")
         days = []
 
@@ -162,8 +166,7 @@ def trading_days(conn, cfg):
     return days
 
 
-# Requests are buffered and flushed into [TushareApiCalls] when the process exits:
-# writing during the run would contend with the .NET process for the same SQLite file.
+# Requests are buffered and flushed into [TushareApiCalls] when the process exits.
 API_CALLS = []
 
 
@@ -178,12 +181,12 @@ def record_api_call(success, rows, duration_ms, error):
     })
 
 
-def flush_api_calls(db_path):
+def flush_api_calls(db_conn):
     """Persist the call counter so the Token 管理 page includes Python sync calls."""
     if not API_CALLS:
         return
     try:
-        writer = sqlite3.connect(db_path, timeout=30)
+        writer = open_db(db_conn)
         try:
             writer.executemany(
                 "INSERT INTO [TushareApiCalls] ([ApiName], [Source], [Success], [Rows], [DurationMs],"
@@ -201,8 +204,6 @@ def flush_api_calls(db_path):
 def post_json(cfg, params):
     payload = {"api_name": API_NAME, "token": cfg["token"], "params": params}
     data = json.dumps(payload, separators=(",", ":")).encode("utf-8")
-    # The Tushare endpoint sits behind Cloudflare, which rejects the default
-    # "Python-urllib/x.y" user agent with HTTP 403 (error code 1010).
     req = urllib.request.Request(
         cfg["base_url"], data=data,
         headers={
@@ -228,7 +229,7 @@ def post_json(cfg, params):
 
 
 def fetch_day(cfg, day):
-    """Fetch every page for one trade_date; returns (fields, rows)."""
+    """Fetch every page for one trade_date; returns (fields, items, pages)."""
     fields, items, offset, pages = [], [], 0, 0
     while True:
         params = {"trade_date": day, "limit": cfg["limit"], "offset": offset}
@@ -300,29 +301,45 @@ def to_rows(fields, items, synced_at):
     return list(unique.values())
 
 
-UPSERT_SQL = (
-    "INSERT INTO [DailyQuotes] (" + ", ".join(f"[{c}]" for c in COLUMNS) + ") VALUES ("
-    + ", ".join("?" for _ in COLUMNS) + ") "
-    "ON CONFLICT([TsCode], [TradeDate]) DO UPDATE SET "
-    + ", ".join(f"[{c}]=excluded.[{c}]" for c in COLUMNS[2:])
-)
+def make_merge_sql(batch_size):
+    cols = ", ".join(f"[{c}]" for c in COLUMNS)
+    source_cols = ", ".join(f"S.[{c}]" for c in COLUMNS)
+    update_set = ", ".join(f"T.[{c}] = S.[{c}]" for c in COLUMNS[2:])
+    values = ", ".join(
+        "(" + ", ".join("?" for _ in COLUMNS) + ")" for _ in range(batch_size)
+    )
+    return (
+        "MERGE INTO [DailyQuotes] AS T "
+        f"USING (VALUES {values}) AS S ({cols}) "
+        "ON T.[TsCode] = S.[TsCode] AND T.[TradeDate] = S.[TradeDate] "
+        f"WHEN MATCHED THEN UPDATE SET {update_set} "
+        f"WHEN NOT MATCHED THEN INSERT ({cols}) VALUES ({source_cols});"
+    )
 
 
-def open_db(path):
-    """Open a short-lived connection; never hold it while doing HTTP requests.
+MERGE_CACHE = {}
 
-    The .NET host writes sync run logs to the same SQLite file, so a long-lived
-    Python connection/transaction can cause 'database is locked' on its side.
-    """
-    conn = sqlite3.connect(path, timeout=30)
-    conn.execute("PRAGMA busy_timeout=30000")
+
+def merge_sql(batch_size):
+    if batch_size not in MERGE_CACHE:
+        MERGE_CACHE[batch_size] = make_merge_sql(batch_size)
+    return MERGE_CACHE[batch_size]
+
+
+def open_db(db_conn):
+    """Open a short-lived connection; never hold it while doing HTTP requests."""
+    conn = pyodbc.connect(db_conn, timeout=30, autocommit=False)
     return conn
 
 
 def write_rows(conn, rows):
     if not rows:
         return 0
-    conn.executemany(UPSERT_SQL, rows)
+    # SQL Server VALUES 构造函数单条语句最多 1000 行，按 400 行分块。
+    for start in range(0, len(rows), 400):
+        chunk = rows[start:start + 400]
+        flat = [value for row in chunk for value in row]
+        conn.execute(merge_sql(len(chunk)), *flat)
     conn.commit()
     return len(rows)
 
@@ -333,13 +350,11 @@ def main():
         f"启动 Python 同步任务：{API_NAME}（doc_id=27 A股日线行情）→ {TABLE}，"
         f"接口 {cfg['base_url']}，单页 {cfg['limit']} 行，超时 {cfg['timeout']}s。"
     )
-    if not os.path.isfile(cfg["db_path"]):
-        die(f"SQLite 数据库文件不存在：{cfg['db_path']}")
 
-    conn = open_db(cfg["db_path"])
+    conn = open_db(cfg["db_conn"])
     try:
         exists = conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (TABLE,)
+            "SELECT 1 FROM sys.tables WHERE [name] = ?", (TABLE,)
         ).fetchone()
         if not exists:
             die(f"数据表 {TABLE} 不存在，请确认发布包中的迁移脚本已执行。")
@@ -355,7 +370,7 @@ def main():
             fields, items, pages = fetch_day(cfg, day)
             requests += pages
             rows = to_rows(fields, items, synced_at)
-            writer = open_db(cfg["db_path"])
+            writer = open_db(cfg["db_conn"])
             try:
                 written = write_rows(writer, rows)
             finally:
@@ -372,7 +387,7 @@ def main():
     except Exception as exc:  # noqa: BLE001 - surface every failure to the .NET runner
         die(f"Python 同步任务失败：{type(exc).__name__}: {exc}")
     finally:
-        flush_api_calls(cfg["db_path"])
+        flush_api_calls(cfg["db_conn"])
 
 
 if __name__ == "__main__":

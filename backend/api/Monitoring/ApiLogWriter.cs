@@ -6,7 +6,7 @@ namespace QuantHub.Api.Monitoring;
 
 /// <summary>
 /// Best-effort background writer for API request logs. The middleware only enqueues
-/// an entry so a SQLite write never adds latency to the response; this service drains
+/// an entry so a database write never adds latency to the response; this service drains
 /// the queue in batches on a short interval.
 /// </summary>
 public sealed class ApiLogWriter(

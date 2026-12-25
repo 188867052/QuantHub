@@ -1,19 +1,25 @@
-CREATE TABLE IF NOT EXISTS [cn_gdp] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_cn_gdp] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [quarter] TEXT NULL,
-    [gdp] REAL NULL,
-    [gdp_yoy] REAL NULL,
-    [pi] REAL NULL,
-    [pi_yoy] REAL NULL,
-    [si] REAL NULL,
-    [si_yoy] REAL NULL,
-    [ti] REAL NULL,
-    [ti_yoy] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[cn_gdp]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[cn_gdp] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [quarter] nvarchar(max) NULL,
+        [gdp] float NULL,
+        [gdp_yoy] float NULL,
+        [pi] float NULL,
+        [pi_yoy] float NULL,
+        [si] float NULL,
+        [si_yoy] float NULL,
+        [ti] float NULL,
+        [ti_yoy] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_cn_gdp] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_cn_gdp_StockCode] ON [cn_gdp] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_cn_gdp_DataDate] ON [cn_gdp] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_gdp]', N'U') AND [name] = N'IX_cn_gdp_StockCode')
+CREATE INDEX [IX_cn_gdp_StockCode] ON [dbo].[cn_gdp] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[cn_gdp]', N'U') AND [name] = N'IX_cn_gdp_DataDate')
+CREATE INDEX [IX_cn_gdp_DataDate] ON [dbo].[cn_gdp] ([DataDate]);

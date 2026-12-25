@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [top10_cb_holders] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_top10_cb_holders] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [end_date] TEXT NULL,
-    [holder_rank] INTEGER NULL,
-    [holder_name] TEXT NULL,
-    [hold_amount] REAL NULL,
-    [hold_ratio] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[top10_cb_holders]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[top10_cb_holders] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [end_date] nvarchar(max) NULL,
+        [holder_rank] bigint NULL,
+        [holder_name] nvarchar(max) NULL,
+        [hold_amount] float NULL,
+        [hold_ratio] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_top10_cb_holders] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_top10_cb_holders_StockCode] ON [top10_cb_holders] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_top10_cb_holders_DataDate] ON [top10_cb_holders] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[top10_cb_holders]', N'U') AND [name] = N'IX_top10_cb_holders_StockCode')
+CREATE INDEX [IX_top10_cb_holders_StockCode] ON [dbo].[top10_cb_holders] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[top10_cb_holders]', N'U') AND [name] = N'IX_top10_cb_holders_DataDate')
+CREATE INDEX [IX_top10_cb_holders_DataDate] ON [dbo].[top10_cb_holders] ([DataDate]);

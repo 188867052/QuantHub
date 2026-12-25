@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using QuantHub.Api.Controllers;
@@ -59,16 +59,12 @@ public class TokenCipherTests
         Assert.Null(cipher.Decrypt("not-base64!!!"));
     }
 
-    private static async Task<AppDbContext> CreateDbAsync()
+    private static async Task<AppDbContext> CreateDbAsync(TestDatabase database)
     {
-        var directory = Path.Combine(Path.GetTempPath(), $"quant-mytokens-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(directory);
-        var connectionString = $"Data Source={Path.Combine(directory, "t.db")};Pooling=False";
-        var connection = new SqliteConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = database.OpenConnection();
         var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
         await MigrationRunner.ApplyAsync(connection, migrations);
-        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(database.ConnectionString).Options;
         return new AppDbContext(options);
     }
 
@@ -84,7 +80,8 @@ public class TokenCipherTests
     [Fact]
     public async Task GetMine_ReturnsOnlyOwnTokensWithDecryptedPlain()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var cipher = CreateCipher();
         var now = DateTimeOffset.UtcNow;
         var ownPlain = "qf_" + new string('c', 64);
@@ -115,7 +112,8 @@ public class TokenCipherTests
     [Fact]
     public async Task GetMine_LegacyTokenWithoutCipher_HasNullPlainButStillListed()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var cipher = CreateCipher();
         var now = DateTimeOffset.UtcNow;
         db.ClientTokens.Add(new ClientToken

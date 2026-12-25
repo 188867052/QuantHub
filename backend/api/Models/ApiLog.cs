@@ -5,7 +5,7 @@ public sealed class ApiLog
 {
     public long Id { get; set; }
     public DateTimeOffset RequestedAtUtc { get; set; }
-    /// <summary>UTC Unix milliseconds; used for range queries because SQLite cannot compare DateTimeOffset columns.</summary>
+    /// <summary>UTC Unix milliseconds; used for range queries for reliable range queries.</summary>
     public long RequestedAtUnixMs { get; set; }
     public required string Method { get; set; }
     public required string Path { get; set; }

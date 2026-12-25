@@ -1,28 +1,34 @@
-CREATE TABLE IF NOT EXISTS [margin_mkt_d] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_margin_mkt_d] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [fin_balance] REAL NULL,
-    [sec_balance] REAL NULL,
-    [total_balance] REAL NULL,
-    [balance_ratio] REAL NULL,
-    [fin_buy_amt] REAL NULL,
-    [sec_sell_amt] REAL NULL,
-    [total_trade_amt] REAL NULL,
-    [trade_amt_ratio] REAL NULL,
-    [broker_num] TEXT NULL,
-    [branch_num] TEXT NULL,
-    [individual_investor_num] TEXT NULL,
-    [institution_investor_num] TEXT NULL,
-    [trading_investor_num] TEXT NULL,
-    [debt_investor_num] TEXT NULL,
-    [collateral_sec_mcap] REAL NULL,
-    [collateral_cash] REAL NULL,
-    [collateral_total] REAL NULL,
-    [maintenance_ratio] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[margin_mkt_d]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[margin_mkt_d] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [fin_balance] float NULL,
+        [sec_balance] float NULL,
+        [total_balance] float NULL,
+        [balance_ratio] float NULL,
+        [fin_buy_amt] float NULL,
+        [sec_sell_amt] float NULL,
+        [total_trade_amt] float NULL,
+        [trade_amt_ratio] float NULL,
+        [broker_num] nvarchar(max) NULL,
+        [branch_num] nvarchar(max) NULL,
+        [individual_investor_num] nvarchar(max) NULL,
+        [institution_investor_num] nvarchar(max) NULL,
+        [trading_investor_num] nvarchar(max) NULL,
+        [debt_investor_num] nvarchar(max) NULL,
+        [collateral_sec_mcap] float NULL,
+        [collateral_cash] float NULL,
+        [collateral_total] float NULL,
+        [maintenance_ratio] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_margin_mkt_d] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_margin_mkt_d_StockCode] ON [margin_mkt_d] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_margin_mkt_d_DataDate] ON [margin_mkt_d] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[margin_mkt_d]', N'U') AND [name] = N'IX_margin_mkt_d_StockCode')
+CREATE INDEX [IX_margin_mkt_d_StockCode] ON [dbo].[margin_mkt_d] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[margin_mkt_d]', N'U') AND [name] = N'IX_margin_mkt_d_DataDate')
+CREATE INDEX [IX_margin_mkt_d_DataDate] ON [dbo].[margin_mkt_d] ([DataDate]);

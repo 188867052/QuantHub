@@ -13,7 +13,7 @@ namespace QuantHub.Api.Controllers;
 
 /// <summary>
 /// Admin console CRUD for Baidu Netdisk share links. All filtering/sorting happens in
-/// memory (the collection is small), which avoids SQLite's lack of DateTimeOffset
+/// memory (the collection is small), which avoids SQL Server DateTimeOffset ordering
 /// comparison support.
 /// </summary>
 [ApiController]

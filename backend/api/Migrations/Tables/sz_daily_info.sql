@@ -1,17 +1,23 @@
-CREATE TABLE IF NOT EXISTS [sz_daily_info] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_sz_daily_info] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [count] INTEGER NULL,
-    [amount] REAL NULL,
-    [vol] INTEGER NULL,
-    [total_share] REAL NULL,
-    [total_mv] REAL NULL,
-    [float_share] REAL NULL,
-    [float_mv] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[sz_daily_info]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[sz_daily_info] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [count] bigint NULL,
+        [amount] float NULL,
+        [vol] bigint NULL,
+        [total_share] float NULL,
+        [total_mv] float NULL,
+        [float_share] float NULL,
+        [float_mv] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_sz_daily_info] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_sz_daily_info_StockCode] ON [sz_daily_info] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_sz_daily_info_DataDate] ON [sz_daily_info] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[sz_daily_info]', N'U') AND [name] = N'IX_sz_daily_info_StockCode')
+CREATE INDEX [IX_sz_daily_info_StockCode] ON [dbo].[sz_daily_info] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[sz_daily_info]', N'U') AND [name] = N'IX_sz_daily_info_DataDate')
+CREATE INDEX [IX_sz_daily_info_DataDate] ON [dbo].[sz_daily_info] ([DataDate]);

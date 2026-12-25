@@ -34,7 +34,7 @@ public sealed class ApiLoggingMiddleware(
             return;
         }
 
-        // 一键测试页的探测请求：不写 ApiLog，避免几百个并发探测污染性能统计并产生 SQLite 写锁竞争。
+        // 一键测试页的探测请求：不写 ApiLog，避免几百个并发探测污染性能统计并产生数据库写锁竞争。
         // 判定必须是服务端可验证的（内部 token / 本机来源 / 管理员会话），见 ProbeRequest。
         if (ProbeRequest.IsProbe(context))
         {
@@ -60,7 +60,7 @@ public sealed class ApiLoggingMiddleware(
         finally
         {
             stopwatch.Stop();
-            // 日志是 best-effort：入队即返回，SQLite 写入由后台批量完成，不增加接口延迟。
+            // 日志是 best-effort：入队即返回，数据库写入由后台批量完成，不增加接口延迟。
             logWriter.TryEnqueue(BuildLog(
                 context, startedAt, statusCode, stopwatch.ElapsedMilliseconds, requestBody, errorMessage));
         }

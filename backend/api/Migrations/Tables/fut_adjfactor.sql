@@ -1,12 +1,18 @@
-CREATE TABLE IF NOT EXISTS [fut_adjfactor] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_adjfactor] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [exchange] TEXT NULL,
-    [adj_factor] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_adjfactor]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_adjfactor] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [exchange] nvarchar(max) NULL,
+        [adj_factor] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_adjfactor] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_adjfactor_StockCode] ON [fut_adjfactor] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_adjfactor_DataDate] ON [fut_adjfactor] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_adjfactor]', N'U') AND [name] = N'IX_fut_adjfactor_StockCode')
+CREATE INDEX [IX_fut_adjfactor_StockCode] ON [dbo].[fut_adjfactor] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_adjfactor]', N'U') AND [name] = N'IX_fut_adjfactor_DataDate')
+CREATE INDEX [IX_fut_adjfactor_DataDate] ON [dbo].[fut_adjfactor] ([DataDate]);

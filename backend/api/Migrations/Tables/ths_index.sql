@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [ths_index] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_ths_index] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [name] TEXT NULL,
-    [count] INTEGER NULL,
-    [exchange] TEXT NULL,
-    [list_date] TEXT NULL,
-    [type] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[ths_index]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[ths_index] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [name] nvarchar(max) NULL,
+        [count] bigint NULL,
+        [exchange] nvarchar(max) NULL,
+        [list_date] nvarchar(max) NULL,
+        [type] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_ths_index] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_ths_index_StockCode] ON [ths_index] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_ths_index_DataDate] ON [ths_index] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ths_index]', N'U') AND [name] = N'IX_ths_index_StockCode')
+CREATE INDEX [IX_ths_index_StockCode] ON [dbo].[ths_index] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[ths_index]', N'U') AND [name] = N'IX_ths_index_DataDate')
+CREATE INDEX [IX_ths_index_DataDate] ON [dbo].[ths_index] ([DataDate]);

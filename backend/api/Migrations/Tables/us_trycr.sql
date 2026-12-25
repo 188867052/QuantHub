@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [us_trycr] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_us_trycr] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [y5] REAL NULL,
-    [y7] REAL NULL,
-    [y10] REAL NULL,
-    [y20] REAL NULL,
-    [y30] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[us_trycr]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[us_trycr] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [y5] float NULL,
+        [y7] float NULL,
+        [y10] float NULL,
+        [y20] float NULL,
+        [y30] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_us_trycr] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_us_trycr_StockCode] ON [us_trycr] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_us_trycr_DataDate] ON [us_trycr] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_trycr]', N'U') AND [name] = N'IX_us_trycr_StockCode')
+CREATE INDEX [IX_us_trycr_StockCode] ON [dbo].[us_trycr] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_trycr]', N'U') AND [name] = N'IX_us_trycr_DataDate')
+CREATE INDEX [IX_us_trycr_DataDate] ON [dbo].[us_trycr] ([DataDate]);

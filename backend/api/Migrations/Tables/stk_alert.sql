@@ -1,14 +1,20 @@
-CREATE TABLE IF NOT EXISTS [stk_alert] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_stk_alert] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [name] TEXT NULL,
-    [start_date] TEXT NULL,
-    [end_date] TEXT NULL,
-    [type] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[stk_alert]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[stk_alert] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [name] nvarchar(max) NULL,
+        [start_date] nvarchar(max) NULL,
+        [end_date] nvarchar(max) NULL,
+        [type] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_stk_alert] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_stk_alert_StockCode] ON [stk_alert] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_stk_alert_DataDate] ON [stk_alert] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_alert]', N'U') AND [name] = N'IX_stk_alert_StockCode')
+CREATE INDEX [IX_stk_alert_StockCode] ON [dbo].[stk_alert] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_alert]', N'U') AND [name] = N'IX_stk_alert_DataDate')
+CREATE INDEX [IX_stk_alert_DataDate] ON [dbo].[stk_alert] ([DataDate]);

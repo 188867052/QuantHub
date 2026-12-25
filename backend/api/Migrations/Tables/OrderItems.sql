@@ -1,12 +1,16 @@
-CREATE TABLE IF NOT EXISTS [OrderItems] (
-    [Id] INTEGER NOT NULL CONSTRAINT [PK_OrderItems] PRIMARY KEY AUTOINCREMENT,
-    [OrderId] INTEGER NOT NULL,
-    [OfferId] TEXT NOT NULL,
-    [Name] TEXT NOT NULL,
-    [Kind] TEXT NOT NULL,
-    [Price] TEXT NOT NULL,
-    CONSTRAINT [FK_OrderItems_Orders_OrderId]
-        FOREIGN KEY ([OrderId]) REFERENCES [Orders] ([Id]) ON DELETE CASCADE
-);
+IF OBJECT_ID(N'[dbo].[OrderItems]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[OrderItems] (
+        [Id] int IDENTITY(1,1) NOT NULL,
+        [OrderId] int NOT NULL,
+        [OfferId] nvarchar(64) NOT NULL,
+        [Name] nvarchar(160) NOT NULL,
+        [Kind] nvarchar(24) NOT NULL,
+        [Price] decimal(18, 2) NOT NULL,
+        CONSTRAINT [FK_OrderItems_Orders_OrderId] FOREIGN KEY ([OrderId]) REFERENCES [dbo].[Orders] ([Id]) ON DELETE CASCADE,
+        CONSTRAINT [PK_OrderItems] PRIMARY KEY ([Id])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_OrderItems_OrderId_OfferId] ON [OrderItems] ([OrderId], [OfferId]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[OrderItems]', N'U') AND [name] = N'IX_OrderItems_OrderId_OfferId')
+CREATE INDEX [IX_OrderItems_OrderId_OfferId] ON [dbo].[OrderItems] ([OrderId], [OfferId]);

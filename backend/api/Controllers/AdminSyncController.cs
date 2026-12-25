@@ -322,7 +322,7 @@ public sealed class AdminSyncController : ControllerBase
     /// <summary>
     /// Aggregated counts for the admin sync page: jobs, runs and synced dataset rows.
     /// 所有统计合并为少量往返：runs 的 6 次 count/sum 收敛为一次 GroupBy 聚合；
-    /// 数据集行数读 SyncJobs 的物化 RowCount（启动时/同步成功后由 SqliteTableStatsService 刷新），
+    /// 数据集行数读 SyncJobs 的物化 RowCount（启动时/同步成功后由 TableStatsService 刷新），
     /// 不再对 14 张数据集表逐张 COUNT(*)——其中 stk_rewards / stk_managers 百万行全表扫描曾是主要慢源。
     /// </summary>
     [HttpGet("stats")]
@@ -353,7 +353,7 @@ public sealed class AdminSyncController : ControllerBase
 
         // 只对 14 张基础数据集求和（与改造前口径一致，不含 Tushare 接口独立表）。
         var datasetTotalRows = jobs
-            .Where(j => SqliteTableStatsService.DatasetTableByJobKey.ContainsKey(j.JobKey)
+            .Where(j => TableStatsService.DatasetTableByJobKey.ContainsKey(j.JobKey)
                 && !j.JobKey.StartsWith("tushare.api_", StringComparison.Ordinal))
             .Sum(j => j.RowCount ?? 0);
 

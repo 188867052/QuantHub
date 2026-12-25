@@ -1,22 +1,28 @@
-CREATE TABLE IF NOT EXISTS [wz_index] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_wz_index] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [comp_rate] REAL NULL,
-    [center_rate] REAL NULL,
-    [micro_rate] REAL NULL,
-    [cm_rate] REAL NULL,
-    [sdb_rate] REAL NULL,
-    [om_rate] REAL NULL,
-    [aa_rate] REAL NULL,
-    [m1_rate] REAL NULL,
-    [m3_rate] REAL NULL,
-    [m6_rate] REAL NULL,
-    [m12_rate] REAL NULL,
-    [long_rate] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[wz_index]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[wz_index] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [comp_rate] float NULL,
+        [center_rate] float NULL,
+        [micro_rate] float NULL,
+        [cm_rate] float NULL,
+        [sdb_rate] float NULL,
+        [om_rate] float NULL,
+        [aa_rate] float NULL,
+        [m1_rate] float NULL,
+        [m3_rate] float NULL,
+        [m6_rate] float NULL,
+        [m12_rate] float NULL,
+        [long_rate] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_wz_index] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_wz_index_StockCode] ON [wz_index] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_wz_index_DataDate] ON [wz_index] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[wz_index]', N'U') AND [name] = N'IX_wz_index_StockCode')
+CREATE INDEX [IX_wz_index_StockCode] ON [dbo].[wz_index] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[wz_index]', N'U') AND [name] = N'IX_wz_index_DataDate')
+CREATE INDEX [IX_wz_index_DataDate] ON [dbo].[wz_index] ([DataDate]);

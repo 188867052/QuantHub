@@ -102,7 +102,7 @@ export default function AdminApiTestsPage() {
           }
         } finally {
           setProgress((current) => ({ done: current.done + 1, total: probeTargets.length }));
-          // 每个请求之间插入微小间隔，削平突发流量；并发数已降低，这里让 SQLite 有时间处理写事务。
+          // 每个请求之间插入微小间隔，削平突发流量；并发数已降低，避免数据库写事务拥堵。
           if (!stopped) await sleep(60);
         }
       }

@@ -1,21 +1,28 @@
-CREATE TABLE IF NOT EXISTS [StockManagers] (
-    [TsCode] TEXT NOT NULL,
-    [AnnDate] TEXT NOT NULL,
-    [Name] TEXT NOT NULL,
-    [Title] TEXT NOT NULL,
-    [BeginDate] TEXT NOT NULL,
-    [Gender] TEXT NULL,
-    [Lev] TEXT NULL,
-    [Edu] TEXT NULL,
-    [National] TEXT NULL,
-    [Birthday] TEXT NULL,
-    [EndDate] TEXT NULL,
-    [Resume] TEXT NULL,
-    [SyncedAtUtc] TEXT NOT NULL,
-    CONSTRAINT [PK_StockManagers] PRIMARY KEY ([TsCode], [AnnDate], [Name], [Title], [BeginDate])
-);
+IF OBJECT_ID(N'[dbo].[StockManagers]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[StockManagers] (
+        [TsCode] nvarchar(32) NOT NULL,
+        [AnnDate] nvarchar(8) NOT NULL,
+        [Name] nvarchar(64) NOT NULL,
+        [Title] nvarchar(200) NOT NULL,
+        [BeginDate] nvarchar(8) NOT NULL,
+        [Gender] nvarchar(8) NULL,
+        [Lev] nvarchar(64) NULL,
+        [Edu] nvarchar(64) NULL,
+        [National] nvarchar(32) NULL,
+        [Birthday] nvarchar(16) NULL,
+        [EndDate] nvarchar(8) NULL,
+        [Resume] nvarchar(max) NULL,
+        [SyncedAtUtc] datetime2 NOT NULL,
+        CONSTRAINT [PK_StockManagers] PRIMARY KEY ([TsCode], [AnnDate], [Name], [Title], [BeginDate])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_StockManagers_Name] ON [StockManagers] ([Name]);
-CREATE INDEX IF NOT EXISTS [IX_StockManagers_AnnDate] ON [StockManagers] ([AnnDate]);
-CREATE INDEX IF NOT EXISTS [IX_StockManagers_Lev] ON [StockManagers] ([Lev]);
-CREATE INDEX IF NOT EXISTS [IX_StockManagers_Gender] ON [StockManagers] ([Gender]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[StockManagers]', N'U') AND [name] = N'IX_StockManagers_Name')
+CREATE INDEX [IX_StockManagers_Name] ON [dbo].[StockManagers] ([Name]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[StockManagers]', N'U') AND [name] = N'IX_StockManagers_AnnDate')
+CREATE INDEX [IX_StockManagers_AnnDate] ON [dbo].[StockManagers] ([AnnDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[StockManagers]', N'U') AND [name] = N'IX_StockManagers_Lev')
+CREATE INDEX [IX_StockManagers_Lev] ON [dbo].[StockManagers] ([Lev]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[StockManagers]', N'U') AND [name] = N'IX_StockManagers_Gender')
+CREATE INDEX [IX_StockManagers_Gender] ON [dbo].[StockManagers] ([Gender]);

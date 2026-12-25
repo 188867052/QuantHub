@@ -1,13 +1,19 @@
-CREATE TABLE IF NOT EXISTS [lixinger_cn_industries] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_lixinger_cn_industries] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [areaCode] TEXT NULL,
-    [source] TEXT NULL,
-    [name] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[lixinger_cn_industries]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[lixinger_cn_industries] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [areaCode] nvarchar(max) NULL,
+        [source] nvarchar(max) NULL,
+        [name] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_lixinger_cn_industries] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_industries_StockCode] ON [lixinger_cn_industries] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_lixinger_cn_industries_DataDate] ON [lixinger_cn_industries] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_industries]', N'U') AND [name] = N'IX_lixinger_cn_industries_StockCode')
+CREATE INDEX [IX_lixinger_cn_industries_StockCode] ON [dbo].[lixinger_cn_industries] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[lixinger_cn_industries]', N'U') AND [name] = N'IX_lixinger_cn_industries_DataDate')
+CREATE INDEX [IX_lixinger_cn_industries_DataDate] ON [dbo].[lixinger_cn_industries] ([DataDate]);

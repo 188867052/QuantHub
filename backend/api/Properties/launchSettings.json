@@ -8,8 +8,8 @@
       "applicationUrl": "http://localhost:5081",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__Default": "Data Source=qdcdata.db",
-        "Database__Provider": "Sqlite"
+        "ConnectionStrings__Default": "Server=localhost;Database=qdcdata;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;Encrypt=False",
+        "Database__Provider": "SqlServer"
       }
     }
   }

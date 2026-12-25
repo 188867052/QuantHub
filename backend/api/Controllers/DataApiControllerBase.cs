@@ -95,7 +95,7 @@ public abstract class DataApiControllerBase : ControllerBase
         CancellationToken cancellationToken = default)
     {
         // 探测请求（服务端可验证：内部 token / 本机来源 / 管理员会话）：跳过配额检查与调用记录，
-        // 避免测试流量污染统计、消耗客户额度并产生每次请求的 SQLite 写事务。
+        // 避免测试流量污染统计、消耗客户额度并产生每次请求的数据库写事务。
         if (ProbeRequest.IsProbe(http))
             return await GetRecordsCoreAsync(key, limit, http, cancellationToken);
 
@@ -283,7 +283,7 @@ public abstract class DataApiControllerBase : ControllerBase
             $"SELECT COUNT(*) FROM {Quote(doc.Table)}{where}", parameters, cancellationToken);
 
         using var command = connection.CreateCommand();
-        command.CommandText = $"SELECT {columnList} FROM {Quote(doc.Table)}{where} ORDER BY {orderBy} LIMIT @p_limit";
+        command.CommandText = $"SELECT TOP (@p_limit) {columnList} FROM {Quote(doc.Table)}{where} ORDER BY {orderBy}";
         BindParameters(command, parameters);
         var limitParameter = command.CreateParameter();
         limitParameter.ParameterName = "@p_limit";
@@ -416,14 +416,16 @@ public abstract class DataApiControllerBase : ControllerBase
         CancellationToken ct)
     {
         using var command = connection.CreateCommand();
-        command.CommandText = $"PRAGMA table_info({Quote(table)})";
+        command.CommandText = "SELECT [name] FROM sys.columns WHERE [object_id] = OBJECT_ID(@table, N'U')";
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = "@table";
+        parameter.Value = $"[dbo].[{table}]";
+        command.Parameters.Add(parameter);
 
         var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        // SQLite PRAGMA table_info: [0]=cid, [1]=name.
-        const int nameIndex = 1;
         using var reader = await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
-            result.Add(reader.GetString(nameIndex));
+            result.Add(reader.GetString(0));
         return result;
     }
 
@@ -467,7 +469,7 @@ public abstract class DataApiControllerBase : ControllerBase
     private static int RowsOf(ActionResult<DataApiResult> result) => result.Value?.Data.Items.Count ?? 0;
 
     /// <summary>
-    /// 无过滤条件时的行数：优先读 sqlite_stat1 系统表快照（启动时 ANALYZE、同步成功后刷新），
+    /// 无过滤条件时的行数：优先读 SQL Server 系统目录（sys.partitions），
     /// 避免每次请求对大表做全表 COUNT(*)。读不到统计时回退到精确 COUNT(*)。
     /// 带过滤条件时不能用快照，仍走精确 COUNT(*)。
     /// </summary>
@@ -480,20 +482,18 @@ public abstract class DataApiControllerBase : ControllerBase
         {
             try
             {
-                await using var statExists = connection.CreateCommand();
-                statExists.CommandText = "SELECT 1 FROM sqlite_master WHERE type='table' AND name='sqlite_stat1'";
-                if (await statExists.ExecuteScalarAsync(ct) is not null)
-                {
-                    await using var stat = connection.CreateCommand();
-                    stat.CommandText = "SELECT stat FROM sqlite_stat1 WHERE tbl = $tbl LIMIT 1";
-                    var tblParam = stat.CreateParameter();
-                    tblParam.ParameterName = "$tbl";
-                    tblParam.Value = table;
-                    stat.Parameters.Add(tblParam);
-                    var raw = await stat.ExecuteScalarAsync(ct) as string;
-                    var first = raw?.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
-                    if (long.TryParse(first, out var snapshot)) return snapshot;
-                }
+                await using var stat = connection.CreateCommand();
+                stat.CommandText = """
+                    SELECT ISNULL(SUM(p.[rows]), 0)
+                    FROM sys.partitions p
+                    WHERE p.[object_id] = OBJECT_ID(@tbl, N'U') AND p.[index_id] IN (0, 1);
+                    """;
+                var tblParam = stat.CreateParameter();
+                tblParam.ParameterName = "@tbl";
+                tblParam.Value = $"[dbo].[{table}]";
+                stat.Parameters.Add(tblParam);
+                var raw = await stat.ExecuteScalarAsync(ct);
+                if (raw is not null && raw != DBNull.Value) return Convert.ToInt64(raw, CultureInfo.InvariantCulture);
             }
             catch
             {

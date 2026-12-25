@@ -1,15 +1,21 @@
-CREATE TABLE IF NOT EXISTS [block_trade] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_block_trade] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [price] REAL NULL,
-    [vol] REAL NULL,
-    [amount] REAL NULL,
-    [buyer] TEXT NULL,
-    [seller] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[block_trade]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[block_trade] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [price] float NULL,
+        [vol] float NULL,
+        [amount] float NULL,
+        [buyer] nvarchar(max) NULL,
+        [seller] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_block_trade] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_block_trade_StockCode] ON [block_trade] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_block_trade_DataDate] ON [block_trade] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[block_trade]', N'U') AND [name] = N'IX_block_trade_StockCode')
+CREATE INDEX [IX_block_trade_StockCode] ON [dbo].[block_trade] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[block_trade]', N'U') AND [name] = N'IX_block_trade_DataDate')
+CREATE INDEX [IX_block_trade_DataDate] ON [dbo].[block_trade] ([DataDate]);

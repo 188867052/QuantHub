@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using QuantHub.Api.Controllers;
@@ -30,16 +30,12 @@ public class TokenTestServiceTests
             })
             .Build();
 
-    private static async Task<AppDbContext> CreateDbAsync()
+    private static async Task<AppDbContext> CreateDbAsync(TestDatabase database)
     {
-        var directory = Path.Combine(Path.GetTempPath(), $"quant-tokentest-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(directory);
-        var connectionString = $"Data Source={Path.Combine(directory, "t.db")};Pooling=False";
-        var connection = new SqliteConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = database.OpenConnection();
         var migrations = Path.Combine(AppContext.BaseDirectory, "Migrations");
         await MigrationRunner.ApplyAsync(connection, migrations);
-        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(connectionString).Options;
+        var options = new DbContextOptionsBuilder<AppDbContext>().UseSqlServer(database.ConnectionString).Options;
         return new AppDbContext(options);
     }
 
@@ -59,7 +55,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_ValidToken_ReturnsValidWithQuota()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         await AddTokenAsync(db, "me@example.com");
         var service = new TokenTestService(db, CreateConfig());
 
@@ -78,7 +75,8 @@ public class TokenTestServiceTests
     [InlineData("eyJhbGciOi.jwt.payload")]
     public async Task Test_BadFormat_Invalid(string? plain)
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var service = new TokenTestService(db, CreateConfig());
         var result = await service.TestAsync(plain, null, CancellationToken.None);
         Assert.False(result.Valid);
@@ -88,7 +86,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_NotFound_Invalid()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var service = new TokenTestService(db, CreateConfig());
         var result = await service.TestAsync(Plain, null, CancellationToken.None);
         Assert.False(result.Valid);
@@ -98,7 +97,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_Disabled_Invalid()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         await AddTokenAsync(db, "me@example.com", enabled: false);
         var service = new TokenTestService(db, CreateConfig());
         var result = await service.TestAsync(Plain, null, CancellationToken.None);
@@ -109,7 +109,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_Expired_Invalid()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         await AddTokenAsync(db, "me@example.com", days: -1);
         var service = new TokenTestService(db, CreateConfig());
         var result = await service.TestAsync(Plain, null, CancellationToken.None);
@@ -120,7 +121,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_OwnerMismatch_Rejected()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         await AddTokenAsync(db, "owner@example.com");
         var service = new TokenTestService(db, CreateConfig());
         var result = await service.TestAsync(Plain, "other@example.com", CancellationToken.None);
@@ -131,7 +133,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_QuotaExhausted_Invalid()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         await AddTokenAsync(db, "me@example.com");
         db.DataApiCallLogs.Add(new DataApiCallLog
         {
@@ -150,7 +153,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task Test_DoesNotConsumeQuotaOrLog()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var token = await AddTokenAsync(db, "me@example.com");
         var service = new TokenTestService(db, CreateConfig());
 
@@ -172,7 +176,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task MyTokensTest_UsesLoginEmailAsOwner()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         await AddTokenAsync(db, "me@example.com");
         var cipher = new TokenCipher(CreateConfig());
         var service = new TokenTestService(db, CreateConfig());
@@ -188,7 +193,8 @@ public class TokenTestServiceTests
     [Fact]
     public async Task AdminTest_WithId_DecryptsAndTests()
     {
-        await using var db = await CreateDbAsync();
+        using var database = SqlServerTestDb.Create();
+        await using var db = await CreateDbAsync(database);
         var cipher = new TokenCipher(CreateConfig());
         var token = await AddTokenAsync(db, "me@example.com");
         token.TokenCipher = cipher.Encrypt(Plain);

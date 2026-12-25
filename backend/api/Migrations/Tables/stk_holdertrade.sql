@@ -1,23 +1,29 @@
-CREATE TABLE IF NOT EXISTS [stk_holdertrade] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_stk_holdertrade] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [ann_date] TEXT NULL,
-    [holder_name] TEXT NULL,
-    [holder_type] TEXT NULL,
-    [in_de] TEXT NULL,
-    [change_vol] REAL NULL,
-    [change_ratio] REAL NULL,
-    [after_share] REAL NULL,
-    [after_ratio] REAL NULL,
-    [avg_price] REAL NULL,
-    [total_share] REAL NULL,
-    [begin_date] TEXT NULL,
-    [close_date] TEXT NULL,
-    [cur_stage] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[stk_holdertrade]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[stk_holdertrade] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [ann_date] nvarchar(max) NULL,
+        [holder_name] nvarchar(max) NULL,
+        [holder_type] nvarchar(max) NULL,
+        [in_de] nvarchar(max) NULL,
+        [change_vol] float NULL,
+        [change_ratio] float NULL,
+        [after_share] float NULL,
+        [after_ratio] float NULL,
+        [avg_price] float NULL,
+        [total_share] float NULL,
+        [begin_date] nvarchar(max) NULL,
+        [close_date] nvarchar(max) NULL,
+        [cur_stage] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_stk_holdertrade] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_stk_holdertrade_StockCode] ON [stk_holdertrade] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_stk_holdertrade_DataDate] ON [stk_holdertrade] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_holdertrade]', N'U') AND [name] = N'IX_stk_holdertrade_StockCode')
+CREATE INDEX [IX_stk_holdertrade_StockCode] ON [dbo].[stk_holdertrade] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[stk_holdertrade]', N'U') AND [name] = N'IX_stk_holdertrade_DataDate')
+CREATE INDEX [IX_stk_holdertrade_DataDate] ON [dbo].[stk_holdertrade] ([DataDate]);

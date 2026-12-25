@@ -1,14 +1,20 @@
-CREATE TABLE IF NOT EXISTS [us_job_offers] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_us_job_offers] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [ts_date] TEXT NULL,
-    [category] TEXT NULL,
-    [unit] TEXT NULL,
-    [value] REAL NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[us_job_offers]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[us_job_offers] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [ts_date] nvarchar(max) NULL,
+        [category] nvarchar(max) NULL,
+        [unit] nvarchar(max) NULL,
+        [value] float NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_us_job_offers] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_us_job_offers_StockCode] ON [us_job_offers] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_us_job_offers_DataDate] ON [us_job_offers] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_job_offers]', N'U') AND [name] = N'IX_us_job_offers_StockCode')
+CREATE INDEX [IX_us_job_offers_StockCode] ON [dbo].[us_job_offers] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[us_job_offers]', N'U') AND [name] = N'IX_us_job_offers_DataDate')
+CREATE INDEX [IX_us_job_offers_DataDate] ON [dbo].[us_job_offers] ([DataDate]);

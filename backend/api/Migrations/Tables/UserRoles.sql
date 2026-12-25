@@ -1,9 +1,13 @@
-CREATE TABLE IF NOT EXISTS [UserRoles] (
-    [UserId] INTEGER NOT NULL,
-    [RoleKey] TEXT NOT NULL,
-    CONSTRAINT [PK_UserRoles] PRIMARY KEY ([UserId], [RoleKey]),
-    CONSTRAINT [FK_UserRoles_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE CASCADE,
-    CONSTRAINT [FK_UserRoles_Roles_RoleKey] FOREIGN KEY ([RoleKey]) REFERENCES [Roles] ([RoleKey]) ON DELETE CASCADE
-);
+IF OBJECT_ID(N'[dbo].[UserRoles]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[UserRoles] (
+        [UserId] int NOT NULL,
+        [RoleKey] nvarchar(64) NOT NULL,
+        CONSTRAINT [PK_UserRoles] PRIMARY KEY ([UserId], [RoleKey]),
+        CONSTRAINT [FK_UserRoles_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [dbo].[Users] ([Id]) ON DELETE CASCADE,
+        CONSTRAINT [FK_UserRoles_Roles_RoleKey] FOREIGN KEY ([RoleKey]) REFERENCES [dbo].[Roles] ([RoleKey]) ON DELETE CASCADE
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_UserRoles_RoleKey] ON [UserRoles] ([RoleKey]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[UserRoles]', N'U') AND [name] = N'IX_UserRoles_RoleKey')
+CREATE INDEX [IX_UserRoles_RoleKey] ON [dbo].[UserRoles] ([RoleKey]);

@@ -31,9 +31,9 @@ public static class TushareApiTableSchema
 
     public static string SqlType(string apiType) => apiType switch
     {
-        "int" => "INTEGER",
-        "float" => "REAL",
-        _ => "TEXT"
+        "int" => "bigint",
+        "float" => "float",
+        _ => "nvarchar(4000)"
     };
 
     /// <summary>输出字段对应的物理列名；常见别名/固定列复用固定列，其余用原名。</summary>

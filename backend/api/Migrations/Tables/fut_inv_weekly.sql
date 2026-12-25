@@ -1,25 +1,31 @@
-CREATE TABLE IF NOT EXISTS [fut_inv_weekly] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_inv_weekly] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [fut_name] TEXT NULL,
-    [exchange] TEXT NULL,
-    [area] TEXT NULL,
-    [warehouse] TEXT NULL,
-    [grade] TEXT NULL,
-    [pre_total] REAL NULL,
-    [pre_futures] REAL NULL,
-    [cur_total] REAL NULL,
-    [cur_futures] REAL NULL,
-    [chg_total] REAL NULL,
-    [chg_futures] REAL NULL,
-    [pre_capacity] REAL NULL,
-    [cur_capacity] REAL NULL,
-    [chg_capacity] REAL NULL,
-    [unit] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_inv_weekly]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_inv_weekly] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [fut_name] nvarchar(max) NULL,
+        [exchange] nvarchar(max) NULL,
+        [area] nvarchar(max) NULL,
+        [warehouse] nvarchar(max) NULL,
+        [grade] nvarchar(max) NULL,
+        [pre_total] float NULL,
+        [pre_futures] float NULL,
+        [cur_total] float NULL,
+        [cur_futures] float NULL,
+        [chg_total] float NULL,
+        [chg_futures] float NULL,
+        [pre_capacity] float NULL,
+        [cur_capacity] float NULL,
+        [chg_capacity] float NULL,
+        [unit] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_inv_weekly] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_inv_weekly_StockCode] ON [fut_inv_weekly] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_inv_weekly_DataDate] ON [fut_inv_weekly] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_inv_weekly]', N'U') AND [name] = N'IX_fut_inv_weekly_StockCode')
+CREATE INDEX [IX_fut_inv_weekly_StockCode] ON [dbo].[fut_inv_weekly] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_inv_weekly]', N'U') AND [name] = N'IX_fut_inv_weekly_DataDate')
+CREATE INDEX [IX_fut_inv_weekly_DataDate] ON [dbo].[fut_inv_weekly] ([DataDate]);

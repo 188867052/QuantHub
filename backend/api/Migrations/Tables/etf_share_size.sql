@@ -1,16 +1,22 @@
-CREATE TABLE IF NOT EXISTS [etf_share_size] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_etf_share_size] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [etf_name] TEXT NULL,
-    [total_share] REAL NULL,
-    [total_size] REAL NULL,
-    [nav] REAL NULL,
-    [close] REAL NULL,
-    [exchange] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[etf_share_size]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[etf_share_size] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [etf_name] nvarchar(max) NULL,
+        [total_share] float NULL,
+        [total_size] float NULL,
+        [nav] float NULL,
+        [close] float NULL,
+        [exchange] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_etf_share_size] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_etf_share_size_StockCode] ON [etf_share_size] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_etf_share_size_DataDate] ON [etf_share_size] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[etf_share_size]', N'U') AND [name] = N'IX_etf_share_size_StockCode')
+CREATE INDEX [IX_etf_share_size_StockCode] ON [dbo].[etf_share_size] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[etf_share_size]', N'U') AND [name] = N'IX_etf_share_size_DataDate')
+CREATE INDEX [IX_etf_share_size_DataDate] ON [dbo].[etf_share_size] ([DataDate]);

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** SQLite DDL 常见关键字与类型名。大小写不敏感，与 VS Code 的 SQL 高亮一致。 */
+/** T-SQL DDL 常见关键字与类型名。大小写不敏感，与 VS Code 的 SQL 高亮一致。 */
 const SQL_KEYWORDS = new Set([
   "ADD", "ALL", "ALTER", "AND", "AS", "ASC", "AUTOINCREMENT", "BEFORE", "BEGIN",
   "BETWEEN", "BY", "CASCADE", "CASE", "CHECK", "COLLATE", "COLUMN", "COMMIT",

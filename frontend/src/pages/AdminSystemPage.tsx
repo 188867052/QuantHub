@@ -152,7 +152,7 @@ export default function AdminSystemPage() {
   const networkPeak = useMemo(() => Math.max(0, ...rxHistory, ...txHistory, 1), [rxHistory, txHistory]);
 
   return <div className="admin-shell system-admin-shell">
-    <AdminHeading eyebrow="QUANTHUB ADMIN · SYSTEM MONITOR" title={<>系统监控</>} description={<>实时查看服务器 CPU、内存、网络吞吐以及 SQLite 数据库文件大小，数据每 {data?.sampleIntervalSeconds ?? 2} 秒采样一次。</>} backTo="/admin" />
+    <AdminHeading eyebrow="QUANTHUB ADMIN · SYSTEM MONITOR" title={<>系统监控</>} description={<>实时查看服务器 CPU、内存、网络吞吐以及 SQL Server 数据库文件大小，数据每 {data?.sampleIntervalSeconds ?? 2} 秒采样一次。</>} backTo="/admin" />
 
     <AdminPermissionNotice signedIn={isAuthenticated} allowed={canManage} feature="系统监控" />
 
@@ -197,9 +197,9 @@ export default function AdminSystemPage() {
             tone="purple"
           />
           <MetricCard
-            label="SQLite 文件大小"
+            label="SQL Server 数据库文件大小"
             value={formatBytes(database.totalSizeBytes)}
-            sub={`主文件 ${formatBytes(database.fileSizeBytes)} · WAL ${formatBytes(database.walSizeBytes)}`}
+            sub={`数据文件 ${formatBytes(database.fileSizeBytes)} · 日志文件 ${formatBytes(database.walSizeBytes)}`}
             tone="amber"
           />
         </div>
@@ -255,8 +255,8 @@ export default function AdminSystemPage() {
               {[
                 ["文件路径", database.path],
                 ["主文件大小", formatBytes(database.fileSizeBytes)],
-                ["WAL 文件", formatBytes(database.walSizeBytes)],
-                ["SHM 文件", formatBytes(database.shmSizeBytes)],
+                ["日志文件", formatBytes(database.walSizeBytes)],
+                ["内存映射文件", formatBytes(database.shmSizeBytes)],
                 ["合计占用", formatBytes(database.totalSizeBytes)],
                 ["最后修改", formatTime(database.lastModifiedUtc)],
                 ["磁盘总量", formatBytes(database.diskTotalBytes)],

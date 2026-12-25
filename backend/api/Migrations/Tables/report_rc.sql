@@ -1,32 +1,38 @@
-CREATE TABLE IF NOT EXISTS [report_rc] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_report_rc] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [name] TEXT NULL,
-    [report_date] TEXT NULL,
-    [report_title] TEXT NULL,
-    [report_type] TEXT NULL,
-    [classify] TEXT NULL,
-    [org_name] TEXT NULL,
-    [author_name] TEXT NULL,
-    [quarter] TEXT NULL,
-    [op_rt] REAL NULL,
-    [op_pr] REAL NULL,
-    [tp] REAL NULL,
-    [np] REAL NULL,
-    [eps] REAL NULL,
-    [pe] REAL NULL,
-    [rd] REAL NULL,
-    [roe] REAL NULL,
-    [ev_ebitda] REAL NULL,
-    [rating] TEXT NULL,
-    [max_price] REAL NULL,
-    [min_price] REAL NULL,
-    [imp_dg] TEXT NULL,
-    [create_time] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[report_rc]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[report_rc] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [name] nvarchar(max) NULL,
+        [report_date] nvarchar(max) NULL,
+        [report_title] nvarchar(max) NULL,
+        [report_type] nvarchar(max) NULL,
+        [classify] nvarchar(max) NULL,
+        [org_name] nvarchar(max) NULL,
+        [author_name] nvarchar(max) NULL,
+        [quarter] nvarchar(max) NULL,
+        [op_rt] float NULL,
+        [op_pr] float NULL,
+        [tp] float NULL,
+        [np] float NULL,
+        [eps] float NULL,
+        [pe] float NULL,
+        [rd] float NULL,
+        [roe] float NULL,
+        [ev_ebitda] float NULL,
+        [rating] nvarchar(max) NULL,
+        [max_price] float NULL,
+        [min_price] float NULL,
+        [imp_dg] nvarchar(max) NULL,
+        [create_time] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_report_rc] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_report_rc_StockCode] ON [report_rc] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_report_rc_DataDate] ON [report_rc] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[report_rc]', N'U') AND [name] = N'IX_report_rc_StockCode')
+CREATE INDEX [IX_report_rc_StockCode] ON [dbo].[report_rc] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[report_rc]', N'U') AND [name] = N'IX_report_rc_DataDate')
+CREATE INDEX [IX_report_rc_DataDate] ON [dbo].[report_rc] ([DataDate]);

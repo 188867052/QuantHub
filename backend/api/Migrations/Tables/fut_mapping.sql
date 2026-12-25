@@ -1,11 +1,17 @@
-CREATE TABLE IF NOT EXISTS [fut_mapping] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_mapping] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [mapping_ts_code] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_mapping]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_mapping] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [mapping_ts_code] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_mapping] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_mapping_StockCode] ON [fut_mapping] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_mapping_DataDate] ON [fut_mapping] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_mapping]', N'U') AND [name] = N'IX_fut_mapping_StockCode')
+CREATE INDEX [IX_fut_mapping_StockCode] ON [dbo].[fut_mapping] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_mapping]', N'U') AND [name] = N'IX_fut_mapping_DataDate')
+CREATE INDEX [IX_fut_mapping_DataDate] ON [dbo].[fut_mapping] ([DataDate]);

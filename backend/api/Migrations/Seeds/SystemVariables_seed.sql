@@ -6,42 +6,42 @@
 --      请通过管理后台「系统变量」页面或 deploy/set-system-variables.ps1 配置。
 
 UPDATE [SystemVariables]
-SET [VariableValue] = 'https://api.886018.xyz',
-    [ValueType] = 'string',
-    [Description] = 'Tushare 接口地址（自建代理）',
+SET [VariableValue] = N'https://api.886018.xyz',
+    [ValueType] = N'string',
+    [Description] = N'Tushare 接口地址（自建代理）',
     [IsSecret] = 0,
-    [UpdatedAtUtc] = datetime('now')
-WHERE [VariableName] = 'Tushare.BaseUrl';
+    [UpdatedAtUtc] = CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE [VariableName] = N'Tushare.BaseUrl';
 
 INSERT INTO [SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
-SELECT 'Tushare.BaseUrl', 'https://api.886018.xyz', 'string', 'Tushare 接口地址（自建代理）', 0, datetime('now')
-WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'Tushare.BaseUrl');
+SELECT N'Tushare.BaseUrl', N'https://api.886018.xyz', N'string', N'Tushare 接口地址（自建代理）', 0, CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = N'Tushare.BaseUrl');
 
 UPDATE [SystemVariables]
-SET [VariableValue] = '60',
-    [ValueType] = 'int',
-    [Description] = 'Tushare 请求超时（秒）',
+SET [VariableValue] = N'60',
+    [ValueType] = N'int',
+    [Description] = N'Tushare 请求超时（秒）',
     [IsSecret] = 0,
-    [UpdatedAtUtc] = datetime('now')
-WHERE [VariableName] = 'Tushare.TimeoutSeconds';
+    [UpdatedAtUtc] = CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE [VariableName] = N'Tushare.TimeoutSeconds';
 
 INSERT INTO [SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
-SELECT 'Tushare.TimeoutSeconds', '60', 'int', 'Tushare 请求超时（秒）', 0, datetime('now')
-WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'Tushare.TimeoutSeconds');
+SELECT N'Tushare.TimeoutSeconds', N'60', N'int', N'Tushare 请求超时（秒）', 0, CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = N'Tushare.TimeoutSeconds');
 
 UPDATE [SystemVariables]
-SET [VariableValue] = '6000',
-    [ValueType] = 'int',
-    [Description] = 'Tushare 单页拉取条数',
+SET [VariableValue] = N'6000',
+    [ValueType] = N'int',
+    [Description] = N'Tushare 单页拉取条数',
     [IsSecret] = 0,
-    [UpdatedAtUtc] = datetime('now')
-WHERE [VariableName] = 'Tushare.PageLimit';
+    [UpdatedAtUtc] = CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE [VariableName] = N'Tushare.PageLimit';
 
 INSERT INTO [SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
-SELECT 'Tushare.PageLimit', '6000', 'int', 'Tushare 单页拉取条数', 0, datetime('now')
-WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'Tushare.PageLimit');
+SELECT N'Tushare.PageLimit', N'6000', N'int', N'Tushare 单页拉取条数', 0, CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = N'Tushare.PageLimit');
 
 -- 默认保留演示登录入口；仅首次创建，后台修改后重启不覆盖。
 INSERT INTO [SystemVariables] ([VariableName], [VariableValue], [ValueType], [Description], [IsSecret], [UpdatedAtUtc])
-SELECT 'DemoAccount.OneClickLoginEnabled', 'true', 'bool', '是否允许在登录页一键登录演示账户', 0, datetime('now')
-WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = 'DemoAccount.OneClickLoginEnabled');
+SELECT N'DemoAccount.OneClickLoginEnabled', N'true', N'bool', N'是否允许在登录页一键登录演示账户', 0, CONVERT(nvarchar(40), SYSUTCDATETIME(), 120)
+WHERE NOT EXISTS (SELECT 1 FROM [SystemVariables] WHERE [VariableName] = N'DemoAccount.OneClickLoginEnabled');

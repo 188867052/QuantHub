@@ -1,19 +1,25 @@
-CREATE TABLE IF NOT EXISTS [fut_holding] (
-    [RowKey] TEXT NOT NULL CONSTRAINT [PK_fut_holding] PRIMARY KEY,
-    [StockCode] TEXT NULL,
-    [DataDate] TEXT NULL,
-    [symbol] TEXT NULL,
-    [broker] TEXT NULL,
-    [vol] INTEGER NULL,
-    [vol_chg] INTEGER NULL,
-    [long_hld] INTEGER NULL,
-    [long_chg] INTEGER NULL,
-    [short_hld] INTEGER NULL,
-    [short_chg] INTEGER NULL,
-    [exchange] TEXT NULL,
-    [PayloadJson] TEXT NOT NULL DEFAULT '{}',
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[fut_holding]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[fut_holding] (
+        [RowKey] nvarchar(450) NOT NULL,
+        [StockCode] nvarchar(450) NULL,
+        [DataDate] nvarchar(450) NULL,
+        [symbol] nvarchar(max) NULL,
+        [broker] nvarchar(max) NULL,
+        [vol] bigint NULL,
+        [vol_chg] bigint NULL,
+        [long_hld] bigint NULL,
+        [long_chg] bigint NULL,
+        [short_hld] bigint NULL,
+        [short_chg] bigint NULL,
+        [exchange] nvarchar(max) NULL,
+        [PayloadJson] nvarchar(max) NOT NULL DEFAULT N'{}',
+        [SyncedAtUtc] nvarchar(max) NOT NULL,
+        CONSTRAINT [PK_fut_holding] PRIMARY KEY ([RowKey])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_fut_holding_StockCode] ON [fut_holding] ([StockCode]);
-CREATE INDEX IF NOT EXISTS [IX_fut_holding_DataDate] ON [fut_holding] ([DataDate]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_holding]', N'U') AND [name] = N'IX_fut_holding_StockCode')
+CREATE INDEX [IX_fut_holding_StockCode] ON [dbo].[fut_holding] ([StockCode]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[fut_holding]', N'U') AND [name] = N'IX_fut_holding_DataDate')
+CREATE INDEX [IX_fut_holding_DataDate] ON [dbo].[fut_holding] ([DataDate]);

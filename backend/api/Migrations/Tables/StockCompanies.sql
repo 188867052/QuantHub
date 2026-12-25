@@ -1,23 +1,28 @@
-CREATE TABLE IF NOT EXISTS [StockCompanies] (
-    [TsCode] TEXT NOT NULL CONSTRAINT [PK_StockCompanies] PRIMARY KEY,
-    [ComName] TEXT NULL,
-    [ComId] TEXT NULL,
-    [Exchange] TEXT NULL,
-    [Chairman] TEXT NULL,
-    [Manager] TEXT NULL,
-    [Secretary] TEXT NULL,
-    [RegCapital] REAL NULL,
-    [SetupDate] TEXT NULL,
-    [Province] TEXT NULL,
-    [City] TEXT NULL,
-    [Introduction] TEXT NULL,
-    [Website] TEXT NULL,
-    [Email] TEXT NULL,
-    [Office] TEXT NULL,
-    [Employees] INTEGER NULL,
-    [MainBusiness] TEXT NULL,
-    [BusinessScope] TEXT NULL,
-    [SyncedAtUtc] TEXT NOT NULL
-);
+IF OBJECT_ID(N'[dbo].[StockCompanies]', N'U') IS NULL
+BEGIN
+    CREATE TABLE [dbo].[StockCompanies] (
+        [TsCode] nvarchar(32) NOT NULL,
+        [ComName] nvarchar(200) NULL,
+        [ComId] nvarchar(64) NULL,
+        [Exchange] nvarchar(16) NULL,
+        [Chairman] nvarchar(64) NULL,
+        [Manager] nvarchar(64) NULL,
+        [Secretary] nvarchar(64) NULL,
+        [RegCapital] float NULL,
+        [SetupDate] nvarchar(8) NULL,
+        [Province] nvarchar(32) NULL,
+        [City] nvarchar(32) NULL,
+        [Introduction] nvarchar(max) NULL,
+        [Website] nvarchar(200) NULL,
+        [Email] nvarchar(200) NULL,
+        [Office] nvarchar(200) NULL,
+        [Employees] int NULL,
+        [MainBusiness] nvarchar(max) NULL,
+        [BusinessScope] nvarchar(max) NULL,
+        [SyncedAtUtc] datetime2 NOT NULL,
+        CONSTRAINT [PK_StockCompanies] PRIMARY KEY ([TsCode])
+    );
+END;
 
-CREATE INDEX IF NOT EXISTS [IX_StockCompanies_Exchange] ON [StockCompanies] ([Exchange]);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE [object_id] = OBJECT_ID(N'[dbo].[StockCompanies]', N'U') AND [name] = N'IX_StockCompanies_Exchange')
+CREATE INDEX [IX_StockCompanies_Exchange] ON [dbo].[StockCompanies] ([Exchange]);
