@@ -4,7 +4,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SERVER="${DEPLOY_SERVER:-122.51.32.81}"
+SERVER="${DEPLOY_SERVER:-117.62.207.234}"
 REMOTE_USER="${DEPLOY_USER:-root}"
 SSH_PORT="${DEPLOY_SSH_PORT:-22}"
 HTTP_PORT="${DEPLOY_HTTP_PORT:-8080}"

@@ -343,7 +343,7 @@ public sealed class AdminDatabaseController(
         return File(stream, ExcelExport.ContentType, fileName);
     }
 
-    private static async Task<List<ColumnInfo>> LoadColumnsAsync(SqlConnection connection, string tableName, CancellationToken ct)
+    internal static async Task<List<ColumnInfo>> LoadColumnsAsync(SqlConnection connection, string tableName, CancellationToken ct)
     {
         var columns = new List<ColumnInfo>();
         await using var cmd = connection.CreateCommand();
@@ -372,7 +372,9 @@ public sealed class AdminDatabaseController(
                 : type is "varchar" or "char" or "varbinary" or "binary" && maxLen != -1
                     ? $"{type}({maxLen})"
                     : type;
-            columns.Add(new ColumnInfo(reader.GetString(0), displayType, reader.GetInt32(3) == 1));
+            // 第 4 列 is_pk 由 CASE 返回 1/0（int）；第 3 列 is_nullable 是 bit（Boolean）。
+            // 原来误把第 3 列当 int 读取，SqlDataReader.GetInt32 对 bit 列抛 InvalidCastException，导致浏览表数据 500。
+            columns.Add(new ColumnInfo(reader.GetString(0), displayType, reader.GetInt32(4) == 1));
         }
         return columns;
     }
@@ -542,7 +544,7 @@ public sealed class AdminDatabaseController(
         return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct)) > 0;
     }
 
-    private sealed record ColumnInfo(string Name, string Type, bool IsPrimaryKey);
+    internal sealed record ColumnInfo(string Name, string Type, bool IsPrimaryKey);
 }
 
 public sealed record DatabaseTablesDto(IReadOnlyList<DatabaseTableDto> Tables, int Total);

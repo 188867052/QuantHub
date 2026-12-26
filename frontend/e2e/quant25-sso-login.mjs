@@ -14,8 +14,8 @@ import { fileURLToPath } from "node:url";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO_ROOT = resolve(HERE, "../..");
-const BASE = (process.env.E2E_BASE ?? "http://122.51.32.81:8080").replace(/\/$/, "");
-const SSO = (process.env.E2E_SSO ?? "http://122.51.32.81:8083").replace(/\/$/, "");
+const BASE = (process.env.E2E_BASE ?? "https://117.62.207.234:8480").replace(/\/$/, "");
+const SSO = (process.env.E2E_SSO ?? "https://117.62.207.234:8483").replace(/\/$/, "");
 const EMAIL = process.env.E2E_EMAIL ?? "agent@sso.com";
 const PASSWORD = process.env.E2E_PASSWORD ?? "123";
 const EVIDENCE_DIR = process.env.E2E_EVIDENCE_DIR ?? join(REPO_ROOT, "artifacts/ui-evidence/QUANT-25");

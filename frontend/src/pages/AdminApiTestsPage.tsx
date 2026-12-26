@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { apiRequest } from "../api";
+import { apiRequest, probeRequest } from "../api";
 import { useAuth } from "../app-context";
 import { AdminFeedback, AdminPermissionNotice, AdminPagination, StatCards, AdminHeading } from "../components/admin-ui";
 
@@ -74,7 +74,7 @@ export default function AdminApiTestsPage() {
       const key = endpointKey(endpoint);
       const startedAt = performance.now();
       try {
-        await apiRequest(endpoint.requestPath, { headers: { "X-Probe-Request": "1" } });
+        await probeRequest(endpoint.requestPath);
           if (!stopped) setResult(key, {
             state: "success",
             message: "GET 请求成功",

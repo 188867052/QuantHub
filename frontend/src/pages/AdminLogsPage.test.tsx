@@ -33,11 +33,11 @@ describe("AdminLogsPage Swagger 入口", () => {
     } as any);
   });
 
-  it("提供指向线上 Swagger 文档的新窗口链接", () => {
+  it("提供指向当前站点同源 Swagger 文档的新窗口链接（不写死主机地址）", () => {
     renderPage();
 
     const link = screen.getByRole("link", { name: /Swagger API 文档/ });
-    expect(link).toHaveAttribute("href", "http://122.51.32.81:8080/swagger/index.html");
+    expect(link).toHaveAttribute("href", `${window.location.origin}/swagger/index.html`);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noreferrer");
   });
