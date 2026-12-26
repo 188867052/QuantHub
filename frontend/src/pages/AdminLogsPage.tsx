@@ -14,7 +14,8 @@ const CLEAR_OPTIONS = [[30, "清理 30 天前"], [7, "清理 7 天前"], [90, "�
 const SORT_FIELDS = [["time", "请求时间"], ["duration", "耗时"], ["status", "状态码"], ["method", "方法"], ["path", "路径"], ["user", "用户"], ["ip", "来源 IP"]];
 const DEFAULT_SORT_DIR = { time: "desc", duration: "desc", status: "desc", method: "asc", path: "asc", user: "asc", ip: "asc" };
 const SORT_COLUMNS = [["time", "时间"], ["method", "方法"], ["path", "路径"], ["status", "状态"], ["duration", "耗时"], ["user", "用户"], ["ip", "来源 IP"]];
-const SWAGGER_URL = "http://122.51.32.81:8080/swagger/index.html";
+// Swagger 文档由后端在同源 /swagger 提供，地址按当前站点动态生成，不再写死主机与端口。
+const SWAGGER_URL = `${window.location.origin}/swagger/index.html`;
 
 const statusClass = (statusCode) => statusCode >= 500
   ? statusToneClass("error")

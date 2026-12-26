@@ -5,7 +5,16 @@
 // 注：SSO-1 / SSO-2 已迁回 SSO 看板，QUANT 项目编号从 3 开始，这两个编号保留为纯文本避免死链。
 // 链接规则随前端构建打包，不依赖运行时访问 Jira，构建机无需 Jira 凭据。
 
-const JIRA_BASE_URL = "http://122.51.32.81:8082";
+// Jira 站点地址不写死：优先构建期注入的 VITE_JIRA_BASE_URL，
+// 未配置时按当前访问页面的协议与主机名（Jira 与站点同机部署在 8482 端口）推导，换域名/上线新主机无需改代码。
+function resolveJiraBaseUrl(): string {
+  const configured = (import.meta.env.VITE_JIRA_BASE_URL ?? "").trim().replace(/\/+$/, "");
+  if (configured) return configured;
+  if (typeof window === "undefined" || !window.location?.hostname) return "";
+  return `${window.location.protocol}//${window.location.hostname}:8482`;
+}
+
+const JIRA_BASE_URL = resolveJiraBaseUrl();
 const JIRA_PROJECT_KEY = "QH";
 
 // 已从 QUANT 项目迁出或不存在的历史编号，按 key 会指向不存在 issue，降级为纯文本。

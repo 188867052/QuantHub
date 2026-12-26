@@ -98,12 +98,16 @@ if ! grep -q '^Sso__ClientSecret=' /etc/qdcdata/qdcdata.env 2>/dev/null; then
     else
         echo "WARNING: /etc/sso/sso.env not found; SSO clientSecret is a placeholder. Deploy SSO first and update /etc/qdcdata/qdcdata.env." >&2
     fi
+    # 地址不写死：默认按本机 IP 与本次部署端口推导，可用 PUBLIC_HOST / SSO_SERVER_URL / PUBLIC_BASE_URL 覆盖。
+    public_host="${PUBLIC_HOST:-$(hostname -I 2>/dev/null | awk '{print $1}')}"
+    sso_server_url="${SSO_SERVER_URL:-http://${public_host}:8083}"
+    public_base_url="${PUBLIC_BASE_URL:-http://${public_host}:${http_port}}"
     cat >> /etc/qdcdata/qdcdata.env <<EOF
 Sso__Enabled=true
-Sso__ServerUrl=http://122.51.32.81:8083
+Sso__ServerUrl=$sso_server_url
 Sso__ClientId=quant
 Sso__ClientSecret=$sso_secret
-Sso__RedirectUri=http://122.51.32.81:8080/api/auth/sso/callback
+Sso__RedirectUri=$public_base_url/api/auth/sso/callback
 EOF
     chmod 0600 /etc/qdcdata/qdcdata.env
 fi

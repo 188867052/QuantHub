@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { apiDownload, apiRequest, apiUrl, toQuery } from "./api";
+import { apiDownload, apiRequest, apiUrl, probeRequest, toQuery } from "./api";
 
 const fetchMock = vi.fn();
 
@@ -85,5 +85,43 @@ describe("apiDownload", () => {
     }));
     expect(result.blob).toBe(blob);
     expect(result.fileName).toBe("网盘.csv");
+  });
+});
+
+describe("probeRequest", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    fetchMock.mockReset();
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("返回非 JSON（CSV / Excel 导出）时只要状态 2xx 就算探测成功，不解析响应体", async () => {
+    localStorage.setItem("qf_token", "tok");
+    const cancel = vi.fn();
+    fetchMock.mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: { get: () => "text/csv" },
+      json: async () => { throw new SyntaxError("Unexpected token"); },
+      body: { cancel }
+    });
+
+    await expect(probeRequest("/admin/netdisk-links/export")).resolves.toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledWith("/api/admin/netdisk-links/export", {
+      headers: { Authorization: "Bearer tok", "X-Probe-Request": "1" }
+    });
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("4xx 响应按原状态抛出，交由页面归类为权限受限 / 4xx 响应", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: async () => ({ message: "需要必填查询参数" })
+    });
+
+    await expect(probeRequest("/admin/orders")).rejects.toMatchObject({ status: 400, message: "需要必填查询参数" });
   });
 });

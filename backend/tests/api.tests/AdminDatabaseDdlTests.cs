@@ -57,6 +57,23 @@ public class AdminDatabaseDdlTests
     }
 
 
+    [Fact]
+    public async Task LoadColumns_ReadsNullableAndPrimaryKeyFlags()
+    {
+        using var database = SqlServerTestDb.Create();
+        await using var connection = database.OpenConnection();
+        await ExecuteAsync(connection, "CREATE TABLE [dbo].[Sample] ([Id] int NOT NULL PRIMARY KEY, [Note] nvarchar(50) NULL, [Flag] bit NOT NULL);");
+
+        var columns = await AdminDatabaseController.LoadColumnsAsync(connection, "Sample", default);
+
+        Assert.Equal(3, columns.Count);
+        Assert.Equal(["Id", "Note", "Flag"], columns.Select(c => c.Name).ToArray());
+        Assert.Equal(["int", "nvarchar(50)", "bit"], columns.Select(c => c.Type).ToArray());
+        Assert.True(columns[0].IsPrimaryKey);
+        Assert.False(columns[1].IsPrimaryKey);
+        Assert.False(columns[2].IsPrimaryKey);
+    }
+
     private static async Task ExecuteAsync(SqlConnection connection, string sql)
     {
         await using var cmd = connection.CreateCommand();

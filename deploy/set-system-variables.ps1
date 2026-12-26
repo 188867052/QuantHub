@@ -32,7 +32,7 @@
     .\set-system-variables.ps1 -ShowOnly
 #>
 param(
-    [string]$Server = "122.51.32.81",
+    [string]$Server = "117.62.207.234",
     [string]$User = "root",
     [int]$SshPort = 22,
     [string]$ConnectionString = "",

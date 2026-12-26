@@ -1,7 +1,15 @@
 import { apiRequest } from "../api";
 
 /** QUANT 项目登录统一走 SSO 站点，本站不再提供独立的账号密码登录页。 */
-const DEFAULT_SSO_BASE = "http://122.51.32.81:8083";
+// 未取到后端下发的 SSO 登录地址时的兜底：优先 VITE_SSO_BASE_URL，否则按当前页面的协议与主机名推导（SSO 同机部署在 8483 端口）。
+// 不再写死公网 IP，换域名/上线新主机无需改代码。
+function resolveSsoBase(): string {
+  const configured = (import.meta.env.VITE_SSO_BASE_URL ?? "").trim().replace(/\/+$/, "");
+  if (configured) return configured;
+  if (typeof window === "undefined" || !window.location?.hostname) return "";
+  return `${window.location.protocol}//${window.location.hostname}:8483`;
+}
+
 const SSO_STATE_KEY = "qf_sso_state";
 
 /** 只允许站内绝对路径，避免 next=//evil.com 造成开放重定向。 */
@@ -11,7 +19,7 @@ export function safeNextPath(next?: string | null): string {
 
 /** 在后端下发的 SSO 登录地址上补齐 state 与回跳地址。 */
 export function buildSsoLoginUrl(loginUrl: string, next?: string | null, state?: string): string {
-  const fallback = `${DEFAULT_SSO_BASE}/login?clientId=quant&redirectUri=${encodeURIComponent(`${window.location.origin}/api/auth/sso/callback`)}`;
+  const fallback = `${resolveSsoBase()}/login?clientId=quant&redirectUri=${encodeURIComponent(`${window.location.origin}/api/auth/sso/callback`)}`;
   const url = new URL(loginUrl || fallback, window.location.origin);
   url.searchParams.set("state", state ?? Math.random().toString(36).slice(2));
   url.searchParams.set("next", safeNextPath(next));

@@ -53,6 +53,30 @@ export async function apiRequest(path: string, options: ApiRequestOptions = {}):
   return response.status === 204 ? null : response.json();
 }
 
+/**
+ * 探测接口连通性（API 一键测试用）：只关心 HTTP 状态，不解析响应体。
+ * 导出类接口会返回 CSV / Excel 等非 JSON 内容，按 JSON 解析会误报「异常」；
+ * 响应体直接取消读取，避免把整份导出文件下载到内存。
+ */
+export async function probeRequest(path: string): Promise<void> {
+  const token = localStorage.getItem("qf_token");
+  const response = await fetch(`${API_BASE}${path}`, {
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      "X-Probe-Request": "1"
+    }
+  });
+  if (!response.ok) {
+    handleUnauthorized(response);
+    throw await toRequestError(response);
+  }
+  try {
+    await response.body?.cancel();
+  } catch {
+    // 取消失败不影响探测结果。
+  }
+}
+
 // 从 Content-Disposition 解析下载文件名：优先 RFC 5987 的 filename*=UTF-8''...（中文名），其次普通 filename。
 function fileNameFromDisposition(header: string | null): string {
   if (!header) return "";

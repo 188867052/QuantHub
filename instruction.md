@@ -24,7 +24,7 @@
 3. **列的 rename / delete 不能自动推断**：只会在启动日志告警，必须新建 `backend/api/Migrations/once/` 一次性脚本处理。
 4. **一次性脚本执行后严禁修改**（校验和锁定，改动会导致启动失败）；要改就新增脚本。
 5. 前端使用 **TypeScript / TSX + TanStack Query**，非首屏页面懒加载；所有改动必须通过 `dotnet test`、`npm test`、`npm run typecheck`、`npm run build`。
-6. **每次有新的改动，都必须同步到 Jira 看板 QUANT**（`http://122.51.32.81:8082/p/QUANT/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track；**用户已报的 issue 直接复用，不要为同一修复另建 issue**。**禁止改动用户已在 Jira 添加的描述（description）**：任何 agent、脚本、seed 或批量数据修复都不得覆盖、精简、清空或改写已有 description（「先备份到 comment 再精简」同样禁止）；description 只在创建时写一次，后续验证结果、PR/merge、部署结果、补充说明一律追加 comment。发现被误改时须立即恢复原描述并停用导致覆盖的脚本/seed。详见下方「变更记录（Jira）」章节。
+6. **每次有新的改动，都必须同步到 Jira 看板 QUANT**（`http://117.62.207.234:8482/p/QH/board`）创建一条 issue 记录变更内容、影响范围与验证结果，便于 track；**用户已报的 issue 直接复用，不要为同一修复另建 issue**。**禁止改动用户已在 Jira 添加的描述（description）**：任何 agent、脚本、seed 或批量数据修复都不得覆盖、精简、清空或改写已有 description（「先备份到 comment 再精简」同样禁止）；description 只在创建时写一次，后续验证结果、PR/merge、部署结果、补充说明一律追加 comment。发现被误改时须立即恢复原描述并停用导致覆盖的脚本/seed。详见下方「变更记录（Jira）」章节。
 7. **git commit title 必须带 Jira 编号**，统一格式：`<type>: QUANT-<编号> <简短描述>`（例如 `fix: QUANT-21 收尾 comment 作者改回 Agent + 幂等 seed`）。`<type>` 取 `feat` / `fix` / `chore` / `docs` / `refactor` 等；编号必须来自本仓库 issue 所对应的 `QUANT` 看板 issue；描述跟在编号后、简明扼要。没有对应 issue 的改动先在 `QUANT` 看板建 issue 再提交。Release 记录页会把标题里的 `QUANT-N` 渲染成可点击链接直达看板 issue（正则扫描整个标题，type 在前不影响识别）。Jira Lite 新版按 issue key 定位（`/p/issues/QUANT-N`），`frontend/src/lib/jira.ts` 直接按 key 生成链接，新建 issue 无需登记映射。历史 commit 里的 `SSO-N` 也会识别，链接同样指向 QUANT 项目；SSO-1/SSO-2 已迁回 SSO 看板，保留为纯文本避免死链。squash merge 的 `commit_title` 同样遵守此格式。
 8. **代码提交必须走 Pull Request：提交代码 → 建 PR → merge，禁止直接 push 到 `main`**。流程见下方「代码提交流程（PR）」章节。
 9. **涉及前端 / UI 的改动必须执行自动 UI 测试，并在 Jira（Agent Pilot）comment 附 test evidence：截图必须上传为附件并用 `<img src="/api/attachments/<附件ID>/download" alt="...">` 内嵌显示，不能只写本地路径**，另附可复现测试流程；未通过或无内嵌截图证据不得置 `Done`。详见 [测试](./instruction-testing.md) 第 3 节。
@@ -128,7 +128,7 @@ git branch -d feature/<简短描述> && git push origin --delete feature/<简短
 
 QuantHub 数据平台：面向量化研究的数据产品网站 MVP。React 前端 + ASP.NET Core Web API + SQL Server。当前行情为模拟样本，不作为投资依据。
 
-- 线上地址：`http://122.51.32.81:8080`（HTTP，systemd 服务 `qdcdata`）
+- 线上地址：`https://117.62.207.234:8480`（nginx 8480 反向代理本机 8080，systemd 服务 `qdcdata`）
 - 本仓库路径：`D:\repos\quant`
 
 ## 2. 技术栈
@@ -152,7 +152,7 @@ QuantHub 数据平台：面向量化研究的数据产品网站 MVP。React 前�
 - [ ] `dotnet test` / `npm test` / `npm run typecheck` / `npm run build` 全通过
 - [ ] **涉及 UI 的改动已执行自动 UI 测试，截图已上传为 Agent Pilot 附件并在 Jira comment 内嵌显示（不能只写路径），另附测试流程**（见 `instruction-testing.md` 第 3 节）
 - [ ] 数据库与脚本零漂移（列、索引一致）
-- [ ] 本次改动已同步到 Jira 看板 QUANT（`http://122.51.32.81:8082/p/QUANT/board`）创建/复用 issue；开工已置 `In Progress`，部署校验通过后已置 `Done`(122) 并追加格式化 comment（附 test evidence），未反复改 description，未自置 `Close`(123)
+- [ ] 本次改动已同步到 Jira 看板 QUANT（`http://117.62.207.234:8482/p/QH/board`）创建/复用 issue；开工已置 `In Progress`，部署校验通过后已置 `Done`(122) 并追加格式化 comment（附 test evidence），未反复改 description，未自置 `Close`(123)
 
 ## 评论身份标记（AP-131）
 
