@@ -17,6 +17,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
     <PackageReference Include="StackExchange.Redis" Version="3.6.0" />
+    <PackageReference Include="SharedKit" Version="1.1.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.1" />
   </ItemGroup>
   <ItemGroup>
@@ -38,6 +39,9 @@
     <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\vendor\sharedkit\SharedKit.csproj" />
+    <Using Include="SharedKit.Web" />
+    <Using Include="SharedKit.AspNetCore.Caching" />
+    <Using Include="SharedKit.AspNetCore.RateLimiting" />
+    <Using Include="SharedKit.AspNetCore.Rbac" />
   </ItemGroup>
 </Project>

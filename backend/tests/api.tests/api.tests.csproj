@@ -14,6 +14,10 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" />
   </ItemGroup>
   <ItemGroup>
+    <Using Include="SharedKit.Web" />
+    <Using Include="SharedKit.AspNetCore.Caching" />
+  </ItemGroup>
+  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../../api/api.csproj" />
   </ItemGroup>
