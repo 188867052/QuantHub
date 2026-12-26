@@ -68,7 +68,7 @@ try {
         "-p:CompressionEnabled=false"
     )
 
-    if (-not (Test-Path (Join-Path $publishDir "quant")) -or
+    if (-not (Test-Path (Join-Path $publishDir "quant-hub")) -or
         -not (Test-Path (Join-Path $publishDir "wwwroot\index.html"))) {
         throw "Publish output does not contain the Linux executable and frontend."
     }
