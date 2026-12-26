@@ -251,3 +251,9 @@ Swagger UI 地址为 `http://122.51.32.81:8080/swagger`，OpenAPI JSON 地址为
 - 登录令牌目前保存在浏览器 `localStorage`；已支持登录后自助修改密码，上线前仍应评估改用安全的 HttpOnly Cookie、限流、邮箱验证、密码找回和账户审计。
 - 样本记录为静态模拟数据。接入市场数据前，确认授权、数据口径、复权策略和更新 SLA。
 - 购买页与结算页的价格、套餐权益、订单均仅用于演示：不接入支付、不发货、不分配后台权限，也不会产生扣款。商品目录由 `backend/api/Models/OfferCatalog.cs` 定义，是服务端核价的唯一价格来源。
+
+## MCP 支持（QH-51）
+
+- 端点：`POST /api/mcp`（Streamable HTTP，JSON-RPC 2.0），与公开数据接口一致无需登录（`[AllowAnonymous]`），只暴露公开只读数据。
+- 支持 `initialize` → `notifications/initialized`（202）→ `tools/list` → `tools/call`，`ping` 可用；未知方法返回 `-32601`，工具错误以 `isError: true` 文本返回。
+- 首期只读工具：`list_datasets`（关键词/市场分页）、`get_dataset`（按 slug）、`list_market_records`（数据集样本行情，最多 100 条）、`search_stocks`（股票基础信息按关键词/行业检索）。
