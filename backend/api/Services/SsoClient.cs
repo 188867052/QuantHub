@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using QuantHub.Api.Data;
 using QuantHub.Api.Models;
 
+using SharedKit.Security;
 namespace QuantHub.Api.Services;
 
 /// <summary>
@@ -24,21 +25,20 @@ public sealed class SsoClient(
     private string ClientSecret => configuration["Sso:ClientSecret"] ?? "";
     private string RedirectUri => configuration["Sso:RedirectUri"] ?? "http://localhost:5173/api/auth/sso/callback";
 
-    public string BuildLoginUrl(string state, string next)
-    {
-        var query = new Dictionary<string, string>
-        {
-            ["clientId"] = ClientId,
-            ["redirectUri"] = RedirectUri,
-            ["state"] = state,
-            ["next"] = next
-        };
-        return $"{ServerUrl}/login?{string.Join('&', query.Select(item =>
-            $"{Uri.EscapeDataString(item.Key)}={Uri.EscapeDataString(item.Value)}"))}";
-    }
+    private SharedKit.Auth.SsoClient? _sharedSso;
 
-    public string BuildLogoutUrl()
-        => $"{ServerUrl}/logout";
+    /// <summary>登录/登出地址拼接统一委托共享组件 SharedKit.Auth.SsoClient。</summary>
+    private SharedKit.Auth.SsoClient SharedSso => _sharedSso ??= new SharedKit.Auth.SsoClient(new SharedKit.Auth.SsoOptions
+    {
+        ServerUrl = ServerUrl,
+        ClientId = ClientId,
+        ClientSecret = ClientSecret,
+        RedirectUri = RedirectUri
+    });
+
+    public string BuildLoginUrl(string state, string next) => SharedSso.BuildLoginUrl(state, SafeNext(next));
+
+    public string BuildLogoutUrl() => SharedSso.BuildLogoutUrl();
 
     public async Task<SsoResult> RedeemAsync(
         string ticket, string state, string next, CancellationToken cancellationToken)

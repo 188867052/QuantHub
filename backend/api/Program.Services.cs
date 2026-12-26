@@ -11,6 +11,8 @@ using QuantHub.Api.Mapping;
 using QuantHub.Api.Middleware;
 using QuantHub.Api.Monitoring;
 using QuantHub.Api.Security;
+using SharedKit.AspNetCore.Rbac;
+using SharedKit.Security;
 using QuantHub.Api.Services;
 using QuantHub.Api.Services.Sync;
 using QuantHub.Api.Services.Sync.Jobs;
@@ -135,22 +137,13 @@ public partial class Program
 
     private static void AddAuthentication(WebApplicationBuilder builder)
     {
-        var jwtKey = builder.Configuration["Jwt:Key"]!;
+        // JWT 校验参数（Issuer/Audience/Key/ClockSkew）由共享组件 JwtTokenService 统一生成。
+        var jwt = new JwtTokenService(TokenService.CreateOptions(builder.Configuration));
 
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
-                    ValidateAudience = true,
-                    ValidAudience = builder.Configuration["Jwt:Audience"],
-                    ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-                    ValidateLifetime = true,
-                    ClockSkew = TimeSpan.FromSeconds(30)
-                };
+                options.TokenValidationParameters = jwt.CreateValidationParameters();
                 options.Events = new JwtBearerEvents
                 {
                     // A password change alters the hash, so tokens issued with the old stamp stop working immediately.
@@ -198,8 +191,9 @@ public partial class Program
         // API 日志改为后台批量落库，避免每个请求同步等待数据库写入。
         builder.Services.AddSingleton<ApiLogWriter>();
         builder.Services.AddHostedService(provider => provider.GetRequiredService<ApiLogWriter>());
-        builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
-        builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+        // RBAC 策略提供者与权限处理器由共享组件提供，权限来源为 quant-hub 的 UserRoles / RolePermissions 表。
+        builder.Services.AddSharedRbac();
+        builder.Services.AddScoped<IPermissionStore, QuantHubPermissionStore>();
     }
 
     private static void AddHttpClients(WebApplicationBuilder builder)

@@ -11,6 +11,7 @@ using QuantHub.Api.Models;
 using QuantHub.Api.Security;
 using QuantHub.Api.Services.Sync;
 
+using SharedKit.Security;
 namespace QuantHub.Api.Controllers;
 
 [ApiController]
