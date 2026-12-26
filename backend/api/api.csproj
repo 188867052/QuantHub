@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <AssemblyName>quant</AssemblyName>
+    <AssemblyName>quant-hub</AssemblyName>
     <RootNamespace>QuantHub.Api</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

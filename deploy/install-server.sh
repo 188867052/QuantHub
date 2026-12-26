@@ -52,7 +52,7 @@ rm -rf -- "$staging_dir"
 install -d -m 0755 "$staging_dir"
 tar -xzf "$archive" -C "$staging_dir"
 
-if [[ ! -f "$staging_dir/quant" || ! -f "$staging_dir/wwwroot/index.html" ]]; then
+if [[ ! -f "$staging_dir/quant-hub" || ! -f "$staging_dir/wwwroot/index.html" ]]; then
     echo "The uploaded bundle is missing the API executable or frontend files." >&2
     rm -rf -- "$staging_dir"
     exit 1
@@ -60,7 +60,7 @@ fi
 
 find "$staging_dir" -type d -exec chmod 0755 {} +
 find "$staging_dir" -type f -exec chmod 0644 {} +
-chmod 0755 "$staging_dir/quant"
+chmod 0755 "$staging_dir/quant-hub"
 chown -R root:root "$staging_dir"
 rm -rf -- "$release_dir"
 mv -- "$staging_dir" "$release_dir"
