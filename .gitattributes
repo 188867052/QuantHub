@@ -1,2 +1,4 @@
 deploy/*.sh text eol=lf
 deploy/*.service text eol=lf
+# once 脚本的校验和基于原始字节，固定 CRLF，避免被 LF 化导致启动校验失败
+backend/api/Migrations/once/*.sql text eol=crlf
