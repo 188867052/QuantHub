@@ -37,4 +37,7 @@
     </Content>
     <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\vendor\sharedkit\SharedKit.csproj" />
+  </ItemGroup>
 </Project>
